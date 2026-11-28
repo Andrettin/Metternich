@@ -1,12 +1,19 @@
 oklahoma = {
 	name = "Oklahoma"
 	color = { 144 192 192 }
-	default_provincial_capital = oklahoma_city
+	default_provincial_capital = spiro #oklahoma_city
 	regions = {
 		united_states
 	}
 	
 	history = {
+		1000 = {
+			#inhabited by the Caddoan culture (a late Mississippian mound culture) in the 1000-1600 period; Source: "History of the World Map by Map", 2023, pp. 146-147.
+			owner = caddo
+			culture = caddo
+			religion = totemist
+		}
+		
 		1682 = {
 			owner = new_france #became part of New France in 1682; Source: William R. Shepherd, "Historical Atlas", 1911, p. 128.
 			culture = french

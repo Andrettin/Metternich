@@ -1,0 +1,15 @@
+belcher = {
+	name = "Belcher"
+	world = earth
+	geocoordinate = { -93.8243 32.7516 } #Belcher Mound Site
+	type = holding
+	holding_type = temple #temple mound
+	province = louisiana
+	
+	history = {
+		1000 = {
+			#was a Caddoan temple mound site in the 1000-1600 period; Source: "History of the World Map by Map", 2023, pp. 146-147.
+			buildings += temple
+		}
+	}
+}

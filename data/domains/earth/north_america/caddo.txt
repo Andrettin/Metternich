@@ -1,0 +1,14 @@
+caddo = {
+	name = "Caddo"
+	type = polity
+	color = { 125 32 29 }
+	default_culture = caddo
+	default_religion = totemist
+	default_tier = kingdom
+	default_government_type = religious_tribe #Caddoan/Mississippian chiefs lived in fortified settlements with temple mounds; Source: "History of the World Map by Map", 2023, pp. 146-147.
+	default_capital = spiro
+	definite_article = true
+	short_names = {
+		tribe = "Caddo"
+	}
+}

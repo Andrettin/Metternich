@@ -1,0 +1,9 @@
+caddo = {
+	name = "Caddo"
+	group = caddoan
+	color = { 125 32 29 }
+	primary_domain = caddo
+	species = {
+		human
+	}
+}
