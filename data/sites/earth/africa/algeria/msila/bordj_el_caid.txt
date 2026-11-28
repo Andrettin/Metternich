@@ -1,0 +1,8 @@
+bordj_el_caid = {
+	name = "Bordj el Caid"
+	world = earth
+	geocoordinate = { 4.04599 35.66857 }
+	type = holding
+	holding_type = castle
+	province = msila
+}

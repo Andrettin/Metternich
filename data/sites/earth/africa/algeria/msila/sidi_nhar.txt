@@ -1,0 +1,8 @@
+sidi_nhar = {
+	name = "Sidi Nhar"
+	world = earth
+	geocoordinate = { 3.97823 35.69165 }
+	type = holding
+	holding_type = castle
+	province = msila
+}

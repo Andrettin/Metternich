@@ -1,7 +1,8 @@
 laghouat = {
-	name = "Laghouat" #also known as Laghwat
+	name = "Laghouat" #also known as Laghwat or al-Aghwát
 	world = earth
 	geocoordinate = { 2.88002030296 33.80998923650 } #from Natural Earth
 	type = holding
+	holding_type = castle
 	province = laghouat
 }

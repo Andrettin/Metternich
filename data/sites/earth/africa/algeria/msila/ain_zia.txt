@@ -1,0 +1,8 @@
+ain_zia = {
+	name = "Ain Zia"
+	world = earth
+	geocoordinate = { 4.37852 35.12050 }
+	type = holding
+	holding_type = castle
+	province = msila
+}

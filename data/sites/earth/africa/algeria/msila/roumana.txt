@@ -1,0 +1,8 @@
+roumana = {
+	name = "Roumana"
+	world = earth
+	geocoordinate = { 4.30007 35.21538 }
+	type = holding
+	holding_type = castle
+	province = msila
+}

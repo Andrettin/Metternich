@@ -1,6 +1,7 @@
 laghouat = {
 	name = "Laghouat"
-	color = { 193 55 57 }
+	color = { 126 141 14 }
+	terrain = desert
 	default_provincial_capital = laghouat
 	regions = {
 		algeria
