@@ -97,6 +97,33 @@ coast_of_ecuador = {
 	}
 }
 
+coast_of_japan = {
+	name = "Coast of Japan"
+	color = { 57 89 251 }
+	sea = true
+	regions = {
+		pacific_ocean
+	}
+}
+
+coast_of_marcus = {
+	name = "Coast of Marcus"
+	color = { 40 253 253 }
+	sea = true
+	regions = {
+		pacific_ocean
+	}
+}
+
+coast_of_new_zealand = {
+	name = "Coast of New Zealand"
+	color = { 49 201 201 }
+	sea = true
+	regions = {
+		pacific_ocean
+	}
+}
+
 coast_of_peru = {
 	name = "Coast of Peru"
 	color = { 40 252 252 }
