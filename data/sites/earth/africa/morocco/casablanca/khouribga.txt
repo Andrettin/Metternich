@@ -1,0 +1,8 @@
+khouribga = {
+	name = "Khouribga"
+	world = earth
+	geocoordinate = { -6.9 32.88 }
+	type = holding
+	holding_type = castle
+	province = casablanca #Chaouia-Ouardigha
+}

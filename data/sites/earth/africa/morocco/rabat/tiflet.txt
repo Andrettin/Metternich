@@ -1,0 +1,8 @@
+tiflet = {
+	name = "Tiflet"
+	world = earth
+	geocoordinate = { -6.33 33.9 }
+	type = holding
+	holding_type = guild
+	province = rabat
+}

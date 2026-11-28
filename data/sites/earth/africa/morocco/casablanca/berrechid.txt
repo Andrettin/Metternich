@@ -1,0 +1,8 @@
+berrechid = {
+	name = "Berrechid"
+	world = earth
+	geocoordinate = { -7.5872222222222 33.27 }
+	type = holding
+	holding_type = castle
+	province = casablanca #Chaouia-Ouardigha
+}

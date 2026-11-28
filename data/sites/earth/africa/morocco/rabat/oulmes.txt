@@ -1,0 +1,8 @@
+oulmes = {
+	name = "Oulmes" #"Oulmés"
+	world = earth
+	geocoordinate = { -6.01666667 33.41666667 }
+	type = holding
+	holding_type = castle
+	province = rabat
+}

@@ -1,6 +1,7 @@
 rabat = {
 	name = "Rabat"
-	color = { 144 24 184 }
+	color = { 84 183 21 }
+	terrain = plains
 	default_provincial_capital = rabat
 	regions = {
 		morocco
@@ -11,6 +12,10 @@ rabat = {
 			owner = morocco #became part of the Dominions of the Idrisids in 788; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 54-55.
 			culture = arabic
 			religion = sunni
+		}
+		
+		1132 = {
+			trade_zone = doria
 		}
 		
 		1360 = {

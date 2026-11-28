@@ -3,5 +3,6 @@ rabat = {
 	world = earth
 	geocoordinate = { -6.83613082013 34.02529909160 } #from Natural Earth
 	type = holding
+	holding_type = guild
 	province = rabat
 }

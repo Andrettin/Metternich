@@ -1,0 +1,8 @@
+azemmour = {
+	name = "Azemmour"
+	world = earth
+	geocoordinate = { -8.3333333333333 33.283333333333 }
+	type = holding
+	holding_type = castle
+	province = marrakech #Doukkala-Abda
+}
