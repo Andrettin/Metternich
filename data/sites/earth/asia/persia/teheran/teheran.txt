@@ -1,7 +1,8 @@
 teheran = {
-	name = "Teheran"
+	name = "Teheran" #also known as Tehran
 	world = earth
 	geocoordinate = { 51.42434403360 35.67194276840 } #from Natural Earth
 	type = holding
+	holding_type = guild
 	province = teheran
 }

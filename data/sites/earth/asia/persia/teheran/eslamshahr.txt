@@ -1,0 +1,8 @@
+eslamshahr = {
+	name = "Eslamshahr"
+	world = earth
+	geocoordinate = { 51.235 35.55222222222222 }
+	type = holding
+	holding_type = temple
+	province = teheran
+}

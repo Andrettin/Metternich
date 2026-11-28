@@ -1,0 +1,8 @@
+karaj = {
+	name = "Karaj"
+	world = earth
+	geocoordinate = { 50.968059 35.802305 } #from Natural Earth
+	type = holding
+	holding_type = castle
+	province = teheran #Alborz
+}

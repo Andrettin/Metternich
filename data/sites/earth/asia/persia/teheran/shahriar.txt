@@ -1,0 +1,8 @@
+shahriar = {
+	name = "Shahriar"
+	world = earth
+	geocoordinate = { 51.059166666667 35.659722222222 }
+	type = holding
+	holding_type = guild
+	province = teheran
+}

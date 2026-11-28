@@ -1,0 +1,8 @@
+pakdasht = {
+	name = "Pakdasht"
+	world = earth
+	geocoordinate = { 51.68333333333333 35.478611111111114 }
+	type = holding
+	holding_type = castle
+	province = teheran
+}

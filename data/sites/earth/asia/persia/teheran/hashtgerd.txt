@@ -1,0 +1,8 @@
+hashtgerd = {
+	name = "Hashtgerd"
+	world = earth
+	geocoordinate = { 50.68 35.961944444444 }
+	type = holding
+	holding_type = castle
+	province = teheran #Alborz
+}

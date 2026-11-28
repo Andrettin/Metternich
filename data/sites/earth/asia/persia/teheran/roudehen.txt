@@ -1,0 +1,8 @@
+roudehen = {
+	name = "Roudehen"
+	world = earth
+	geocoordinate = { 51.905833333333334 35.733333333333334 } #Rudehen
+	type = holding
+	holding_type = temple
+	province = teheran
+}

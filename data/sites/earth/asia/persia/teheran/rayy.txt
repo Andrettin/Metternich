@@ -1,0 +1,8 @@
+rayy = {
+	name = "Rayy"
+	world = earth
+	geocoordinate = { 51.434444444444445 35.5975 } #Ray
+	type = holding
+	holding_type = castle
+	province = teheran
+}

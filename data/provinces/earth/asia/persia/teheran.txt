@@ -1,6 +1,7 @@
 teheran = {
-	name = "Teheran"
-	color = { 91 77 69 }
+	name = "Teheran" #also known as Tehran
+	color = { 126 72 159 }
+	terrain = desert
 	default_provincial_capital = teheran
 	regions = {
 		persia
