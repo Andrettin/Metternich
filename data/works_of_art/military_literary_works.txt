@@ -1,29 +1,19 @@
 vom_kriege = { #Source: "Encyclopædia Britannica", 1911, vol. 6, p. 467.
 	name = "Vom Kriege"
 	portrait = fort
+	date = 1832
 	description = "Though Karl von Klausewitz died of cholera in 1831, his widow edited and published his collected works. They contain Clausewitz's masterpiece, \"Vom Kriege\", an exposition of the philosophy of war which is absolutely unrivalled. His philosophy of war became, not only in Germany but in many other countries, the essential basis of all serious study of the art of war." #text based on that of the Encyclopædia Britannica from 1911, in the public domain
-	trigger = per_turn_pulse
-	only_once = true
 	conditions = {
 		year >= 1832
 		owns_province = brandenburg
+		technology = post_napoleonic_thought
 		or = {
-			and = {
-				technology = post_napoleonic_thought
-				year == 1832
-				or = {
-					domain = brandenburg
-					domain = prussia
-					domain = germany
-				}
-			}
-			can_gain_technology = post_napoleonic_thought
+			domain = brandenburg
+			domain = prussia
+			domain = germany
 		}
 	}
-	option = {
-		effects = {
-			technologies += post_napoleonic_thought
-			regency += 12
-		}
+	effects = {
+		regency += 12
 	}
 }
