@@ -700,8 +700,8 @@ std::string technology::get_effects_string(const domain *domain) const
 
 	const read_only_context ctx(capital_province);
 
-	if (this->get_discovery_event() != nullptr) {
-		const std::string discovery_effects_str = this->get_discovery_event()->get_options().at(0)->get_effects_string(ctx);
+	if (this->get_discovery_effects() != nullptr) {
+		const std::string discovery_effects_str = this->get_discovery_effects()->get_effects_string(ctx);
 
 		if (!discovery_effects_str.empty()) {
 			if (!str.empty()) {
