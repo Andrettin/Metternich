@@ -60,6 +60,7 @@ void work_of_art::initialize()
 	auto event_option = std::make_unique<metternich::event_option<const domain>>();
 	if (this->effects != nullptr) {
 		event_option->add_effects(std::move(this->effects));
+		this->effects = nullptr;
 	}
 	event->add_option(std::move(event_option));
 
