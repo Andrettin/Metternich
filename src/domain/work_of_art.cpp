@@ -3,12 +3,14 @@
 #include "domain/work_of_art.h"
 
 #include "database/gsml_data.h"
+#include "domain/work_of_art_type.h"
 #include "game/domain_event.h"
 #include "game/event_option.h"
 #include "game/event_trigger.h"
 #include "script/condition/and_condition.h"
 #include "script/effect/effect_list.h"
 #include "script/mean_time_to_happen.h"
+#include "util/string_util.h"
 
 namespace metternich {
 
@@ -46,7 +48,11 @@ void work_of_art::initialize()
 	domain_event *event = domain_event::add(this->get_identifier(), this->get_module());
 	event->set_name(this->get_name());
 	event->set_portrait(this->get_portrait());
-	event->set_description(this->get_description());
+	if (!this->get_description().empty()) {
+		event->set_description(this->get_description());
+	} else {
+		event->set_description(std::format("A new {}, {}, has been {}!", string::lowered(get_work_of_art_type_name(this->get_type())), this->get_name(), get_work_of_art_type_creation_adjective(this->get_type())));
+	}
 	event->set_only_once(true);
 
 	if (this->mean_time_to_happen != nullptr) {
@@ -73,6 +79,10 @@ void work_of_art::initialize()
 
 void work_of_art::check() const
 {
+	if (this->get_type() == work_of_art_type::none) {
+		throw std::runtime_error(std::format("Work of art \"{}\" has no type.", this->get_identifier()));
+	}
+
 	if (this->get_portrait() == nullptr) {
 		throw std::runtime_error(std::format("Work of art \"{}\" has no portrait.", this->get_identifier()));
 	}

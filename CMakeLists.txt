@@ -467,6 +467,7 @@ set(domain_HDRS
 	src/domain/succession_gender_type.h
 	src/domain/succession_type.h
 	src/domain/work_of_art.h
+	src/domain/work_of_art_type.h
 )
 source_group(domain FILES ${domain_HDRS})
 

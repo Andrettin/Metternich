@@ -34,6 +34,7 @@
 #include "domain/law_group.h"
 #include "domain/succession_gender_type.h"
 #include "domain/succession_type.h"
+#include "domain/work_of_art_type.h"
 #include "economy/commodity_type.h"
 #include "economy/commodity_unit.h"
 #include "economy/food_type.h"
@@ -227,6 +228,7 @@ int main(int argc, char **argv)
 			database_util::register_enum<taxonomic_rank>();
 			database_util::register_enum<temperature_type>();
 			database_util::register_enum<word_type>();
+			database_util::register_enum<work_of_art_type>();
 
 			QCoro::Qml::registerTypes();
 

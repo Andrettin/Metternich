@@ -10,6 +10,7 @@ namespace metternich {
 class domain;
 class domain_event;
 class portrait;
+enum class work_of_art_type;
 
 template <typename scope_type>
 class and_condition;
@@ -24,7 +25,8 @@ class work_of_art final : public named_data_entry, public data_type<work_of_art>
 {
 	Q_OBJECT
 
-	Q_PROPERTY(metternich::portrait* portrait MEMBER portrait NOTIFY changed)
+	Q_PROPERTY(metternich::work_of_art_type type MEMBER type READ get_type NOTIFY changed)
+	Q_PROPERTY(const metternich::portrait* portrait MEMBER portrait READ get_portrait NOTIFY changed)
 	Q_PROPERTY(QDate date MEMBER date READ get_date NOTIFY changed)
 	Q_PROPERTY(QString description READ get_description_qstring NOTIFY changed)
 
@@ -40,6 +42,11 @@ public:
 	virtual void process_gsml_scope(const gsml_data &scope) override;
 	virtual void initialize() override;
 	virtual void check() const override;
+
+	work_of_art_type get_type() const
+	{
+		return this->type;
+	}
 
 	const metternich::portrait *get_portrait() const
 	{
@@ -75,7 +82,8 @@ signals:
 	void changed();
 
 private:
-	metternich::portrait *portrait = nullptr;
+	work_of_art_type type{};
+	const metternich::portrait *portrait = nullptr;
 	QDate date; //the historical year that this work of art was created or published
 	std::string description;
 	std::unique_ptr<and_condition<domain>> conditions;
