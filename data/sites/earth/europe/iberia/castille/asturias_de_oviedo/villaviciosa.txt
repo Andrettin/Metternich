@@ -1,0 +1,8 @@
+villaviciosa = {
+	name = "Villaviciosa"
+	world = earth
+	geocoordinate = { -5.4335319 43.47994172 }
+	type = holding
+	holding_type = guild
+	province = asturias_de_oviedo
+}

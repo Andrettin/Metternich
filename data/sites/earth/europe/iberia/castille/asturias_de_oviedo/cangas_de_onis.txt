@@ -1,0 +1,8 @@
+cangas_de_onis = {
+	name = "Cangas de Onis" #"Cangas de Onís"
+	world = earth
+	geocoordinate = { -5.12916 43.3514 } #Cangues d'Onís
+	type = holding
+	holding_type = temple
+	province = asturias_de_oviedo
+}

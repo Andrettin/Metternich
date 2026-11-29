@@ -3,7 +3,8 @@ oviedo = {
 	world = earth
 	geocoordinate = { -5.82999068340 43.35049216620 } #from Natural Earth
 	type = holding
-	province = asturias
+	holding_type = castle #or temple
+	province = asturias_de_oviedo
 	features = {
 		academic #historical university
 		coal_deposit

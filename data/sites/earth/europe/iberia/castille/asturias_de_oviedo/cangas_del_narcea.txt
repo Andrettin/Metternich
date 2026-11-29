@@ -1,0 +1,8 @@
+cangas_del_narcea = {
+	name = "Cangas del Narcea"
+	world = earth
+	geocoordinate = { -6.548861111111111 43.176202777777775 }
+	type = holding
+	holding_type = guild
+	province = asturias_de_oviedo
+}

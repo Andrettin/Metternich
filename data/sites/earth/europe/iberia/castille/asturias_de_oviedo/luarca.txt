@@ -1,0 +1,8 @@
+luarca = {
+	name = "Luarca"
+	world = earth
+	geocoordinate = { -6.5327 43.5448 } #Ḷḷuarca
+	type = holding
+	holding_type = castle
+	province = asturias_de_oviedo
+}

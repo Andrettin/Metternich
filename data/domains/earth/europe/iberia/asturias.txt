@@ -9,6 +9,6 @@ asturias = {
 	default_government_type = monarchy
 	default_capital = oviedo
 	core_provinces = {
-		asturias
+		asturias_de_oviedo
 	}
 }

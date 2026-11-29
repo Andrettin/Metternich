@@ -11,6 +11,6 @@ asturia = {
 		tribe = "Astures"
 	}
 	core_provinces = {
-		asturias
+		asturias_de_oviedo
 	}
 }

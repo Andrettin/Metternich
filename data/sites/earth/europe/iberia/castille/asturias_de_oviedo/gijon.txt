@@ -1,0 +1,8 @@
+gijon = {
+	name = "Gijon" #"Gijón"
+	world = earth
+	geocoordinate = { -5.670000 43.530016 } #from Natural Earth
+	type = holding
+	holding_type = guild
+	province = asturias_de_oviedo
+}

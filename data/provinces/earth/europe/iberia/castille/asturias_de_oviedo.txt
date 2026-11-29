@@ -1,6 +1,7 @@
-asturias = {
-	name = "Asturias"
-	color = { 80 96 192 }
+asturias_de_oviedo = {
+	name = "Asturias de Oviedo"
+	color = { 0 39 205 }
+	terrain = hills
 	default_provincial_capital = oviedo
 	regions = {
 		northern_iberia

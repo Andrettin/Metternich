@@ -1,0 +1,8 @@
+tineo = {
+	name = "Tineo"
+	world = earth
+	geocoordinate = { -6.41452 43.33765 } #Tinéu
+	type = holding
+	holding_type = castle
+	province = asturias_de_oviedo
+}

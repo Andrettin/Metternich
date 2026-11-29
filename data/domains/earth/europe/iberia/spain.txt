@@ -12,7 +12,7 @@ spain = {
 	core_provinces = {
 		castille
 		leon
-		asturias
+		asturias_de_oviedo
 		extremadura
 		galicia
 		andalusia

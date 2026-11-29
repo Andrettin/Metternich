@@ -1,0 +1,8 @@
+norena = {
+	name = "Norena" #"Noreña"
+	world = earth
+	geocoordinate = { -5.70662 43.39364 }
+	type = holding
+	holding_type = castle
+	province = asturias_de_oviedo
+}
