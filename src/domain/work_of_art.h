@@ -66,16 +66,6 @@ public:
 		return QString::fromStdString(this->get_description());
 	}
 
-	const and_condition<domain> *get_conditions() const
-	{
-		return this->conditions.get();
-	}
-
-	const effect_list<const domain> *get_effects() const
-	{
-		return this->effects.get();
-	}
-
 	const domain_event *get_event() const
 	{
 		return this->event;
