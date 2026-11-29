@@ -3,6 +3,8 @@ zaragoza = {
 	world = earth
 	geocoordinate = { -0.88998213846 41.65000164700 } #from Natural Earth
 	type = holding
+	holding_type = castle
+	province = zaragoza
 	cultural_names = {
 		roman = "Caesaraugusta"
 	}
@@ -13,7 +15,8 @@ zaragoza = {
 	
 	history = {
 		395 = {
-			buildings += cathedral #Saragossa was the seat of a bishopric in 395; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 42-43.
+			#buildings += cathedral #Saragossa was the seat of a bishopric in 395; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 42-43.
+			developed = true
 		}
 		
 		1360 = {

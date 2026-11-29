@@ -1,0 +1,8 @@
+alagon = {
+	name = "Alagon" #"Alagón"
+	world = earth
+	geocoordinate = { -1.12214332 41.77030322 }
+	type = holding
+	holding_type = guild
+	province = zaragoza
+}

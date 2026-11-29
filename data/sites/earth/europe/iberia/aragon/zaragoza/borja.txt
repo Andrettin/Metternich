@@ -1,0 +1,8 @@
+borja = {
+	name = "Borja"
+	world = earth
+	geocoordinate = { -1.53215004 41.83498182 }
+	type = holding
+	holding_type = castle
+	province = zaragoza
+}

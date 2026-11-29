@@ -1,0 +1,8 @@
+mediana_de_aragon = {
+	name = "Mediana de Aragon" #"Mediana de Aragón"
+	world = earth
+	geocoordinate = { -0.70583333333333 41.466666666667 }
+	type = holding
+	holding_type = castle
+	province = zaragoza
+}

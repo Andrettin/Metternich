@@ -4,9 +4,10 @@ huesca = {
 	geocoordinate = { -0.40889722222222 42.1401 }
 	type = resource
 	resource = sheep
-	province = aragon
+	province = zaragoza
 	features = {
 		academic #historical university
+		prime_sheep_land
 	}
 	
 	history = {

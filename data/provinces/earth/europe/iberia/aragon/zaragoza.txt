@@ -1,6 +1,7 @@
-aragon = {
-	name = "Aragon"
-	color = { 80 96 64 }
+zaragoza = {
+	name = "Zaragoza"
+	color = { 84 180 1 }
+	terrain = plains
 	default_provincial_capital = zaragoza
 	regions = {
 		northern_iberia

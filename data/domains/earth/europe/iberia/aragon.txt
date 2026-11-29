@@ -8,7 +8,7 @@ aragon = {
 	default_government_type = monarchy
 	default_capital = zaragoza
 	core_provinces = {
-		aragon
+		zaragoza
 		catalonia
 		valencia
 	}

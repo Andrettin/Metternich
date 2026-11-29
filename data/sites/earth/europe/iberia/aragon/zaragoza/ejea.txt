@@ -1,0 +1,8 @@
+ejea = {
+	name = "Ejea"
+	world = earth
+	geocoordinate = { -1.138433 42.1272823 } #Ejea de los Caballeros
+	type = holding
+	holding_type = guild
+	province = zaragoza
+}

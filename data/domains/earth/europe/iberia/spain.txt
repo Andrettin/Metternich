@@ -19,9 +19,9 @@ spain = {
 		murcia
 		granada
 		navarre
-		aragon
 		catalonia
 		valencia
+		zaragoza
 	}
 	tier_core_provinces = {
 		empire = {

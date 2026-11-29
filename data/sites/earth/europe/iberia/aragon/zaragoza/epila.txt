@@ -1,0 +1,8 @@
+epila = {
+	name = "Epila" #"Épila"
+	world = earth
+	geocoordinate = { -1.28180937 41.60133359 }
+	type = holding
+	holding_type = castle
+	province = zaragoza
+}

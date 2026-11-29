@@ -1,0 +1,8 @@
+veruela = {
+	name = "Veruela"
+	world = earth
+	geocoordinate = { -1.692863 41.81216 } #Veruela Abbey
+	type = holding
+	holding_type = temple
+	province = zaragoza
+}
