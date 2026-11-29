@@ -1,0 +1,12 @@
+de_corporis_humani_fabrica = {
+	name = "De Corporis Humani Fabrica"
+	type = treatise
+	portrait = engineering
+	conditions = {
+		has_character = andreas_vesalius
+		technology = science #should be medicine
+	}
+	effects = {
+		research += 1
+	}
+}

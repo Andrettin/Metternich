@@ -1,60 +1,44 @@
-de_corporis_humani_fabrica = {
-	name = "De Corporis Humani Fabrica"
-	portrait = engineering
-	recruited_characters = {
-		andreas_vesalius
-	}
-	researched_technologies = {
-		renaissance
-	}
-	completion_effects = {
-		research += 1
-	}
-}
-
 de_revolutionibus_orbium_coelestium = { #Source: Isaac Asimov, "Cronologia das Ciências e das Descobertas", 1993, p. 210.
 	name = "De Revolutionibus Orbium Coelestium"
+	type = treatise
 	portrait = engineering
+	date = 1543
 	description = "In 1543 Nicolaus Copernicus published a book called \"De Revolutionibus Orbium Coelestium\", in which he described a new model for planetary movement, with the Sun, rather than the Earth, at the center."
-	recruited_characters = {
-		nicolaus_copernicus
+	conditions = {
+		has_character = nicolaus_copernicus
+		technology = astronomy
 	}
-	researched_technologies = {
-		astronomy
-	}
-	completion_effects = {
+	effects = {
 		research += 5
 	}
 }
 
 epitome_in_cl__ptolemaei_magnam_compositionem = { #Source: "Encyclopædia Britannica", 1911, vol. 23, p. 39.
 	name = "Epitome in Cl. Ptolemaei magnam compositionem"
+	type = treatise
 	portrait = alchemist
-	description = "Our advisor Georg Peurbach has published a book called \"Epitome in Cl. Ptolemaei magnam compositionem\"."
-	completion_random_chance = 25
-	recruited_characters = {
-		georg_peurbach
+	description = "Georg Peurbach has published a book called \"Epitome in Cl. Ptolemaei magnam compositionem\"."
+	conditions = {
+		has_character = georg_peurbach
+		technology = astronomy
+		random_chance = 25
 	}
-	researched_technologies = {
-		astronomy
-	}
-	completion_effects = {
+	effects = {
 		research += 1
 	}
 }
 
 theoricae_planetarum_novae = { #Source: "Encyclopædia Britannica", 1911, vol. 23, p. 39.
 	name = "Theoricae planetarum novae"
+	type = treatise
 	portrait = alchemist
 	description = "Our advisor Georg Peurbach has published a book called \"Theoricae planetarum novae\"."
-	completion_random_chance = 25
-	recruited_characters = {
-		georg_peurbach
+	conditions = {
+		has_character = georg_peurbach
+		technology = astronomy
+		random_chance = 25
 	}
-	researched_technologies = {
-		astronomy
-	}
-	completion_effects = {
+	effects = {
 		research += 1
 	}
 }
