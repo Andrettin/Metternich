@@ -21,7 +21,7 @@ class event : public named_data_entry
 	Q_PROPERTY(const metternich::portrait* portrait READ get_portrait WRITE set_portrait NOTIFY changed)
 	Q_PROPERTY(bool circular_portrait MEMBER circular_portrait READ has_circular_portrait NOTIFY changed)
 	Q_PROPERTY(QString description READ get_description_qstring NOTIFY changed)
-	Q_PROPERTY(metternich::event_trigger trigger MEMBER trigger READ get_trigger)
+	Q_PROPERTY(metternich::event_trigger trigger READ get_trigger WRITE set_trigger)
 	Q_PROPERTY(metternich::event_random_group* random_group MEMBER random_group)
 	Q_PROPERTY(bool random READ is_random WRITE set_random)
 	Q_PROPERTY(bool hidden READ is_hidden WRITE set_hidden)
@@ -73,6 +73,11 @@ public:
 	event_trigger get_trigger() const
 	{
 		return this->trigger;
+	}
+
+	void set_trigger(const event_trigger trigger)
+	{
+		this->trigger = trigger;
 	}
 
 	event_random_group *get_random_group() const

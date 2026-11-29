@@ -27,6 +27,7 @@
 #include "domain/domain_turn_data.h"
 #include "domain/government_type.h"
 #include "domain/office.h"
+#include "domain/work_of_art.h"
 #include "economy/commodity.h"
 #include "engine_interface.h"
 #include "game/character_event.h"
@@ -820,6 +821,12 @@ QCoro::Task<void> game::apply_history(const QDate &start_date)
 		}
 
 		co_await this->apply_military_units();
+
+		for (const work_of_art *work_of_art : work_of_art::get_all()) {
+			if (start_date >= work_of_art->get_date()) {
+				game::get()->add_fired_event(work_of_art->get_event());
+			}
+		}
 	} catch (...) {
 		std::throw_with_nested(std::runtime_error(std::format("Failed to apply history for scenario \"{}\".", this->scenario->get_identifier())));
 	}

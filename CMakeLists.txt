@@ -99,6 +99,7 @@ set(domain_SRCS
 	src/domain/law_group_container.cpp
 	src/domain/office.cpp
 	src/domain/subject_type.cpp
+	src/domain/work_of_art.cpp
 )
 source_group(domain FILES ${domain_SRCS})
 set_source_files_properties(src/domain/domain_game_data.cpp PROPERTIES SKIP_UNITY_BUILD_INCLUSION ON)
@@ -465,6 +466,7 @@ set(domain_HDRS
 	src/domain/subject_type.h
 	src/domain/succession_gender_type.h
 	src/domain/succession_type.h
+	src/domain/work_of_art.h
 )
 source_group(domain FILES ${domain_HDRS})
 
