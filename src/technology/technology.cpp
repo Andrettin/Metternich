@@ -698,12 +698,18 @@ std::string technology::get_effects_string(const domain *domain) const
 	assert_throw(capital_province != nullptr);
 	std::string str = this->get_modifier_string(capital_province);
 
-	if (this->get_discovery_effects() != nullptr) {
-		if (!str.empty()) {
-			str += "\n";
-		}
+	const read_only_context ctx(capital_province);
 
-		str += this->get_discovery_effects()->get_effects_string(capital_province, read_only_context(capital_province));
+	if (this->get_discovery_event() != nullptr) {
+		const std::string discovery_effects_str = this->get_discovery_event()->get_options().at(0)->get_effects_string(ctx);
+
+		if (!discovery_effects_str.empty()) {
+			if (!str.empty()) {
+				str += "\n";
+			}
+
+			str += this->get_discovery_effects()->get_effects_string(capital_province, ctx);
+		}
 	}
 
 	if (this->get_free_technologies() > 0) {
