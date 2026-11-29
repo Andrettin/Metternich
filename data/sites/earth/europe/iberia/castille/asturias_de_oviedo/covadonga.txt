@@ -1,0 +1,14 @@
+covadonga = {
+	name = "Covadonga"
+	world = earth
+	geocoordinate = { -5.05887946 43.31210679 }
+	type = holding
+	holding_type = temple #monastery
+	province = asturias_de_oviedo
+	
+	history = {
+		high_middle_ages = {
+			buildings += monastery #monastery in the Middle Ages; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 94-95.
+		}
+	}
+}
