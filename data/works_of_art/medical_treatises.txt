@@ -2,8 +2,8 @@ de_corporis_humani_fabrica = {
 	name = "De Corporis Humani Fabrica"
 	type = treatise
 	portrait = engineering
+	creator = andreas_vesalius
 	conditions = {
-		has_character = andreas_vesalius
 		technology = science #should be medicine
 	}
 	effects = {

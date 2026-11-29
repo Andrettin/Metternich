@@ -5,16 +5,22 @@
 #include "script/condition/condition.h"
 #include "script/target_variant.h"
 #include "util/assert_util.h"
+#include "util/string_util.h"
 
 namespace metternich {
 
 class has_character_condition final : public condition<domain>
 {
 public:
-	explicit has_character_condition(const std::string &value, const gsml_operator condition_operator)
+	explicit has_character_condition(target_variant<const character> &&character_target, const gsml_operator condition_operator = gsml_operator::assignment)
 		: condition(condition_operator)
 	{
-		this->character_target = string_to_target_variant<const character>(value);
+		this->character_target = std::move(character_target);
+	}
+
+	explicit has_character_condition(const std::string &value, const gsml_operator condition_operator)
+		: has_character_condition(string_to_target_variant<const character>(value), condition_operator)
+	{
 	}
 
 	virtual const std::string &get_class_identifier() const override

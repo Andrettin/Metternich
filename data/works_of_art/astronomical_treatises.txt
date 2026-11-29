@@ -3,9 +3,9 @@ de_revolutionibus_orbium_coelestium = { #Source: Isaac Asimov, "Cronologia das C
 	type = treatise
 	portrait = engineering
 	date = 1543
+	creator = nicolaus_copernicus
 	description = "In 1543 Nicolaus Copernicus published a book called \"De Revolutionibus Orbium Coelestium\", in which he described a new model for planetary movement, with the Sun, rather than the Earth, at the center."
 	conditions = {
-		has_character = nicolaus_copernicus
 		technology = astronomy
 	}
 	effects = {
@@ -17,9 +17,9 @@ epitome_in_cl__ptolemaei_magnam_compositionem = { #Source: "Encyclopædia Britan
 	name = "Epitome in Cl. Ptolemaei magnam compositionem"
 	type = treatise
 	portrait = alchemist
+	creator = georg_peurbach
 	description = "Georg Peurbach has published a book called \"Epitome in Cl. Ptolemaei magnam compositionem\"."
 	conditions = {
-		has_character = georg_peurbach
 		technology = astronomy
 		random_chance = 25
 	}
@@ -32,9 +32,9 @@ theoricae_planetarum_novae = { #Source: "Encyclopædia Britannica", 1911, vol. 2
 	name = "Theoricae planetarum novae"
 	type = treatise
 	portrait = alchemist
+	creator = georg_peurbach
 	description = "Georg Peurbach has published a book called \"Theoricae planetarum novae\"."
 	conditions = {
-		has_character = georg_peurbach
 		technology = astronomy
 		random_chance = 25
 	}

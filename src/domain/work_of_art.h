@@ -3,10 +3,12 @@
 #include "database/data_type.h"
 #include "database/named_data_entry.h"
 
+Q_MOC_INCLUDE("character/character.h")
 Q_MOC_INCLUDE("ui/portrait.h")
 
 namespace metternich {
 
+class character;
 class domain;
 class domain_event;
 class portrait;
@@ -28,6 +30,7 @@ class work_of_art final : public named_data_entry, public data_type<work_of_art>
 	Q_PROPERTY(metternich::work_of_art_type type MEMBER type READ get_type NOTIFY changed)
 	Q_PROPERTY(const metternich::portrait* portrait MEMBER portrait READ get_portrait NOTIFY changed)
 	Q_PROPERTY(QDate date MEMBER date READ get_date NOTIFY changed)
+	Q_PROPERTY(const metternich::character* creator MEMBER creator READ get_creator NOTIFY changed)
 	Q_PROPERTY(QString description READ get_description_qstring NOTIFY changed)
 
 public:
@@ -58,6 +61,11 @@ public:
 		return this->date;
 	}
 
+	const character *get_creator() const
+	{
+		return this->creator;
+	}
+
 	const std::string &get_description() const
 	{
 		return this->description;
@@ -85,6 +93,7 @@ private:
 	work_of_art_type type{};
 	const metternich::portrait *portrait = nullptr;
 	QDate date; //the historical year that this work of art was created or published
+	const character *creator = nullptr;
 	std::string description;
 	std::unique_ptr<and_condition<domain>> conditions;
 	std::unique_ptr<effect_list<const domain>> effects;

@@ -8,6 +8,7 @@
 #include "game/event_option.h"
 #include "game/event_trigger.h"
 #include "script/condition/and_condition.h"
+#include "script/condition/has_character_condition.h"
 #include "script/effect/effect_list.h"
 #include "script/mean_time_to_happen.h"
 #include "util/string_util.h"
@@ -51,7 +52,11 @@ void work_of_art::initialize()
 	if (!this->get_description().empty()) {
 		event->set_description(this->get_description());
 	} else {
-		event->set_description(std::format("A new {}, {}, has been {}!", string::lowered(get_work_of_art_type_name(this->get_type())), this->get_name(), get_work_of_art_type_creation_adjective(this->get_type())));
+		if (this->get_creator() != nullptr) {
+			event->set_description(std::format("{} has {} a new {}, {}!", this->get_creator()->get_full_name(), get_work_of_art_type_creation_adjective(this->get_type()), string::lowered(get_work_of_art_type_name(this->get_type())), this->get_name()));
+		} else {
+			event->set_description(std::format("A new {}, {}, has been {}!", string::lowered(get_work_of_art_type_name(this->get_type())), this->get_name(), get_work_of_art_type_creation_adjective(this->get_type())));
+		}
 	}
 	event->set_only_once(true);
 
@@ -61,7 +66,15 @@ void work_of_art::initialize()
 		event->set_trigger(event_trigger::per_turn_pulse);
 	}
 
-	event->set_conditions(std::move(this->conditions));
+	auto event_conditions = std::make_unique<and_condition<domain>>();
+	if (this->get_creator() != nullptr) {
+		event_conditions->add_condition(std::make_unique<has_character_condition>(this->get_creator()));
+	}
+	if (this->conditions != nullptr) {
+		event_conditions->add_condition(std::move(this->conditions));
+		this->conditions = nullptr;
+	}
+	event->set_conditions(std::move(event_conditions));
 
 	auto event_option = std::make_unique<metternich::event_option<const domain>>();
 	if (this->effects != nullptr) {
