@@ -34,7 +34,7 @@ public:
 		Q_UNUSED(indent);
 
 		if (std::holds_alternative<const character *>(this->character_target)) {
-			const std::string character_name = std::get<const character *>(this->character_target)->get_name();
+			const std::string character_name = std::get<const character *>(this->character_target)->get_game_data()->get_full_name();
 
 			return std::format("Is {}", character_name);
 		} else if (std::holds_alternative<special_target_type>(this->character_target)) {

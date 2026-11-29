@@ -41,12 +41,12 @@ public:
 		Q_UNUSED(indent);
 
 		if (std::holds_alternative<const character *>(this->character_target)) {
-			const std::string character_name = std::get<const character *>(this->character_target)->get_name();
+			const std::string character_name = std::get<const character *>(this->character_target)->get_game_data()->get_full_name();
 
 			return std::format("Has {} character", character_name);
 		} else if (std::holds_alternative<special_target_type>(this->character_target)) {
 			const special_target_type target_type = std::get<special_target_type>(this->character_target);
-			return "Has " + string::capitalized(std::string(magic_enum::enum_name<special_target_type>(target_type))) + " scope character";
+			return std::format("Has {} scope character", string::capitalized(std::string(magic_enum::enum_name<special_target_type>(target_type))));
 		} else {
 			assert_throw(false);
 			return std::string();
