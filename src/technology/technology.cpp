@@ -708,7 +708,7 @@ std::string technology::get_effects_string(const domain *domain) const
 				str += "\n";
 			}
 
-			str += this->get_discovery_effects()->get_effects_string(capital_province, ctx);
+			str += discovery_effects_str;
 		}
 	}
 
