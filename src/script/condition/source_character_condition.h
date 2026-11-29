@@ -32,7 +32,7 @@ public:
 	{
 		Q_UNUSED(indent);
 
-		return this->character->get_name() + " is the source scope";
+		return this->character->get_game_data()->get_full_name() + " is the source scope";
 	}
 
 private:
