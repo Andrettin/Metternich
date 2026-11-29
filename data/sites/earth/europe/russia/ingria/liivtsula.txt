@@ -1,0 +1,8 @@
+liivtsula = {
+	name = "Liivtsula" #"Liivtšülä"
+	world = earth
+	geocoordinate = { 28.3375 59.65527778 } #Peski
+	type = holding
+	holding_type = castle
+	province = ingria
+}

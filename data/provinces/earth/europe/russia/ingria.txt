@@ -1,7 +1,8 @@
 ingria = {
 	name = "Ingria"
-	color = { 180 242 65 }
-	default_provincial_capital = saint_petersburg
+	color = { 42 168 133 }
+	terrain = forest
+	default_provincial_capital = nyen #saint_petersburg
 	cultural_names = {
 		swedish = "Ingermanland"
 	}

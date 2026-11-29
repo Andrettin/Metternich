@@ -1,0 +1,8 @@
+nyen = {
+	name = "Nyen"
+	world = earth
+	geocoordinate = { 30.406766 59.943768 } #Nyenschantz
+	type = holding
+	holding_type = guild
+	province = ingria
+}

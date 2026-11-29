@@ -1,0 +1,8 @@
+pahkinalinna = {
+	name = "Pahkinalinna" #Pähkinälinna, also known as Nöteborg
+	world = earth
+	geocoordinate = { 31.03472222222222 59.945 } #Shlisselburg
+	type = holding
+	holding_type = castle
+	province = ingria
+}

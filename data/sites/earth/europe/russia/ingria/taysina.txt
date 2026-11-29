@@ -1,0 +1,8 @@
+taysina = {
+	name = "Taysina" #"Täysinä"
+	world = earth
+	geocoordinate = { 28.206359 59.387611 } #Tyavzino
+	type = holding
+	holding_type = castle
+	province = ingria
+}

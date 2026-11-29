@@ -1,0 +1,8 @@
+jogopera = {
+	name = "Jogopera" #"Jõgõperä"
+	world = earth
+	geocoordinate = { 28.282222222222224 59.64611111111111 } #Krakolye
+	type = holding
+	holding_type = castle
+	province = ingria
+}

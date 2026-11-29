@@ -1,0 +1,8 @@
+khotchino = {
+	name = "Khotchino"
+	world = earth
+	geocoordinate = { 30.133344 59.570665 } #from Natural Earth (Gatchina)
+	type = holding
+	holding_type = guild
+	province = ingria
+}

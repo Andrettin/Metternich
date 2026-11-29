@@ -1,0 +1,8 @@
+yama = {
+	name = "Yama" #also known as Kingisepp
+	world = earth
+	geocoordinate = { 28.6 59.366666666667 } #Kingisepp
+	type = holding
+	holding_type = temple
+	province = ingria
+}
