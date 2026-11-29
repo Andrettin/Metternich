@@ -823,7 +823,7 @@ QCoro::Task<void> game::apply_history(const QDate &start_date)
 		co_await this->apply_military_units();
 
 		for (const work_of_art *work_of_art : work_of_art::get_all()) {
-			if (start_date >= work_of_art->get_date()) {
+			if (work_of_art->get_date().isValid() && start_date >= work_of_art->get_date()) {
 				game::get()->add_fired_event(work_of_art->get_event());
 			}
 		}
