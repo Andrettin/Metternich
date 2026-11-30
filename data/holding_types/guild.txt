@@ -15,8 +15,6 @@ guild = {
 		market = 2
 		fair = 4
 		
-		seaport = 4
-		
 		hamlet = 1
 		village = 2
 		town = 3
