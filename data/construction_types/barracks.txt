@@ -1,0 +1,6 @@
+barracks = {
+	name = "Barracks"
+	level_commodity_costs_per_level = {
+		wealth = 2gb
+	}
+}

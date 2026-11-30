@@ -28,6 +28,11 @@ park = {
 	unrest = -1
 }
 
+stable = {
+	economy = 1
+	loyalty = 1
+}
+
 temple = {
 	loyalty = 2
 	stability = 2

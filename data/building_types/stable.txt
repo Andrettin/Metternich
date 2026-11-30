@@ -3,8 +3,9 @@ small_stable = {
 	building_class = small_stable
 	portrait = stable
 	icon = horses
-	wealth_cost = 15000gp
-	#free_on_start_extra_technology = 0.8
+	stable_level = 1
+	required_technology = chariotry
+	free_on_start_extra_technology = 0.8
 	holding_types = {
 		castle
 	}
@@ -39,9 +40,11 @@ medium_stable = {
 	building_class = medium_stable
 	portrait = stable
 	icon = horses
+	stable_level = 2
 	base_building = small_stable
-	wealth_cost = 18000gp
-	#free_on_start_extra_technology = 2.2
+	wealth_cost = 10gb
+	required_technology = horseback_riding
+	free_on_start_extra_technology = 2.2
 	holding_types = {
 		castle
 	}
@@ -73,8 +76,7 @@ medium_stable = {
 		}
 	}
 	domain_modifier = {
-		economy = 1
-		loyalty = 1
+		scripted_modifier_effect = stable
 	}
 }
 
@@ -83,9 +85,9 @@ large_stable = {
 	building_class = large_stable
 	portrait = stable
 	icon = horses
+	stable_level = 3
 	base_building = medium_stable
-	wealth_cost = 30000gp
-	required_technology = feudalism
+	required_technology = chivalry
 	free_on_start_extra_technology = 1.6
 	holding_types = {
 		castle
@@ -118,8 +120,7 @@ large_stable = {
 		}
 	}
 	domain_modifier = {
-		economy = 1
-		loyalty = 1
+		scripted_modifier_effect = stable
 	}
 }
 
@@ -128,9 +129,9 @@ great_stable = {
 	building_class = great_stable
 	portrait = stable
 	icon = horses
+	stable_level = 4
 	base_building = large_stable
-	wealth_cost = 45000gp
-	required_technology = feudalism
+	required_technology = chivalry
 	free_on_start_extra_technology = 1.2
 	holding_types = {
 		castle
@@ -164,8 +165,7 @@ great_stable = {
 		}
 	}
 	domain_modifier = {
-		economy = 1
-		loyalty = 1
+		scripted_modifier_effect = stable
 	}
 }
 
@@ -174,9 +174,9 @@ royal_stable = {
 	building_class = royal_stable
 	portrait = stable
 	icon = horses
+	stable_level = 5
 	base_building = great_stable
-	wealth_cost = 60000gp
-	required_technology = feudalism
+	required_technology = chivalry
 	free_on_start_extra_technology = 0.8
 	holding_types = {
 		castle
@@ -210,7 +210,6 @@ royal_stable = {
 		}
 	}
 	domain_modifier = {
-		economy = 1
-		loyalty = 1
+		scripted_modifier_effect = stable
 	}
 }
