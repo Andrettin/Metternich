@@ -6,7 +6,7 @@ new_netherland = {
 	default_religion = protestant
 	default_tier = duchy
 	default_government_type = republic
-	default_capital = new_york
+	default_capital = niagara #new_york
 	core_provinces = {
 		new_york
 	}

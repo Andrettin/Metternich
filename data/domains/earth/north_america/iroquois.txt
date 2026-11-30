@@ -5,5 +5,5 @@ iroquois = {
 	default_religion = totemist
 	default_tier = kingdom
 	default_government_type = tribal_despotism
-	default_capital = new_york
+	default_capital = niagara #new_york
 }
