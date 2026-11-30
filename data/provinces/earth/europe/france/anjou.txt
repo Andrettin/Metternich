@@ -1,6 +1,7 @@
 anjou = {
 	name = "Anjou"
-	color = { 80 160 64 }
+	color = { 84 108 181 }
+	terrain = plains
 	default_provincial_capital = angers
 	regions = {
 		france

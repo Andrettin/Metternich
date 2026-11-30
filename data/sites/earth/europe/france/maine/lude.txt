@@ -1,0 +1,8 @@
+lude = {
+	name = "Lude"
+	world = earth
+	geocoordinate = { 0.15305555555556 47.645 } #Le Lude
+	type = holding
+	holding_type = guild
+	province = anjou #Sarthe
+}

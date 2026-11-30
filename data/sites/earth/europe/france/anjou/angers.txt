@@ -3,6 +3,7 @@ angers = {
 	world = earth
 	geocoordinate = { -0.53002994933 47.48000754710 } #from Natural Earth
 	type = holding
+	holding_type = castle
 	province = anjou
 	features = {
 		academic #historical university

@@ -1,0 +1,8 @@
+graon = {
+	name = "Graon"
+	world = earth
+	geocoordinate = { -0.94972222222222 47.848055555556 } #Craon, Mayenne
+	type = holding
+	holding_type = castle
+	province = anjou #Mayenne
+}
