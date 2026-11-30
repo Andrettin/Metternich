@@ -7,7 +7,6 @@
 #include "economy/employment_capacity_type.h"
 #include "economy/employment_type.h"
 #include "script/modifier.h"
-#include "util/map_util.h"
 
 namespace metternich {
 
