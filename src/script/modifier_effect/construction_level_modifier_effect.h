@@ -10,7 +10,7 @@ namespace metternich {
 class construction_level_modifier_effect final : public modifier_effect<const site>
 {
 public:
-	explicit construction_level_modifier_effect(const construction_type construction_type, const std::string &value)
+	explicit construction_level_modifier_effect(const construction_type *construction_type, const std::string &value)
 		: modifier_effect<const site>(value)
 	{
 		this->construction_type = construction_type;
@@ -31,7 +31,7 @@ public:
 	{
 		Q_UNUSED(scope);
 
-		return std::format("{} Level", get_construction_type_name(this->construction_type));
+		return std::format("{} Level", this->construction_type->get_name());
 	}
 
 	virtual bool are_decimals_relevant() const override
@@ -40,7 +40,7 @@ public:
 	}
 
 private:
-	metternich::construction_type construction_type{};
+	const metternich::construction_type *construction_type = nullptr;
 };
 
 }

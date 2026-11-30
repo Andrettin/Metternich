@@ -1,5 +1,6 @@
 #pragma once
 
+#include "database/data_entry_container.h"
 #include "database/data_type.h"
 #include "database/named_data_entry.h"
 #include "economy/commodity_container.h"
@@ -18,6 +19,7 @@ namespace metternich {
 class building_class;
 class building_slot_type;
 class civilian_unit_type;
+class construction_type;
 class cultural_group;
 class culture;
 class domain;
@@ -29,7 +31,6 @@ class portrait;
 class province;
 class site;
 class technology;
-enum class construction_type;
 enum class military_unit_category;
 
 template <typename scope_type>
@@ -187,12 +188,12 @@ public:
 		return this->holding_level;
 	}
 
-	const std::map<construction_type, centesimal_int> &get_construction_levels() const
+	const data_entry_map<construction_type, centesimal_int> &get_construction_levels() const
 	{
 		return this->construction_levels;
 	}
 
-	const centesimal_int &get_construction_level(const construction_type construction_type) const;
+	const centesimal_int &get_construction_level(const construction_type *construction_type) const;
 
 	const centesimal_int &get_total_construction_level() const
 	{
@@ -331,7 +332,7 @@ private:
 	bool wonder_only = false;
 	bool ruin = false; //whether this is a ruin; ruins can remain in building slots even if the holding is not build
 	centesimal_int holding_level;
-	std::map<construction_type, centesimal_int> construction_levels;
+	data_entry_map<construction_type, centesimal_int> construction_levels;
 	centesimal_int total_construction_level;
 	building_type *base_building = nullptr;
 	std::vector<const building_type *> derived_buildings; //buildings which are based on this one

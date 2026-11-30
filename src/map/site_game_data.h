@@ -35,6 +35,7 @@ class building_slot;
 class building_type;
 class character;
 class character_class;
+class construction_type;
 class culture;
 class domain;
 class employment_type;
@@ -56,7 +57,6 @@ class site_attribute;
 class site_feature;
 class technology;
 class tile;
-enum class construction_type;
 enum class food_type;
 struct population_unit_percentages;
 
@@ -220,23 +220,23 @@ public:
 	void set_weighted_holding_level(const centesimal_int &level);
 	void update_weighted_holding_level();
 
-	const std::map<construction_type, centesimal_int> &get_construction_levels() const
+	const data_entry_map<construction_type, centesimal_int> &get_construction_levels() const
 	{
 		return this->construction_levels;
 	}
 
 	QVariantList get_construction_levels_qvariant_list() const;
 
-	const centesimal_int &get_construction_level(const construction_type construction_type) const;
-	[[nodiscard]] QCoro::Task<void> set_construction_level(const construction_type construction_type, const centesimal_int &level);
+	const centesimal_int &get_construction_level(const construction_type *construction_type) const;
+	[[nodiscard]] QCoro::Task<void> set_construction_level(const construction_type *construction_type, const centesimal_int &level);
 
-	[[nodiscard]] QCoro::Task<void> change_construction_level(const construction_type construction_type, const centesimal_int &change)
+	[[nodiscard]] QCoro::Task<void> change_construction_level(const construction_type *construction_type, const centesimal_int &change)
 	{
 		co_await this->set_construction_level(construction_type, this->get_construction_level(construction_type) + change);
 	}
 
-	std::map<construction_type, centesimal_int> get_building_construction_level_changes(const building_type *building, const building_slot_type *building_slot_type) const;
-	centesimal_int get_building_construction_level_change(const construction_type construction_type, const building_type *building) const;
+	data_entry_map<construction_type, centesimal_int> get_building_construction_level_changes(const building_type *building, const building_slot_type *building_slot_type) const;
+	centesimal_int get_building_construction_level_change(const construction_type *construction_type, const building_type *building) const;
 
 	const std::string &get_holding_type_name() const
 	{
@@ -667,7 +667,7 @@ private:
 	const metternich::holding_type *holding_type = nullptr;
 	centesimal_int holding_level;
 	centesimal_int weighted_holding_level; //share of the holding levels available for the holding's province for the holding's domain skill
-	std::map<construction_type, centesimal_int> construction_levels;
+	data_entry_map<construction_type, centesimal_int> construction_levels;
 	std::string holding_type_name;
 	int ruin_building_count = 0;
 	bool resource_discovered = false;

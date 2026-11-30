@@ -63,8 +63,8 @@ void building_type::process_gsml_property(const gsml_property &property)
 
 	if (key == "wealth_cost") {
 		this->wealth_cost = defines::get()->get_wealth_commodity()->string_to_value(value);
-	} else if (key.ends_with(level_suffix) && magic_enum::enum_cast<construction_type>(key.substr(0, key.size() - level_suffix.size())).has_value()) {
-		const construction_type construction_type = string::to_enum<metternich::construction_type>(key.substr(0, key.size() - level_suffix.size()));
+	} else if (key.ends_with(level_suffix) && construction_type::try_get(key.substr(0, key.size() - level_suffix.size())) != nullptr) {
+		const construction_type *construction_type = construction_type::get(key.substr(0, key.size() - level_suffix.size()));
 		const centesimal_int construction_level(value);
 		this->construction_levels[construction_type] = construction_level;
 		this->total_construction_level += construction_level;
@@ -287,7 +287,7 @@ QVariantList building_type::get_recruited_military_unit_categories_qvariant_list
 	return container::to_qvariant_list(this->get_recruited_military_unit_categories());
 }
 
-const centesimal_int &building_type::get_construction_level(const construction_type construction_type) const
+const centesimal_int &building_type::get_construction_level(const construction_type *construction_type) const
 {
 	static constexpr centesimal_int zero;
 	return archimedes::map::get_or_default(this->construction_levels, construction_type, zero);
@@ -354,10 +354,10 @@ commodity_map<decimillesimal_int> building_type::get_commodity_costs_for_site(co
 		const centesimal_int construction_level_change = site->get_game_data()->get_building_construction_level_change(construction_type, this);
 		const centesimal_int total_construction_level = site->get_game_data()->get_construction_level(construction_type) + construction_level_change;
 
-		for (const auto &[commodity, level_cost] : holding_defines::get()->get_construction_level_commodity_costs(construction_type)) {
+		for (const auto &[commodity, level_cost] : construction_type->get_level_commodity_costs()) {
 			decimillesimal_int construction_cost = (level_cost * construction_level_change);
 
-			if (construction_type == construction_type::fortification) {
+			if (construction_type == holding_defines::get()->get_fortification_construction_type()) {
 				if (site->get_game_data()->is_provincial_capital() && commodity == defines::get()->get_wealth_commodity()) {
 					//double the cost if fortifying the provincial capital (i.e. fortifying the province itself)
 					construction_cost *= 2;
@@ -371,7 +371,7 @@ commodity_map<decimillesimal_int> building_type::get_commodity_costs_for_site(co
 			costs[commodity] += construction_cost;
 		}
 
-		for (const auto &[commodity, level_cost_per_level] : holding_defines::get()->get_construction_level_commodity_costs_per_level(construction_type)) {
+		for (const auto &[commodity, level_cost_per_level] : construction_type->get_level_commodity_costs_per_level()) {
 			for (int i = 0; i < construction_level_change.to_int(); ++i) {
 				const decimillesimal_int construction_cost = (level_cost_per_level * (site->get_game_data()->get_construction_level(construction_type) + 1 + i));
 				costs[commodity] += construction_cost;
@@ -481,7 +481,7 @@ std::string building_type::get_modifier_string(const site *site, const bool sing
 		}
 
 		const QColor &number_color = construction_level < 0 ? ui_defines::get()->get_red_text_color() : ui_defines::get()->get_green_text_color();
-		str += std::format("{} Level: {}", get_construction_type_name(construction_type), string::colored(construction_level.to_signed_string(), number_color));
+		str += std::format("{} Level: {}", construction_type->get_name(), string::colored(construction_level.to_signed_string(), number_color));
 	}
 
 	std::string site_modifier_str;

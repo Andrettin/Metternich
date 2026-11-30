@@ -42,6 +42,7 @@
 #include "infrastructure/building_item_slot.h"
 #include "infrastructure/building_slot.h"
 #include "infrastructure/building_type.h"
+#include "infrastructure/construction_type.h"
 #include "infrastructure/holding_defines.h"
 #include "infrastructure/holding_type.h"
 #include "infrastructure/pathway.h"
@@ -1684,7 +1685,7 @@ QCoro::Task<void> domain_game_data::on_site_gained(const site *site, const int m
 		this->change_domain_power(site_game_data->get_holding_level().to_int() * multiplier);
 
 		for (const auto &[construction_type, construction_level] : site_game_data->get_construction_levels()) {
-			const modifier<const metternich::domain> *construction_level_modifier = holding_defines::get()->get_construction_level_domain_modifier(construction_type, construction_level.to_int());
+			const modifier<const metternich::domain> *construction_level_modifier = construction_type->get_level_domain_modifier(construction_level.to_int());
 			if (construction_level_modifier != nullptr) {
 				co_await construction_level_modifier->apply(this->domain, multiplier);
 			}

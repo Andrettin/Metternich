@@ -1,0 +1,38 @@
+cultural_academy = {
+	name = "Cultural Academy"
+	level_commodity_costs_per_level = {
+		wealth = 3gb
+	}
+	level_modifiers = {
+		1 = {
+			employment_capacity = {
+				capacity_type = cultural_researching
+				multiplier = 1
+			}
+		}
+		2 = {
+			employment_capacity = {
+				capacity_type = cultural_researching
+				multiplier = 2
+			}
+		}
+		3 = {
+			employment_capacity = {
+				capacity_type = cultural_researching
+				multiplier = 3
+			}
+		}
+		4 = {
+			employment_capacity = {
+				capacity_type = cultural_researching
+				multiplier = 4
+			}
+		}
+		5 = {
+			employment_capacity = {
+				capacity_type = cultural_researching
+				multiplier = 5
+			}
+		}
+	}
+}

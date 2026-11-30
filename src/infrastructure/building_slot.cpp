@@ -123,7 +123,7 @@ QCoro::Task<void> building_slot::set_building(const building_type *building)
 	}
 
 	const centesimal_int holding_level_change = this->get_holding()->get_game_data()->get_building_holding_level_change(building, this->get_type());
-	const std::map<construction_type, centesimal_int> construction_level_changes = this->get_holding()->get_game_data()->get_building_construction_level_changes(building, this->get_type());
+	const data_entry_map<construction_type, centesimal_int> construction_level_changes = this->get_holding()->get_game_data()->get_building_construction_level_changes(building, this->get_type());
 
 	const building_type *old_building = this->get_building();
 

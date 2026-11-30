@@ -31,7 +31,6 @@
 #include "infrastructure/building_slot_type.h"
 #include "infrastructure/building_type.h"
 #include "infrastructure/construction_type.h"
-#include "infrastructure/holding_defines.h"
 #include "infrastructure/holding_type.h"
 #include "infrastructure/pathway.h"
 #include "infrastructure/wonder.h"
@@ -1156,19 +1155,19 @@ QVariantList site_game_data::get_construction_levels_qvariant_list() const
 			continue;
 		}
 
-		construction_levels_by_name[QString::fromStdString(std::string(get_construction_type_name(construction_type)))] = QString::fromStdString(number::to_formatted_string(construction_level_int));
+		construction_levels_by_name[QString::fromStdString(construction_type->get_name())] = QString::fromStdString(number::to_formatted_string(construction_level_int));
 	}
 
 	return archimedes::map::to_qvariant_list(construction_levels_by_name);
 }
 
-const centesimal_int &site_game_data::get_construction_level(const construction_type construction_type) const
+const centesimal_int &site_game_data::get_construction_level(const construction_type *construction_type) const
 {
 	static constexpr centesimal_int zero;
 	return archimedes::map::get_or_default(this->construction_levels, construction_type, zero);
 }
 
-QCoro::Task<void> site_game_data::set_construction_level(const construction_type construction_type, const centesimal_int &level)
+QCoro::Task<void> site_game_data::set_construction_level(const construction_type *construction_type, const centesimal_int &level)
 {
 	assert_throw(this->site->is_holding());
 
@@ -1178,12 +1177,12 @@ QCoro::Task<void> site_game_data::set_construction_level(const construction_type
 	}
 
 	if (this->get_owner() != nullptr) {
-		const modifier<const metternich::site> *modifier = holding_defines::get()->get_construction_level_modifier(construction_type, old_level.to_int());
+		const modifier<const metternich::site> *modifier = construction_type->get_level_modifier(old_level.to_int());
 		if (modifier != nullptr) {
 			co_await modifier->apply(this->site, -1);
 		}
 
-		const metternich::modifier<const domain> *domain_modifier = holding_defines::get()->get_construction_level_domain_modifier(construction_type, old_level.to_int());
+		const metternich::modifier<const domain> *domain_modifier = construction_type->get_level_domain_modifier(old_level.to_int());
 		if (domain_modifier != nullptr) {
 			co_await domain_modifier->apply(this->get_owner(), -1);
 		}
@@ -1196,12 +1195,12 @@ QCoro::Task<void> site_game_data::set_construction_level(const construction_type
 	}
 
 	if (this->get_owner() != nullptr) {
-		const modifier<const metternich::site> *modifier = holding_defines::get()->get_construction_level_modifier(construction_type, level.to_int());
+		const modifier<const metternich::site> *modifier = construction_type->get_level_modifier(level.to_int());
 		if (modifier != nullptr) {
 			co_await modifier->apply(this->site, 1);
 		}
 
-		const metternich::modifier<const domain> *domain_modifier = holding_defines::get()->get_construction_level_domain_modifier(construction_type, level.to_int());
+		const metternich::modifier<const domain> *domain_modifier = construction_type->get_level_domain_modifier(level.to_int());
 		if (domain_modifier != nullptr) {
 			co_await domain_modifier->apply(this->get_owner(), 1);
 		}
@@ -1212,11 +1211,11 @@ QCoro::Task<void> site_game_data::set_construction_level(const construction_type
 	}
 }
 
-std::map<construction_type, centesimal_int> site_game_data::get_building_construction_level_changes(const building_type *building, const building_slot_type *building_slot_type) const
+data_entry_map<construction_type, centesimal_int> site_game_data::get_building_construction_level_changes(const building_type *building, const building_slot_type *building_slot_type) const
 {
 	assert_throw(building == nullptr || building->get_slot_type() == building_slot_type);
 
-	std::map<construction_type, centesimal_int> construction_level_changes;
+	data_entry_map<construction_type, centesimal_int> construction_level_changes;
 
 	const building_slot *building_slot = this->get_building_slot(building_slot_type);
 	if (building_slot == nullptr) {
@@ -1236,7 +1235,7 @@ std::map<construction_type, centesimal_int> site_game_data::get_building_constru
 	return construction_level_changes;
 }
 
-centesimal_int site_game_data::get_building_construction_level_change(const construction_type construction_type, const building_type *building) const
+centesimal_int site_game_data::get_building_construction_level_change(const construction_type *construction_type, const building_type *building) const
 {
 	assert_throw(building != nullptr);
 

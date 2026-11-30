@@ -2,20 +2,18 @@
 
 #include "database/defines_base.h"
 #include "economy/commodity_container.h"
+#include "util/decimillesimal_int.h"
 #include "util/singleton.h"
 
+Q_MOC_INCLUDE("infrastructure/construction_type.h")
+
 namespace metternich {
-
-class domain;
-class site;
-enum class construction_type;
-
-template <typename scope_type>
-class modifier;
 
 class holding_defines final : public defines_base, public singleton<holding_defines>
 {
 	Q_OBJECT
+
+	Q_PROPERTY(const metternich::construction_type* fortification_construction_type MEMBER fortification_construction_type READ get_fortification_construction_type NOTIFY changed)
 
 public:
 	holding_defines();
@@ -30,43 +28,28 @@ public:
 
 	virtual void process_gsml_scope(const gsml_data &scope) override;
 
-	const commodity_map<decimillesimal_int> &get_construction_level_commodity_costs(const construction_type construction_type) const;
-	const commodity_map<decimillesimal_int> &get_construction_level_commodity_costs_per_level(const construction_type construction_type) const;
-
-	const modifier<const site> *get_construction_level_modifier(const construction_type construction_type, const int construction_level) const
+	const construction_type *get_fortification_construction_type() const
 	{
-		const auto find_iterator = this->construction_level_modifiers.find(construction_type);
-		if (find_iterator != this->construction_level_modifiers.end()) {
-			const auto sub_find_iterator = find_iterator->second.find(construction_level);
-			if (sub_find_iterator != find_iterator->second.end()) {
-				return sub_find_iterator->second.get();
-			}
-		}
-
-		return nullptr;
+		return this->fortification_construction_type;
 	}
 
-	const modifier<const domain> *get_construction_level_domain_modifier(const construction_type construction_type, const int construction_level) const
+	const commodity_map<decimillesimal_int> &get_default_holding_level_commodity_costs() const
 	{
-		const auto find_iterator = this->construction_level_domain_modifiers.find(construction_type);
-		if (find_iterator != this->construction_level_domain_modifiers.end()) {
-			const auto sub_find_iterator = find_iterator->second.find(construction_level);
-			if (sub_find_iterator != find_iterator->second.end()) {
-				return sub_find_iterator->second.get();
-			}
-		}
+		return this->default_holding_level_commodity_costs;
+	}
 
-		return nullptr;
+	const commodity_map<decimillesimal_int> &get_default_holding_level_commodity_costs_per_level() const
+	{
+		return this->default_holding_level_commodity_costs_per_level;
 	}
 
 signals:
 	void changed();
 
 private:
-	std::map<construction_type, commodity_map<decimillesimal_int>> construction_level_commodity_costs;
-	std::map<construction_type, commodity_map<decimillesimal_int>> construction_level_commodity_costs_per_level;
-	std::map<construction_type, std::map<int, std::unique_ptr<const modifier<const site>>>> construction_level_modifiers;
-	std::map<construction_type, std::map<int, std::unique_ptr<const modifier<const domain>>>> construction_level_domain_modifiers;
+	const construction_type *fortification_construction_type = nullptr;
+	commodity_map<decimillesimal_int> default_holding_level_commodity_costs;
+	commodity_map<decimillesimal_int> default_holding_level_commodity_costs_per_level;
 };
 
 }

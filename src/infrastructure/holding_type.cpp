@@ -4,6 +4,7 @@
 
 #include "database/database.h"
 #include "economy/commodity.h"
+#include "infrastructure/holding_defines.h"
 #include "map/tile_image_provider.h"
 #include "population/population_class.h"
 #include "population/population_type.h"
@@ -146,6 +147,24 @@ void holding_type::set_image_filepath(const std::filesystem::path &filepath)
 	}
 
 	this->image_filepath = database::get()->get_graphics_path(this->get_module()) / filepath;
+}
+
+const commodity_map<decimillesimal_int> &holding_type::get_level_commodity_costs() const
+{
+	if (!this->level_commodity_costs.empty()) {
+		return this->level_commodity_costs;
+	}
+
+	return holding_defines::get()->get_default_holding_level_commodity_costs();
+}
+
+const commodity_map<decimillesimal_int> &holding_type::get_level_commodity_costs_per_level() const
+{
+	if (!this->level_commodity_costs_per_level.empty()) {
+		return this->level_commodity_costs_per_level;
+	}
+
+	return holding_defines::get()->get_default_holding_level_commodity_costs_per_level();
 }
 
 bool holding_type::can_have_population_type(const population_type *population_type) const

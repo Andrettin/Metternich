@@ -106,15 +106,8 @@ public:
 		return this->resource;
 	}
 
-	const commodity_map<decimillesimal_int> &get_level_commodity_costs() const
-	{
-		return this->level_commodity_costs;
-	}
-
-	const commodity_map<decimillesimal_int> &get_level_commodity_costs_per_level() const
-	{
-		return this->level_commodity_costs_per_level;
-	}
+	const commodity_map<decimillesimal_int> &get_level_commodity_costs() const;
+	const commodity_map<decimillesimal_int> &get_level_commodity_costs_per_level() const;
 
 	const std::map<std::string, std::unique_ptr<const and_condition<site>>> &get_conditional_names() const
 	{

@@ -1,0 +1,7 @@
+fortification = {
+	name = "Fortification"
+	level_commodity_costs = {
+		wealth = 4gb
+		regency = 1
+	}
+}

@@ -22,6 +22,7 @@
 #include "economy/employment_capacity_type.h"
 #include "economy/employment_type.h"
 #include "game/game_rule.h"
+#include "infrastructure/construction_type.h"
 #include "infrastructure/holding_type.h"
 #include "item/enchantment.h"
 #include "item/item_class.h"
@@ -55,6 +56,7 @@ template struct data_entry_compare<character_attribute>;
 template struct data_entry_compare<character_stat>;
 template struct data_entry_compare<civilian_unit_type>;
 template struct data_entry_compare<commodity_unit>;
+template struct data_entry_compare<construction_type>;
 template struct data_entry_compare<cultural_group>;
 template struct data_entry_compare<culture_base>;
 template struct data_entry_compare<damage_reduction_type>;

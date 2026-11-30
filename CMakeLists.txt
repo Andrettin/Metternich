@@ -146,6 +146,7 @@ set(infrastructure_SRCS
 	src/infrastructure/building_slot_type_container.cpp
 	src/infrastructure/building_type.cpp
 	src/infrastructure/building_type_container.cpp
+	src/infrastructure/construction_type.cpp
 	src/infrastructure/holding_defines.cpp
 	src/infrastructure/holding_type.cpp
 	src/infrastructure/pathway.cpp

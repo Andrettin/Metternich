@@ -1,48 +1,65 @@
 #pragma once
 
+#include "database/data_type.h"
+#include "database/named_data_entry.h"
+#include "economy/commodity_container.h"
+#include "util/decimillesimal_int.h"
+
 namespace metternich {
 
-enum class construction_type {
-	none,
-	fortification,
-	seafaring,
-	prestige,
-	cultural_academy,
-	engineering_academy,
-	financial_academy,
-	military_academy,
-	naval_academy,
-	religious_academy
-};
+class domain;
+class site;
 
-inline std::string_view get_construction_type_name(const construction_type construction_type)
+template <typename scope_type>
+class modifier;
+
+class construction_type final : public named_data_entry, public data_type<construction_type>
 {
-	switch (construction_type) {
-		case construction_type::fortification:
-			return "Fortification";
-		case construction_type::seafaring:
-			return "Seafaring";
-		case construction_type::prestige:
-			return "Prestige";
-		case construction_type::cultural_academy:
-			return "Cultural Academy";
-		case construction_type::engineering_academy:
-			return "Engineering Academy";
-		case construction_type::financial_academy:
-			return "Financial Academy";
-		case construction_type::military_academy:
-			return "Military Academy";
-		case construction_type::naval_academy:
-			return "Naval Academy";
-		case construction_type::religious_academy:
-			return "Religious Academy";
-		default:
-			break;
+	Q_OBJECT
+
+public:
+	static constexpr const char class_identifier[] = "construction_type";
+	static constexpr const char property_class_identifier[] = "metternich::construction_type*";
+	static constexpr const char database_folder[] = "construction_types";
+
+	static const std::set<std::string> database_dependencies;
+
+	explicit construction_type(const std::string &identifier);
+	~construction_type();
+
+	virtual void process_gsml_scope(const gsml_data &scope) override;
+
+	const commodity_map<decimillesimal_int> &get_level_commodity_costs() const;
+	const commodity_map<decimillesimal_int> &get_level_commodity_costs_per_level() const;
+
+	const modifier<const site> *get_level_modifier(const int construction_level) const
+	{
+		const auto find_iterator = this->level_modifiers.find(construction_level);
+		if (find_iterator != this->level_modifiers.end()) {
+			return find_iterator->second.get();
+		}
+
+		return nullptr;
 	}
 
-	throw std::runtime_error(std::format("Invalid construction type: \"{}\".", std::to_underlying(construction_type)));
-}
+	const modifier<const domain> *get_level_domain_modifier(const int construction_level) const
+	{
+		const auto find_iterator = this->level_domain_modifiers.find(construction_level);
+		if (find_iterator != this->level_domain_modifiers.end()) {
+			return find_iterator->second.get();
+		}
+
+		return nullptr;
+	}
+
+signals:
+	void changed();
+
+private:
+	commodity_map<decimillesimal_int> level_commodity_costs;
+	commodity_map<decimillesimal_int> level_commodity_costs_per_level;
+	std::map<int, std::unique_ptr<const modifier<const site>>> level_modifiers;
+	std::map<int, std::unique_ptr<const modifier<const domain>>> level_domain_modifiers;
+};
 
 }
-
-Q_DECLARE_METATYPE(metternich::construction_type)
