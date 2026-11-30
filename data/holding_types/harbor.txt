@@ -6,10 +6,6 @@ harbor = {
 	economic = true
 	domain_skill = trade
 	resource = true
-	level_commodity_costs_per_level = {
-		wealth = 1gb
-		regency = 1
-	}
 	tier_levels = {
 		seaport = 4
 	}

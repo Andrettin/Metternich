@@ -4,10 +4,6 @@ royal_palace = {
 	portrait = aristocratic_palace
 	image_filepath = "tiles/settlements/town.png"
 	domain_skill = order
-	level_commodity_costs_per_level = {
-		wealth = 1gb
-		regency = 1
-	}
 	conditional_names = {
 		"Government Palace" = {
 			not = {
@@ -44,7 +40,7 @@ royal_palace = {
 		officers
 		aristocrats
 	}
-	taxation_per_level_difference_and_income = {
+	taxation_per_level_difference_and_income = { #as castle
 		-1 = { #level difference
 			1 = 0d0 #income
 			2 = 1d4-3

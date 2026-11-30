@@ -6,10 +6,6 @@ temple = {
 	religious = true
 	domain_skill = faith
 	resource = true
-	level_commodity_costs_per_level = {
-		wealth = 1gb
-		regency = 1
-	}
 	conditional_names = {
 		"Shrine" = {
 			not = {
