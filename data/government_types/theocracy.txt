@@ -10,6 +10,7 @@ theocracy = {
 	}
 	allowed_holding_types = {
 		castle
+		harbor
 	}
 	default_laws = {
 		succession = elective
