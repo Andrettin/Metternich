@@ -14,6 +14,7 @@ class holding_defines final : public defines_base, public singleton<holding_defi
 	Q_OBJECT
 
 	Q_PROPERTY(const metternich::construction_type* fortification_construction_type MEMBER fortification_construction_type READ get_fortification_construction_type NOTIFY changed)
+	Q_PROPERTY(const metternich::construction_type* seafaring_construction_type MEMBER seafaring_construction_type READ get_seafaring_construction_type NOTIFY changed)
 
 public:
 	holding_defines();
@@ -33,6 +34,11 @@ public:
 		return this->fortification_construction_type;
 	}
 
+	const construction_type *get_seafaring_construction_type() const
+	{
+		return this->seafaring_construction_type;
+	}
+
 	const commodity_map<decimillesimal_int> &get_default_holding_level_commodity_costs() const
 	{
 		return this->default_holding_level_commodity_costs;
@@ -48,6 +54,7 @@ signals:
 
 private:
 	const construction_type *fortification_construction_type = nullptr;
+	const construction_type *seafaring_construction_type = nullptr;
 	commodity_map<decimillesimal_int> default_holding_level_commodity_costs;
 	commodity_map<decimillesimal_int> default_holding_level_commodity_costs_per_level;
 };

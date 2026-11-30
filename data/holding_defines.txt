@@ -1,4 +1,5 @@
 fortification_construction_type = fortification
+seafaring_construction_type = seafaring
 
 default_holding_level_commodity_costs_per_level = {
 	wealth = 1gb
