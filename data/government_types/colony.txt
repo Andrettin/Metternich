@@ -6,6 +6,7 @@ colony = {
 	preferred_holding_types = {
 		castle
 		guild
+		harbor
 		royal_palace
 	}
 	default_laws = {

@@ -3,21 +3,19 @@ fiume = {
 	world = earth
 	geocoordinate = { 14.45001175810 45.32998374340 } #from Natural Earth
 	type = holding
-	holding_type = temple
+	holding_type = harbor #free port
 	province = croatia
 	cultural_names = {
 		croatian = "Rijeka" #Source: Ivan Erceg, "Außenhandel der Nordadriatischen Seestädte als Faktor im Entstehen der kapitalistischen Beziehungen in Österreich im 18. und 19. Jahrhundert", 1968, p. 464.
 	}
 	features = {
-		cove #free port
 		#fabric
 		prime_fruit_land
 	}
 	
 	history = {
 		1719 = {
-			#buildings += waterfront #Karl VI of the Holy Roman Empire made Fiume/Rijeka a free port ("Freihafen") in 1719; Source: Ivan Erceg, "Außenhandel der Nordadriatischen Seestädte als Faktor im Entstehen der kapitalistischen Beziehungen in Österreich im 18. und 19. Jahrhundert", 1968, p. 464.
-			developed = true
+			buildings += waterfront #Karl VI of the Holy Roman Empire made Fiume/Rijeka a free port ("Freihafen") in 1719; Source: Ivan Erceg, "Außenhandel der Nordadriatischen Seestädte als Faktor im Entstehen der kapitalistischen Beziehungen in Österreich im 18. und 19. Jahrhundert", 1968, p. 464.
 		}
 		
 		1780 = {

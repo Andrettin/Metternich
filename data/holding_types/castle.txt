@@ -59,6 +59,8 @@ castle = {
 		farmers
 		laborers
 		soldiers
+		bureaucrats
+		elder_statesmen
 		officers
 		aristocrats
 	}

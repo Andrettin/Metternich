@@ -4,7 +4,7 @@ lighthouse = {
 	portrait = dock
 	icon = anchor
 	holding_types = {
-		guild
+		harbor
 	}
 	builder_civilian_unit_types = {
 		ruler

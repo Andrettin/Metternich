@@ -156,6 +156,7 @@ town_palisade = {
 	free_on_start_extra_technology = 1
 	holding_types = {
 		guild
+		harbor
 	}
 	builder_civilian_unit_types = {
 		ruler
@@ -178,6 +179,7 @@ small_city_wall = {
 	free_on_start_extra_technology = 1.5
 	holding_types = {
 		guild
+		harbor
 	}
 	builder_civilian_unit_types = {
 		ruler
@@ -202,6 +204,7 @@ medium_city_wall = {
 	free_on_start_extra_technology = 2
 	holding_types = {
 		guild
+		harbor
 	}
 	builder_civilian_unit_types = {
 		ruler
@@ -228,6 +231,7 @@ large_city_wall = {
 	free_on_start_extra_technology = 1
 	holding_types = {
 		guild
+		harbor
 	}
 	builder_civilian_unit_types = {
 		ruler
@@ -254,6 +258,7 @@ huge_city_wall = {
 	free_on_start_extra_technology = 0.2
 	holding_types = {
 		guild
+		harbor
 	}
 	builder_civilian_unit_types = {
 		ruler

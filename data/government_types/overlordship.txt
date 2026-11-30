@@ -8,6 +8,9 @@ overlordship = {
 		guild
 		royal_palace
 	}
+	allowed_holding_types = {
+		harbor
+	}
 	default_laws = {
 		succession = elective
 		ruling_class = plutocracy

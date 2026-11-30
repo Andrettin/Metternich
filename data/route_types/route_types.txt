@@ -13,5 +13,6 @@ trade_route = {
 	output_multiplier = 1gb
 	holding_types = {
 		guild
+		harbor
 	}
 }

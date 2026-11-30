@@ -8,6 +8,7 @@ warehouse = {
 	holding_types = {
 		castle
 		guild
+		harbor
 		magic_source
 		temple
 	}

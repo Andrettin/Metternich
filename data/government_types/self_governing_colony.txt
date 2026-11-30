@@ -6,6 +6,7 @@ self_governing_colony = {
 	required_technology = colonialism
 	preferred_holding_types = {
 		guild
+		harbor
 		royal_palace
 	}
 	allowed_holding_types = {

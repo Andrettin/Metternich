@@ -8,6 +8,7 @@ trade_tribe = {
 	}
 	allowed_holding_types = {
 		guild
+		harbor
 	}
 	default_laws = {
 		succession = primogeniture

@@ -6,7 +6,7 @@ monument = {
 	min_holding_level = 2
 	wealth_cost = 6gb
 	holding_types = {
-		guild #for the Colossus of Rhodes
+		harbor #for the Colossus of Rhodes
 		temple
 	}
 	builder_civilian_unit_types = {

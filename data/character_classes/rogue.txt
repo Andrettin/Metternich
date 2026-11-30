@@ -59,6 +59,7 @@ rogue = {
 	}
 	favored_holding_types = {
 		guild
+		harbor
 		patrician_palace
 	}
 	allowed_holding_types = {
