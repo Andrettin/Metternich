@@ -2,7 +2,7 @@ granada = {
 	name = "Granada"
 	color = { 0 114 90 }
 	terrain = mountains
-	default_provincial_capital = moclin #granada
+	default_provincial_capital = granada
 	regions = {
 		southern_iberia
 		spain
