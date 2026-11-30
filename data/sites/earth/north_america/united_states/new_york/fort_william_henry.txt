@@ -1,0 +1,17 @@
+fort_william_henry = {
+	name = "Fort William Henry"
+	world = earth
+	geocoordinate = { -73.711111111111 43.420277777778 }
+	type = holding
+	holding_type = castle #fort
+	province = new_york
+	
+	history = {
+		1754 = {
+			#was a British fort in the 1754-1763 period; Source: "History of the World Map by Map", 2023, pp. 198-199.
+			developed = true
+			culture = english
+			religion = protestant
+		}
+	}
+}
