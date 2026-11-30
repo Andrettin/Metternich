@@ -2,5 +2,13 @@ halifax = {
 	name = "Halifax"
 	world = earth
 	geocoordinate = { -63.60000451830 44.65002524730 } #from Natural Earth
+	type = holding
+	holding_type = harbor #naval base
 	province = nova_scotia
+	
+	history = {
+		1754 = {
+			buildings += waterfront #was a British naval base in the 1754-1763 period; Source: "History of the World Map by Map", 2023, pp. 198-199.
+		}
+	}
 }
