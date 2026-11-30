@@ -1,0 +1,8 @@
+moclin = {
+	name = "Moclin"
+	world = earth
+	geocoordinate = { -3.78554731 37.3400003 } #Moclín
+	type = holding
+	holding_type = castle
+	province = granada
+}

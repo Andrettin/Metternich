@@ -1,0 +1,8 @@
+elvira = {
+	name = "Elvira"
+	world = earth
+	geocoordinate = { -3.70794431229845 37.2375147474435 } #Medina Elvira
+	type = holding
+	holding_type = guild
+	province = granada
+}

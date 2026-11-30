@@ -1,0 +1,8 @@
+iznajar = {
+	name = "Iznajar" #"Iznájar"
+	world = earth
+	geocoordinate = { -4.308217293 37.25729642 }
+	type = holding
+	holding_type = castle
+	province = andalusia #Cordoba
+}

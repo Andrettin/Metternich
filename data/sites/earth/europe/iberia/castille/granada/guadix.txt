@@ -1,0 +1,8 @@
+guadix = {
+	name = "Guadix" #"Guadíx"
+	world = earth
+	geocoordinate = { -3.13638082 37.30161072 } #Guadix
+	type = holding
+	holding_type = guild
+	province = granada
+}
