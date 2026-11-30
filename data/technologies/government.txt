@@ -152,3 +152,17 @@ colonialism = {
 		base_value = 5
 	}
 }
+
+maritime_law = {
+	name = "Maritime Law"
+	subcategory = government
+	portrait = dock
+	icon = anchor
+	period = absolutism_age
+	prerequisites = {
+		colonialism #to place this in the appropriate period
+	}
+	modifier = {
+		trade_efficiency = 2
+	}
+}
