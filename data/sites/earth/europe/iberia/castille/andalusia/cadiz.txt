@@ -2,8 +2,9 @@ cadiz = {
 	name = "Cadiz" #"Cádiz"
 	world = earth
 	geocoordinate = { -6.22500533184 36.53499086410 } #from Natural Earth
-	type = resource
-	resource = fish
+	type = holding
+	holding_type = harbor #naval base
+	#resource = fish
 	province = andalusia
 	cultural_names = {
 		carthaginian = "Gades"
@@ -21,6 +22,10 @@ cadiz = {
 				slaves.african = 500 #500 black slaves lived in Cadiz in 1616; Source: Henry Kamen, "Early Modern European Society", 2021, p. 273.
 				slaves.sunni = 300 #300 Muslim slaves lived in Cadiz in 1616; Source: Henry Kamen, "Early Modern European Society", 2021, p. 273.
 			}
+		}
+		
+		1756 = {
+			buildings += waterfront #was a Spanish naval base in the 1756-1763 period; Source: "History of the World Map by Map", 2023, pp. 198-199.
 		}
 	}
 }

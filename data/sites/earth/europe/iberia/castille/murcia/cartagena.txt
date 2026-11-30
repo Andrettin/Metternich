@@ -2,8 +2,8 @@ cartagena = {
 	name = "Cartagena"
 	world = earth
 	geocoordinate = { -0.98002832173 37.60042970690 } #from Natural Earth
-	type = resource
-	resource = iron_ore
+	type = holding
+	holding_type = harbor #naval base
 	province = murcia
 	cultural_names = {
 		carthaginian = "New Carthage"
@@ -17,7 +17,12 @@ cartagena = {
 	
 	history = {
 		395 = {
-			buildings += cathedral #Cartagena was the seat of a bishopric in 395; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 42-43.
+			#buildings += cathedral #Cartagena was the seat of a bishopric in 395; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 42-43.
+			developed = true
+		}
+		
+		1756 = {
+			buildings += waterfront #was a Spanish naval base in the 1756-1763 period; Source: "History of the World Map by Map", 2023, pp. 198-199.
 		}
 	}
 }

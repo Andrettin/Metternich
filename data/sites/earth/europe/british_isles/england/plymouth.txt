@@ -2,7 +2,14 @@ plymouth = {
 	name = "Plymouth"
 	world = earth
 	geocoordinate = { -4.15998925924 50.38538576160 } #from Natural Earth
-	type = resource
-	resource = fish
+	type = holding
+	holding_type = harbor #naval base
+	#resource = fish
 	province = devon
+	
+	history = {
+		1756 = {
+			buildings += waterfront #was a British naval base in the 1756-1763 period; Source: "History of the World Map by Map", 2023, pp. 198-199.
+		}
+	}
 }

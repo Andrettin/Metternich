@@ -1,14 +1,22 @@
 gibraltar = {
 	name = "Gibraltar"
 	world = earth
-	#geocoordinate = { -5.37807482973 36.13243494600 } #from Natural Earth
-	#type = resource
+	geocoordinate = { -5.37807482973 36.13243494600 } #from Natural Earth
+	type = holding
+	holding_type = harbor #naval base
 	#resource = fish
 	province = andalusia
 	
 	history = {
 		1360 = {
 			developed = true #existed in 1360; Source: William R. Shepherd, "Historical Atlas", 1911, p. 77.
+		}
+		
+		1756 = {
+			buildings += waterfront #was a British naval base in the 1756-1763 period; Source: "History of the World Map by Map", 2023, pp. 198-199.
+			owner = great_britain
+			culture = english
+			religion = protestant
 		}
 	}
 }
