@@ -6,6 +6,11 @@
 #include "species/phenotype_container.h"
 #include "util/centesimal_int.h"
 
+namespace archimedes {
+	class gsml_data;
+	class gsml_property;
+}
+
 namespace metternich {
 
 class population_unit;
