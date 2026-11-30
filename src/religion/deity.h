@@ -1,6 +1,7 @@
 #pragma once
 
 #include "database/data_entry_container.h"
+#include "database/named_data_entry.h"
 #include "database/data_type.h"
 
 Q_MOC_INCLUDE("character/character.h")
