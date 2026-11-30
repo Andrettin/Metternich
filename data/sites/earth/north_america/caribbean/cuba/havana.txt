@@ -3,6 +3,7 @@ havana = {
 	world = earth
 	geocoordinate = { -82.36418217130 23.13195884090 } #from Natural Earth
 	type = holding
+	holding_type = harbor #naval base
 	province = cuba
 	features = {
 		prime_tobacco_land
@@ -13,6 +14,10 @@ havana = {
 		1721 = {
 			#buildings += academy #College or seminary founded in Havana in 1721 or 1728; Source: Enrique Martínez Ruiz; Consuelo Maqueda, "Atlas Histórico de España I", 2000, p. 226.
 			developed = true
+		}
+		
+		1754 = {
+			buildings += waterfront #was a Spanish naval base in the 1754-1763 period; Source: "History of the World Map by Map", 2023, pp. 198-199.
 		}
 	}
 }
