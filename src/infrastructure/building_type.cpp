@@ -478,8 +478,7 @@ std::string building_type::get_modifier_string(const site *site, const bool sing
 	const domain *domain = site->get_game_data()->get_owner();
 
 	for (const auto &[construction_type, construction_level] : this->get_construction_levels()) {
-		const bool is_special_construction_type = (construction_type == holding_defines::get()->get_fortification_construction_type() || construction_type == holding_defines::get()->get_seafaring_construction_type());
-		if (is_special_construction_type) {
+		if (construction_type->shows_level()) {
 			if (!str.empty()) {
 				str += separator;
 			}
@@ -490,20 +489,22 @@ std::string building_type::get_modifier_string(const site *site, const bool sing
 
 		const int construction_level_int = construction_level.to_int();
 
-		if (construction_type->get_level_modifier(construction_level_int) != nullptr) {
+		const metternich::modifier<const metternich::site> *construction_level_modifier = construction_type->get_level_modifier(construction_level_int);
+		if (construction_level_modifier != nullptr) {
 			if (!str.empty()) {
 				str += separator;
 			}
 
-			str += single_line ? construction_type->get_level_modifier(construction_level_int)->get_single_line_string(site) : construction_type->get_level_modifier(construction_level_int)->get_string(site);
+			str += single_line ? construction_level_modifier->get_single_line_string(site) : construction_level_modifier->get_string(site);
 		}
 
-		if (construction_type->get_level_domain_modifier(construction_level_int) != nullptr) {
+		const metternich::modifier<const metternich::domain> *construction_level_domain_modifier = construction_type->get_level_domain_modifier(construction_level_int);
+		if (construction_level_domain_modifier != nullptr) {
 			if (!str.empty()) {
 				str += separator;
 			}
 
-			str += single_line ? construction_type->get_level_domain_modifier(construction_level_int)->get_single_line_string(domain) : construction_type->get_level_domain_modifier(construction_level_int)->get_string(domain);
+			str += single_line ? construction_level_domain_modifier->get_single_line_string(domain) : construction_level_domain_modifier->get_string(domain);
 		}
 	}
 

@@ -1,5 +1,6 @@
 fortification = {
 	name = "Fortification"
+	show_level = true
 	level_commodity_costs = {
 		wealth = 4gb
 		regency = 1
