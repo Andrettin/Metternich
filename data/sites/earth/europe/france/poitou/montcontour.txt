@@ -1,0 +1,8 @@
+montcontour = {
+	name = "Montcontour"
+	world = earth
+	geocoordinate = { -0.017222222222222 46.881666666667 } #Moncontour
+	type = holding
+	holding_type = temple
+	province = poitiers
+}

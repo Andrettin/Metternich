@@ -1,0 +1,8 @@
+mirebeau = {
+	name = "Mirebeau"
+	world = earth
+	geocoordinate = { 0.18166666666667 46.785277777778 }
+	type = holding
+	holding_type = castle
+	province = poitiers
+}

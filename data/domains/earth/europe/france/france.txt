@@ -28,7 +28,7 @@ france = {
 		guyenne
 		lower_languedoc
 		picardy
-		poitou
+		poitiers
 		provence
 		upper_languedoc
 		vivarais

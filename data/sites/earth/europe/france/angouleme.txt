@@ -4,7 +4,7 @@ angouleme = {
 	geocoordinate = { 0.15944444444444 45.649444444444 }
 	type = resource
 	resource = cattle
-	province = poitou
+	province = poitiers
 	features = {
 		prime_cattle_land
 	}

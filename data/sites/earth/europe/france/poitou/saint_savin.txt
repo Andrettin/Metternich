@@ -1,0 +1,8 @@
+saint_savin = {
+	name = "Saint Savin"
+	world = earth
+	geocoordinate = { 0.86361111111111 46.566111111111 } #Saint-Savin/Saint-Savin-sur-Gartempe
+	type = holding
+	holding_type = temple
+	province = poitiers
+}

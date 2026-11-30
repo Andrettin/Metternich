@@ -1,0 +1,8 @@
+loudun = {
+	name = "Loudun"
+	world = earth
+	geocoordinate = { 0.083611111111111 47.01 }
+	type = holding
+	holding_type = castle
+	province = poitiers
+}

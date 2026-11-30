@@ -1,0 +1,8 @@
+chatellerault = {
+	name = "Chatellerault" #"Châtellerault"
+	world = earth
+	geocoordinate = { 0.54527777777778 46.816944444444 }
+	type = holding
+	holding_type = guild
+	province = poitiers
+}

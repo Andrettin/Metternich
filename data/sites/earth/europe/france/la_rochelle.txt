@@ -4,7 +4,7 @@ la_rochelle = {
 	geocoordinate = { -1.14999210754 46.16665102040 } #from Natural Earth
 	type = resource
 	resource = fish
-	province = poitou
+	province = poitiers
 	features = {
 		#fabric
 	}

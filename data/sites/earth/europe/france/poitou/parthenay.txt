@@ -1,0 +1,8 @@
+parthenay = {
+	name = "Parthenay"
+	world = earth
+	geocoordinate = { -0.24694444444444 46.648611111111 }
+	type = holding
+	holding_type = guild
+	province = poitiers #Deux-Sèvres
+}

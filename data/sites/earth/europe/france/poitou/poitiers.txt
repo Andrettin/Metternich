@@ -3,7 +3,8 @@ poitiers = {
 	world = earth
 	geocoordinate = { 0.33327652854 46.58329225570 } #from Natural Earth
 	type = holding
-	province = poitou
+	holding_type = castle
+	province = poitiers
 	cultural_names = {
 		frankish = "Pictavis"
 	}
@@ -14,7 +15,8 @@ poitiers = {
 	
 	history = {
 		395 = {
-			buildings += cathedral #Poitiers was the seat of a bishopric in 395; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 42-43.
+			#buildings += cathedral #Poitiers was the seat of a bishopric in 395; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 42-43.
+			developed = true
 		}
 		
 		1360 = {

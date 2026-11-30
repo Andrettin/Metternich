@@ -1,6 +1,7 @@
-poitou = {
-	name = "Poitou"
-	color = { 208 32 192 }
+poitiers = {
+	name = "Poitiers"
+	color = { 42 210 198 }
+	terrain = plains
 	default_provincial_capital = poitiers
 	regions = {
 		france
