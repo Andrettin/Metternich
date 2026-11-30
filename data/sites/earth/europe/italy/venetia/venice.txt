@@ -36,7 +36,7 @@ venice = {
 		}
 		
 		1820 = {
-			buildings += pier
+			#buildings += pier
 		}
 		
 		1861 = {
