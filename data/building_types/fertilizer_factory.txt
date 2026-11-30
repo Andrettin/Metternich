@@ -3,6 +3,7 @@ fertilizer_factory = {
 	building_class = fertilizer_factory
 	portrait = smithy
 	icon = sulfur
+	manufacturing_level = 1
 	holding_types = {
 		guild
 	}
@@ -13,9 +14,6 @@ fertilizer_factory = {
 	}
 	conditions = {
 		feature = fertilizer
-	}
-	commodity_costs = {
-		wealth = 6gb #same as mill
 	}
 	modifier = {
 		employment_capacity = {

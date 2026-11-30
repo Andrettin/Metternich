@@ -3,6 +3,8 @@ grain_farm = {
 	building_class = grain_farm
 	portrait = stable
 	icon = grain
+	resource_level = 1
+	wealth_cost = 2gb
 	holding_types = {
 		castle
 		guild
@@ -18,9 +20,6 @@ grain_farm = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 2gb
 	}
 	cost_factor = {
 		modifier = {
@@ -47,6 +46,7 @@ grain_estate = {
 	building_class = grain_estate
 	portrait = stable
 	icon = grain
+	resource_level = 2
 	base_building = grain_farm
 	required_technology = land_enclosure
 	holding_types = {
@@ -64,9 +64,6 @@ grain_estate = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 8gb #4x the Grain Farm cost
 	}
 	cost_factor = {
 		modifier = {
@@ -91,6 +88,7 @@ mechanized_grain_estate = {
 	building_class = mechanized_grain_estate
 	portrait = stable
 	icon = grain
+	resource_level = 3
 	base_building = grain_estate
 	required_technology = seed_drill
 	holding_types = {
@@ -108,9 +106,6 @@ mechanized_grain_estate = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 16gb #8x the Grain Farm cost
 	}
 	cost_factor = {
 		modifier = {
@@ -135,6 +130,7 @@ industrial_grain_estate = {
 	building_class = industrial_grain_estate
 	portrait = stable
 	icon = grain
+	resource_level = 4
 	base_building = mechanized_grain_estate
 	required_technology = mechanical_reaper
 	holding_types = {
@@ -152,9 +148,6 @@ industrial_grain_estate = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 32gb #16x the Grain Farm cost
 	}
 	cost_factor = {
 		modifier = {

@@ -3,6 +3,7 @@ liquor_distillery = {
 	building_class = liquor_distillery
 	portrait = trading_post
 	icon = wine
+	manufacturing_level = 1
 	wealth_cost = 6gb #same as brewery
 	holding_types = {
 		castle

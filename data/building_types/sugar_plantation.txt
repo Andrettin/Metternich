@@ -3,6 +3,8 @@ sugar_plantation = {
 	building_class = sugar_plantation
 	portrait = stable
 	icon = sugar_cane
+	resource_level = 1
+	wealth_cost = 2gb
 	required_technology = sugar_planting
 	holding_types = {
 		castle
@@ -19,9 +21,6 @@ sugar_plantation = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 2gb
 	}
 	cost_factor = {
 		modifier = {
@@ -48,6 +47,7 @@ large_sugar_plantation = {
 	building_class = large_sugar_plantation
 	portrait = stable
 	icon = sugar_cane
+	resource_level = 2
 	base_building = sugar_plantation
 	required_technology = large_sugar_plantations
 	holding_types = {
@@ -65,9 +65,6 @@ large_sugar_plantation = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 8gb #4x the Sugar Plantation cost
 	}
 	cost_factor = {
 		modifier = {
@@ -92,6 +89,7 @@ mechanized_sugar_plantation = {
 	building_class = mechanized_sugar_plantation
 	portrait = stable
 	icon = sugar_cane
+	resource_level = 3
 	base_building = large_sugar_plantation
 	required_technology = sugar_industry
 	holding_types = {
@@ -109,9 +107,6 @@ mechanized_sugar_plantation = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 16gb #8x the Sugar Plantation cost
 	}
 	cost_factor = {
 		modifier = {
@@ -136,6 +131,7 @@ industrial_sugar_plantation = {
 	building_class = industrial_sugar_plantation
 	portrait = stable
 	icon = sugar_cane
+	resource_level = 4
 	base_building = mechanized_sugar_plantation
 	required_technology = sugar_industry
 	holding_types = {
@@ -153,9 +149,6 @@ industrial_sugar_plantation = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 32gb #16x the Sugar Plantation cost
 	}
 	cost_factor = {
 		modifier = {

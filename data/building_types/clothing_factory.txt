@@ -3,7 +3,7 @@ tailors_house = {
 	building_class = tailors_house
 	portrait = smithy
 	icon = clothing
-	wealth_cost = 10gb #as Trade Shop
+	manufacturing_level = 1
 	required_technology = weaving
 	holding_types = {
 		guild
@@ -37,6 +37,7 @@ tailors_shop = {
 	building_class = tailors_shop
 	portrait = smithy
 	icon = clothing
+	manufacturing_level = 2
 	base_building = tailors_house
 	wealth_cost = 10gb #as Trade Shop
 	required_technology = clothmaking
@@ -75,8 +76,8 @@ clothing_factory = {
 	building_class = clothing_factory
 	portrait = smithy
 	icon = clothing
+	manufacturing_level = 3
 	base_building = tailors_shop
-	wealth_cost = 30gb #3x the cost of the Tailor's Shop
 	required_technology = industrialization
 	holding_types = {
 		guild

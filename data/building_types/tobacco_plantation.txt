@@ -3,6 +3,8 @@ tobacco_plantation = {
 	building_class = tobacco_plantation
 	portrait = stable
 	icon = tobacco
+	resource_level = 1
+	wealth_cost = 2gb
 	required_technology = tobacco_planting
 	holding_types = {
 		castle
@@ -19,9 +21,6 @@ tobacco_plantation = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 2gb
 	}
 	cost_factor = {
 		modifier = {
@@ -48,6 +47,7 @@ large_tobacco_plantation = {
 	building_class = large_tobacco_plantation
 	portrait = stable
 	icon = tobacco
+	resource_level = 2
 	base_building = tobacco_plantation
 	required_technology = large_tobacco_plantations
 	holding_types = {
@@ -65,9 +65,6 @@ large_tobacco_plantation = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 8gb #4x the Tobacco Plantation cost
 	}
 	cost_factor = {
 		modifier = {
@@ -92,6 +89,7 @@ mechanized_tobacco_plantation = {
 	building_class = mechanized_tobacco_plantation
 	portrait = stable
 	icon = tobacco
+	resource_level = 3
 	base_building = large_tobacco_plantation
 	required_technology = tobacco_industry
 	holding_types = {
@@ -109,9 +107,6 @@ mechanized_tobacco_plantation = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 16gb #8x the Tobacco Plantation cost
 	}
 	cost_factor = {
 		modifier = {
@@ -136,6 +131,7 @@ industrial_tobacco_plantation = {
 	building_class = industrial_tobacco_plantation
 	portrait = stable
 	icon = tobacco
+	resource_level = 4
 	base_building = mechanized_tobacco_plantation
 	required_technology = tobacco_industry
 	holding_types = {
@@ -153,9 +149,6 @@ industrial_tobacco_plantation = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 32gb #16x the Tobacco Plantation cost
 	}
 	cost_factor = {
 		modifier = {

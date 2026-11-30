@@ -3,6 +3,8 @@ orchard = {
 	building_class = orchard
 	portrait = stable
 	icon = fruit
+	resource_level = 1
+	wealth_cost = 2gb
 	holding_types = {
 		castle
 		guild
@@ -18,9 +20,6 @@ orchard = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 2gb
 	}
 	cost_factor = {
 		modifier = {
@@ -47,6 +46,7 @@ improved_orchard = {
 	building_class = improved_orchard
 	portrait = stable
 	icon = fruit
+	resource_level = 2
 	base_building = orchard
 	required_technology = seed_drill
 	holding_types = {
@@ -64,9 +64,6 @@ improved_orchard = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 8gb #4x the Orchard cost
 	}
 	cost_factor = {
 		modifier = {
@@ -91,6 +88,7 @@ mechanized_orchard = {
 	building_class = mechanized_orchard
 	portrait = stable
 	icon = fruit
+	resource_level = 3
 	base_building = improved_orchard
 	required_technology = steel_plow
 	holding_types = {
@@ -108,9 +106,6 @@ mechanized_orchard = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 16gb #8x the Orchard cost
 	}
 	cost_factor = {
 		modifier = {
@@ -135,6 +130,7 @@ industrial_orchard = {
 	building_class = industrial_orchard
 	portrait = stable
 	icon = fruit
+	resource_level = 4
 	base_building = mechanized_orchard
 	required_technology = commercial_fertilizer
 	holding_types = {
@@ -152,9 +148,6 @@ industrial_orchard = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 32gb #16x the Orchard cost
 	}
 	cost_factor = {
 		modifier = {

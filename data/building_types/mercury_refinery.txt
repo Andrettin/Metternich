@@ -3,6 +3,7 @@ mercury_refinery = {
 	building_class = mercury_refinery
 	portrait = smithy
 	icon = iron
+	manufacturing_level = 1
 	holding_types = {
 		guild
 	}

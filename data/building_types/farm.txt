@@ -3,6 +3,8 @@ cattle_ranch = {
 	building_class = cattle_ranch
 	portrait = stable
 	icon = cattle
+	resource_level = 1
+	wealth_cost = 2gb
 	holding_types = {
 		castle
 		guild
@@ -18,9 +20,6 @@ cattle_ranch = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 2gb
 	}
 	cost_factor = {
 		modifier = {
@@ -48,6 +47,8 @@ sheep_ranch = {
 	building_class = sheep_ranch
 	portrait = stable
 	icon = wool
+	resource_level = 1
+	wealth_cost = 2gb
 	holding_types = {
 		castle
 		guild
@@ -63,9 +64,6 @@ sheep_ranch = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 2gb
 	}
 	cost_factor = {
 		modifier = {

@@ -3,6 +3,7 @@ coal_mine = {
 	building_class = coal_mine
 	portrait = coal_pit
 	icon = coal
+	resource_level = 1
 	wealth_cost = 6gb
 	required_technology = black_coal
 	holding_types = {
@@ -36,6 +37,7 @@ gold_mine = {
 	building_class = gold_mine
 	portrait = coal_pit
 	icon = gold_ore
+	resource_level = 1
 	wealth_cost = 6gb
 	holding_types = {
 		castle
@@ -68,6 +70,7 @@ iron_mine = {
 	building_class = iron_mine
 	portrait = coal_pit
 	icon = iron_ore
+	resource_level = 1
 	wealth_cost = 6gb
 	holding_types = {
 		castle
@@ -100,6 +103,7 @@ silver_mine = {
 	building_class = silver_mine
 	portrait = coal_pit
 	icon = silver
+	resource_level = 1
 	wealth_cost = 6gb
 	holding_types = {
 		castle
@@ -132,6 +136,7 @@ sulfur_mine = {
 	building_class = sulfur_mine
 	portrait = coal_pit
 	icon = sulfur
+	resource_level = 1
 	wealth_cost = 6gb
 	holding_types = {
 		castle

@@ -28,6 +28,11 @@ park = {
 	unrest = -1
 }
 
+smithy = {
+	economy = 1
+	stability = 1
+}
+
 stable = {
 	economy = 1
 	loyalty = 1

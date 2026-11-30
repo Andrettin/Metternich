@@ -3,6 +3,8 @@ cotton_plantation = {
 	building_class = cotton_plantation
 	portrait = stable
 	icon = cotton
+	resource_level = 1
+	wealth_cost = 2gb
 	required_technology = cotton_planting
 	holding_types = {
 		castle
@@ -19,9 +21,6 @@ cotton_plantation = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 2gb
 	}
 	cost_factor = {
 		modifier = {
@@ -48,6 +47,7 @@ large_cotton_plantation = {
 	building_class = large_cotton_plantation
 	portrait = stable
 	icon = cotton
+	resource_level = 2
 	base_building = cotton_plantation
 	required_technology = large_cotton_plantations
 	holding_types = {
@@ -65,9 +65,6 @@ large_cotton_plantation = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 8gb #4x the Cotton Plantation cost
 	}
 	cost_factor = {
 		modifier = {
@@ -92,6 +89,7 @@ mechanized_cotton_plantation = {
 	building_class = mechanized_cotton_plantation
 	portrait = stable
 	icon = cotton
+	resource_level = 3
 	base_building = large_cotton_plantation
 	required_technology = cotton_gin
 	holding_types = {
@@ -109,9 +107,6 @@ mechanized_cotton_plantation = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 16gb #8x the Cotton Plantation cost
 	}
 	cost_factor = {
 		modifier = {
@@ -136,6 +131,7 @@ industrial_cotton_plantation = {
 	building_class = industrial_cotton_plantation
 	portrait = stable
 	icon = cotton
+	resource_level = 4
 	base_building = mechanized_cotton_plantation
 	required_technology = cotton_gin
 	holding_types = {
@@ -153,9 +149,6 @@ industrial_cotton_plantation = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 32gb #16x the Cotton Plantation cost
 	}
 	cost_factor = {
 		modifier = {

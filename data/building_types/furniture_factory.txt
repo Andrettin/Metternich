@@ -3,6 +3,7 @@ furniture_factory = {
 	building_class = furniture_factory
 	portrait = smithy
 	icon = furniture
+	manufacturing_level = 1
 	holding_types = {
 		guild
 	}
@@ -13,9 +14,6 @@ furniture_factory = {
 	}
 	conditions = {
 		feature = furniture
-	}
-	commodity_costs = {
-		wealth = 3gb #same as lumber mill
 	}
 	modifier = {
 		employment_capacity = {

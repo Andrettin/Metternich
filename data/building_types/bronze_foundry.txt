@@ -3,6 +3,7 @@ bronze_foundry = {
 	building_class = bronze_foundry
 	portrait = smithy
 	icon = bronze
+	manufacturing_level = 1
 	holding_types = {
 		guild
 	}

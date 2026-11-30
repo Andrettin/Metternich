@@ -3,6 +3,7 @@ furriers_house = {
 	building_class = furriers_house
 	portrait = smithy
 	icon = fur_hats
+	manufacturing_level = 1
 	holding_types = {
 		guild
 	}
@@ -27,6 +28,7 @@ furriers_shop = {
 	building_class = furriers_shop
 	portrait = smithy
 	icon = fur_hats
+	manufacturing_level = 2
 	base_building = furriers_house
 	holding_types = {
 		guild
@@ -52,6 +54,7 @@ fur_factory = {
 	building_class = fur_factory
 	portrait = smithy
 	icon = fur_hats
+	manufacturing_level = 3
 	base_building = furriers_shop
 	holding_types = {
 		guild

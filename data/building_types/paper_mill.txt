@@ -3,6 +3,7 @@ paper_mill = {
 	building_class = paper_mill
 	portrait = smithy
 	icon = paper
+	manufacturing_level = 1
 	holding_types = {
 		guild
 	}

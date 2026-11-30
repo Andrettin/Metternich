@@ -3,6 +3,7 @@ tobacconists_house = {
 	building_class = tobacconists_house
 	portrait = smithy
 	icon = tobacco
+	manufacturing_level = 1
 	holding_types = {
 		guild
 	}
@@ -27,6 +28,7 @@ tobacconists_shop = {
 	building_class = tobacconists_shop
 	portrait = smithy
 	icon = tobacco
+	manufacturing_level = 2
 	base_building = tobacconists_house
 	holding_types = {
 		guild
@@ -52,6 +54,7 @@ cigar_factory = {
 	building_class = cigar_factory
 	portrait = smithy
 	icon = tobacco
+	manufacturing_level = 3
 	base_building = tobacconists_shop
 	holding_types = {
 		guild

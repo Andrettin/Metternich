@@ -3,6 +3,7 @@ sawmill = {
 	building_class = sawmill
 	portrait = coal_pit
 	icon = lumber
+	resource_level = 1
 	wealth_cost = 3gb
 	holding_types = {
 		castle

@@ -3,6 +3,7 @@ glassworks = {
 	building_class = glassworks
 	portrait = smithy
 	icon = glass
+	manufacturing_level = 1
 	required_technology = glassblowing
 	holding_types = {
 		guild
@@ -14,9 +15,6 @@ glassworks = {
 	}
 	conditions = {
 		feature = glass
-	}
-	commodity_costs = {
-		wealth = 10000gp
 	}
 	modifier = {
 		employment_capacity = {

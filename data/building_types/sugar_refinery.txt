@@ -3,7 +3,7 @@ sugar_refinery = {
 	building_class = sugar_refinery
 	portrait = smithy
 	icon = refined_sugar
-	wealth_cost = 30gb #as Textile Mill
+	manufacturing_level = 1
 	required_technology = sugar_refining
 	holding_types = {
 		guild
@@ -28,9 +28,5 @@ sugar_refinery = {
 			capacity_type = sugar_refining
 			multiplier = 4
 		}
-		scripted_modifier_effect = trade_shop
-	}
-	domain_modifier = {
-		scripted_modifier_effect = trade_shop
 	}
 }

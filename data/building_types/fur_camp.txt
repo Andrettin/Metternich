@@ -3,6 +3,7 @@ fur_camp = {
 	building_class = fur_camp
 	portrait = stable
 	icon = furs
+	resource_level = 1
 	required_technology = furs
 	holding_types = {
 		castle
@@ -20,9 +21,6 @@ fur_camp = {
 			scripted_condition = is_lair
 		}
 	}
-	commodity_costs = {
-		wealth = 3gb #as Sawmill
-	}
 	modifier = {
 		employment_capacity = {
 			capacity_type = fur_trapping
@@ -38,6 +36,7 @@ improved_fur_camp = {
 	building_class = improved_fur_camp
 	portrait = stable
 	icon = furs
+	resource_level = 2
 	base_building = fur_camp
 	required_technology = improved_trapping_techniques
 	holding_types = {
@@ -56,9 +55,6 @@ improved_fur_camp = {
 			scripted_condition = is_lair
 		}
 	}
-	commodity_costs = {
-		wealth = 12gb #4x the Fur Camp cost
-	}
 	modifier = {
 		employment_capacity = {
 			capacity_type = fur_trapping
@@ -72,6 +68,7 @@ advanced_fur_camp = {
 	building_class = advanced_fur_camp
 	portrait = stable
 	icon = furs
+	resource_level = 3
 	base_building = improved_fur_camp
 	required_technology = riverboats
 	holding_types = {
@@ -90,9 +87,6 @@ advanced_fur_camp = {
 			scripted_condition = is_lair
 		}
 	}
-	commodity_costs = {
-		wealth = 24gb #8x the Fur Camp cost
-	}
 	modifier = {
 		employment_capacity = {
 			capacity_type = fur_trapping
@@ -106,6 +100,7 @@ industrial_fur_camp = {
 	building_class = industrial_fur_camp
 	portrait = stable
 	icon = furs
+	resource_level = 4
 	base_building = advanced_fur_camp
 	required_technology = excessive_fur_harvesting
 	holding_types = {
@@ -123,9 +118,6 @@ industrial_fur_camp = {
 		not = {
 			scripted_condition = is_lair
 		}
-	}
-	commodity_costs = {
-		wealth = 48gb #16x the Fur Camp cost
 	}
 	modifier = {
 		employment_capacity = {
