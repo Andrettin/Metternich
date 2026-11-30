@@ -475,13 +475,36 @@ std::string building_type::get_modifier_string(const site *site, const bool sing
 		str += std::format("Holding Level: {}", string::colored(this->get_holding_level().to_signed_string(), number_color));
 	}
 
+	const domain *domain = site->get_game_data()->get_owner();
+
 	for (const auto &[construction_type, construction_level] : this->get_construction_levels()) {
-		if (!str.empty()) {
-			str += separator;
+		const bool is_special_construction_type = (construction_type == holding_defines::get()->get_fortification_construction_type() || construction_type == holding_defines::get()->get_seafaring_construction_type());
+		if (is_special_construction_type) {
+			if (!str.empty()) {
+				str += separator;
+			}
+
+			const QColor &number_color = construction_level < 0 ? ui_defines::get()->get_red_text_color() : ui_defines::get()->get_green_text_color();
+			str += std::format("{} Level: {}", construction_type->get_name(), string::colored(construction_level.to_signed_string(), number_color));
 		}
 
-		const QColor &number_color = construction_level < 0 ? ui_defines::get()->get_red_text_color() : ui_defines::get()->get_green_text_color();
-		str += std::format("{} Level: {}", construction_type->get_name(), string::colored(construction_level.to_signed_string(), number_color));
+		const int construction_level_int = construction_level.to_int();
+
+		if (construction_type->get_level_modifier(construction_level_int) != nullptr) {
+			if (!str.empty()) {
+				str += separator;
+			}
+
+			str += single_line ? construction_type->get_level_modifier(construction_level_int)->get_single_line_string(site) : construction_type->get_level_modifier(construction_level_int)->get_string(site);
+		}
+
+		if (construction_type->get_level_domain_modifier(construction_level_int) != nullptr) {
+			if (!str.empty()) {
+				str += separator;
+			}
+
+			str += single_line ? construction_type->get_level_domain_modifier(construction_level_int)->get_single_line_string(domain) : construction_type->get_level_domain_modifier(construction_level_int)->get_string(domain);
+		}
 	}
 
 	std::string site_modifier_str;
@@ -489,7 +512,6 @@ std::string building_type::get_modifier_string(const site *site, const bool sing
 		site_modifier_str += single_line ? this->get_modifier()->get_single_line_string(site) : this->get_modifier()->get_string(site);
 	}
 
-	const domain *domain = site->get_game_data()->get_owner();
 	const commodity_map<int> building_commodity_bonuses = domain->get_economy()->get_building_commodity_bonuses(this);
 	for (const auto &[commodity, bonus] : building_commodity_bonuses) {
 		const std::string base_string = commodity->is_storable() ? std::format("{} Output: ", commodity->get_name()) : std::format("{}: ", commodity->get_name());
