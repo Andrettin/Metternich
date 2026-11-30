@@ -1148,17 +1148,17 @@ void site_game_data::update_weighted_holding_level()
 
 QVariantList site_game_data::get_construction_levels_qvariant_list() const
 {
-	std::map<QString, QString> construction_levels_by_name;
+	data_entry_map<construction_type, QString> construction_levels;
 	for (const auto &[construction_type, construction_level] : this->get_construction_levels()) {
 		const int construction_level_int = construction_level.to_int();
 		if (construction_level_int == 0) {
 			continue;
 		}
 
-		construction_levels_by_name[QString::fromStdString(construction_type->get_name())] = QString::fromStdString(number::to_formatted_string(construction_level_int));
+		construction_levels[construction_type] = QString::fromStdString(number::to_formatted_string(construction_level_int));
 	}
 
-	return archimedes::map::to_qvariant_list(construction_levels_by_name);
+	return archimedes::map::to_qvariant_list(construction_levels);
 }
 
 const centesimal_int &site_game_data::get_construction_level(const construction_type *construction_type) const

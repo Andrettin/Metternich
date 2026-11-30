@@ -264,7 +264,7 @@ Rectangle {
 				(selected_site.game_data.owner !== null && !is_ruin ? ("Domain: " + selected_site.game_data.owner.game_data.name) : "")
 				+ (selected_site.game_data.owner !== null && selected_site.game_data.owner.game_data.realm !== selected_site.game_data.owner && !is_ruin ? ("\nRealm: " + selected_site.game_data.owner.game_data.realm.game_data.name) : "")
 				+ ((selected_site.holding_type !== null && !is_ruin) ? ("\nHolding Level: " + selected_site_game_data.holding_level + " (" + selected_site.holding_type.domain_skill.name + " " + selected_site_game_data.weighted_holding_level_percent + "%)") : "")
-				+ ((selected_site.holding_type !== null && !is_ruin && selected_site_game_data.construction_levels.length > 0) ? ("\n" + get_construction_levels_string(selected_site_game_data.construction_levels)) : "")
+				+ (construction_levels_string.length > 0 ? ("\n" + construction_levels_string) : "")
 				+ (holding_type !== null && population_visible ? ("\nPopulation: " + number_string(selected_site_game_data.population.size)) : "")
 				+ (selected_site_game_data.commodity_outputs.length > 0 ? ("\n" + get_commodity_outputs_string(selected_site_game_data.commodity_outputs)) : "")
 			) : ""
@@ -273,19 +273,24 @@ Rectangle {
 		
 		readonly property var holding_type: selected_site_game_data ? selected_site_game_data.holding_type : null
 		readonly property bool is_ruin: selected_site_game_data ? selected_site_game_data.ruin : null
+		readonly property string construction_levels_string: selected_site.holding_type !== null && !is_ruin && selected_site_game_data.construction_levels.length > 0 ? get_construction_levels_string(selected_site_game_data.construction_levels) : ""
 		
 		function get_construction_levels_string(construction_levels) {
 			var str = ""
 			
 			for (var kv_pair of construction_levels) {
-				var construction_type_name = kv_pair.key
+				var construction_type = kv_pair.key
 				var construction_level = kv_pair.value
+				
+				if (!construction_type.show_level) {
+					continue
+				}
 				
 				if (str.length > 0) {
 					str += "\n"
 				}
 				
-				str += construction_type_name + " Level: " + construction_level
+				str += construction_type.name + " Level: " + construction_level
 			}
 			
 			return str
