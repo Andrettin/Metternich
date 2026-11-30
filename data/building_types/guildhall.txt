@@ -72,10 +72,7 @@ guildhall = {
 		engineer
 	}
 	conditions = {
-		or = {
-			feature = cove
-			feature = crossroads
-		}
+		feature = crossroads
 	}
 	commodity_costs = {
 		wealth = 34gb
