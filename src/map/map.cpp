@@ -306,43 +306,59 @@ QCoro::Task<void> map::process_border_tiles()
 		const tile::province_index_type province_index = static_cast<tile::province_index_type>(province->get_index());
 
 		QFuture<void> future = QtConcurrent::run([this, province_index, province_map_data]() {
+			const int map_width = this->get_width();
+			const int map_height = this->get_height();
 			tile::province_index_type previous_adjacent_province_index = tile::no_province_index;
 
 			for (const uint32_t tile_index : province_map_data->get_tile_indices()) {
-				const QPoint tile_pos = this->get_index_pos(tile_index);
+				const int x = static_cast<int>(tile_index % map_width);
+				const int y = static_cast<int>(tile_index / map_width);
 				bool is_border_tile = false;
 
-				point::for_each_adjacent(tile_pos, [this, province_index, province_map_data, &is_border_tile, &previous_adjacent_province_index](const QPoint &adjacent_pos) {
-					if (!this->contains(adjacent_pos)) {
+				for (int x_offset = -1; x_offset <= 1; ++x_offset) {
+					const int adjacent_x = x + x_offset;
+
+					if (adjacent_x < 0 || adjacent_x >= map_width) {
+						continue;
+					}
+
+					for (int y_offset = -1; y_offset <= 1; ++y_offset) {
+						if (x_offset == 0 && y_offset == 0) {
+							continue;
+						}
+
+						const int adjacent_y = y + y_offset;
+
+						if (adjacent_y < 0 || adjacent_y >= map_height) {
+							continue;
+						}
+
+						const int64_t adjacent_index = static_cast<int64_t>(tile_index) + static_cast<int64_t>(y_offset) * map_width + x_offset;
+						const metternich::tile *adjacent_tile = &(*this->tiles)[adjacent_index];
+						const tile::province_index_type adjacent_province_index = adjacent_tile->get_province_index();
+
+						if (adjacent_province_index == province_index) {
+							return;
+						}
+
 						is_border_tile = true;
-						return;
+
+						if (adjacent_province_index == tile::no_province_index || adjacent_province_index == previous_adjacent_province_index) {
+							return;
+						}
+
+						previous_adjacent_province_index = adjacent_province_index;
+
+						const metternich::province *adjacent_province = province::get_all()[adjacent_province_index];
+
+						if (!vector::contains(province_map_data->get_neighbor_provinces(), adjacent_province)) {
+							province_map_data->add_neighbor_province(adjacent_province);
+						}
 					}
-
-					const size_t adjacent_index = this->get_pos_index(adjacent_pos);
-					const metternich::tile *adjacent_tile = &(*this->tiles)[adjacent_index];
-					const tile::province_index_type adjacent_province_index = adjacent_tile->get_province_index();
-
-					if (adjacent_province_index == province_index) {
-						return;
-					}
-
-					is_border_tile = true;
-
-					if (adjacent_province_index == tile::no_province_index || adjacent_province_index == previous_adjacent_province_index) {
-						return;
-					}
-
-					previous_adjacent_province_index = adjacent_province_index;
-
-					const metternich::province *adjacent_province = province::get_all()[adjacent_province_index];
-
-					if (!vector::contains(province_map_data->get_neighbor_provinces(), adjacent_province)) {
-						province_map_data->add_neighbor_province(adjacent_province);
-					}
-				});
+				}
 
 				if (is_border_tile) {
-					province_map_data->process_border_tile(tile_pos);
+					province_map_data->process_border_tile(QPoint(x, y));
 				}
 			}
 		});
