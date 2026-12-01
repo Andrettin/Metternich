@@ -312,7 +312,7 @@ QCoro::Task<void> map::process_border_tiles()
 				const QPoint tile_pos = this->get_index_pos(tile_index);
 				bool is_border_tile = false;
 
-				point::for_each_adjacent(tile_pos, [this, &tile_pos, province_index, province_map_data, &is_border_tile, &previous_adjacent_province_index](const QPoint &adjacent_pos) {
+				point::for_each_adjacent(tile_pos, [this, province_index, province_map_data, &is_border_tile, &previous_adjacent_province_index](const QPoint &adjacent_pos) {
 					if (!this->contains(adjacent_pos)) {
 						is_border_tile = true;
 						return;
