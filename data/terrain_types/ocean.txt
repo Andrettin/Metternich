@@ -4,6 +4,7 @@ ocean = {
 	icon = oasis
 	image_filepath = "tiles/terrain/shallow_water.png"
 	water = true
+	movement_cost = 3
 	subtiles = { 17 20 23 }
 	adjacency_subtiles = {
 		0 = {

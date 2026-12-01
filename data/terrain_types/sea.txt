@@ -5,6 +5,7 @@ sea = {
 	image_filepath = "tiles/terrain/shallow_water.png"
 	water = true
 	elevation_type = water
+	movement_cost = 1
 	subtiles = { 17 20 23 }
 	adjacency_subtiles = {
 		0 = {
