@@ -306,10 +306,11 @@ QCoro::Task<void> map::process_border_tiles()
 		const tile::province_index_type province_index = static_cast<tile::province_index_type>(province->get_index());
 
 		QFuture<void> future = QtConcurrent::run([this, province_index, province_map_data]() {
+			tile::province_index_type previous_adjacent_province_index = tile::no_province_index;
+
 			for (const uint32_t tile_index : province_map_data->get_tile_indices()) {
 				const QPoint tile_pos = this->get_index_pos(tile_index);
 				bool is_border_tile = false;
-				tile::province_index_type previous_adjacent_province_index = tile::no_province_index;
 
 				point::for_each_adjacent(tile_pos, [this, &tile_pos, province_index, province_map_data, &is_border_tile, &previous_adjacent_province_index](const QPoint &adjacent_pos) {
 					if (!this->contains(adjacent_pos)) {
