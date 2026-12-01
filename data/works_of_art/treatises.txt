@@ -34,7 +34,7 @@ conjectura_de_novissimis_diebus = { #Source: "Encyclopædia Britannica", 1911, v
 	creator = nikolaus_von_kues
 	description = "Nikolaus von Kues has presented a tract called \"Conjectura de novissimis diebus\", in which he prophesies that the world will come to an end in 1734."
 	conditions = {
-		technology = theology #should be something else? the source indicates that this work is related to science, but it's unclear why
+		technology = natural_philosophy #the source indicates that this work is related to science
 		random_chance = 25
 		year <= 1734
 	}
