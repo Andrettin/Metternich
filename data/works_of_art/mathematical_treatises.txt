@@ -1,0 +1,29 @@
+de_quadratura_circuli = { #Source: "Encyclopædia Britannica", 1911, vol. 7, p. 666.
+	name = "De Quadratura Circuli"
+	type = treatise
+	portrait = alchemist
+	creator = nikolaus_von_kues
+	description = "Nikolaus von Kues has presented a tract called \"De Quadratura Circuli\", in which he professes to have solved the problem of squaring the circle."
+	conditions = {
+		technology = mathematics
+		random_chance = 25
+	}
+	effects = {
+		research += 1
+	}
+}
+
+de_triangulis = { #Source: "Encyclopædia Britannica", 1911, vol. 23, p. 39.
+	name = "De Triangulis"
+	type = treatise
+	portrait = alchemist
+	creator = regiomontanus
+	description = "Regiomontanus has published a book called \"De Triangulis\", in which he treats trigonometry as a substantive science."
+	conditions = {
+		technology = mathematics
+		random_chance = 25
+	}
+	effects = {
+		research += 1
+	}
+}

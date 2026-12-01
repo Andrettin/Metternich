@@ -1,0 +1,28 @@
+reparatio_calendarii = { #Source: "Encyclopædia Britannica", 1911, vol. 7, p. 666.
+	name = "Reparatio Calendarii"
+	type = treatise
+	portrait = alchemist
+	creator = nikolaus_von_kues
+	description = "Nikolaus von Kues has presented a tract called \"Reparatio Calendarii\", in which he proposes a method to reform the calendar."
+	conditions = {
+		technology = astronomy #should be a more calendar-related technology
+		random_chance = 25
+	}
+	effects = {
+		research += 1
+	}
+}
+
+novum_organum = { #Source: Isaac Asimov, "Cronologia das Ciências e das Descobertas", 1993, p. 252.
+	name = "Novum Organum"
+	type = treatise
+	portrait = scholar
+	creator = francis_bacon
+	description = "Francis Bacon has published a book called \"Novum Organum\", in which he describes a novel approach to the pursuit of science. According to Bacon, scientific laws had to be proven empirically, deduction not being enough."
+	conditions = {
+		technology = science
+	}
+	effects = {
+		research += 5
+	}
+}

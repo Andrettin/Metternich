@@ -1,3 +1,48 @@
+tabulae_directionum = { #Source: "Encyclopædia Britannica", 1911, vol. 23, p. 39.
+	name = "Tabulae Directionum"
+	type = treatise
+	portrait = alchemist
+	creator = regiomontanus
+	description = "Regiomontanus has published a book called \"Tabulae Directionum\", essentially an astrological work, but containing a valuable table of tangents."
+	conditions = {
+		technology = astronomy
+		random_chance = 25
+	}
+	effects = {
+		research += 1
+	}
+}
+
+ephemerides = { #Source: "Encyclopædia Britannica", 1911, vol. 23, p. 39.
+	name = "Ephemerides"
+	type = treatise
+	portrait = alchemist
+	creator = regiomontanus
+	description = "Regiomontanus has published a book called \"Ephemerides\", in which he recommends and explains the method of \"lunar distances\", for determining the longitude at sea."
+	conditions = {
+		technology = astronomy
+		random_chance = 25
+	}
+	effects = {
+		research += 1
+	}
+}
+
+scripta = { #Source: "Encyclopædia Britannica", 1911, vol. 23, p. 39.
+	name = "Scripta"
+	type = treatise
+	portrait = alchemist
+	creator = regiomontanus
+	description = "Regiomontanus has published a book called \"Scripta\", in which he describes astronomical instruments of an improved type."
+	conditions = {
+		technology = astronomy
+		random_chance = 25
+	}
+	effects = {
+		research += 1
+	}
+}
+
 de_revolutionibus_orbium_coelestium = { #Source: Isaac Asimov, "Cronologia das Ciências e das Descobertas", 1993, p. 210.
 	name = "De Revolutionibus Orbium Coelestium"
 	type = treatise
