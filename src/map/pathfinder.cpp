@@ -4,6 +4,7 @@
 #include "map/province_game_data.h"
 #include "map/province_map_data.h"
 #include "unit/military_unit.h"
+#include "unit/military_unit_domain.h"
 #include "util/assert_util.h"
 
 #include <boost/graph/adjacency_list.hpp>
@@ -29,7 +30,7 @@ private:
 		return this->province_to_index.find(province)->second;
 	}
 
-	cost get_movement_cost(const edge e, const military_unit *military_unit) const;
+	cost get_movement_cost(const edge e, const military_unit *military_unit, const vertex start, const vertex goal) const;
 
 private:
 	const std::vector<province *> &provinces;
@@ -130,8 +131,8 @@ find_movement_path_result pathfinder::impl::find_movement_path(const province *s
 	std::vector<vertex> vertex_predecessors(boost::num_vertices(this->province_graph));
 	std::vector<cost> vertex_costs(boost::num_vertices(this->province_graph));
 
-	auto weight_function = boost::make_function_property_map<edge, cost>([this, military_unit](edge e) {
-		return this->get_movement_cost(e, military_unit);
+	auto weight_function = boost::make_function_property_map<edge, cost>([this, military_unit, start, goal](edge e) {
+		return this->get_movement_cost(e, military_unit, start, goal);
 	});
 
 	try {
@@ -156,7 +157,7 @@ find_movement_path_result pathfinder::impl::find_movement_path(const province *s
 	return find_movement_path_result(false);
 }
 
-pathfinder::impl::cost pathfinder::impl::get_movement_cost(const edge e, const military_unit *military_unit) const
+pathfinder::impl::cost pathfinder::impl::get_movement_cost(const edge e, const military_unit *military_unit, const vertex start, const vertex goal) const
 {
 	const size_t source_index = boost::source(e, this->province_graph);
 	const province *source_province = this->provinces[source_index];
@@ -166,6 +167,16 @@ pathfinder::impl::cost pathfinder::impl::get_movement_cost(const edge e, const m
 	static constexpr cost impassable_cost = std::numeric_limits<cost>::max();
 
 	if (!military_unit->can_move_between(source_province, target_province)) {
+		return impassable_cost;
+	}
+
+	//ships can only undock from a land province if it was the starting point for the movement
+	if (military_unit->get_domain() == military_unit_domain::water && !source_province->is_water_zone() && source_index != start) {
+		return impassable_cost;
+	}
+
+	//can only enter hostile provinces if they are the goal
+	if (target_index != goal && target_province->get_game_data()->get_owner() != nullptr && military_unit->is_hostile_to(target_province->get_game_data()->get_owner())) {
 		return impassable_cost;
 	}
 

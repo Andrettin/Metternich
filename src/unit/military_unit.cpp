@@ -554,7 +554,7 @@ bool military_unit::can_move_between(const metternich::province *source_province
 				return true;
 			}
 
-			return this->get_owner()->get_diplomacy()->can_attack(province_owner);
+			return this->is_hostile_to(province_owner);
 		}
 	}
 
