@@ -4,7 +4,7 @@
 #include "map/province_game_data.h"
 #include "map/province_map_data.h"
 #include "util/assert_util.h"
-#include "util/vector_util.h"
+#include "util/decimillesimal_int.h"
 
 #include <boost/graph/adjacency_list.hpp>
 #include <boost/graph/astar_search.hpp>
@@ -13,7 +13,7 @@ namespace metternich {
 
 class pathfinder::impl final
 {
-	using cost = int;
+	using cost = decimillesimal_int;
 	using graph = boost::adjacency_list<boost::vecS, boost::vecS, boost::directedS, boost::no_property, boost::property<boost::edge_weight_t, cost>>;
 	using vertex = graph::vertex_descriptor;
 	using edge = graph::edge_descriptor;
@@ -147,7 +147,7 @@ find_movement_path_result pathfinder::impl::find_movement_path(const province *s
 			}
 		}
 		std::reverse(result.path.begin(), result.path.end());
-		result.movement_cost = vertex_costs[goal];
+		result.movement_cost = std::max(vertex_costs[goal].to_int(), 1);
 		return result;
 	}
 

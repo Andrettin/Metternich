@@ -555,7 +555,7 @@ public:
 		}
 	}
 
-	int get_movement_cost() const;
+	decimillesimal_int get_movement_cost() const;
 
 	int get_movement_cost_modifier() const
 	{

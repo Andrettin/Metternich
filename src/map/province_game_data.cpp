@@ -2782,14 +2782,14 @@ int province_game_data::get_technology_category_spread_modifier(const technology
 	return archimedes::map::get_or_default(this->technology_category_spread_modifiers, category);
 }
 
-int province_game_data::get_movement_cost() const
+decimillesimal_int province_game_data::get_movement_cost() const
 {
-	int movement_cost = this->get_terrain()->get_movement_cost();
+	decimillesimal_int movement_cost = decimillesimal_int(this->get_terrain()->get_movement_cost());
 
 	movement_cost *= 100 + this->get_movement_cost_modifier();
 	movement_cost /= 100;
 
-	return std::max(movement_cost, 1);
+	return decimillesimal_int::max(movement_cost, decimillesimal_int::from_value(1));
 }
 
 bool province_game_data::can_produce_commodity(const commodity *commodity) const
