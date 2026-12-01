@@ -51,9 +51,8 @@ public:
 
 	cost operator()(vertex v)
 	{
-		const province *source_province = this->provinces[v];
 		const province *goal_province = this->provinces[this->goal];
-		return point::distance_to(source_province->get_map_data()->get_center_tile_pos(), goal_province->get_map_data()->get_center_tile_pos());
+		return goal_province->get_game_data()->get_movement_cost();
 	}
 
 private:
