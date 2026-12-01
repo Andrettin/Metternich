@@ -5,7 +5,9 @@
 #include "map/province_map_data.h"
 #include "unit/military_unit.h"
 #include "unit/military_unit_domain.h"
+#include "unit/military_unit_stat.h"
 #include "util/assert_util.h"
+#include "util/vector_util.h"
 
 #include <boost/graph/adjacency_list.hpp>
 #include <boost/graph/astar_search.hpp>
@@ -142,6 +144,20 @@ find_movement_path_result pathfinder::impl::find_movement_path(const province *s
 			distance_map(make_iterator_property_map(vertex_costs.begin(), get(boost::vertex_index, this->province_graph))).
 			visitor(astar_visitor<vertex>(goal)));
 	} catch (found_goal) {
+		const int max_movement_cost = military_unit->get_effective_stat(military_unit_stat::movement).to_int();
+
+		if (vertex_costs[goal] > max_movement_cost) {
+			//a neighboring province to the start province can always be moved to, regardless of its movement cost
+			if (vector::contains(start_province->get_map_data()->get_neighbor_provinces(), goal_province) && military_unit->can_move_between(start_province, goal_province)) {
+				find_movement_path_result result(true);
+				result.path = { start_province, goal_province };
+				result.movement_cost = std::max(goal_province->get_game_data()->get_movement_cost().to_ceil_int(), 1);
+				return result;
+			}
+
+			return find_movement_path_result(false);
+		}
+
 		find_movement_path_result result(true);
 		for (vertex v = goal;; v = vertex_predecessors[v]) {
 			result.path.push_back(this->provinces[v]);
@@ -151,6 +167,7 @@ find_movement_path_result pathfinder::impl::find_movement_path(const province *s
 		}
 		std::reverse(result.path.begin(), result.path.end());
 		result.movement_cost = std::max(decimillesimal_int::from_value(vertex_costs[goal]).to_ceil_int(), 1);
+
 		return result;
 	}
 
