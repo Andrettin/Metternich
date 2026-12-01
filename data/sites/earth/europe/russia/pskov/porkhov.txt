@@ -1,0 +1,8 @@
+porkhov = {
+	name = "Porkhov"
+	world = earth
+	geocoordinate = { 29.55 57.766666666667 }
+	type = holding
+	holding_type = castle
+	province = pskov
+}

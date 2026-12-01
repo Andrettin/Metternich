@@ -1,0 +1,8 @@
+ostrov = {
+	name = "Ostrov"
+	world = earth
+	geocoordinate = { 28.35 57.333333333333 } #Ostrov, Ostrovsky District
+	type = holding
+	holding_type = guild
+	province = pskov
+}

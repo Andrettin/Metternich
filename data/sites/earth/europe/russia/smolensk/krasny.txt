@@ -1,0 +1,8 @@
+krasny = {
+	name = "Krasny"
+	world = earth
+	geocoordinate = { 31.435 54.56 } #Krasny, Krasninsky District
+	type = holding
+	holding_type = temple
+	province = smolensk
+}

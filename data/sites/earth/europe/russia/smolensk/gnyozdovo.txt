@@ -1,0 +1,8 @@
+gnyozdovo = {
+	name = "Gnyozdovo"
+	world = earth
+	geocoordinate = { 31.8795 54.7847 } #Gnezdovo
+	type = holding
+	holding_type = guild
+	province = smolensk
+}

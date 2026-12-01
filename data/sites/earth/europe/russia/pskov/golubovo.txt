@@ -1,0 +1,8 @@
+golubovo = {
+	name = "Golubovo"
+	world = earth
+	geocoordinate = { 31.05557 56.43792 }
+	type = holding
+	holding_type = temple
+	province = pskov
+}
