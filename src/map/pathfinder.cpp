@@ -4,7 +4,6 @@
 #include "map/province_game_data.h"
 #include "map/province_map_data.h"
 #include "util/assert_util.h"
-#include "util/point_util.h"
 #include "util/vector_util.h"
 
 #include <boost/graph/adjacency_list.hpp>
@@ -109,10 +108,14 @@ pathfinder::impl::impl(const std::vector<province *> &provinces)
 	}
 
 	for (const province *province : this->provinces) {
-		for (const metternich::province *neighbor_province : province->get_map_data()->get_neighbor_provinces()) {
-			assert_throw(vector::contains(this->provinces, neighbor_province));
+		const size_t province_index = this->province_to_index.find(province)->second;
 
-			boost::add_edge(this->province_to_index[province], this->province_to_index[neighbor_province], this->province_graph);
+		for (const metternich::province *neighbor_province : province->get_map_data()->get_neighbor_provinces()) {
+			const auto neighbor_find_iterator = this->province_to_index.find(province);
+			assert_throw(neighbor_find_iterator != this->province_to_index.end());
+			const size_t neighbor_index = neighbor_find_iterator->second;
+
+			boost::add_edge(province_index, neighbor_index, this->province_graph);
 		}
 	}
 }
