@@ -1,0 +1,8 @@
+el_anakir = {
+	name = "El Anakir"
+	world = earth
+	geocoordinate = { -7.78 31.83 } #Anakir
+	type = holding
+	holding_type = castle
+	province = marrakech #Marrakech-Tensift-Al Haouz
+}

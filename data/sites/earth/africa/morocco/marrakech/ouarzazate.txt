@@ -1,0 +1,8 @@
+ouarzazate = {
+	name = "Ouarzazate"
+	world = earth
+	geocoordinate = { -6.9166666666667 30.916666666667 }
+	type = holding
+	holding_type = guild
+	province = marrakech #Souss-Massa-Draa
+}

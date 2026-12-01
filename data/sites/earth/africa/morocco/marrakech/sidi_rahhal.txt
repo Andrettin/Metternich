@@ -1,0 +1,8 @@
+sidi_rahhal = {
+	name = "Sidi Rahhal"
+	world = earth
+	geocoordinate = { -7.4717167 31.6465849 }
+	type = holding
+	holding_type = temple
+	province = marrakech #Marrakech-Tensift-Al Haouz
+}

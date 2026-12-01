@@ -3,6 +3,7 @@ marrakech = {
 	world = earth
 	geocoordinate = { -7.99998742820 31.62999310200 } #from Natural Earth
 	type = holding
+	holding_type = castle
 	province = marrakech
 	
 	history = {

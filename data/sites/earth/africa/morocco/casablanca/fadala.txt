@@ -1,0 +1,8 @@
+fadala = {
+	name = "Fadala" #"Fadála"
+	world = earth
+	geocoordinate = { -7.3833333333333 33.683333333333 } #Mohammedia
+	type = holding
+	holding_type = temple
+	province = casablanca
+}

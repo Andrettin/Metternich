@@ -1,6 +1,7 @@
 marrakech = {
 	name = "Marrakech"
-	color = { 237 89 2 }
+	color = { 126 186 149 }
+	terrain = plains
 	default_provincial_capital = marrakech
 	regions = {
 		morocco

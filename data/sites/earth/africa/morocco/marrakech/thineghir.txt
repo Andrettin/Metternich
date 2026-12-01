@@ -1,0 +1,8 @@
+thineghir = {
+	name = "Thineghir"
+	world = earth
+	geocoordinate = { -5.5327777777778 31.514722222222 } #Tinghir
+	type = holding
+	holding_type = castle
+	province = marrakech #Souss-Massa-Draa
+}

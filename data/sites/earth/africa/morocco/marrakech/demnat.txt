@@ -1,0 +1,8 @@
+demnat = {
+	name = "Demnat"
+	world = earth
+	geocoordinate = { -7.002777777777778 31.73111111111111 } #Demnate
+	type = holding
+	holding_type = guild
+	province = marrakech #Tadla-Azilal
+}

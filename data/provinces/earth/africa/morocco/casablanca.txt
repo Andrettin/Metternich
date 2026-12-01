@@ -1,6 +1,7 @@
 casablanca = {
-	name = "Casablanca"
-	color = { 242 3 111 }
+	name = "Casablanca" #also known as Anfa
+	color = { 168 189 22 }
+	terrain = plains
 	default_provincial_capital = casablanca
 	regions = {
 		morocco
@@ -11,6 +12,10 @@ casablanca = {
 			owner = morocco #became part of the Dominions of the Idrisids in 788; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 54-55.
 			culture = arabic
 			religion = sunni
+		}
+		
+		1145 = {
+			trade_zone = doria
 		}
 		
 		1360 = {

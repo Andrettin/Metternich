@@ -1,0 +1,8 @@
+asni = {
+	name = "Asni"
+	world = earth
+	geocoordinate = { -7.97916667 31.25 }
+	type = holding
+	holding_type = guild
+	province = marrakech #Marrakech-Tensift-Al Haouz
+}

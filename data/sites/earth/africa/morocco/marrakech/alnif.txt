@@ -1,0 +1,8 @@
+alnif = {
+	name = "Alnif"
+	world = earth
+	geocoordinate = { -5.173731 31.11689 }
+	type = holding
+	holding_type = castle
+	province = marrakech #Souss-Massa-Draa
+}
