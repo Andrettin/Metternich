@@ -15,7 +15,7 @@ namespace metternich {
 class pathfinder::impl final
 {
 	using cost = int;
-	using graph = boost::adjacency_list<boost::listS, boost::vecS, boost::undirectedS, boost::no_property, boost::property<boost::edge_weight_t, cost>>;
+	using graph = boost::adjacency_list<boost::vecS, boost::vecS, boost::directedS, boost::no_property, boost::property<boost::edge_weight_t, cost>>;
 	using vertex = graph::vertex_descriptor;
 	using edge = graph::edge_descriptor;
 
@@ -51,6 +51,8 @@ public:
 
 	cost operator()(vertex v)
 	{
+		Q_UNUSED(v);
+
 		const province *goal_province = this->provinces[this->goal];
 		return goal_province->get_game_data()->get_movement_cost();
 	}
@@ -110,9 +112,7 @@ pathfinder::impl::impl(const std::vector<province *> &provinces)
 		for (const metternich::province *neighbor_province : province->get_map_data()->get_neighbor_provinces()) {
 			assert_throw(vector::contains(this->provinces, neighbor_province));
 
-			edge e;
-			bool inserted;
-			boost::tie(e, inserted) = boost::add_edge(this->province_to_index[province], this->province_to_index[neighbor_province], this->province_graph);
+			boost::add_edge(this->province_to_index[province], this->province_to_index[neighbor_province], this->province_graph);
 		}
 	}
 }
@@ -153,7 +153,8 @@ find_movement_path_result pathfinder::impl::find_movement_path(const province *s
 
 pathfinder::impl::cost pathfinder::impl::get_movement_cost(const edge e) const
 {
-	const province *target_province = this->provinces[e.m_target];
+	const size_t target_index = boost::target(e, this->province_graph);
+	const province *target_province = this->provinces[target_index];
 	return target_province->get_game_data()->get_movement_cost();
 }
 
