@@ -145,13 +145,14 @@ find_movement_path_result pathfinder::impl::find_movement_path(const province *s
 			visitor(astar_visitor<vertex>(goal)));
 	} catch (found_goal) {
 		const int max_movement_cost = military_unit->get_effective_stat(military_unit_stat::movement).to_int();
+		const int total_movement_cost = std::max(decimillesimal_int::from_value(vertex_costs[goal]).to_ceil_int(), 1);
 
-		if (vertex_costs[goal] > max_movement_cost) {
+		if (total_movement_cost > max_movement_cost) {
 			//a neighboring province to the start province can always be moved to, regardless of its movement cost
 			if (vector::contains(start_province->get_map_data()->get_neighbor_provinces(), goal_province) && military_unit->can_move_between(start_province, goal_province)) {
 				find_movement_path_result result(true);
 				result.path = { start_province, goal_province };
-				result.movement_cost = std::max(goal_province->get_game_data()->get_movement_cost().to_ceil_int(), 1);
+				result.movement_cost = total_movement_cost;
 				return result;
 			}
 
@@ -166,7 +167,7 @@ find_movement_path_result pathfinder::impl::find_movement_path(const province *s
 			}
 		}
 		std::reverse(result.path.begin(), result.path.end());
-		result.movement_cost = std::max(decimillesimal_int::from_value(vertex_costs[goal]).to_ceil_int(), 1);
+		result.movement_cost = total_movement_cost;
 
 		return result;
 	}
