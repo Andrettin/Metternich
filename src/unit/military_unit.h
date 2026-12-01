@@ -146,6 +146,7 @@ public:
 	void set_army(metternich::army *army);
 	const metternich::character *get_commander() const;
 
+	bool can_move_between(const metternich::province *source_province, const metternich::province *target_province) const;
 	bool can_move_to(const metternich::province *province) const;
 
 	bool is_moving() const

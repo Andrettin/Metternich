@@ -3,6 +3,7 @@
 #include "map/province.h"
 #include "map/province_game_data.h"
 #include "map/province_map_data.h"
+#include "unit/military_unit.h"
 #include "util/assert_util.h"
 
 #include <boost/graph/adjacency_list.hpp>
@@ -20,7 +21,7 @@ class pathfinder::impl final
 public:
 	explicit impl(const std::vector<province *> &provinces);
 
-	find_movement_path_result find_movement_path(const province *start_province, const province *goal_province) const;
+	find_movement_path_result find_movement_path(const province *start_province, const province *goal_province, const military_unit *military_unit) const;
 
 private:
 	size_t get_province_index(const province *province) const
@@ -28,7 +29,7 @@ private:
 		return this->province_to_index.find(province)->second;
 	}
 
-	cost get_movement_cost(const edge e) const;
+	cost get_movement_cost(const edge e, const military_unit *military_unit) const;
 
 private:
 	const std::vector<province *> &provinces;
@@ -93,9 +94,9 @@ pathfinder::~pathfinder()
 {
 }
 
-find_movement_path_result pathfinder::find_movement_path(const province *start_province, const province *goal_province) const
+find_movement_path_result pathfinder::find_movement_path(const province *start_province, const province *goal_province, const military_unit *military_unit) const
 {
-	return this->implementation->find_movement_path(start_province, goal_province);
+	return this->implementation->find_movement_path(start_province, goal_province, military_unit);
 }
 
 pathfinder::impl::impl(const std::vector<province *> &provinces)
@@ -119,16 +120,18 @@ pathfinder::impl::impl(const std::vector<province *> &provinces)
 	}
 }
 
-find_movement_path_result pathfinder::impl::find_movement_path(const province *start_province, const province *goal_province) const
+find_movement_path_result pathfinder::impl::find_movement_path(const province *start_province, const province *goal_province, const military_unit *military_unit) const
 {
 	vertex start = this->get_province_index(start_province);
 	vertex goal = this->get_province_index(goal_province);
 
+	assert_throw(goal != start);
+
 	std::vector<vertex> vertex_predecessors(boost::num_vertices(this->province_graph));
 	std::vector<cost> vertex_costs(boost::num_vertices(this->province_graph));
 
-	auto weight_function = boost::make_function_property_map<edge, cost>([this](edge e) {
-		return this->get_movement_cost(e);
+	auto weight_function = boost::make_function_property_map<edge, cost>([this, military_unit](edge e) {
+		return this->get_movement_cost(e, military_unit);
 	});
 
 	try {
@@ -153,10 +156,19 @@ find_movement_path_result pathfinder::impl::find_movement_path(const province *s
 	return find_movement_path_result(false);
 }
 
-pathfinder::impl::cost pathfinder::impl::get_movement_cost(const edge e) const
+pathfinder::impl::cost pathfinder::impl::get_movement_cost(const edge e, const military_unit *military_unit) const
 {
+	const size_t source_index = boost::source(e, this->province_graph);
+	const province *source_province = this->provinces[source_index];
 	const size_t target_index = boost::target(e, this->province_graph);
 	const province *target_province = this->provinces[target_index];
+
+	static constexpr cost impassable_cost = std::numeric_limits<cost>::max();
+
+	if (!military_unit->can_move_between(source_province, target_province)) {
+		return impassable_cost;
+	}
+
 	return target_province->get_game_data()->get_movement_cost().get_value();
 }
 

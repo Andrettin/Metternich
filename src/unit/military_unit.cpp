@@ -505,20 +505,20 @@ const metternich::character *military_unit::get_commander() const
 	return nullptr;
 }
 
-bool military_unit::can_move_to(const metternich::province *province) const
+bool military_unit::can_move_between(const metternich::province *source_province, const metternich::province *target_province) const
 {
 	bool docking = false;
 
 	switch (this->get_domain()) {
 		case military_unit_domain::land:
-			if (province->is_water_zone()) {
+			if (target_province->is_water_zone()) {
 				return false;
 			}
 			break;
 		case military_unit_domain::water:
-			if (!province->is_water_zone()) {
+			if (!target_province->is_water_zone()) {
 				//ships can only move from water to land provinces, but not between land provinces
-				if (this->get_province() != nullptr && !this->get_province()->is_water_zone()) {
+				if (source_province != nullptr && !source_province->is_water_zone()) {
 					return false;
 				}
 
@@ -533,17 +533,17 @@ bool military_unit::can_move_to(const metternich::province *province) const
 			assert_throw(false);
 	}
 
-	if (!this->get_type()->get_allowed_terrains().empty() && !this->get_type()->get_allowed_terrains().contains(province->get_map_data()->get_terrain())) {
-		if (!docking) { //ship allowed terrains only matters for moving to water zones
+	if (!this->get_type()->get_allowed_terrains().empty() && !this->get_type()->get_allowed_terrains().contains(target_province->get_map_data()->get_terrain())) {
+		if (!docking) { //ship allowed terrains only matter for moving to water zones
 			return false;
 		}
 	}
 
-	if (province->is_water_zone()) {
+	if (target_province->is_water_zone()) {
 		//water zones can be freely moved to, if there is a path to them, as they are never owned by countries
 		return true;
 	} else {
-		const metternich::domain *province_owner = province->get_game_data()->get_owner();
+		const metternich::domain *province_owner = target_province->get_game_data()->get_owner();
 
 		if (province_owner != nullptr) {
 			if (province_owner == this->get_owner()) {
@@ -559,6 +559,11 @@ bool military_unit::can_move_to(const metternich::province *province) const
 	}
 
 	return false;
+}
+
+bool military_unit::can_move_to(const metternich::province *province) const
+{
+	return this->can_move_between(this->get_province(), province);
 }
 
 bool military_unit::is_hostile_to(const metternich::domain *domain) const
