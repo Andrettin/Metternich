@@ -555,6 +555,8 @@ public:
 		}
 	}
 
+	int get_movement_cost() const;
+
 	int get_movement_cost_modifier() const
 	{
 		return this->movement_cost_modifier;
