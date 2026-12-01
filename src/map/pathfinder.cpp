@@ -151,7 +151,6 @@ find_movement_path_result pathfinder::impl::find_movement_path(const province *s
 
 pathfinder::impl::cost pathfinder::impl::get_movement_cost(const edge e) const
 {
-	const province *source_province = this->provinces[e.m_source];
 	const province *target_province = this->provinces[e.m_target];
 	return target_province->get_game_data()->get_movement_cost();
 }
