@@ -308,7 +308,7 @@ QCoro::Task<void> map::process_border_tiles()
 		QFuture<void> future = QtConcurrent::run([this, province_index, province_map_data]() {
 			const int map_width = this->get_width();
 			const int map_height = this->get_height();
-			const std::vector<tile> &tiles = *this->tiles;
+			const std::span<const tile> tiles = *this->tiles;
 			tile::province_index_type previous_adjacent_province_index = tile::no_province_index;
 
 			for (const uint32_t tile_index : province_map_data->get_tile_indices()) {
@@ -331,6 +331,7 @@ QCoro::Task<void> map::process_border_tiles()
 						const int adjacent_y = y + y_offset;
 
 						if (adjacent_y < 0 || adjacent_y >= map_height) {
+							is_border_tile = true;
 							continue;
 						}
 
@@ -339,6 +340,7 @@ QCoro::Task<void> map::process_border_tiles()
 						const tile::province_index_type adjacent_province_index = adjacent_tile.get_province_index();
 
 						if (adjacent_province_index == province_index) {
+							is_border_tile = true;
 							continue;
 						}
 
