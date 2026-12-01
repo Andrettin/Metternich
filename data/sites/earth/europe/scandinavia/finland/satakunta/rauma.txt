@@ -1,0 +1,8 @@
+rauma = {
+	name = "Rauma"
+	world = earth
+	geocoordinate = { 21.5 61.116666666667 }
+	type = holding
+	holding_type = castle
+	province = satakunta
+}

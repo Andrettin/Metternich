@@ -1,0 +1,8 @@
+rikala = {
+	name = "Rikala"
+	world = earth
+	geocoordinate = { 23.06571 60.392869 }
+	type = holding
+	holding_type = castle
+	province = finland
+}

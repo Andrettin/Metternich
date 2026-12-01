@@ -1,6 +1,7 @@
 finland = {
 	name = "Finland"
-	color = { 44 80 36 }
+	color = { 84 81 91 }
+	terrain = plains
 	default_provincial_capital = turku
 	regions = {
 		finland

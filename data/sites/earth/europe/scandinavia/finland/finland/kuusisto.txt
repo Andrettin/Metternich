@@ -1,0 +1,8 @@
+kuusisto = {
+	name = "Kuusisto"
+	world = earth
+	geocoordinate = { 22.4 60.38333333 }
+	type = holding
+	holding_type = temple
+	province = finland
+}

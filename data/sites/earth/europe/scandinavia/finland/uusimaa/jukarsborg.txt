@@ -1,0 +1,8 @@
+jukarsborg = {
+	name = "Jukarsborg"
+	world = earth
+	geocoordinate = { 23.786004 60.153344 } #Junkarsborg
+	type = holding
+	holding_type = temple
+	province = uusimaa
+}

@@ -3,6 +3,7 @@ turku = {
 	world = earth
 	geocoordinate = { 22.25496170930 60.45386680010 } #from Natural Earth
 	type = holding
+	holding_type = castle
 	#resource = fish
 	province = finland
 	cultural_names = {

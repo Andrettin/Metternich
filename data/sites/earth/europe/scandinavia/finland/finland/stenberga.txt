@@ -1,0 +1,8 @@
+stenberga = {
+	name = "Stenberga"
+	world = earth
+	geocoordinate = { 22.005277777778 60.534722222222 } #Stenberga Castle
+	type = holding
+	holding_type = castle
+	province = finland
+}

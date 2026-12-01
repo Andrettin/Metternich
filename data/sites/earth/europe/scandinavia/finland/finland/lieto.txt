@@ -1,0 +1,8 @@
+lieto = {
+	name = "Lieto"
+	world = earth
+	geocoordinate = { 22.458333333333332 60.50416666666667 }
+	type = holding
+	holding_type = castle
+	province = finland
+}

@@ -1,0 +1,8 @@
+naantali = {
+	name = "Naantali"
+	world = earth
+	geocoordinate = { 22.02638888888889 60.46805555555556 }
+	type = holding
+	holding_type = guild
+	province = finland
+}
