@@ -2,6 +2,7 @@
   "name": "metternich",
   "version-string": "1.0.0",
   "dependencies": [
+    "boost-graph",
     {
       "name": "boost-math",
       "default-features": false

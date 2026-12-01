@@ -1079,7 +1079,7 @@ set(metternich_test_SRCS
 
 option(WITH_GEOJSON "Compile with support for generating map data from GeoJSON files" ON)
 
-find_package(Boost 1.69.0 REQUIRED COMPONENTS math random unit_test_framework)
+find_package(Boost 1.69.0 REQUIRED COMPONENTS graph math random unit_test_framework)
 
 include_directories(${Boost_INCLUDE_DIRS})
 add_definitions(-DBOOST_DATE_TIME_NO_LIB)
