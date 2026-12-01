@@ -4,7 +4,6 @@
 #include "map/province_game_data.h"
 #include "map/province_map_data.h"
 #include "util/assert_util.h"
-#include "util/decimillesimal_int.h"
 
 #include <boost/graph/adjacency_list.hpp>
 #include <boost/graph/astar_search.hpp>
@@ -13,7 +12,7 @@ namespace metternich {
 
 class pathfinder::impl final
 {
-	using cost = decimillesimal_int;
+	using cost = int64_t;
 	using graph = boost::adjacency_list<boost::vecS, boost::vecS, boost::directedS, boost::no_property, boost::property<boost::edge_weight_t, cost>>;
 	using vertex = graph::vertex_descriptor;
 	using edge = graph::edge_descriptor;
@@ -53,7 +52,7 @@ public:
 		Q_UNUSED(v);
 
 		const province *goal_province = this->provinces[this->goal];
-		return goal_province->get_game_data()->get_movement_cost();
+		return goal_province->get_game_data()->get_movement_cost().get_value();
 	}
 
 private:
@@ -147,7 +146,7 @@ find_movement_path_result pathfinder::impl::find_movement_path(const province *s
 			}
 		}
 		std::reverse(result.path.begin(), result.path.end());
-		result.movement_cost = std::max(vertex_costs[goal].to_int(), 1);
+		result.movement_cost = std::max(decimillesimal_int::from_value(vertex_costs[goal]).to_ceil_int(), 1);
 		return result;
 	}
 
@@ -158,7 +157,7 @@ pathfinder::impl::cost pathfinder::impl::get_movement_cost(const edge e) const
 {
 	const size_t target_index = boost::target(e, this->province_graph);
 	const province *target_province = this->provinces[target_index];
-	return target_province->get_game_data()->get_movement_cost();
+	return target_province->get_game_data()->get_movement_cost().get_value();
 }
 
 }
