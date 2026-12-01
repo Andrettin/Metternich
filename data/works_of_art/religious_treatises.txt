@@ -33,6 +33,7 @@ de_docta_ignorantia = { #Source: "Encyclopædia Britannica", 1911, vol. 7, p. 66
 	name = "De docta ignorantia"
 	type = treatise
 	portrait = alchemist
+	date = 1440
 	creator = nikolaus_von_kues
 	description = "Nikolaus von Kues has published a book called \"De docta ignorantia\", in which he maintains that all human knowledge is mere conjecture, and that man's wisdom is to recognize his ignorance."
 	conditions = {
@@ -48,6 +49,7 @@ de_conjecturis_libri = { #Source: "Encyclopædia Britannica", 1911, vol. 7, p. 6
 	name = "De conjecturis libri"
 	type = treatise
 	portrait = alchemist
+	date = 1440
 	creator = nikolaus_von_kues
 	description = "Nikolaus von Kues has published a book called \"De conjecturis libri\", in which he maintains that all human knowledge is mere conjecture, and that man's wisdom is to recognize his ignorance."
 	conditions = {
@@ -56,21 +58,5 @@ de_conjecturis_libri = { #Source: "Encyclopædia Britannica", 1911, vol. 7, p. 6
 	}
 	effects = {
 		piety += 1
-	}
-}
-
-conjectura_de_novissimis_diebus = { #Source: "Encyclopædia Britannica", 1911, vol. 7, p. 666.
-	name = "Conjectura de novissimis diebus"
-	type = treatise
-	portrait = alchemist
-	creator = nikolaus_von_kues
-	description = "Nikolaus von Kues has presented a tract called \"Conjectura de novissimis diebus\", in which he prophesies that the world will come to an end in 1734."
-	conditions = {
-		technology = theology
-		random_chance = 25
-		year <= 1734
-	}
-	effects = {
-		research += 1
 	}
 }
