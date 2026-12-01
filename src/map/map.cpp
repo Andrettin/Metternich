@@ -309,8 +309,9 @@ QCoro::Task<void> map::process_border_tiles()
 			for (const uint32_t tile_index : province_map_data->get_tile_indices()) {
 				const QPoint tile_pos = this->get_index_pos(tile_index);
 				bool is_border_tile = false;
+				tile::province_index_type previous_adjacent_province_index = tile::no_province_index;
 
-				point::for_each_adjacent(tile_pos, [this, &tile_pos, province_index, province_map_data, &is_border_tile](const QPoint &adjacent_pos) {
+				point::for_each_adjacent(tile_pos, [this, &tile_pos, province_index, province_map_data, &is_border_tile, &previous_adjacent_province_index](const QPoint &adjacent_pos) {
 					if (!this->contains(adjacent_pos)) {
 						is_border_tile = true;
 						return;
@@ -318,18 +319,25 @@ QCoro::Task<void> map::process_border_tiles()
 
 					const size_t adjacent_index = this->get_pos_index(adjacent_pos);
 					const metternich::tile *adjacent_tile = &(*this->tiles)[adjacent_index];
+					const tile::province_index_type adjacent_province_index = adjacent_tile->get_province_index();
 
-					if (adjacent_tile->get_province_index() == province_index) {
+					if (adjacent_province_index == province_index) {
 						return;
 					}
 
-					const metternich::province *adjacent_province = adjacent_tile->get_province();
+					is_border_tile = true;
 
-					if (adjacent_province != nullptr && !vector::contains(province_map_data->get_neighbor_provinces(), adjacent_province)) {
-						province_map_data->add_neighbor_province(adjacent_province);
+					if (adjacent_province_index == tile::no_province_index || adjacent_province_index == previous_adjacent_province_index) {
+						return;
 					}
 
-					is_border_tile = true;
+					previous_adjacent_province_index = adjacent_province_index;
+
+					const metternich::province *adjacent_province = province::get_all()[adjacent_province_index];
+
+					if (!vector::contains(province_map_data->get_neighbor_provinces(), adjacent_province)) {
+						province_map_data->add_neighbor_province(adjacent_province);
+					}
 				});
 
 				if (is_border_tile) {
