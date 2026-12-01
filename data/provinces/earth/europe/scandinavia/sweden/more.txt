@@ -1,6 +1,7 @@
-smaland = {
-	name = "Smaland"
-	color = { 64 64 223 }
+more = {
+	name = "More" #"Möre"
+	color = { 85 129 146 }
+	terrain = plains
 	default_provincial_capital = kalmar
 	regions = {
 		sweden

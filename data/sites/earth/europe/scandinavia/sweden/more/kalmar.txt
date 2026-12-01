@@ -3,7 +3,8 @@ kalmar = {
 	world = earth
 	geocoordinate = { 16.36658727890 56.66701784170 } #from Natural Earth
 	type = holding
-	province = smaland
+	holding_type = guild
+	province = more
 	
 	history = {
 		1360 = {

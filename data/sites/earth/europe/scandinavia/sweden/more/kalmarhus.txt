@@ -1,0 +1,8 @@
+kalmarhus = {
+	name = "Kalmarhus"
+	world = earth
+	geocoordinate = { 16.35527778 56.65805556 } #Kalmar Castle
+	type = holding
+	holding_type = castle
+	province = more
+}

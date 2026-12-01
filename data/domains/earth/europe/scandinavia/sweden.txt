@@ -26,12 +26,12 @@ sweden = {
 	}
 	core_provinces = {
 		uppland
-		smaland
-		halland
-		vasterbotten
 		angermanland
-		jamtland
 		gotland
+		halland
+		jamtland
+		more
+		vasterbotten
 	}
 	
 	history = {
