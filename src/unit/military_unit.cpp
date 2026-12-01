@@ -547,12 +547,12 @@ bool military_unit::can_move_between(const metternich::province *source_province
 	} else {
 		const metternich::domain *province_owner = target_province->get_game_data()->get_owner();
 
-		if (province_owner != nullptr) {
-			if (province_owner == nullptr) {
-				//empty land provinces cannot be entered, they need to be settled first
-				return false;
-			}
+		if (province_owner == nullptr) {
+			//empty land provinces cannot be entered, they need to be settled first
+			return false;
+		}
 
+		if (province_owner != nullptr) {
 			if (province_owner == this->get_owner()) {
 				return true;
 			}
