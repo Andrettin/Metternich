@@ -22,6 +22,8 @@
 #include "game/game.h"
 #include "item/item.h"
 #include "item/item_type.h"
+#include "map/map.h"
+#include "map/pathfinder.h"
 #include "map/province.h"
 #include "map/province_game_data.h"
 #include "map/province_map_data.h"
@@ -563,7 +565,12 @@ bool military_unit::can_move_between(const metternich::province *source_province
 
 bool military_unit::can_move_to(const metternich::province *province) const
 {
-	return this->can_move_between(this->get_province(), province);
+	if (this->get_province() == nullptr) {
+		return this->can_move_between(nullptr, province);
+	}
+
+	const find_movement_path_result result = map::get()->get_pathfinder()->find_movement_path(this->get_province(), province, this);
+	return result.success;
 }
 
 bool military_unit::is_hostile_to(const metternich::domain *domain) const
