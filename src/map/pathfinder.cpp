@@ -152,7 +152,7 @@ find_movement_path_result pathfinder::impl::find_movement_path(const province *s
 			if (vector::contains(start_province->get_map_data()->get_neighbor_provinces(), goal_province) && military_unit->can_move_between(start_province, goal_province)) {
 				find_movement_path_result result(true);
 				result.path = { start_province, goal_province };
-				result.movement_cost = total_movement_cost;
+				result.movement_cost = std::max(goal_province->get_game_data()->get_movement_cost().to_ceil_int(), 1);
 				return result;
 			}
 
