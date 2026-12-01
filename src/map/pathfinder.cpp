@@ -3,8 +3,9 @@
 #include "map/province.h"
 #include "map/province_game_data.h"
 #include "map/province_map_data.h"
-#include "util/container_util.h"
+#include "util/assert_util.h"
 #include "util/point_util.h"
+#include "util/vector_util.h"
 
 #include <boost/graph/adjacency_list.hpp>
 #include <boost/graph/astar_search.hpp>
@@ -19,7 +20,7 @@ class pathfinder::impl final
 	using edge = graph::edge_descriptor;
 
 public:
-	explicit impl(const std::set<const province *> &provinces);
+	explicit impl(const std::vector<province *> &provinces);
 
 	find_movement_path_result find_movement_path(const province *start_province, const province *goal_province) const;
 
@@ -32,7 +33,7 @@ private:
 	cost get_movement_cost(const edge e) const;
 
 private:
-	std::vector<const province *> provinces;
+	const std::vector<province *> &provinces;
 	std::map<const province *, size_t> province_to_index;
 	graph province_graph;
 };
@@ -43,7 +44,7 @@ class movement_path_heuristic final : public boost::astar_heuristic<graph, cost>
 public:
 	using vertex = typename boost::graph_traits<graph>::vertex_descriptor;
 
-	explicit movement_path_heuristic(vertex goal, const std::vector<const province *> &provinces)
+	explicit movement_path_heuristic(vertex goal, const std::vector<province *> &provinces)
 		: goal(goal), provinces(provinces)
 	{
 	}
@@ -57,7 +58,7 @@ public:
 
 private:
 	vertex goal;
-	const std::vector<const province *> &provinces;
+	const std::vector<province *> &provinces;
 };
 
 struct found_goal final
@@ -84,7 +85,7 @@ private:
 	vertex goal;
 };
 
-pathfinder::pathfinder(const std::set<const province *> &provinces)
+pathfinder::pathfinder(const std::vector<province *> &provinces)
 {
 	this->implementation = std::make_unique<impl>(provinces);
 }
@@ -98,8 +99,8 @@ find_movement_path_result pathfinder::find_movement_path(const province *start_p
 	return this->implementation->find_movement_path(start_province, goal_province);
 }
 
-pathfinder::impl::impl(const std::set<const province *> &provinces)
-	: provinces(container::to_vector(provinces)), province_graph(provinces.size())
+pathfinder::impl::impl(const std::vector<province *> &provinces)
+	: provinces(provinces), province_graph(provinces.size())
 {
 	for (size_t i = 0; i < this->provinces.size(); ++i) {
 		const province *province = this->provinces[i];
@@ -108,6 +109,8 @@ pathfinder::impl::impl(const std::set<const province *> &provinces)
 
 	for (const province *province : this->provinces) {
 		for (const metternich::province *neighbor_province : province->get_map_data()->get_neighbor_provinces()) {
+			assert_throw(vector::contains(this->provinces, neighbor_province));
+
 			edge e;
 			bool inserted;
 			boost::tie(e, inserted) = boost::add_edge(this->province_to_index[province], this->province_to_index[neighbor_province], this->province_graph);

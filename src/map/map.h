@@ -11,6 +11,7 @@ namespace archimedes {
 
 namespace metternich {
 
+class pathfinder;
 class province;
 class resource;
 class site;
@@ -133,6 +134,11 @@ public:
 		this->sites.push_back(site);
 	}
 
+	const pathfinder *get_pathfinder() const
+	{
+		return this->pathfinder.get();
+	}
+
 	void initialize_diplomatic_map();
 	void initialize_province_map();
 
@@ -229,6 +235,7 @@ private:
 	std::unordered_map<size_t, const site *> tile_sites;
 	std::vector<province *> provinces; //the provinces which are on the map
 	std::vector<const site *> sites; //the sites which are on the map
+	std::unique_ptr<pathfinder> pathfinder;
 	QImage ocean_diplomatic_map_image;
 	QImage empty_diplomatic_map_image; //diplomatic map image for ownerless land provinces
 	QImage empty_terrain_diplomatic_map_image; //terrain diplomatic map image for ownerless land provinces

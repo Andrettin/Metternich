@@ -10,6 +10,7 @@
 #include "domain/domain_game_data.h"
 #include "economy/resource.h"
 #include "game/game.h"
+#include "map/pathfinder.h"
 #include "map/province.h"
 #include "map/province_defines.h"
 #include "map/province_map_data.h"
@@ -192,6 +193,8 @@ QCoro::Task<void> map::initialize(const bool province_post_processing_enabled, s
 	for (QFuture<void> &future : futures) {
 		co_await future;
 	}
+
+	this->pathfinder = std::make_unique<metternich::pathfinder>(this->provinces);
 
 	this->initialize_diplomatic_map();
 	this->initialize_province_map();
@@ -392,6 +395,7 @@ void map::clear()
 	this->sites.clear();
 	this->tile_sites.clear();
 	this->tiles.reset();
+	this->pathfinder.reset();
 	this->ocean_diplomatic_map_image = QImage();
 	this->empty_diplomatic_map_image = QImage();
 	this->empty_terrain_diplomatic_map_image = QImage();

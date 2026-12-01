@@ -20,7 +20,7 @@ class pathfinder final
 	class impl;
 
 public:
-	explicit pathfinder(const std::set<const province *> &provinces);
+	explicit pathfinder(const std::vector<province *> &provinces);
 	~pathfinder();
 
 	find_movement_path_result find_movement_path(const province *start_province, const province *goal_province) const;
