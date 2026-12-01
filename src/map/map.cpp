@@ -338,13 +338,13 @@ QCoro::Task<void> map::process_border_tiles()
 						const tile::province_index_type adjacent_province_index = adjacent_tile->get_province_index();
 
 						if (adjacent_province_index == province_index) {
-							return;
+							continue;
 						}
 
 						is_border_tile = true;
 
 						if (adjacent_province_index == tile::no_province_index || adjacent_province_index == previous_adjacent_province_index) {
-							return;
+							continue;
 						}
 
 						previous_adjacent_province_index = adjacent_province_index;
