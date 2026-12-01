@@ -111,7 +111,7 @@ pathfinder::impl::impl(const std::vector<province *> &provinces)
 		const size_t province_index = this->province_to_index.find(province)->second;
 
 		for (const metternich::province *neighbor_province : province->get_map_data()->get_neighbor_provinces()) {
-			const auto neighbor_find_iterator = this->province_to_index.find(province);
+			const auto neighbor_find_iterator = this->province_to_index.find(neighbor_province);
 			assert_throw(neighbor_find_iterator != this->province_to_index.end());
 			const size_t neighbor_index = neighbor_find_iterator->second;
 
