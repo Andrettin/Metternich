@@ -130,7 +130,7 @@ find_movement_path_result pathfinder::impl::find_movement_path(const province *s
 	});
 
 	try {
-		astar_search_tree(this->province_graph, start, movement_path_heuristic<graph, cost>(goal, this->provinces),
+		astar_search(this->province_graph, start, movement_path_heuristic<graph, cost>(goal, this->provinces),
 			weight_map(weight_function).
 			predecessor_map(make_iterator_property_map(vertex_predecessors.begin(), get(boost::vertex_index, this->province_graph))).
 			distance_map(make_iterator_property_map(vertex_costs.begin(), get(boost::vertex_index, this->province_graph))).
