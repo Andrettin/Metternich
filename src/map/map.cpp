@@ -320,6 +320,7 @@ QCoro::Task<void> map::process_border_tiles()
 					const int adjacent_x = x + x_offset;
 
 					if (adjacent_x < 0 || adjacent_x >= map_width) {
+						is_border_tile = true;
 						continue;
 					}
 
@@ -340,7 +341,6 @@ QCoro::Task<void> map::process_border_tiles()
 						const tile::province_index_type adjacent_province_index = adjacent_tile.get_province_index();
 
 						if (adjacent_province_index == province_index) {
-							is_border_tile = true;
 							continue;
 						}
 
