@@ -745,6 +745,11 @@ public:
 	[[nodiscard]] QCoro::Task<void> prospect_tile(const QPoint &tile_pos);
 	void reset_tile_prospection(const QPoint &tile_pos);
 
+	int get_naval_range_for_province(const province *province) const;
+	void calculate_naval_range();
+	int calculate_naval_range_for_coastal_province(const province *province) const;
+	void spread_naval_range_from_province(const province *province);
+
 	const std::vector<const journal_entry *> &get_active_journal_entries() const
 	{
 		return this->active_journal_entries;
@@ -902,6 +907,7 @@ private:
 	building_class_map<int> building_class_cost_efficiency_modifiers;
 	province_set explored_provinces;
 	point_set prospected_tiles;
+	province_map<int> naval_ranges_by_province; //stores the naval ranges for coastal land and sea zone provinces
 	std::vector<const journal_entry *> active_journal_entries;
 	std::vector<const journal_entry *> inactive_journal_entries;
 	std::vector<const journal_entry *> finished_journal_entries;

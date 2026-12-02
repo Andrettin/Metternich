@@ -3525,6 +3525,82 @@ void domain_game_data::reset_tile_prospection(const QPoint &tile_pos)
 	}
 }
 
+int domain_game_data::get_naval_range_for_province(const province *province) const
+{
+	//a negative value means that the province cannot be reached by naval range
+	return archimedes::map::get_or_default(this->naval_ranges_by_province, province, std::numeric_limits<int>::min());
+}
+
+void domain_game_data::calculate_naval_range()
+{
+	this->naval_ranges_by_province.clear();
+
+	const province_set holding_provinces = this->get_holding_provinces();
+	for (const province *province : holding_provinces) {
+		if (!province->get_map_data()->is_coastal()) {
+			continue;
+		}
+
+		this->spread_naval_range_from_province(province);
+	}
+}
+
+int domain_game_data::calculate_naval_range_for_coastal_province(const province *province) const
+{
+	if (!province->get_map_data()->is_coastal()) {
+		return 0;
+	}
+
+	int naval_range = 0;
+	for (const site *holding_site : province->get_game_data()->get_holding_sites()) {
+		if (holding_site->get_game_data()->get_owner() != this->domain) {
+			continue;
+		}
+
+		if (!holding_site->get_game_data()->is_built()) {
+			continue;
+		}
+
+		naval_range = std::max(naval_range, holding_site->get_game_data()->get_naval_range());
+	}
+
+	return naval_range;
+}
+
+void domain_game_data::spread_naval_range_from_province(const province *province)
+{
+	if (!province->is_water_zone()) {
+		//calculate the naval range for the coastal province
+		assert_throw(province->get_map_data()->is_coastal());
+
+		const int naval_range = this->calculate_naval_range_for_coastal_province(province);
+
+		if (naval_range <= 0) {
+			return;
+		}
+
+		this->naval_ranges_by_province[province] = naval_range;
+	}
+
+	const int naval_range = this->get_naval_range_for_province(province);
+	assert_throw(naval_range > std::numeric_limits<int>::min());
+
+	const int spread_naval_range = naval_range - 1;
+
+	//spread naval range to water zones
+	for (const metternich::province *neighbor_province : province->get_map_data()->get_neighbor_provinces()) {
+		if (!neighbor_province->is_water_zone()) {
+			continue;
+		}
+
+		const int neighbor_naval_range = this->get_naval_range_for_province(neighbor_province);
+		if (spread_naval_range > neighbor_naval_range) {
+			this->naval_ranges_by_province[neighbor_province] = spread_naval_range;
+			this->spread_naval_range_from_province(neighbor_province);
+		}
+	}
+}
+
 QVariantList domain_game_data::get_active_journal_entries_qvariant_list() const
 {
 	return container::to_qvariant_list(this->get_active_journal_entries());

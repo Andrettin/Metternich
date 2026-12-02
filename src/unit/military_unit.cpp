@@ -542,6 +542,14 @@ bool military_unit::can_move_between(const metternich::province *source_province
 	}
 
 	if (target_province->is_water_zone()) {
+		const int target_naval_range = this->get_owner()->get_game_data()->get_naval_range_for_province(target_province);
+		if (target_naval_range < 0) {
+			//water zones out of naval range cannot be moved to, unless it is to move from a water zone which is even more out of naval range
+			if (!source_province->is_water_zone() || this->get_owner()->get_game_data()->get_naval_range_for_province(source_province) >= target_naval_range) {
+				return false;
+			}
+		}
+
 		//water zones can be freely moved to, if there is a path to them, as they are never owned by countries
 		return true;
 	}
