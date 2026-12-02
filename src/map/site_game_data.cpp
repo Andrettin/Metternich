@@ -137,6 +137,8 @@ void site_game_data::process_gsml_property(const gsml_property &property)
 		this->output_modifier = centesimal_int(value);
 	} else if (key == "holding_level_income") {
 		this->holding_level_income = std::stoll(value);
+	} else if (key == "naval_range") {
+		this->naval_range = std::stoi(value);
 	} else {
 		throw std::runtime_error(std::format("Invalid site game data property: \"{}\".", key));
 	}
@@ -384,6 +386,10 @@ gsml_data site_game_data::to_gsml_data() const
 
 	if (!this->taxes_by_holding.empty()) {
 		data.add_child(gsml_data::from_map(this->taxes_by_holding, "taxes_by_holding"));
+	}
+
+	if (this->naval_range != 0) {
+		data.add_property("naval_range", std::to_string(this->naval_range));
 	}
 
 	if (!this->get_homed_characters().empty()) {
@@ -3106,6 +3112,19 @@ void site_game_data::update_holding_level_income()
 
 	for (const auto &[taxing_holding, taxes] : this->taxes_by_holding) {
 		taxing_holding->get_game_data()->change_base_commodity_output(defines::get()->get_wealth_commodity(), decimillesimal_int(taxes));
+	}
+}
+
+void site_game_data::change_naval_range(const int change)
+{
+	if (change == 0) {
+		return;
+	}
+
+	this->naval_range += change;
+
+	if (game::get()->is_running()) {
+		emit naval_range_changed();
 	}
 }
 

@@ -95,6 +95,7 @@ class site_game_data final :
 	Q_PROPERTY(qint64 population_capacity READ get_population_capacity NOTIFY population_capacity_changed)
 	Q_PROPERTY(QString population_growth_rate READ get_effective_population_growth_rate_qstring NOTIFY population_growth_rate_changed)
 	Q_PROPERTY(QVariantList commodity_outputs READ get_commodity_outputs_qvariant_list NOTIFY commodity_outputs_changed)
+	Q_PROPERTY(int naval_range READ get_naval_range NOTIFY naval_range_changed)
 	Q_PROPERTY(QVariantList visiting_armies READ get_visiting_armies_qvariant_list NOTIFY visiting_armies_changed)
 
 public:
@@ -594,6 +595,13 @@ public:
 
 	void update_holding_level_income();
 
+	int get_naval_range() const
+	{
+		return this->naval_range;
+	}
+
+	void change_naval_range(const int change);
+
 	Q_INVOKABLE bool can_be_visited_by(const metternich::domain *domain) const;
 
 	const std::vector<army *> &get_visiting_armies() const
@@ -657,6 +665,7 @@ signals:
 	void population_capacity_changed();
 	void population_growth_rate_changed();
 	void commodity_outputs_changed();
+	void naval_range_changed();
 	void visiting_armies_changed();
 
 private:
@@ -696,6 +705,7 @@ private:
 	commodity_map<int> commodity_throughput_modifiers;
 	int64_t holding_level_income = 0; //income from the holding's level
 	site_map<int64_t> taxes_by_holding; //taxes paid to different holdings in the same province
+	int naval_range = 0; //how much naval range this holding provides
 	std::vector<army *> visiting_armies; //armies visiting this site
 	std::vector<const character *> homed_characters;
 };
