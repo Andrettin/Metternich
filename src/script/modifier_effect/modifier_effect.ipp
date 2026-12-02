@@ -65,6 +65,7 @@
 #include "script/modifier_effect/movement_cost_modifier_effect.h"
 #include "script/modifier_effect/natural_armor_class_modifier_effect.h"
 #include "script/modifier_effect/natural_weapon_modifier_effect.h"
+#include "script/modifier_effect/naval_range_modifier_effect.h"
 #include "script/modifier_effect/output_modifier_effect.h"
 #include "script/modifier_effect/population_capacity_modifier_effect.h"
 #include "script/modifier_effect/population_capacity_modifier_modifier_effect.h"
@@ -276,6 +277,8 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<base_population_capacity_modifier_effect>(value);
 		} else if (key == "holding_level") {
 			return std::make_unique<holding_level_modifier_effect>(value);
+		} else if (key == "naval_range") {
+			return std::make_unique<naval_range_modifier_effect>(value);
 		} else if (key == "population_capacity") {
 			return std::make_unique<population_capacity_modifier_effect>(value);
 		} else if (key == "population_capacity_modifier") {
