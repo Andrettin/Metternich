@@ -3589,12 +3589,16 @@ void domain_game_data::spread_naval_range_from(std::deque<const province *> &&qu
 			const int naval_range = this->calculate_naval_range_for_coastal_province(province);
 
 			if (naval_range <= 0) {
-				return;
+				continue;
 			}
 
 			this->naval_ranges_by_province[province] = naval_range;
 		}
 	}
+
+	std::erase_if(queue, [this](const province *province) {
+		return this->get_naval_range_for_province(province) == std::numeric_limits<int>::min();
+	});
 
 	std::ranges::stable_sort(queue, [this](const province *lhs, const province *rhs) {
 		return this->get_naval_range_for_province(lhs) > this->get_naval_range_for_province(rhs);
