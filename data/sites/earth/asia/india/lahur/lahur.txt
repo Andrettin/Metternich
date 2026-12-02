@@ -1,0 +1,8 @@
+lahur = {
+	name = "Lahur"
+	world = earth
+	geocoordinate = { 74.348079 31.561917 } #from Natural Earth (Lahore)
+	type = holding
+	holding_type = castle
+	province = lahur
+}

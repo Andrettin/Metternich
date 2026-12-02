@@ -1,0 +1,8 @@
+mehdiabad = {
+	name = "Mehdiabad"
+	world = earth
+	geocoordinate = { 73.50541 32.18588 }
+	type = holding
+	holding_type = guild
+	province = lahur
+}

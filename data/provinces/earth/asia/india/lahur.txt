@@ -1,0 +1,14 @@
+lahur = {
+	name = "Lahur"
+	color = { 85 39 81 }
+	terrain = plains
+	default_provincial_capital = lahur
+	regions = {
+		pakistan
+	}
+	
+	history = {
+		culture = indian
+		religion = hindu
+	}
+}

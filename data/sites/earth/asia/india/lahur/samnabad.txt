@@ -1,0 +1,8 @@
+samnabad = {
+	name = "Samnabad"
+	world = earth
+	geocoordinate = { 74.30288 31.53657 } #Samanabad, Lahore
+	type = holding
+	holding_type = guild
+	province = lahur
+}

@@ -1,0 +1,8 @@
+data_darbar = {
+	name = "Data Darbar"
+	world = earth
+	geocoordinate = { 74.3047 31.579 } #Data Durbar Complex
+	type = holding
+	holding_type = temple
+	province = lahur
+}

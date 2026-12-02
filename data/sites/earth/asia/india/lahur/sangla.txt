@@ -1,0 +1,8 @@
+sangla = {
+	name = "Sangla"
+	world = earth
+	geocoordinate = { 73.37444444444445 31.715 } #Sangla Hill
+	type = holding
+	holding_type = guild
+	province = lahur
+}

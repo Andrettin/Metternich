@@ -1,0 +1,8 @@
+chunian = {
+	name = "Chunian"
+	world = earth
+	geocoordinate = { 73.98027777777777 30.96388888888889 }
+	type = holding
+	holding_type = guild
+	province = lahur
+}
