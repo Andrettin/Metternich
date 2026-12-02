@@ -671,6 +671,9 @@ QCoro::Task<void> site_game_data::set_owner(const domain *owner)
 
 	const domain *old_owner = this->get_owner();
 
+	const int old_owner_old_province_naval_range = old_owner != nullptr ? old_owner->get_game_data()->calculate_naval_range_for_coastal_province(this->get_province()) : 0;
+	const int new_owner_old_province_naval_range = owner != nullptr ? owner->get_game_data()->calculate_naval_range_for_coastal_province(this->get_province()) : 0;
+
 	if (old_owner != nullptr) {
 		if (this->can_have_population()) {
 			this->population->remove_upper_population(old_owner->get_game_data()->get_population());
@@ -766,6 +769,15 @@ QCoro::Task<void> site_game_data::set_owner(const domain *owner)
 		if (this->get_holding_type()->is_cultural()) {
 			this->get_province()->get_game_data()->check_cultural_society_domain_for_province_and_neighbors();
 		}
+	}
+
+	const int old_owner_new_province_naval_range = old_owner != nullptr ? old_owner->get_game_data()->calculate_naval_range_for_coastal_province(this->get_province()) : 0;
+	const int new_owner_new_province_naval_range = owner != nullptr ? owner->get_game_data()->calculate_naval_range_for_coastal_province(this->get_province()) : 0;
+	if (old_owner != nullptr && old_owner_new_province_naval_range != old_owner_old_province_naval_range) {
+		old_owner->get_game_data()->on_coastal_province_naval_range_changed(this->get_province(), old_owner_new_province_naval_range - old_owner_old_province_naval_range);
+	}
+	if (owner != nullptr && new_owner_new_province_naval_range != new_owner_old_province_naval_range) {
+		owner->get_game_data()->on_coastal_province_naval_range_changed(this->get_province(), new_owner_new_province_naval_range - new_owner_old_province_naval_range);
 	}
 
 	if (game::get()->is_running()) {

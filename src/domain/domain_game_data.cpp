@@ -1582,11 +1582,10 @@ QVariantList domain_game_data::get_sites_qvariant_list() const
 
 QCoro::Task<void> domain_game_data::add_site(const site *site)
 {
-	const province *site_province = site->get_map_data()->get_province();
 
 	const bool was_alive = this->is_alive();
-	const int old_province_naval_range = this->calculate_naval_range_for_coastal_province(site_province);
 
+	const province *site_province = site->get_map_data()->get_province();
 	co_await this->explore_province(site_province);
 
 	this->sites.push_back(site);
@@ -1618,11 +1617,6 @@ QCoro::Task<void> domain_game_data::add_site(const site *site)
 		}
 	}
 
-	const int new_province_naval_range = this->calculate_naval_range_for_coastal_province(site_province);
-	if (new_province_naval_range != old_province_naval_range) {
-		this->on_coastal_province_naval_range_changed(site_province, new_province_naval_range - old_province_naval_range);
-	}
-
 	if (game::get()->is_running()) {
 		emit sites_changed();
 	}
@@ -1630,9 +1624,6 @@ QCoro::Task<void> domain_game_data::add_site(const site *site)
 
 QCoro::Task<void> domain_game_data::remove_site(const site *site)
 {
-	const province *site_province = site->get_map_data()->get_province();
-	const int old_province_naval_range = this->calculate_naval_range_for_coastal_province(site_province);
-
 	std::erase(this->sites, site);
 
 	if (this->get_capital() == site) {
@@ -1675,11 +1666,6 @@ QCoro::Task<void> domain_game_data::remove_site(const site *site)
 		if (!known_province && !known_site) {
 			domain->get_diplomacy()->remove_known_domain(this->domain);
 		}
-	}
-
-	const int new_province_naval_range = this->calculate_naval_range_for_coastal_province(site_province);
-	if (new_province_naval_range != old_province_naval_range) {
-		this->on_coastal_province_naval_range_changed(site_province, new_province_naval_range - old_province_naval_range);
 	}
 
 	if (!this->is_alive()) {
