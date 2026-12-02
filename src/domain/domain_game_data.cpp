@@ -3543,7 +3543,7 @@ void domain_game_data::calculate_naval_range()
 {
 	this->naval_ranges_by_province.clear();
 
-	std::deque<const province *> queue;
+	std::vector<const province *> coastal_provinces;
 
 	const province_set holding_provinces = this->get_holding_provinces();
 	for (const province *province : holding_provinces) {
@@ -3551,10 +3551,10 @@ void domain_game_data::calculate_naval_range()
 			continue;
 		}
 
-		queue.push_back(province);
+		coastal_provinces.push_back(province);
 	}
 
-	this->spread_naval_range_from(std::move(queue));
+	this->spread_naval_range_from(coastal_provinces);
 }
 
 int domain_game_data::calculate_naval_range_for_coastal_province(const province *province) const
@@ -3579,9 +3579,12 @@ int domain_game_data::calculate_naval_range_for_coastal_province(const province 
 	return naval_range;
 }
 
-void domain_game_data::spread_naval_range_from(std::deque<const province *> &&queue)
+void domain_game_data::spread_naval_range_from(const std::vector<const province *> &coastal_provinces)
 {
-	for (const province *province : queue) {
+	using queue_entry = std::pair<int, const province *>; //naval range and province
+	std::priority_queue<queue_entry> queue; //priority queue of provinces, ordered by naval range
+
+	for (const province *province : coastal_provinces) {
 		if (!province->is_water_zone()) {
 			//calculate the naval range for the coastal province
 			assert_throw(province->get_map_data()->is_coastal());
@@ -3593,22 +3596,19 @@ void domain_game_data::spread_naval_range_from(std::deque<const province *> &&qu
 			}
 
 			this->naval_ranges_by_province[province] = naval_range;
+			queue.emplace(naval_range, province);
 		}
 	}
 
-	std::erase_if(queue, [this](const province *province) {
-		return this->get_naval_range_for_province(province) == std::numeric_limits<int>::min();
-	});
-
-	std::ranges::stable_sort(queue, [this](const province *lhs, const province *rhs) {
-		return this->get_naval_range_for_province(lhs) > this->get_naval_range_for_province(rhs);
-	});
-
 	while (!queue.empty()) {
-		const province *province = queue.front();
-		queue.pop_front();
+		const auto [naval_range, province] = queue.top();
+		queue.pop();
 
-		const int naval_range = this->get_naval_range_for_province(province);
+		if (naval_range < this->get_naval_range_for_province(province)) {
+			//the province was updated to have a greater naval range after this was pushed to the queue
+			continue;
+		}
+
 		assert_throw(naval_range > std::numeric_limits<int>::min());
 		const int spread_naval_range = naval_range - 1;
 
@@ -3621,7 +3621,7 @@ void domain_game_data::spread_naval_range_from(std::deque<const province *> &&qu
 			const int neighbor_naval_range = this->get_naval_range_for_province(neighbor_province);
 			if (spread_naval_range > neighbor_naval_range) {
 				this->naval_ranges_by_province[neighbor_province] = spread_naval_range;
-				queue.push_back(neighbor_province);
+				queue.emplace(spread_naval_range, neighbor_province);
 			}
 		}
 	}
