@@ -544,28 +544,24 @@ bool military_unit::can_move_between(const metternich::province *source_province
 	if (target_province->is_water_zone()) {
 		//water zones can be freely moved to, if there is a path to them, as they are never owned by countries
 		return true;
-	} else {
-		const metternich::domain *province_owner = target_province->get_game_data()->get_owner();
-
-		if (province_owner == nullptr) {
-			//empty land provinces cannot be entered, they need to be settled first
-			return false;
-		}
-
-		if (province_owner != nullptr) {
-			if (province_owner == this->get_owner()) {
-				return true;
-			}
-
-			if (province_owner->get_diplomacy()->is_any_vassal_of(this->get_owner())) {
-				return true;
-			}
-
-			return this->is_hostile_to(province_owner);
-		}
 	}
 
-	return false;
+	const metternich::domain *province_owner = target_province->get_game_data()->get_owner();
+
+	if (province_owner == nullptr) {
+		//empty land (or space) provinces cannot be entered, they need to be settled first
+		return false;
+	}
+
+	if (province_owner == this->get_owner()) {
+		return true;
+	}
+
+	if (province_owner->get_diplomacy()->is_any_vassal_of(this->get_owner())) {
+		return true;
+	}
+
+	return this->is_hostile_to(province_owner);
 }
 
 bool military_unit::can_move_to(const metternich::province *province) const
