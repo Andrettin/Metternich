@@ -221,6 +221,8 @@ void domain_game_data::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->population_type_modifier_multipliers);
 	} else if (tag == "building_class_cost_efficiency_modifiers") {
 		scope.to_map(this->building_class_cost_efficiency_modifiers);
+	} else if (tag == "naval_ranges_by_province") {
+		scope.to_map(this->naval_ranges_by_province);
 	} else if (tag == "free_building_class_counts") {
 		scope.to_map(this->free_building_class_counts);
 	} else if (tag == "flags") {
@@ -407,6 +409,10 @@ gsml_data domain_game_data::to_gsml_data() const
 
 	if (!this->building_class_cost_efficiency_modifiers.empty()) {
 		data.add_child(gsml_data::from_map(this->building_class_cost_efficiency_modifiers, "building_class_cost_efficiency_modifiers"));
+	}
+
+	if (!this->naval_ranges_by_province.empty()) {
+		data.add_child(gsml_data::from_map(this->naval_ranges_by_province, "naval_ranges_by_province"));
 	}
 
 	if (!this->free_building_class_counts.empty()) {
