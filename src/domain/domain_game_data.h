@@ -749,6 +749,7 @@ public:
 	void calculate_naval_range();
 	int calculate_naval_range_for_coastal_province(const province *province) const;
 	void spread_naval_range_from_province(const province *province);
+	void on_coastal_province_naval_range_changed(const province *province, const int change);
 
 	const std::vector<const journal_entry *> &get_active_journal_entries() const
 	{

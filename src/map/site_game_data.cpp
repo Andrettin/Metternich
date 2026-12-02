@@ -841,6 +841,8 @@ QCoro::Task<void> site_game_data::set_holding_type(const metternich::holding_typ
 
 	const metternich::holding_type *old_holding_type = this->get_holding_type();
 
+	const int old_province_naval_range = this->get_owner() != nullptr ? this->get_owner()->get_game_data()->calculate_naval_range_for_coastal_province(this->get_province()) : 0;
+
 	if (old_holding_type != nullptr) {
 		if (old_holding_type->get_modifier() != nullptr) {
 			co_await old_holding_type->get_modifier()->apply(this->site, -1);
@@ -919,6 +921,11 @@ QCoro::Task<void> site_game_data::set_holding_type(const metternich::holding_typ
 
 	if ((this->get_holding_type() != nullptr && this->get_holding_type()->is_cultural()) || (old_holding_type != nullptr && old_holding_type->is_cultural())) {
 		this->get_province()->get_game_data()->check_cultural_society_domain_for_province_and_neighbors();
+	}
+
+	const int new_province_naval_range = this->get_owner() != nullptr ? this->get_owner()->get_game_data()->calculate_naval_range_for_coastal_province(this->get_province()) : 0;
+	if (new_province_naval_range != old_province_naval_range) {
+		this->get_owner()->get_game_data()->on_coastal_province_naval_range_changed(this->get_province(), new_province_naval_range - old_province_naval_range);
 	}
 
 	if (game::get()->is_running()) {
@@ -3121,7 +3128,15 @@ void site_game_data::change_naval_range(const int change)
 		return;
 	}
 
+	const int old_province_naval_range = this->get_owner() != nullptr ? this->get_owner()->get_game_data()->calculate_naval_range_for_coastal_province(this->get_province()) : 0;
+
 	this->naval_range += change;
+
+	const int new_province_naval_range = this->get_owner() != nullptr ? this->get_owner()->get_game_data()->calculate_naval_range_for_coastal_province(this->get_province()) : 0;
+
+	if (new_province_naval_range != old_province_naval_range) {
+		this->get_owner()->get_game_data()->on_coastal_province_naval_range_changed(this->get_province(), new_province_naval_range - old_province_naval_range);
+	}
 
 	if (game::get()->is_running()) {
 		emit naval_range_changed();

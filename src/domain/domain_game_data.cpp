@@ -1582,9 +1582,12 @@ QVariantList domain_game_data::get_sites_qvariant_list() const
 
 QCoro::Task<void> domain_game_data::add_site(const site *site)
 {
-	const bool was_alive = this->is_alive();
+	const province *site_province = site->get_map_data()->get_province();
 
-	co_await this->explore_province(site->get_map_data()->get_province());
+	const bool was_alive = this->is_alive();
+	const int old_province_naval_range = this->calculate_naval_range_for_coastal_province(site_province);
+
+	co_await this->explore_province(site_province);
 
 	this->sites.push_back(site);
 
@@ -1608,11 +1611,16 @@ QCoro::Task<void> domain_game_data::add_site(const site *site)
 				continue;
 			}
 
-			province_game_data *province_game_data = site->get_game_data()->get_province()->get_game_data();
+			province_game_data *province_game_data = site_province->get_game_data();
 			if (province_game_data->can_gain_technology(technology)) {
 				co_await province_game_data->add_technology(technology);
 			}
 		}
+	}
+
+	const int new_province_naval_range = this->calculate_naval_range_for_coastal_province(site_province);
+	if (new_province_naval_range != old_province_naval_range) {
+		this->on_coastal_province_naval_range_changed(site_province, new_province_naval_range - old_province_naval_range);
 	}
 
 	if (game::get()->is_running()) {
@@ -1622,6 +1630,9 @@ QCoro::Task<void> domain_game_data::add_site(const site *site)
 
 QCoro::Task<void> domain_game_data::remove_site(const site *site)
 {
+	const province *site_province = site->get_map_data()->get_province();
+	const int old_province_naval_range = this->calculate_naval_range_for_coastal_province(site_province);
+
 	std::erase(this->sites, site);
 
 	if (this->get_capital() == site) {
@@ -1664,6 +1675,11 @@ QCoro::Task<void> domain_game_data::remove_site(const site *site)
 		if (!known_province && !known_site) {
 			domain->get_diplomacy()->remove_known_domain(this->domain);
 		}
+	}
+
+	const int new_province_naval_range = this->calculate_naval_range_for_coastal_province(site_province);
+	if (new_province_naval_range != old_province_naval_range) {
+		this->on_coastal_province_naval_range_changed(site_province, new_province_naval_range - old_province_naval_range);
 	}
 
 	if (!this->is_alive()) {
@@ -3598,6 +3614,21 @@ void domain_game_data::spread_naval_range_from_province(const province *province
 			this->naval_ranges_by_province[neighbor_province] = spread_naval_range;
 			this->spread_naval_range_from_province(neighbor_province);
 		}
+	}
+}
+
+void domain_game_data::on_coastal_province_naval_range_changed(const province *province, const int change)
+{
+	if (change == 0) {
+		return;
+	}
+
+	if (change > 0) {
+		//if the naval range is increasing, we don't need to re-run the calculation for the whole domain, but instead only need to spread the increased naval range from that province
+		this->spread_naval_range_from_province(province);
+	} else {
+		//if the naval range is decreasing, then we do need to recalculate the naval range entirely
+		this->calculate_naval_range();
 	}
 }
 
