@@ -4,4 +4,21 @@ seafaring = {
 	level_commodity_costs_per_level = {
 		wealth = 2gb
 	}
+	level_modifiers = {
+		1 = {
+			naval_range = 5
+		}
+		2 = {
+			naval_range = 10
+		}
+		3 = {
+			naval_range = 15
+		}
+		4 = {
+			naval_range = 20
+		}
+		5 = {
+			naval_range = 25
+		}
+	}
 }
