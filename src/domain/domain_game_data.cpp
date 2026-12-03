@@ -3612,11 +3612,6 @@ void domain_game_data::spread_naval_range_from(const std::vector<const province 
 			assert_throw(province->get_map_data()->is_coastal());
 
 			const int naval_range = this->calculate_naval_range_for_coastal_province(province);
-
-			if (naval_range <= 0) {
-				continue;
-			}
-
 			this->naval_ranges_by_province[province] = naval_range;
 			queue.emplace(naval_range, province);
 		}
