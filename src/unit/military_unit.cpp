@@ -238,7 +238,7 @@ QCoro::Task<void> military_unit::do_turn()
 
 	if (is_out_of_supply_range) {
 		//lost 15% of hit points (and at least 1 hit point) per turn if out of supply range
-		const int hit_point_loss = std::max(this->get_max_hit_points() * 85 / 100, 1);
+		const int hit_point_loss = std::max(this->get_max_hit_points() * 15 / 100, 1);
 
 		//this can destroy the unit, so nothing should be done after calling this
 		co_await this->change_hit_points(-hit_point_loss);
