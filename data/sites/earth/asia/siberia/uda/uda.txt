@@ -1,0 +1,8 @@
+uda = {
+	name = "Uda"
+	world = earth
+	geocoordinate = { 134.4 54.5 } #Udskoye
+	type = holding
+	holding_type = castle
+	province = uda #Khabarovsk
+}

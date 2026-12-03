@@ -1,0 +1,9 @@
+uda = {
+	name = "Uda"
+	color = { 85 15 61 }
+	terrain = plains
+	default_provincial_capital = uda
+	regions = {
+		siberia
+	}
+}
