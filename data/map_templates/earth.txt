@@ -49,7 +49,9 @@ atlantic = {
 		dvina
 		guyana
 		karelia
+		kyushu
 		lake_onega
+		mindanao
 		satakunta
 		sermersooq
 		syktyvkar
