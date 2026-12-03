@@ -38,7 +38,7 @@ africa = {
 
 atlantic = {
 	name = "Atlantic"
-	size = { 10752 2816 }
+	size = { 13312 2816 }
 	world = earth
 	main_map_template = earth
 	map_start_pos = { 0 2816 }
