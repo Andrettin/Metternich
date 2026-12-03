@@ -745,7 +745,10 @@ public:
 	[[nodiscard]] QCoro::Task<void> prospect_tile(const QPoint &tile_pos);
 	void reset_tile_prospection(const QPoint &tile_pos);
 
+private:
 	int get_naval_range_for_province(const province *province) const;
+
+public:
 	int get_effective_naval_range_for_province(const province *province) const;
 	bool is_province_within_naval_range(const province *province) const;
 	void calculate_naval_range();
