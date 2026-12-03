@@ -48,14 +48,10 @@ atlantic = {
 		bolivar
 		dvina
 		guyana
-		jizzakh
-		kabul
 		karelia
-		khojand
 		lake_onega
 		satakunta
 		sermersooq
-		south_kazakhstan
 		syktyvkar
 	}
 }
