@@ -3544,6 +3544,11 @@ int domain_game_data::get_naval_range_for_province(const province *province) con
 	return archimedes::map::get_or_default(this->naval_ranges_by_province, province, std::numeric_limits<int>::min());
 }
 
+bool domain_game_data::is_province_within_naval_range(const province *province) const
+{
+	return this->get_naval_range_for_province(province) >= 0;
+}
+
 void domain_game_data::calculate_naval_range()
 {
 	this->naval_ranges_by_province.clear();

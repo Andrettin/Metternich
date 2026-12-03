@@ -746,6 +746,7 @@ public:
 	void reset_tile_prospection(const QPoint &tile_pos);
 
 	int get_naval_range_for_province(const province *province) const;
+	bool is_province_within_naval_range(const province *province) const;
 	void calculate_naval_range();
 	int calculate_naval_range_for_coastal_province(const province *province) const;
 	void spread_naval_range_from(const std::vector<const province *> &coastal_provinces);
