@@ -1569,7 +1569,7 @@ province_set domain_game_data::get_holding_provinces() const
 	province_set holding_provinces;
 
 	for (const site *site : this->get_sites()) {
-		if (!site->is_holding()) {
+		if (!site->is_holding() || !site->get_game_data()->is_built()) {
 			continue;
 		}
 
