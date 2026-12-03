@@ -1,0 +1,8 @@
+qashlig = {
+	name = "Qashlig"
+	world = earth
+	geocoordinate = { 68.52048 58.14942 } #Isker
+	type = holding
+	holding_type = temple
+	province = chimgi_tura
+}

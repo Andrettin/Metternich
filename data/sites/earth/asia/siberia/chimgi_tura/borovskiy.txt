@@ -1,0 +1,8 @@
+borovskiy = {
+	name = "Borovskiy"
+	world = earth
+	geocoordinate = { 65.728888888889 57.038055555556 }
+	type = holding
+	holding_type = castle
+	province = chimgi_tura
+}

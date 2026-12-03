@@ -1,0 +1,6 @@
+siberia = {
+	superregions = {
+		asia
+		russia
+	}
+}

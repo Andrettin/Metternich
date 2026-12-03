@@ -1,0 +1,8 @@
+nov_tap = {
+	name = "Nov'Tap"
+	world = earth
+	geocoordinate = { 67.73647 57.04510 } #Novyy Tap
+	type = holding
+	holding_type = castle
+	province = chimgi_tura
+}

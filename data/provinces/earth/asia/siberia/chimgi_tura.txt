@@ -1,0 +1,9 @@
+chimgi_tura = {
+	name = "Chimgi-Tura"
+	color = { 169 30 2 }
+	terrain = steppe
+	default_provincial_capital = tyumen
+	regions = {
+		siberia
+	}
+}

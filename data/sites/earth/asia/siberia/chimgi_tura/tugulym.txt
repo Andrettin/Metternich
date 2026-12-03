@@ -1,0 +1,8 @@
+tugulym = {
+	name = "Tugulym"
+	world = earth
+	geocoordinate = { 64.633333333333 57.059444444444 }
+	type = holding
+	holding_type = castle
+	province = chimgi_tura #Sverdlovsk
+}

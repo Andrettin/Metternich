@@ -1,0 +1,8 @@
+nizhtavda = {
+	name = "Nizhtavda"
+	world = earth
+	geocoordinate = { 66.173522 57.674342 } #Nizhnyaya Tavda
+	type = holding
+	holding_type = castle
+	province = chimgi_tura
+}

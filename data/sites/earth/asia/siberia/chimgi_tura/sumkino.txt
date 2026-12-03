@@ -1,0 +1,8 @@
+sumkino = {
+	name = "Sumkino"
+	world = earth
+	geocoordinate = { 68.324444444444 58.110833333333 }
+	type = holding
+	holding_type = castle
+	province = chimgi_tura
+}
