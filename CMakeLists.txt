@@ -346,6 +346,11 @@ set(unit_SRCS
 )
 source_group(unit FILES ${unit_SRCS})
 
+set(util_SRCS
+	src/util/image_xbrz_util.cpp
+)
+source_group(util FILES ${util_SRCS})
+
 set(xbrz_SRCS
 	src/third_party/xbrz/xbrz.cpp
 )
@@ -379,6 +384,7 @@ set(metternich_SRCS
 	${technology_SRCS}
 	${ui_SRCS}
 	${unit_SRCS}
+	${util_SRCS}
 	${xbrz_SRCS}
 	src/engine_interface.cpp
 )
@@ -1031,6 +1037,11 @@ set(unit_HDRS
 )
 source_group(unit FILES ${unit_HDRS})
 
+set(util_HDRS
+	src/util/image_xbrz_util.h
+)
+source_group(util FILES ${util_HDRS})
+
 set(xbrz_HDRS
 	src/third_party/xbrz/xbrz.h
 	src/third_party/xbrz/xbrz_config.h
@@ -1061,6 +1072,7 @@ set(metternich_HDRS
 	${technology_HDRS}
 	${ui_HDRS}
 	${unit_HDRS}
+	${util_HDRS}
 	${xbrz_HDRS}
 	src/engine_interface.h
 	src/metternich.h

@@ -85,7 +85,7 @@
 #include "util/container_util.h"
 #include "util/date_util.h"
 #include "util/exception_util.h"
-#include "util/image_util.h"
+#include "util/image_xbrz_util.h"
 #include "util/log_util.h"
 #include "util/map_util.h"
 #include "util/number_util.h"
@@ -94,8 +94,6 @@
 #include "util/string_conversion_util.h"
 #include "util/vector_random_util.h"
 #include "util/vector_util.h"
-
-#include "xbrz.h"
 
 namespace metternich {
 
@@ -2374,9 +2372,7 @@ QCoro::Task<void> game::create_exploration_diplomatic_map_image()
 		QImage scaled_exploration_diplomatic_map_image;
 
 		co_await QtConcurrent::run([this, tile_scale, &scaled_exploration_diplomatic_map_image]() {
-			scaled_exploration_diplomatic_map_image = image::scale<QImage::Format_ARGB32>(this->exploration_diplomatic_map_image, centesimal_int(tile_scale), [](const size_t factor, const uint32_t *src, uint32_t *tgt, const int src_width, const int src_height) {
-				xbrz::scale(factor, src, tgt, src_width, src_height, xbrz::ColorFormat::ARGB);
-			});
+			scaled_exploration_diplomatic_map_image = image::scale_xbrz(this->exploration_diplomatic_map_image, centesimal_int(tile_scale));
 		});
 
 		this->exploration_diplomatic_map_image = std::move(scaled_exploration_diplomatic_map_image);

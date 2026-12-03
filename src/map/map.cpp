@@ -25,15 +25,13 @@
 #include "util/centesimal_int.h"
 #include "util/container_util.h"
 #include "util/exception_util.h"
-#include "util/image_util.h"
+#include "util/image_xbrz_util.h"
 #include "util/log_util.h"
 #include "util/map_util.h"
 #include "util/path_util.h"
 #include "util/point_util.h"
 #include "util/vector_util.h"
 #include "util/vector_random_util.h"
-
-#include "xbrz.h"
 
 namespace metternich {
 
@@ -669,9 +667,7 @@ QCoro::Task<void> map::create_ocean_diplomatic_map_image()
 		QImage scaled_ocean_diplomatic_map_image;
 
 		co_await QtConcurrent::run([this, tile_scale, &scaled_ocean_diplomatic_map_image]() {
-			scaled_ocean_diplomatic_map_image = image::scale<QImage::Format_ARGB32>(this->ocean_diplomatic_map_image, centesimal_int(tile_scale), [](const size_t factor, const uint32_t *src, uint32_t *tgt, const int src_width, const int src_height) {
-				xbrz::scale(factor, src, tgt, src_width, src_height, xbrz::ColorFormat::ARGB);
-			});
+			scaled_ocean_diplomatic_map_image = image::scale_xbrz(this->ocean_diplomatic_map_image, centesimal_int(tile_scale));
 		});
 
 		this->ocean_diplomatic_map_image = std::move(scaled_ocean_diplomatic_map_image);
@@ -757,9 +753,7 @@ QCoro::Task<void> map::create_empty_diplomatic_map_image()
 		QImage scaled_empty_diplomatic_map_image;
 
 		co_await QtConcurrent::run([this, tile_scale, &scaled_empty_diplomatic_map_image]() {
-			scaled_empty_diplomatic_map_image = image::scale<QImage::Format_ARGB32>(this->empty_diplomatic_map_image, centesimal_int(tile_scale), [](const size_t factor, const uint32_t *src, uint32_t *tgt, const int src_width, const int src_height) {
-				xbrz::scale(factor, src, tgt, src_width, src_height, xbrz::ColorFormat::ARGB);
-			});
+			scaled_empty_diplomatic_map_image = image::scale_xbrz(this->empty_diplomatic_map_image, centesimal_int(tile_scale));
 		});
 
 		this->empty_diplomatic_map_image = std::move(scaled_empty_diplomatic_map_image);
@@ -843,9 +837,7 @@ QCoro::Task<void> map::create_empty_terrain_diplomatic_map_image()
 		QImage scaled_empty_terrain_diplomatic_map_image;
 
 		co_await QtConcurrent::run([this, tile_scale, &scaled_empty_terrain_diplomatic_map_image]() {
-			scaled_empty_terrain_diplomatic_map_image = image::scale<QImage::Format_ARGB32>(this->empty_terrain_diplomatic_map_image, centesimal_int(tile_scale), [](const size_t factor, const uint32_t *src, uint32_t *tgt, const int src_width, const int src_height) {
-				xbrz::scale(factor, src, tgt, src_width, src_height, xbrz::ColorFormat::ARGB);
-			});
+			scaled_empty_terrain_diplomatic_map_image = image::scale_xbrz(this->empty_terrain_diplomatic_map_image, centesimal_int(tile_scale));
 		});
 
 		this->empty_terrain_diplomatic_map_image = std::move(scaled_empty_terrain_diplomatic_map_image);
@@ -968,9 +960,7 @@ void map::save_screenshot() const
 
 	QImage image = this->get_minimap_image();
 
-	image = image::scale<QImage::Format_ARGB32>(image, preferences::get()->get_scale_factor(), [](const size_t factor, const uint32_t *src, uint32_t *tgt, const int src_width, const int src_height) {
-		xbrz::scale(factor, src, tgt, src_width, src_height, xbrz::ColorFormat::ARGB);
-	});
+	image = image::scale_xbrz(image, preferences::get()->get_scale_factor());
 
 	image.save(path::to_qstring(filepath));
 }

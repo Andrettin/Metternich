@@ -6,9 +6,8 @@
 #include "database/preferences.h"
 #include "util/assert_util.h"
 #include "util/image_util.h"
+#include "util/image_xbrz_util.h"
 #include "util/path_util.h"
-
-#include "xbrz.h"
 
 #pragma warning(push, 0)
 #include <QCursor>
@@ -97,7 +96,7 @@ QCoro::Task<void> cursor::load_image()
 	centesimal_int image_scale_factor(1);
 
 	if (preferences::get()->is_scaling_algorithm_enabled()) {
-		const std::pair<std::filesystem::path, centesimal_int> scale_suffix_result = image::get_scale_suffixed_filepath(filepath, scale_factor);
+		const std::pair<std::filesystem::path, centesimal_int> scale_suffix_result = archimedes::image::get_scale_suffixed_filepath(filepath, scale_factor);
 
 		if (!scale_suffix_result.first.empty()) {
 			filepath = scale_suffix_result.first;
@@ -112,9 +111,7 @@ QCoro::Task<void> cursor::load_image()
 		const bool scaling_algorithm_enabled = preferences::get()->is_scaling_algorithm_enabled();
 		co_await QtConcurrent::run([this, &cursor_image, &scale_factor, &image_scale_factor, scaling_algorithm_enabled]() {
 			if (scaling_algorithm_enabled) {
-				cursor_image = image::scale<QImage::Format_ARGB32>(cursor_image, scale_factor / image_scale_factor, cursor_image.size(), [](const size_t factor, const uint32_t *src, uint32_t *tgt, const int src_width, const int src_height) {
-					xbrz::scale(factor, src, tgt, src_width, src_height, xbrz::ColorFormat::ARGB);
-				});
+				cursor_image = image::scale_xbrz(cursor_image, scale_factor / image_scale_factor, cursor_image.size());
 			} else {
 				cursor_image = cursor_image.scaled(cursor_image.size() * scale_factor);
 			}

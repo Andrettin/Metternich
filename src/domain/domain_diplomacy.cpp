@@ -26,10 +26,8 @@
 #include "script/opinion_modifier.h"
 #include "util/assert_util.h"
 #include "util/centesimal_int.h"
-#include "util/image_util.h"
+#include "util/image_xbrz_util.h"
 #include "util/map_util.h"
-
-#include "xbrz.h"
 
 namespace metternich {
 
@@ -617,9 +615,7 @@ QImage domain_diplomacy::finalize_diplomatic_map_image(QImage &&image)
 	if (tile_scale > 1) {
 		QImage scaled_image;
 
-		scaled_image = image::scale<QImage::Format_ARGB32>(image, centesimal_int(tile_scale), [](const size_t factor, const uint32_t *src, uint32_t *tgt, const int src_width, const int src_height) {
-			xbrz::scale(factor, src, tgt, src_width, src_height, xbrz::ColorFormat::ARGB);
-		});
+		scaled_image = image::scale_xbrz(image, centesimal_int(tile_scale));
 
 		image = std::move(scaled_image);
 	}
