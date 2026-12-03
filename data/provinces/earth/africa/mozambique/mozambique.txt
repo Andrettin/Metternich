@@ -1,0 +1,9 @@
+mozambique = {
+	name = "Mozambique"
+	color = { 159 224 176 }
+	terrain = plains
+	default_provincial_capital = mozambique
+	regions = {
+		africa
+	}
+}

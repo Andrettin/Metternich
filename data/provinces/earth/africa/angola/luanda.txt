@@ -1,0 +1,9 @@
+luanda = {
+	name = "Luanda"
+	color = { 207 160 231 }
+	terrain = plains
+	default_provincial_capital = luanda
+	regions = {
+		africa
+	}
+}

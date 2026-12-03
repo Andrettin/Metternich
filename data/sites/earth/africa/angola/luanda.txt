@@ -1,0 +1,14 @@
+luanda = {
+	name = "Luanda"
+	world = earth
+	geocoordinate = { 13.232481 -8.836340 } #from Natural Earth
+	type = holding
+	holding_type = guild #trading post
+	province = luanda
+	
+	history = {
+		1500 = {
+			developed = true #was a slave-trading factory (trading post) in the 1500-1866 period; Source: "History of the World Map by Map", 2023, pp. 202-203.
+		}
+	}
+}

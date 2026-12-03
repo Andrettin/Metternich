@@ -1,0 +1,14 @@
+mozambique = {
+	name = "Mozambique"
+	world = earth
+	geocoordinate = { 40.682184 -15.039899 } #from Natural Earth
+	type = holding
+	holding_type = guild #trading post
+	province = mozambique
+	
+	history = {
+		1500 = {
+			developed = true #was a slave-trading factory (trading post) in the 1500-1866 period; Source: "History of the World Map by Map", 2023, pp. 202-203.
+		}
+	}
+}
