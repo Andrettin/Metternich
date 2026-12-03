@@ -1593,7 +1593,6 @@ QVariantList domain_game_data::get_sites_qvariant_list() const
 
 QCoro::Task<void> domain_game_data::add_site(const site *site)
 {
-
 	const bool was_alive = this->is_alive();
 
 	const province *site_province = site->get_map_data()->get_province();
@@ -1611,10 +1610,8 @@ QCoro::Task<void> domain_game_data::add_site(const site *site)
 		if (this->is_better_capital(site)) {
 			co_await this->set_capital(site);
 		}
-	}
 
-	//discoveries are applied to all provinces in which a domain has holdings
-	if (site->is_holding()) {
+		//discoveries are applied to all provinces in which a domain has holdings
 		const technology_set technologies = this->get_technology()->get_technologies();
 		for (const metternich::technology *technology : technologies) {
 			if (!technology->is_discovery()) {
