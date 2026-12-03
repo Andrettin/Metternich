@@ -1,0 +1,14 @@
+anyang = {
+	name = "Anyang"
+	world = earth
+	geocoordinate = { 114.348066 36.081926 } #from Natural Earth
+	type = holding
+	holding_type = royal_palace #imperial capital
+	province = zhengzhou
+	
+	history = {
+		-1400 = {
+			developed = true #became the Shang capital c. 1400 BC; Source: "History of the World Map by Map", 2023, pp. 42-43.
+		}
+	}
+}

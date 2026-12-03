@@ -12,5 +12,6 @@ china = {
 	}
 	core_provinces = {
 		hebei
+		zhengzhou
 	}
 }

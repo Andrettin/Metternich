@@ -1,0 +1,17 @@
+zhengzhou = {
+	name = "Zhengzhou"
+	color = { 17 17 192 }
+	terrain = plains
+	default_provincial_capital = erligang #zhengzhou
+	regions = {
+		asia
+	}
+	
+	history = {
+		-1600 = {
+			owner = china #was Shang territory in the 1600-1050 BC period; Source: "History of the World Map by Map", 2023, pp. 42-43.
+			culture = chinese
+			religion = taoist
+		}
+	}
+}
