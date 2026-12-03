@@ -6,4 +6,12 @@ luanda = {
 	regions = {
 		africa
 	}
+	
+	history = {
+		1500 = {
+			owner = portugal #was Portuguese territory in the 1500-1866 period; Source: "History of the World Map by Map", 2023, pp. 202-203.
+			culture = portuguese
+			religion = catholic
+		}
+	}
 }
