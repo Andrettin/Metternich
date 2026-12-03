@@ -3544,9 +3544,21 @@ int domain_game_data::get_naval_range_for_province(const province *province) con
 	return archimedes::map::get_or_default(this->naval_ranges_by_province, province, std::numeric_limits<int>::min());
 }
 
+int domain_game_data::get_effective_naval_range_for_province(const province *province) const
+{
+	int naval_range = this->get_naval_range_for_province(province);
+
+	//vassal naval range also counts for the overlord
+	for (const metternich::domain *vassal : this->get_diplomacy()->get_vassals()) {
+		naval_range = std::max(naval_range, vassal->get_game_data()->get_effective_naval_range_for_province(province));
+	}
+
+	return naval_range;
+}
+
 bool domain_game_data::is_province_within_naval_range(const province *province) const
 {
-	return this->get_naval_range_for_province(province) >= 0;
+	return this->get_effective_naval_range_for_province(province) >= 0;
 }
 
 void domain_game_data::calculate_naval_range()
