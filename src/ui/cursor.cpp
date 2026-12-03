@@ -96,7 +96,7 @@ QCoro::Task<void> cursor::load_image()
 	centesimal_int image_scale_factor(1);
 
 	if (preferences::get()->is_scaling_algorithm_enabled()) {
-		const std::pair<std::filesystem::path, centesimal_int> scale_suffix_result = archimedes::image::get_scale_suffixed_filepath(filepath, scale_factor);
+		const std::pair<std::filesystem::path, centesimal_int> scale_suffix_result = image::get_scale_suffixed_filepath(filepath, scale_factor);
 
 		if (!scale_suffix_result.first.empty()) {
 			filepath = scale_suffix_result.first;

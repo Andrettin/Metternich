@@ -5,9 +5,14 @@ namespace archimedes {
 	class fractional_int;
 
 	using centesimal_int = fractional_int<2>;
+
+	namespace image {
+	}
 }
 
 namespace metternich::image {
+
+using namespace archimedes::image;
 
 [[nodiscard]] extern QImage scale_xbrz(const QImage &src_image, const centesimal_int &scale_factor);
 

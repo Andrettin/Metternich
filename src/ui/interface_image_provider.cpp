@@ -45,7 +45,7 @@ QCoro::Task<void> interface_image_provider::load_image(const std::string id)
 	centesimal_int image_scale_factor(1);
 
 	if (preferences::get()->is_scaling_algorithm_enabled()) {
-		const std::pair<std::filesystem::path, centesimal_int> scale_suffix_result = archimedes::image::get_scale_suffixed_filepath(filepath, scale_factor);
+		const std::pair<std::filesystem::path, centesimal_int> scale_suffix_result = image::get_scale_suffixed_filepath(filepath, scale_factor);
 
 		if (!scale_suffix_result.first.empty()) {
 			filepath = scale_suffix_result.first;
@@ -72,7 +72,7 @@ QCoro::Task<void> interface_image_provider::load_image(const std::string id)
 			const QSize scaled_frame_size = frame_size * preferences::get()->get_scale_factor();
 
 			//load the entire image, and cache all frames
-			std::vector<QImage> frame_images = archimedes::image::to_frames(image, scaled_frame_size);
+			std::vector<QImage> frame_images = image::to_frames(image, scaled_frame_size);
 
 			const std::string base_id = id.substr(0, id.find_last_of('/'));
 

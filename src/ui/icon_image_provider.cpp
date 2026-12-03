@@ -48,7 +48,7 @@ QCoro::Task<void> icon_image_provider::load_image(const std::string id)
 	centesimal_int image_scale_factor(1);
 
 	if (preferences::get()->is_scaling_algorithm_enabled()) {
-		const std::pair<std::filesystem::path, centesimal_int> scale_suffix_result = archimedes::image::get_scale_suffixed_filepath(filepath, scale_factor);
+		const std::pair<std::filesystem::path, centesimal_int> scale_suffix_result = image::get_scale_suffixed_filepath(filepath, scale_factor);
 
 		if (!scale_suffix_result.first.empty()) {
 			filepath = scale_suffix_result.first;
@@ -60,7 +60,7 @@ QCoro::Task<void> icon_image_provider::load_image(const std::string id)
 	assert_throw(!image.isNull());
 
 	if (icon->get_hue_rotation() != 0) {
-		archimedes::image::rotate_hue(image, icon->get_hue_rotation(), icon->get_hue_ignored_colors());
+		image::rotate_hue(image, icon->get_hue_rotation(), icon->get_hue_ignored_colors());
 	}
 
 	if (id_list.size() >= 2) {
@@ -68,19 +68,19 @@ QCoro::Task<void> icon_image_provider::load_image(const std::string id)
 			const std::string &state = id_list.at(i);
 			if (state == "selected") {
 				static const QColor selected_color(Qt::white);
-				archimedes::image::set_outline_color(image, selected_color);
+				image::set_outline_color(image, selected_color);
 			} else if (state == "grayscale") {
-				archimedes::image::apply_grayscale(image);
+				image::apply_grayscale(image);
 			} else if (state == "green") {
-				archimedes::image::apply_greenscale(image);
+				image::apply_greenscale(image);
 			} else if (state == "red") {
-				archimedes::image::apply_redscale(image);
+				image::apply_redscale(image);
 			} else if (state == "silhouette") {
-				image = archimedes::image::to_silhouette(image, Qt::black);
+				image = image::to_silhouette(image, Qt::black);
 			} else if (state == "blank_silhouette") {
 				QColor silhouette_color = defines::get()->get_map_blank_color();
 				silhouette_color.setAlpha(128);
-				image = archimedes::image::to_silhouette(image, silhouette_color);
+				image = image::to_silhouette(image, silhouette_color);
 			} else if (state == "small") {
 				continue;
 			} else {

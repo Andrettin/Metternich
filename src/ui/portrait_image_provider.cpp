@@ -56,7 +56,7 @@ QCoro::Task<void> portrait_image_provider::load_image(const std::string id)
 		centesimal_int image_scale_factor(1);
 
 		if (preferences::get()->is_scaling_algorithm_enabled()) {
-			const std::pair<std::filesystem::path, centesimal_int> scale_suffix_result = archimedes::image::get_scale_suffixed_filepath(filepath, scale_factor);
+			const std::pair<std::filesystem::path, centesimal_int> scale_suffix_result = image::get_scale_suffixed_filepath(filepath, scale_factor);
 
 			if (!scale_suffix_result.first.empty()) {
 				filepath = scale_suffix_result.first;
@@ -68,11 +68,11 @@ QCoro::Task<void> portrait_image_provider::load_image(const std::string id)
 		assert_throw(!image.isNull());
 
 		if (portrait->get_hue_rotation() != 0) {
-			archimedes::image::rotate_hue(image, portrait->get_hue_rotation(), portrait->get_hue_ignored_colors());
+			image::rotate_hue(image, portrait->get_hue_rotation(), portrait->get_hue_ignored_colors());
 		}
 
 		if (is_grayscale) {
-			archimedes::image::apply_grayscale(image);
+			image::apply_grayscale(image);
 		}
 
 		if (image_scale_factor != scale_factor) {
