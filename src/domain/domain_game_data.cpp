@@ -606,7 +606,12 @@ QCoro::Task<void> domain_game_data::do_turn()
 			co_await civilian_unit->do_turn();
 		}
 
+		std::vector<military_unit *> military_units;
 		for (const qunique_ptr<military_unit> &military_unit : this->get_military()->get_military_units()) {
+			//create a local military units vector, since their turn processing can result in the military unit's destruction
+			military_units.push_back(military_unit.get());
+		}
+		for (military_unit *military_unit : military_units) {
 			co_await military_unit->do_turn();
 		}
 

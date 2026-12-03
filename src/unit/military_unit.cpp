@@ -229,12 +229,27 @@ gsml_data military_unit::to_gsml_data() const
 
 QCoro::Task<void> military_unit::do_turn()
 {
-	if (!this->is_moving()) {
-		const int missing_hit_points = this->get_max_hit_points() - this->get_hit_points();
-		assert_throw(missing_hit_points >= 0);
-		if (missing_hit_points > 0) {
-			//recover unit HP if it is not moving
-			co_await this->change_hit_points(std::min(this->get_hit_point_recovery_per_turn(), missing_hit_points));
+	bool is_out_of_supply_range = false;
+	const metternich::province *next_turn_province = this->get_army() != nullptr && this->get_army()->get_target_province() != nullptr ? this->get_army()->get_target_province() : this->get_province();
+	assert_throw(next_turn_province != nullptr);
+	if (next_turn_province->is_water_zone() && this->get_owner() != nullptr && this->get_owner()->get_game_data()->get_naval_range_for_province(next_turn_province) < 0) {
+		is_out_of_supply_range = true;
+	}
+
+	if (is_out_of_supply_range) {
+		//lost 15% of hit points (and at least 1 hit point) per turn if out of supply range
+		const int hit_point_loss = std::max(this->get_max_hit_points() * 85 / 100, 1);
+
+		//this can destroy the unit, so nothing should be done after calling this
+		co_await this->change_hit_points(-hit_point_loss);
+	} else {
+		if (!this->is_moving()) {
+			const int missing_hit_points = this->get_max_hit_points() - this->get_hit_points();
+			assert_throw(missing_hit_points >= 0);
+			if (missing_hit_points > 0) {
+				//recover unit HP if it is not moving, and if it is within supply range
+				co_await this->change_hit_points(std::min(this->get_hit_point_recovery_per_turn(), missing_hit_points));
+			}
 		}
 	}
 }
