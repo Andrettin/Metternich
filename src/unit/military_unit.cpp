@@ -232,7 +232,7 @@ QCoro::Task<void> military_unit::do_turn()
 	bool is_out_of_supply_range = false;
 	const metternich::province *next_turn_province = this->get_army() != nullptr && this->get_army()->get_target_province() != nullptr ? this->get_army()->get_target_province() : this->get_province();
 	assert_throw(next_turn_province != nullptr);
-	if (next_turn_province->is_water_zone() && this->get_owner() != nullptr && this->get_owner()->get_game_data()->get_naval_range_for_province(next_turn_province) < 0) {
+	if ((next_turn_province->is_water_zone() || this->get_domain() == military_unit_domain::water) && this->get_owner() != nullptr && this->get_owner()->get_game_data()->get_naval_range_for_province(next_turn_province) < 0) {
 		is_out_of_supply_range = true;
 	}
 
