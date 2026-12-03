@@ -1,0 +1,9 @@
+cotonou = {
+	name = "Cotonou"
+	color = { 1 160 17 }
+	terrain = plains
+	default_provincial_capital = whydah #cotonou
+	regions = {
+		africa
+	}
+}

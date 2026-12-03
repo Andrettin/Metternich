@@ -1,0 +1,14 @@
+whydah = {
+	name = "Whydah"
+	world = earth
+	geocoordinate = { 2.089991 6.360373 } #from Natural Earth (Ouidah)
+	type = holding
+	holding_type = guild #trading post
+	province = cotonou
+	
+	history = {
+		1500 = {
+			developed = true #Whydah was a slave-trading factory (trading post) in the 1500-1866 period; Source: "History of the World Map by Map", 2023, pp. 202-203.
+		}
+	}
+}
