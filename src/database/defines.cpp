@@ -10,6 +10,7 @@
 #include "game/domain_event.h"
 #include "game/event_trigger.h"
 #include "game/province_event.h"
+#include "game/scenario.h"
 #include "map/direction.h"
 #include "map/terrain_adjacency_type.h"
 #include "map/tile_image_provider.h"
@@ -139,6 +140,10 @@ void defines::initialize()
 
 void defines::check() const
 {
+	if (this->get_default_scenario() == nullptr) {
+		throw std::runtime_error("No default scenario has been defined.");
+	}
+
 	if (this->get_domain_income_unit() == nullptr) {
 		throw std::runtime_error("No domain income unit has been defined.");
 	}
@@ -164,6 +169,13 @@ int defines::get_scaled_tile_width() const
 int defines::get_scaled_tile_height() const
 {
 	return (this->get_tile_height() * preferences::get()->get_scale_factor()).to_int();
+}
+
+const QDate &defines::get_default_start_date() const
+{
+	assert_throw(this->get_default_scenario() != nullptr);
+
+	return this->get_default_scenario()->get_start_date();
 }
 
 void defines::set_river_image_filepath(const std::filesystem::path &filepath)

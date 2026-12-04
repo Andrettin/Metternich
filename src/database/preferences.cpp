@@ -6,6 +6,7 @@
 #include "database/gsml_data.h"
 #include "database/gsml_parser.h"
 #include "game/game_rules.h"
+#include "game/scenario.h"
 #include "sound/media_player.h"
 #include "util/exception_util.h"
 #include "util/log_util.h"
@@ -65,6 +66,10 @@ void preferences::save() const
 	data.add_property("music_enabled", string::from_bool(this->is_music_enabled()));
 	data.add_property("scaling_algorithm_enabled", string::from_bool(this->is_scaling_algorithm_enabled()));
 	data.add_property("metric_measurements_enabled", string::from_bool(this->are_metric_measurements_enabled()));
+
+	if (this->get_last_selected_scenario() != nullptr) {
+		data.add_property("last_selected_scenario", this->get_last_selected_scenario()->get_identifier());
+	}
 
 	data.add_child("game_rules", this->get_game_rules()->to_gsml_data());
 
@@ -147,6 +152,17 @@ void preferences::set_metric_measurements_enabled(const bool enabled)
 	this->metric_measurements_enabled = enabled;
 
 	emit metric_measurements_enabled_changed();
+}
+
+void preferences::set_last_selected_scenario(const scenario *scenario)
+{
+	if (scenario == this->get_last_selected_scenario()) {
+		return;
+	}
+
+	this->last_selected_scenario = scenario;
+
+	emit last_selected_scenario_changed();
 }
 
 }

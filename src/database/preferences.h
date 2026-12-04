@@ -14,6 +14,7 @@ namespace archimedes {
 namespace metternich {
 
 class game_rules;
+class scenario;
 
 class preferences final : public QObject, public singleton<preferences>
 {
@@ -25,6 +26,7 @@ class preferences final : public QObject, public singleton<preferences>
 	Q_PROPERTY(bool music_enabled READ is_music_enabled WRITE set_music_enabled NOTIFY music_enabled_changed)
 	Q_PROPERTY(bool scaling_algorithm_enabled READ is_scaling_algorithm_enabled WRITE set_scaling_algorithm_enabled NOTIFY scaling_algorithm_enabled_changed)
 	Q_PROPERTY(bool metric_measurements_enabled READ are_metric_measurements_enabled WRITE set_metric_measurements_enabled NOTIFY metric_measurements_enabled_changed)
+	Q_PROPERTY(const metternich::scenario* last_selected_scenario READ get_last_selected_scenario WRITE set_last_selected_scenario NOTIFY last_selected_scenario_changed)
 	Q_PROPERTY(metternich::game_rules* game_rules READ get_game_rules CONSTANT)
 
 public:
@@ -92,6 +94,13 @@ public:
 
 	void set_metric_measurements_enabled(const bool enabled);
 
+	const scenario *get_last_selected_scenario() const
+	{
+		return this->last_selected_scenario;
+	}
+
+	void set_last_selected_scenario(const scenario *scenario);
+
 	game_rules *get_game_rules()
 	{
 		return this->game_rules.get();
@@ -108,6 +117,7 @@ signals:
 	void music_enabled_changed();
 	void scaling_algorithm_enabled_changed();
 	void metric_measurements_enabled_changed();
+	void last_selected_scenario_changed();
 
 private:
 	centesimal_int scale_factor = centesimal_int(2);
@@ -115,6 +125,7 @@ private:
 	bool music_enabled = true;
 	bool scaling_algorithm_enabled = true;
 	bool metric_measurements_enabled = false;
+	const scenario *last_selected_scenario = nullptr;
 	qunique_ptr<game_rules> game_rules;
 };
 

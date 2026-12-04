@@ -31,6 +31,7 @@ class icon;
 class music;
 class office;
 class portrait;
+class scenario;
 class sound;
 class terrain_type;
 enum class diplomacy_state;
@@ -45,7 +46,7 @@ class defines final : public defines_base, public singleton<defines>
 	Q_PROPERTY(QSize tile_size MEMBER tile_size READ get_tile_size NOTIFY changed)
 	Q_PROPERTY(QSize scaled_tile_size READ get_scaled_tile_size NOTIFY scaled_tile_size_changed)
 	Q_PROPERTY(archimedes::decimillesimal_int default_minimap_tile_scale MEMBER default_minimap_tile_scale READ get_default_minimap_tile_scale NOTIFY changed)
-	Q_PROPERTY(QDate default_start_date MEMBER default_start_date READ get_default_start_date)
+	Q_PROPERTY(const metternich::scenario* default_scenario MEMBER default_scenario READ get_default_scenario)
 	Q_PROPERTY(int default_months_per_turn MEMBER default_months_per_turn READ get_default_months_per_turn NOTIFY changed)
 	Q_PROPERTY(int evolutionary_months_per_turn MEMBER evolutionary_months_per_turn READ get_evolutionary_months_per_turn NOTIFY changed)
 	Q_PROPERTY(const metternich::terrain_type* default_base_terrain MEMBER default_base_terrain READ get_default_base_terrain NOTIFY changed)
@@ -130,10 +131,12 @@ public:
 		return this->default_minimap_tile_scale;
 	}
 
-	const QDate &get_default_start_date() const
+	const scenario *get_default_scenario() const
 	{
-		return this->default_start_date;
+		return this->default_scenario;
 	}
+
+	const QDate &get_default_start_date() const;
 
 	int get_default_months_per_turn() const
 	{
@@ -399,7 +402,7 @@ private:
 	QSize map_block_size = QSize(256, 256);
 	QSize tile_size = QSize(64, 64);
 	decimillesimal_int default_minimap_tile_scale = decimillesimal_int(1);
-	QDate default_start_date;
+	const scenario *default_scenario = nullptr;
 	int default_months_per_turn = 3;
 	int evolutionary_months_per_turn = 3;
 	std::map<int, int> months_per_turn_from_year;

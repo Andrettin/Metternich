@@ -563,6 +563,10 @@ MenuBase {
 						select_random_domain()
 					}
 					update_selected_domain_data(diplomatic_map.selected_domain)
+					
+					metternich.preferences.last_selected_scenario = selected_scenario
+					metternich.preferences.save()
+					
 					loading_scenario = false
 					map_template_loaded = true
 				})
@@ -669,17 +673,24 @@ MenuBase {
 	}
 	
 	Component.onCompleted: {
-		select_random_scenario()
+		select_initial_scenario()
 	}
 	
-	function select_random_scenario() {
+	function select_initial_scenario() {
 		loading_scenario = true
 		previous_selected_scenario = selected_scenario
-		//get a random scenario
-		var scenario_index = random(scenarios.length)
-		selected_scenario = scenarios[scenario_index]
 		
-		adjust_scenario_list_position(scenario_index)
+		//re-select the last selected scenario, or if there is none, use the default scenario
+		if (metternich.preferences.last_selected_scenario !== null) {
+			selected_scenario = metternich.preferences.last_selected_scenario
+		} else {
+			selected_scenario = metternich.defines.default_scenario
+		}
+		
+		var scenario_index = scenarios.indexOf(selected_scenario)
+		if (scenario_index !== -1) {
+			adjust_scenario_list_position(scenario_index)
+		}
 		
 		metternich.game.setup_scenario(selected_scenario).then(() => {
 			select_random_domain()

@@ -8,7 +8,7 @@ unexplored_terrain = unexplored
 default_space_terrain = space
 exploration_enabled = true
 
-default_start_date = 1815.11.20
+default_scenario = margraviate_of_austria
 default_months_per_turn = 3
 evolutionary_months_per_turn = 120000 #10,000 years
 #months_per_turn_from_year = { #months per turn after a certain year has been reached
