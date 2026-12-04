@@ -144,6 +144,14 @@ void defines::check() const
 		throw std::runtime_error("No default scenario has been defined.");
 	}
 
+	if (this->get_default_scenario()->is_hidden()) {
+		throw std::runtime_error("The default scenario is hidden.");
+	}
+
+	if (this->get_default_scenario()->get_parent_scenario() != nullptr) {
+		throw std::runtime_error("The default scenario has a parent scenario.");
+	}
+
 	if (this->get_domain_income_unit() == nullptr) {
 		throw std::runtime_error("No domain income unit has been defined.");
 	}

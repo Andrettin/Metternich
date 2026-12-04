@@ -160,6 +160,15 @@ void preferences::set_last_selected_scenario(const scenario *scenario)
 		return;
 	}
 
+	if (scenario->is_hidden()) {
+		return;
+	}
+
+	//it is the top-level scenario that should be re-selected when next going to the scenario menu
+	while (scenario->get_parent_scenario() != nullptr) {
+		scenario = scenario->get_parent_scenario();
+	}
+
 	this->last_selected_scenario = scenario;
 
 	emit last_selected_scenario_changed();
