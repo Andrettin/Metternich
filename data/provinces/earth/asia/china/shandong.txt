@@ -8,7 +8,7 @@ shandong = {
 	
 	history = {
 		-1600 = {
-			owner = china #was Shang territory in the 1600-1050 BC period; Source: "History of the World Map by Map", 2023, pp. 42-43.
+			owner = china #Shang territory in the 1600-1050 BC period; Source: "History of the World Map by Map", 2023, pp. 42-43.
 			culture = chinese
 			religion = taoist
 		}
