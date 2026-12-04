@@ -1,0 +1,9 @@
+kara_khorum = {
+	name = "Kara Khorum"
+	color = { 170 201 197 }
+	terrain = desert
+	default_provincial_capital = kara_khorum
+	regions = {
+		asia
+	}
+}

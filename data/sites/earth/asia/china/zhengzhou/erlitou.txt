@@ -3,12 +3,12 @@ erlitou = {
 	world = earth
 	geocoordinate = { 112.69 34.6925 }
 	type = holding
-	holding_type = royal_palace #imperial capital
+	holding_type = royal_palace #royal capital
 	province = zhengzhou
 	
 	history = {
 		-2070 = {
-			developed = true #was a possible Xia dynasty capital in the 2070-1600 BC period; Source: "History of the World Map by Map", 2023, pp. 42-43.
+			developed = true #was possibly a Xia dynasty capital in the 2070-1600 BC period; Source: "History of the World Map by Map", 2023, pp. 42-43.
 		}
 	}
 }

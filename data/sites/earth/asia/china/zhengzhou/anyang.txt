@@ -3,7 +3,7 @@ anyang = {
 	world = earth
 	geocoordinate = { 114.348066 36.081926 } #from Natural Earth
 	type = holding
-	holding_type = royal_palace #imperial capital
+	holding_type = royal_palace #royal capital
 	province = zhengzhou
 	
 	history = {

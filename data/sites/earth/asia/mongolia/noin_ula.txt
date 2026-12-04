@@ -1,0 +1,8 @@
+noin_ula = {
+	name = "Noin Ula"
+	world = earth
+	geocoordinate = { 106.75497222222222 48.38622222222222 } #Noin-Ula kurgans
+	type = holding
+	holding_type = temple
+	province = kara_khorum #Töv
+}

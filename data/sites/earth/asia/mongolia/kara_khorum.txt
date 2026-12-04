@@ -1,0 +1,8 @@
+kara_khorum = {
+	name = "Kara Khorum"
+	world = earth
+	geocoordinate = { 102.82379 47.19753 } #Karakorum
+	type = holding
+	holding_type = castle
+	province = kara_khorum
+}

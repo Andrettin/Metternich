@@ -3,7 +3,7 @@ erligang = {
 	world = earth
 	geocoordinate = { 113.69065 34.7406 } #Erligang Subdistrict
 	type = holding
-	holding_type = royal_palace #imperial capital
+	holding_type = royal_palace #royal capital
 	province = zhengzhou
 	
 	history = {
