@@ -1,0 +1,8 @@
+ittagi = {
+	name = "Ittagi"
+	world = earth
+	geocoordinate = { 75.96625 15.444305555555555 } #Itagi
+	type = holding
+	holding_type = temple
+	province = alampur #Karnataka
+}

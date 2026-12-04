@@ -1,0 +1,8 @@
+gooty = {
+	name = "Gooty"
+	world = earth
+	geocoordinate = { 77.63 15.12 } #Gutti
+	type = holding
+	holding_type = castle
+	province = alampur #Andhra Pradesh
+}

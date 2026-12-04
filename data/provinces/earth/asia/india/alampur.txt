@@ -1,0 +1,9 @@
+alampur = {
+	name = "Alampur"
+	color = { 127 33 9 }
+	terrain = plains
+	default_provincial_capital = alampur
+	regions = {
+		india
+	}
+}

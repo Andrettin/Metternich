@@ -1,0 +1,8 @@
+alampur = {
+	name = "Alampur"
+	world = earth
+	geocoordinate = { 78.13352 15.87987 } #Alampur, Jogulamba Gadwal
+	type = holding
+	holding_type = temple
+	province = alampur
+}

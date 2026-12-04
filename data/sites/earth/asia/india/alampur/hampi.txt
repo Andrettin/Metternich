@@ -1,0 +1,8 @@
+hampi = {
+	name = "Hampi" #also known as Vijayanagara
+	world = earth
+	geocoordinate = { 76.462 15.335 }
+	type = holding
+	holding_type = temple #or castle
+	province = alampur #Karnataka
+}

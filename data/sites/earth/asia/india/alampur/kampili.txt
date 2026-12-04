@@ -1,0 +1,8 @@
+kampili = {
+	name = "Kampili"
+	world = earth
+	geocoordinate = { 76.37 15.24 } #Kampli
+	type = holding
+	holding_type = guild
+	province = alampur #Karnataka
+}

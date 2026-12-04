@@ -1,0 +1,8 @@
+adavani = {
+	name = "Adavani"
+	world = earth
+	geocoordinate = { 77.28 15.63 } #Adoni
+	type = holding
+	holding_type = castle
+	province = alampur #Andhra Pradesh
+}
