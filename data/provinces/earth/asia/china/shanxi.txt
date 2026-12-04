@@ -7,8 +7,8 @@ shanxi = {
 	}
 	
 	history = {
-		-2070 = {
-			owner = china #inhabited by the Longshan culture in the 2070-1600 BC period; Source: "History of the World Map by Map", 2023, pp. 42-43.
+		-3000 = {
+			owner = china #inhabited by the Longshan culture in the 3000-2000 BC period; Source: "History of the World Map by Map", 2023, pp. 42-43.
 			culture = chinese
 			religion = taoist
 		}
