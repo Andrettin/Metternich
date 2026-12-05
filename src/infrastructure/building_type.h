@@ -10,6 +10,7 @@
 Q_MOC_INCLUDE("culture/cultural_group.h")
 Q_MOC_INCLUDE("culture/culture.h")
 Q_MOC_INCLUDE("infrastructure/building_class.h")
+Q_MOC_INCLUDE("map/site.h")
 Q_MOC_INCLUDE("technology/technology.h")
 Q_MOC_INCLUDE("ui/icon.h")
 Q_MOC_INCLUDE("ui/portrait.h")
@@ -52,6 +53,7 @@ class building_type final : public named_data_entry, public data_type<building_t
 	Q_PROPERTY(metternich::building_class* building_class MEMBER building_class NOTIFY changed)
 	Q_PROPERTY(metternich::culture* culture MEMBER culture NOTIFY changed)
 	Q_PROPERTY(metternich::cultural_group* cultural_group MEMBER cultural_group NOTIFY changed)
+	Q_PROPERTY(metternich::site* holding_site MEMBER holding_site NOTIFY changed)
 	Q_PROPERTY(const metternich::portrait* portrait MEMBER portrait READ get_portrait NOTIFY changed)
 	Q_PROPERTY(const metternich::icon* icon MEMBER icon READ get_icon NOTIFY changed)
 	Q_PROPERTY(QVariantList recruited_civilian_unit_types READ get_recruited_civilian_unit_types_qvariant_list NOTIFY changed)
@@ -100,6 +102,11 @@ public:
 	const metternich::cultural_group *get_cultural_group() const
 	{
 		return this->cultural_group;
+	}
+
+	const site *get_holding_site() const
+	{
+		return this->holding_site;
 	}
 
 	const metternich::portrait *get_portrait() const
@@ -317,6 +324,7 @@ private:
 	building_class *building_class = nullptr;
 	metternich::culture *culture = nullptr;
 	metternich::cultural_group *cultural_group = nullptr;
+	site *holding_site = nullptr;
 	const metternich::portrait *portrait = nullptr;
 	const metternich::icon *icon = nullptr;
 	int level = 0;

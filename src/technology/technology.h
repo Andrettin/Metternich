@@ -284,7 +284,7 @@ public:
 	}
 
 	QVariantList get_enabled_buildings_qvariant_list() const;
-	std::vector<const building_type *> get_enabled_buildings_for_culture(const culture *culture) const;
+	std::vector<const building_type *> get_enabled_buildings_for_domain(const domain *domain) const;
 
 	void add_enabled_building(const building_type *building)
 	{

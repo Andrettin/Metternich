@@ -8,6 +8,8 @@
 #include "database/gsml_property.h"
 #include "domain/government_type.h"
 #include "economy/resource.h"
+#include "infrastructure/building_class.h"
+#include "infrastructure/building_type.h"
 #include "infrastructure/holding_type.h"
 #include "map/province.h"
 #include "map/province_history.h"
@@ -72,6 +74,15 @@ void site::process_gsml_scope(const gsml_data &scope)
 		for (const std::string &value : values) {
 			this->generation_regions.push_back(region::get(value));
 		}
+	} else if (tag == "building_class_types") {
+		scope.for_each_property([this](const gsml_property &property) {
+			const std::string &key = property.get_key();
+			const std::string &value = property.get_value();
+
+			const building_class *building_class = building_class::get(key);
+			const building_type *building_type = building_type::get(value);
+			this->set_building_class_type(building_class, building_type);
+		});
 	} else {
 		data_entry::process_gsml_scope(scope);
 	}
@@ -158,6 +169,10 @@ void site::check() const
 	}
 	if (resource_feature_count > 1) {
 		throw std::runtime_error(std::format("Site \"{}\" has {} resource features, but should have only one.", this->get_identifier(), resource_feature_count));
+	}
+
+	for (const auto &[building_class, building_type] : this->building_class_types) {
+		assert_throw(building_type->get_building_class() == building_class);
 	}
 }
 
@@ -290,6 +305,26 @@ bool site::can_be_generated_on_world(const metternich::world *world) const
 	}
 
 	return false;
+}
+
+const building_type *site::get_building_class_type(const building_class *building_class) const
+{
+	const auto find_iterator = this->building_class_types.find(building_class);
+	if (find_iterator != this->building_class_types.end()) {
+		return find_iterator->second;
+	}
+
+	return nullptr;
+}
+
+void site::set_building_class_type(const building_class *building_class, const building_type *building_type)
+{
+	if (building_type == nullptr) {
+		this->building_class_types.erase(building_class);
+		return;
+	}
+
+	this->building_class_types[building_class] = building_type;
 }
 
 }

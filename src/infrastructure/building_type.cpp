@@ -17,6 +17,7 @@
 #include "infrastructure/holding_type.h"
 #include "item/item_creation_type.h"
 #include "map/province_defines.h"
+#include "map/site.h"
 #include "population/population_defines.h"
 #include "script/condition/and_condition.h"
 #include "script/condition/capital_condition.h"
@@ -174,6 +175,10 @@ void building_type::initialize()
 		assert_throw(this->cultural_group->get_building_class_type(this->get_building_class()) == nullptr);
 
 		this->cultural_group->set_building_class_type(this->get_building_class(), this);
+	} else if (this->holding_site != nullptr) {
+		assert_throw(this->holding_site->get_building_class_type(this->get_building_class()) == nullptr);
+
+		this->holding_site->set_building_class_type(this->get_building_class(), this);
 	} else {
 		this->building_class->set_default_building_type(this);
 	}

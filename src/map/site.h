@@ -2,6 +2,7 @@
 
 #include "database/data_type.h"
 #include "database/named_data_entry.h"
+#include "infrastructure/building_class_container.h"
 #include "util/centesimal_int.h"
 #include "util/geocoordinate.h"
 #include "util/qunique_ptr.h"
@@ -21,6 +22,8 @@ namespace archimedes {
 
 namespace metternich {
 
+class building_class;
+class building_type;
 class celestial_body_type;
 class culture;
 class culture_base;
@@ -222,6 +225,9 @@ public:
 
 	bool can_be_generated_on_world(const metternich::world *world) const;
 
+	const building_type *get_building_class_type(const building_class *building_class) const;
+	void set_building_class_type(const building_class *building_class, const building_type *building_type);
+
 signals:
 	void changed();
 
@@ -246,6 +252,7 @@ private:
 	site_title_name_map title_names;
 	std::vector<const metternich::province *> generation_provinces;
 	std::vector<const region *> generation_regions; //regions other than its own province where this site can be generated; this is used if the map's world is not the site's own world
+	building_class_map<const building_type *> building_class_types;
 	qunique_ptr<site_history> history;
 	qunique_ptr<site_map_data> map_data;
 	qunique_ptr<site_game_data> game_data;

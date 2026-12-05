@@ -23,6 +23,8 @@
 #include "item/item_type.h"
 #include "map/province.h"
 #include "map/province_game_data.h"
+#include "map/site.h"
+#include "map/site_game_data.h"
 #include "map/terrain_type.h"
 #include "religion/deity.h"
 #include "religion/religion.h"
@@ -477,12 +479,16 @@ QVariantList technology::get_enabled_buildings_qvariant_list() const
 	return container::to_qvariant_list(this->get_enabled_buildings());
 }
 
-std::vector<const building_type *> technology::get_enabled_buildings_for_culture(const culture *culture) const
+std::vector<const building_type *> technology::get_enabled_buildings_for_domain(const domain *domain) const
 {
 	std::vector<const building_type *> buildings;
 
 	for (const building_type *building : this->get_enabled_buildings()) {
-		if (building != culture->get_building_class_type(building->get_building_class())) {
+		if (building->get_holding_site() != nullptr) {
+			if (building->get_holding_site()->get_game_data()->get_owner() != domain) {
+				continue;
+			}
+		} else if (building != domain->get_game_data()->get_culture()->get_building_class_type(building->get_building_class())) {
 			continue;
 		}
 
@@ -754,7 +760,7 @@ std::string technology::get_effects_string(const domain *domain) const
 		}
 	}
 
-	const std::vector<const building_type *> buildings = this->get_enabled_buildings_for_culture(domain->get_game_data()->get_culture());
+	const std::vector<const building_type *> buildings = this->get_enabled_buildings_for_domain(domain);
 	if (!buildings.empty()) {
 		for (const building_type *building : buildings) {
 			if (!str.empty()) {

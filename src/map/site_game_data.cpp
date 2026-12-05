@@ -1743,6 +1743,11 @@ QCoro::Task<void> site_game_data::set_slot_building(const building_slot_type *sl
 
 const building_type *site_game_data::get_building_class_type(const building_class *building_class) const
 {
+	const building_type *building_type = this->site->get_building_class_type(building_class);
+	if (building_type != nullptr) {
+		return building_type;
+	}
+
 	if (this->get_culture() == nullptr) {
 		return nullptr;
 	}
@@ -1980,7 +1985,7 @@ QCoro::Task<void> site_game_data::check_free_buildings()
 	for (const auto &[building_class, count] : owner_game_data->get_free_building_class_counts()) {
 		assert_throw(count > 0);
 
-		const building_type *building = this->get_culture()->get_building_class_type(building_class);
+		const building_type *building = this->get_building_class_type(building_class);
 
 		if (building == nullptr) {
 			continue;
@@ -2011,7 +2016,7 @@ QCoro::Task<void> site_game_data::check_free_buildings()
 
 bool site_game_data::can_gain_free_building(const building_type *building, const bool check_required_buildings, const bool check_required_technologies) const
 {
-	if (building != this->get_culture()->get_building_class_type(building->get_building_class())) {
+	if (building != this->get_building_class_type(building->get_building_class())) {
 		return false;
 	}
 

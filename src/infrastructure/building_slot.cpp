@@ -215,7 +215,7 @@ bool building_slot::can_have_building(const building_type *building) const
 
 	const site_game_data *holding_game_data = this->get_holding()->get_game_data();
 
-	if (holding_game_data->get_culture()->get_building_class_type(building->get_building_class()) != building) {
+	if (holding_game_data->get_building_class_type(building->get_building_class()) != building) {
 		return false;
 	}
 
