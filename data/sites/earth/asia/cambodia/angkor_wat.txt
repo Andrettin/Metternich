@@ -1,0 +1,14 @@
+angkor_wat = {
+	name = "Angkor Wat"
+	world = earth
+	geocoordinate = { 103.86666666667 13.4125 }
+	type = holding
+	holding_type = temple
+	province = battambang
+	
+	history = {
+		1130 = {
+			developed = true #construction of the Angkor Wat temple was ordered in 1130-1150; Source: "History of the World Map by Map", 2023, pp. 138-139.
+		}
+	}
+}

@@ -1,0 +1,9 @@
+battambang = {
+	name = "Battambang"
+	color = { 112 240 33 }
+	terrain = forest #jungle
+	default_provincial_capital = angkor_wat #battambang
+	regions = {
+		asia
+	}
+}
