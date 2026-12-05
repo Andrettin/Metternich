@@ -198,10 +198,11 @@ Rectangle {
 				id: route_icon
 				name: route.name
 				icon_identifier: "road"
-				description: route && selected_site !== null ? route.game_data.get_site_modifier_string() : ""
+				description: modifier_string
 				visible: route.game_data.active && !selected_garrison && !viewing_population && !viewing_population_units
 				
 				readonly property var route: model.modelData
+				readonly property string modifier_string: selected_province !== null ? route.game_data.get_province_modifier_string(selected_province) : (selected_site !== null ? route.game_data.get_site_modifier_string(selected_site) : "")
 			}
 		}
 		

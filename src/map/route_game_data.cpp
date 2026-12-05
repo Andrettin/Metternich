@@ -230,7 +230,7 @@ void route_game_data::apply_output(const int multiplier)
 	}
 }
 
-QString route_game_data::get_site_modifier_string() const
+QString route_game_data::get_site_modifier_string(const metternich::site *site) const
 {
 	std::string str;
 
@@ -240,6 +240,25 @@ QString route_game_data::get_site_modifier_string() const
 		const QColor &number_color = ui_defines::get()->get_green_text_color();
 		const std::string colored_number_str = string::colored(number_str, number_color);
 		str += std::format("{} Output: {}", this->route->get_output_commodity()->get_name(), colored_number_str);
+	}
+
+	if (this->route->get_holding_modifier() != nullptr) {
+		if (!str.empty()) {
+			str += ", ";
+		}
+
+		str += this->route->get_holding_modifier()->get_single_line_string(site, 1);
+	}
+
+	return QString::fromStdString(str);
+}
+
+QString route_game_data::get_province_modifier_string(const metternich::province *province) const
+{
+	std::string str;
+
+	if (this->route->get_province_modifier() != nullptr) {
+		str += this->route->get_province_modifier()->get_single_line_string(province, 1);
 	}
 
 	return QString::fromStdString(str);

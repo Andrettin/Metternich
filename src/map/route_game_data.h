@@ -46,7 +46,8 @@ public:
 	[[nodiscard]] QCoro::Task<void> apply(const int multiplier);
 	void apply_output(const int multiplier);
 
-	Q_INVOKABLE QString get_site_modifier_string() const;
+	Q_INVOKABLE QString get_site_modifier_string(const metternich::site *site) const;
+	Q_INVOKABLE QString get_province_modifier_string(const metternich::province *province) const;
 	Q_INVOKABLE QString get_line_path() const;
 
 signals:
