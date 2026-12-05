@@ -231,6 +231,10 @@ void building_type::check() const
 	assert_throw(this->get_portrait() != nullptr);
 	assert_throw(this->get_icon() != nullptr);
 
+	if (this->get_holding_site() != nullptr && !vector::contains(this->get_holding_types(), this->get_holding_site()->get_holding_type())) {
+		throw std::runtime_error(std::format("Building type \"{}\" can only be built in holding site \"{}\", but the latter does not have a holding type allowed for the building.", this->get_identifier(), this->get_holding_site()->get_identifier()));
+	}
+
 	if (this->get_conditions() != nullptr) {
 		this->get_conditions()->check_validity();
 	}
