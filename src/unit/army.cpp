@@ -163,6 +163,8 @@ QCoro::Task<void> army::do_turn()
 			if (!garrison.empty()) {
 				auto defending_army = make_qunique<army>(garrison, std::monostate());
 				auto battle = make_qunique<metternich::battle>(this, defending_army.get(), QSize());
+				battle->set_location(target_province->get_game_data()->get_provincial_capital());
+
 				const metternich::domain *scope = this->get_domain();
 				if (defending_army->get_domain() == game::get()->get_player_domain()) {
 					scope = defending_army->get_domain();

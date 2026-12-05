@@ -196,6 +196,11 @@ public:
 
 	const site *get_location() const;
 
+	void set_location(const site *location)
+	{
+		this->location = location;
+	}
+
 private:
 	army *attacking_army = nullptr;
 	army *defending_army = nullptr;
@@ -206,6 +211,7 @@ private:
 	battle::result result;
 	int64_t attacker_experience_award = 0;
 	int64_t defender_experience_award = 0;
+	const site *location = nullptr;
 	const domain *scope = nullptr;
 	context ctx;
 	const effect_list<const domain> *victory_effects = nullptr;

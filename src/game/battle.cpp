@@ -193,6 +193,8 @@ QCoro::Task<void> battle::deploy_units(std::vector<military_unit *> units, const
 
 QCoro::Task<void> battle::start_coro()
 {
+	assert_throw(this->get_location() != nullptr);
+
 	this->get_promise()->start();
 
 	std::unordered_map<const military_unit *, int> next_round_initiative_modifiers;
@@ -848,13 +850,7 @@ bool battle::is_current_unit_in_enemy_range_at(const QPoint &tile_pos) const
 
 const site *battle::get_location() const
 {
-	assert_throw(ctx.ruin_site != nullptr || this->scope != nullptr);
-
-	if (ctx.ruin_site != nullptr) {
-		return ctx.ruin_site;
-	}
-
-	return this->scope->get_game_data()->get_capital();
+	return this->location;
 }
 
 battle_tile::battle_tile(const terrain_type *base_terrain, const terrain_type *terrain)

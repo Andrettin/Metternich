@@ -121,13 +121,13 @@ public:
 		if (this->attacker) {
 			ctx.attacking_army = ctx.army;
 			ctx.defending_army = enemy_army.get();
-			battle = make_qunique<metternich::battle>(ctx.army, enemy_army.get(), QSize());
 		} else {
 			ctx.attacking_army = enemy_army.get();
 			ctx.defending_army = ctx.army;
 		}
 
 		battle = make_qunique<metternich::battle>(ctx.attacking_army, ctx.defending_army, QSize());
+		battle->set_location(ctx.ruin_site != nullptr ? ctx.ruin_site : scope->get_game_data()->get_capital());
 
 		battle->set_defender_neutral(this->defender_neutral);
 		battle->set_surprise(this->surprise);
