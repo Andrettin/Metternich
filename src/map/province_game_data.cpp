@@ -86,6 +86,8 @@ province_game_data::province_game_data(const metternich::province *province)
 	connect(this, &province_game_data::provincial_capital_changed, this, &province_game_data::visible_sites_changed);
 
 	this->province_loyalty = static_cast<int>(province_loyalty_level::loyal);
+
+	connect(this, &province_game_data::owner_changed, this, &province_game_data::fortification_level_changed);
 }
 
 province_game_data::~province_game_data()

@@ -585,6 +585,7 @@ QCoro::Task<void> game::reset_game_data()
 	}
 
 	for (site *site : site::get_all()) {
+		//site game data needs to be reset after province game data, since the site game data constructor connects to province game data signals
 		site->reset_game_data();
 	}
 
