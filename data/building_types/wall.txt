@@ -146,6 +146,38 @@ huge_stone_wall = {
 	}
 }
 
+theodosian_wall = {
+	name = "Theodosian Wall"
+	building_class = theodosian_wall
+	holding_site = constantinople
+	portrait = fort
+	icon = wall
+	fortification_level = 10.5
+	base_building = huge_stone_wall
+	required_technology = huge_castle
+	free_on_start_extra_technology = 0
+	holding_types = {
+		castle
+	}
+	builder_civilian_unit_types = {
+		ruler
+		marshal
+		engineer
+	}
+	conditions = {
+		not = {
+			scripted_condition = is_lair
+		}
+	}
+	commodity_cost_weights = {
+		lumber = 320
+		iron = 200
+	}
+	domain_modifier = {
+		scripted_modifier_effect = city_wall
+	}
+}
+
 town_palisade = {
 	name = "Town Palisade"
 	building_class = town_palisade

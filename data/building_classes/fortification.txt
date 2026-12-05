@@ -23,6 +23,11 @@ huge_stone_wall = {
 	slot_type = wall
 }
 
+theodosian_wall = {
+	name = "Theodosian Wall"
+	slot_type = wall
+}
+
 town_palisade = {
 	name = "Town Palisade"
 	slot_type = wall
