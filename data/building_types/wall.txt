@@ -80,7 +80,7 @@ medium_stone_wall = {
 		iron = 100
 	}
 	domain_modifier = {
-		unrest = -2
+		scripted_modifier_effect = city_wall
 	}
 }
 
@@ -111,7 +111,7 @@ large_stone_wall = {
 		iron = 200
 	}
 	domain_modifier = {
-		unrest = -2
+		scripted_modifier_effect = city_wall
 	}
 }
 
@@ -142,7 +142,7 @@ huge_stone_wall = {
 		iron = 200
 	}
 	domain_modifier = {
-		unrest = -2
+		scripted_modifier_effect = city_wall
 	}
 }
 
@@ -216,7 +216,7 @@ medium_city_wall = {
 		iron = 100
 	}
 	domain_modifier = {
-		unrest = -2
+		scripted_modifier_effect = city_wall
 	}
 }
 
@@ -243,7 +243,7 @@ large_city_wall = {
 		iron = 200
 	}
 	domain_modifier = {
-		unrest = -2
+		scripted_modifier_effect = city_wall
 	}
 }
 
@@ -270,6 +270,6 @@ huge_city_wall = {
 		iron = 200
 	}
 	domain_modifier = {
-		unrest = -2
+		scripted_modifier_effect = city_wall
 	}
 }

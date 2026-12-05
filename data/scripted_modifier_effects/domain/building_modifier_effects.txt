@@ -14,6 +14,10 @@ cathedral = {
 	#fame = 1
 }
 
+city_wall = {
+	unrest = -2
+}
+
 granary = {
 	loyalty = 1
 	stability = 1
