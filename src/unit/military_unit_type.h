@@ -44,6 +44,7 @@ class military_unit_type final : public named_data_entry, public data_type<milit
 	Q_PROPERTY(const metternich::monster_type* monster_type MEMBER monster_type NOTIFY changed)
 	Q_PROPERTY(const metternich::commodity* manpower_commodity MEMBER manpower_commodity NOTIFY changed)
 	Q_PROPERTY(qint64 experience_award MEMBER experience_award READ get_experience_award NOTIFY changed)
+	Q_PROPERTY(archimedes::centesimal_int consumption MEMBER consumption READ get_consumption NOTIFY changed)
 	Q_PROPERTY(metternich::technology* required_technology MEMBER required_technology NOTIFY changed)
 	Q_PROPERTY(const metternich::sound* melee_attack_sound MEMBER melee_attack_sound READ get_melee_attack_sound NOTIFY changed)
 	Q_PROPERTY(const metternich::sound* ranged_attack_sound MEMBER ranged_attack_sound READ get_ranged_attack_sound NOTIFY changed)
@@ -118,6 +119,11 @@ public:
 		return this->experience_award;
 	}
 
+	const centesimal_int &get_consumption() const
+	{
+		return this->consumption;
+	}
+
 	const technology *get_required_technology() const
 	{
 		return this->required_technology;
@@ -178,6 +184,7 @@ private:
 	std::vector<battle_resolution_type> battle_resolution_types;
 	std::map<military_unit_stat, centesimal_int> stats;
 	int64_t experience_award = 0;
+	centesimal_int consumption;
 	technology *required_technology = nullptr;
 	commodity_map<decimillesimal_int> commodity_costs;
 	commodity_map<decimillesimal_int> maintenance_commodity_costs; //commodities paid per turn as maintenance for the military unit

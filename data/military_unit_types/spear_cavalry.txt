@@ -2,6 +2,7 @@ chariots = {
 	name = "Chariots"
 	unit_class = chariots
 	icon = knights
+	consumption = 2 #as knights
 	required_technology = chariotry
 	death_sound = human_death
 	stats = {
@@ -17,9 +18,6 @@ chariots = {
 		wealth = 4.5gb #75% of knights
 		heavy_cavalry = 200
 	}
-	maintenance_commodity_costs = {
-		wealth = 2gb #as knights
-	}
 	upgrades = {
 		knights
 	}
@@ -29,6 +27,7 @@ knights = {
 	name = "Knights"
 	unit_class = knights
 	icon = knights
+	consumption = 2
 	required_technology = lance
 	death_sound = human_death
 	stats = {
@@ -51,9 +50,6 @@ knights = {
 	commodity_costs = {
 		wealth = 6gb
 		heavy_cavalry = 200
-	}
-	maintenance_commodity_costs = {
-		wealth = 2gb
 	}
 	upgrades = {
 		lancers

@@ -57,9 +57,6 @@ frigate = {
 		lumber = 5
 		armament = 2
 	}
-	maintenance_commodity_costs = {
-		wealth = 50
-	}
 	upgrades = {
 		raider
 	}
@@ -81,9 +78,6 @@ raider = {
 		lumber = 6
 		armament = 3
 		coal = 10
-	}
-	maintenance_commodity_costs = {
-		wealth = 75
 	}
 	upgrades = {
 		armored_cruiser
@@ -108,9 +102,6 @@ armored_cruiser = {
 		steel = 6
 		coal = 20
 	}
-	maintenance_commodity_costs = {
-		wealth = 200
-	}
 	upgrades = {
 		battlecruiser
 	}
@@ -132,8 +123,5 @@ battlecruiser = {
 		armament = 18
 		steel = 22
 		fuel = 20
-	}
-	maintenance_commodity_costs = {
-		wealth = 450
 	}
 }

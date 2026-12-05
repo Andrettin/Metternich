@@ -4,6 +4,7 @@ gnoll_marauders = {
 	culture = gnoll
 	icon = gnoll
 	monster_type = gnoll
+	consumption = 1
 	stats = {
 		hit_points = 2
 		movement = 2
@@ -20,9 +21,6 @@ gnoll_marauders = {
 		wealth = 2gb
 		light_infantry = 200
 	}
-	maintenance_commodity_costs = {
-		wealth = 1gb
-	}
 	#recruit_conditions = {
 	#	culture = gnoll
 	#}
@@ -34,6 +32,7 @@ gnoll_infantry = {
 	culture = gnoll
 	icon = gnoll
 	monster_type = gnoll
+	consumption = 1
 	stats = {
 		hit_points = 3
 		movement = 2
@@ -50,9 +49,6 @@ gnoll_infantry = {
 	commodity_costs = {
 		wealth = 3gb
 		heavy_infantry = 200
-	}
-	maintenance_commodity_costs = {
-		wealth = 1gb
 	}
 	#recruit_conditions = {
 	#	culture = gnoll

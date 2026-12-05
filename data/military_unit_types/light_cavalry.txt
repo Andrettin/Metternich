@@ -2,6 +2,7 @@ squires = {
 	name = "Squires"
 	unit_class = squires
 	icon = knights
+	consumption = 2
 	required_technology = lance
 	melee_attack_sound = sword
 	death_sound = human_death
@@ -18,9 +19,6 @@ squires = {
 		wealth = 4gb
 		light_cavalry = 200
 	}
-	maintenance_commodity_costs = {
-		wealth = 2gb
-	}
 	upgrades = {
 		cossacks
 	}
@@ -30,6 +28,7 @@ cossacks = {
 	name = "Cossacks"
 	unit_class = cossacks
 	icon = hussars
+	consumption = 2
 	required_technology = renaissance
 	melee_attack_sound = sword
 	ranged_attack_sound = thunderstick
@@ -47,9 +46,6 @@ cossacks = {
 		wealth = 4gb
 		light_cavalry = 200
 	}
-	maintenance_commodity_costs = {
-		wealth = 2gb
-	}
 	upgrades = {
 		hussars
 	}
@@ -59,6 +55,7 @@ hussars = {
 	name = "Hussars"
 	unit_class = hussars
 	icon = hussars
+	consumption = 2
 	required_technology = manufactories
 	melee_attack_sound = sword
 	ranged_attack_sound = thunderstick
@@ -75,9 +72,6 @@ hussars = {
 	commodity_costs = {
 		wealth = 4gb
 		light_cavalry = 200
-	}
-	maintenance_commodity_costs = {
-		wealth = 2gb
 	}
 	upgrades = {
 		scouts
@@ -104,9 +98,6 @@ scouts = {
 		armament = 2
 		horses = 1
 	}
-	maintenance_commodity_costs = {
-		wealth = 50
-	}
 	upgrades = {
 		mechanized_infantry
 	}
@@ -130,8 +121,5 @@ mechanized_infantry = {
 		manpower = 1
 		armament = 4
 		fuel = 4
-	}
-	maintenance_commodity_costs = {
-		wealth = 100
 	}
 }

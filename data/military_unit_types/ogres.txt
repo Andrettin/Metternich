@@ -4,6 +4,7 @@ ogres = {
 	culture = ogre
 	icon = goblin
 	monster_type = ogre
+	#consumption = ?
 	stats = {
 		hit_points = 4
 		movement = 2
@@ -17,9 +18,6 @@ ogres = {
 	#commodity_costs = {
 	#	wealth = ?gb
 	#	heavy_infantry = 200
-	#}
-	#maintenance_commodity_costs = {
-	#	wealth = ?gb
 	#}
 	#recruit_conditions = {
 	#	culture = ogre

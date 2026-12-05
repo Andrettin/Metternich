@@ -4,6 +4,7 @@ goblin_infantry = {
 	culture = goblin
 	icon = goblin
 	monster_type = goblin
+	consumption = 1
 	stats = {
 		hit_points = 2
 		movement = 1
@@ -17,9 +18,6 @@ goblin_infantry = {
 	commodity_costs = {
 		wealth = 1gb
 		manpower = 200
-	}
-	maintenance_commodity_costs = {
-		wealth = 1gb
 	}
 	#recruit_conditions = {
 	#	province_level = 2

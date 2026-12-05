@@ -37,9 +37,6 @@ ship_of_the_line = {
 		lumber = 8
 		armament = 5
 	}
-	maintenance_commodity_costs = {
-		wealth = 125
-	}
 	upgrades = {
 		ironclad
 	}
@@ -62,9 +59,6 @@ ironclad = {
 		armament = 6
 		steel = 4
 		coal = 10
-	}
-	maintenance_commodity_costs = {
-		wealth = 150
 	}
 	upgrades = {
 		advanced_ironclad
@@ -89,9 +83,6 @@ advanced_ironclad = {
 		steel = 10
 		coal = 20
 	}
-	maintenance_commodity_costs = {
-		wealth = 375
-	}
 	upgrades = {
 		dreadnought
 	}
@@ -113,8 +104,5 @@ dreadnought = {
 		armament = 24
 		steel = 30
 		fuel = 20
-	}
-	maintenance_commodity_costs = {
-		wealth = 600
 	}
 }

@@ -2,6 +2,7 @@ axemen = {
 	name = "Axemen"
 	unit_class = axemen
 	icon = axeman
+	consumption = 1
 	required_technology = handaxe
 	melee_attack_sound = axe
 	death_sound = human_death
@@ -17,9 +18,6 @@ axemen = {
 		wealth = 2gb
 		heavy_infantry = 200
 	}
-	maintenance_commodity_costs = {
-		wealth = 1gb
-	}
 	upgrades = {
 		swordsmen
 	}
@@ -29,6 +27,7 @@ swordsmen = {
 	name = "Swordsmen"
 	unit_class = swordsmen
 	icon = longswordsmen
+	consumption = 1
 	required_technology = short_sword
 	melee_attack_sound = sword
 	death_sound = human_death
@@ -43,9 +42,6 @@ swordsmen = {
 		wealth = 2gb
 		heavy_infantry = 200
 	}
-	maintenance_commodity_costs = {
-		wealth = 1gb
-	}
 	upgrades = {
 		two_handed_swordsmen
 	}
@@ -55,6 +51,7 @@ two_handed_swordsmen = {
 	name = "Two-Handed Swordsmen"
 	unit_class = two_handed_swordsmen
 	icon = longswordsmen
+	consumption = 2
 	required_technology = greatsword
 	melee_attack_sound = sword
 	death_sound = human_death
@@ -74,9 +71,6 @@ two_handed_swordsmen = {
 	commodity_costs = {
 		wealth = 4gb
 		heavy_infantry = 200
-	}
-	maintenance_commodity_costs = {
-		wealth = 2gb
 	}
 	upgrades = {
 		grenadiers

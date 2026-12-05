@@ -45,9 +45,6 @@ light_artillery = {
 		armament = 2
 		horses = 1
 	}
-	maintenance_commodity_costs = {
-		wealth = 50
-	}
 	upgrades = {
 		field_artillery
 	}
@@ -74,9 +71,6 @@ field_artillery = {
 		armament = 4
 		horses = 1
 	}
-	maintenance_commodity_costs = {
-		wealth = 100
-	}
 	upgrades = {
 		mobile_artillery
 	}
@@ -102,8 +96,5 @@ mobile_artillery = {
 		manpower = 1
 		armament = 6
 		fuel = 4
-	}
-	maintenance_commodity_costs = {
-		wealth = 150
 	}
 }

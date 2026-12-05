@@ -2,6 +2,7 @@ harquebusiers = {
 	name = "Harquebusiers"
 	unit_class = harquebusiers
 	icon = cuirassiers
+	consumption = 2
 	required_technology = renaissance
 	melee_attack_sound = sword
 	ranged_attack_sound = thunderstick
@@ -19,9 +20,6 @@ harquebusiers = {
 		wealth = 4gb
 		heavy_cavalry = 200
 	}
-	maintenance_commodity_costs = {
-		wealth = 2gb
-	}
 	upgrades = {
 		cuirassiers
 	}
@@ -31,6 +29,7 @@ cuirassiers = {
 	name = "Cuirassiers"
 	unit_class = cuirassiers
 	icon = cuirassiers
+	consumption = 2
 	required_technology = manufactories
 	melee_attack_sound = sword
 	ranged_attack_sound = thunderstick
@@ -47,9 +46,6 @@ cuirassiers = {
 	commodity_costs = {
 		wealth = 4gb
 		heavy_cavalry = 200
-	}
-	maintenance_commodity_costs = {
-		wealth = 2gb
 	}
 	upgrades = {
 		carbine_cavalry
@@ -76,9 +72,6 @@ carbine_cavalry = {
 		armament = 2
 		horses = 1
 	}
-	maintenance_commodity_costs = {
-		wealth = 50
-	}
 	upgrades = {
 		armor
 	}
@@ -102,8 +95,5 @@ armor = {
 		manpower = 1
 		armament = 10
 		fuel = 4
-	}
-	maintenance_commodity_costs = {
-		wealth = 250
 	}
 }

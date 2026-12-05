@@ -13,9 +13,6 @@ sappers = {
 		manpower = 1
 		armament = 2
 	}
-	maintenance_commodity_costs = {
-		wealth = 50
-	}
 	upgrades = {
 		combat_engineers
 	}
@@ -36,9 +33,6 @@ combat_engineers = {
 		manpower = 1
 		armament = 2
 	}
-	maintenance_commodity_costs = {
-		wealth = 50
-	}
 	upgrades = {
 		saboteurs
 	}
@@ -58,8 +52,5 @@ saboteurs = {
 		wealth = 9000
 		manpower = 1
 		armament = 3
-	}
-	maintenance_commodity_costs = {
-		wealth = 75
 	}
 }

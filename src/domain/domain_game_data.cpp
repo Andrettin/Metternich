@@ -125,6 +125,7 @@ domain_game_data::domain_game_data(metternich::domain *domain)
 	connect(this, &domain_game_data::provinces_changed, this, &domain_game_data::maintenance_cost_changed);
 	connect(this, &domain_game_data::sites_changed, this, &domain_game_data::maintenance_cost_changed);
 	connect(this->get_military(), &domain_military::military_units_changed, this, &domain_game_data::maintenance_cost_changed);
+	connect(this, &domain_game_data::consumption_changed, this, &domain_game_data::maintenance_cost_changed);
 }
 
 domain_game_data::~domain_game_data()
@@ -694,15 +695,33 @@ QCoro::Task<void> domain_game_data::pay_maintenance()
 		this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::consumption, paid_consumption_cost, nullptr, decimillesimal_int(0), this->domain);
 	}
 
+	std::vector<military_unit *> military_units_to_disband;
+
 	if (paid_consumption_cost < consumption_cost) {
 		//increase unrest if the domain cannot pay for its consumption
 		//increase unrest by decreasing province loyalty
 		this->change_province_loyalty(-2);
+
+		decimillesimal_int remaining_unpaid_consumption_cost = consumption_cost - paid_consumption_cost;
+
+		for (auto iterator = this->get_military()->get_military_units().rbegin(); iterator != this->get_military()->get_military_units().rend(); ++iterator) {
+			const qunique_ptr<military_unit> &military_unit = *iterator;
+			if (military_unit->get_type()->get_consumption() > 0) {
+				military_units_to_disband.push_back(military_unit.get());
+				remaining_unpaid_consumption_cost -= decimillesimal_int(military_unit->get_type()->get_consumption());
+
+				if (remaining_unpaid_consumption_cost <= 0) {
+					break;
+				}
+			}
+		}
 	}
 
-	std::vector<military_unit *> military_units_to_disband;
-
 	for (const qunique_ptr<military_unit> &military_unit : this->get_military()->get_military_units()) {
+		if (vector::contains(military_units_to_disband, military_unit.get())) {
+			continue;
+		}
+
 		for (const auto &[commodity, maintenance_cost] : military_unit->get_type()->get_maintenance_commodity_costs()) {
 			if (this->get_economy()->get_stored_commodity(commodity) >= maintenance_cost) {
 				this->get_economy()->change_stored_commodity(commodity, decimillesimal_int(-maintenance_cost));

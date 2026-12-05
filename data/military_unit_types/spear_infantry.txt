@@ -22,6 +22,7 @@ pikemen = {
 	name = "Pikemen"
 	unit_class = pikemen
 	icon = pikemen
+	consumption = 1
 	required_technology = pike
 	death_sound = human_death
 	stats = {
@@ -46,9 +47,6 @@ pikemen = {
 	commodity_costs = {
 		wealth = 2gb
 		pikemen = 200
-	}
-	maintenance_commodity_costs = {
-		wealth = 1gb
 	}
 	upgrades = {
 		halberdiers

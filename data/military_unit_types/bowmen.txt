@@ -2,6 +2,7 @@ archers = {
 	name = "Archers"
 	unit_class = archers
 	icon = archers
+	consumption = 1
 	required_technology = short_bow
 	death_sound = human_death
 	stats = {
@@ -25,9 +26,6 @@ archers = {
 		wealth = 2gb
 		archers = 200
 	}
-	maintenance_commodity_costs = {
-		wealth = 1gb
-	}
 	upgrades = {
 		crossbowmen
 	}
@@ -37,6 +35,7 @@ crossbowmen = {
 	name = "Crossbowmen"
 	unit_class = crossbowmen
 	icon = crossbowmen
+	consumption = 1
 	required_technology = light_crossbow
 	death_sound = human_death
 	stats = {
@@ -51,9 +50,6 @@ crossbowmen = {
 	commodity_costs = {
 		wealth = 2gb
 		archers = 200
-	}
-	maintenance_commodity_costs = {
-		wealth = 1gb
 	}
 	upgrades = {
 		musketeers

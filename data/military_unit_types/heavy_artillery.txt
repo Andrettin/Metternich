@@ -2,6 +2,7 @@ catapult = {
 	name = "Catapult"
 	unit_class = catapult
 	icon = catapult
+	consumption = 2
 	required_technology = mangonel
 	stats = {
 		hit_points = 2
@@ -21,9 +22,6 @@ catapult = {
 		wealth = 4gb
 		manpower = 200
 	}
-	maintenance_commodity_costs = {
-		wealth = 2gb
-	}
 	upgrades = {
 		culverin
 	}
@@ -33,6 +31,7 @@ culverin = {
 	name = "Culverin"
 	unit_class = culverin
 	icon = artillery
+	consumption = 2
 	required_technology = renaissance
 	melee_attack_sound = thunderstick
 	ranged_attack_sound = thunderstick
@@ -53,9 +52,6 @@ culverin = {
 	commodity_costs = {
 		wealth = 4gb
 		manpower = 200
-	}
-	maintenance_commodity_costs = {
-		wealth = 2gb
 	}
 	upgrades = {
 		royal_artillery
@@ -66,6 +62,7 @@ royal_artillery = {
 	name = "Royal Artillery"
 	unit_class = royal_artillery
 	icon = artillery
+	consumption = 2
 	required_technology = renaissance
 	melee_attack_sound = thunderstick
 	ranged_attack_sound = thunderstick
@@ -87,9 +84,6 @@ royal_artillery = {
 		wealth = 4gb
 		manpower = 200
 	}
-	maintenance_commodity_costs = {
-		wealth = 2gb
-	}
 	upgrades = {
 		artillery
 	}
@@ -99,6 +93,7 @@ artillery = {
 	name = "Artillery"
 	unit_class = artillery
 	icon = artillery
+	consumption = 2
 	required_technology = manufactories
 	melee_attack_sound = thunderstick
 	ranged_attack_sound = thunderstick
@@ -119,9 +114,6 @@ artillery = {
 	commodity_costs = {
 		wealth = 4gb
 		manpower = 200
-	}
-	maintenance_commodity_costs = {
-		wealth = 2gb
 	}
 	upgrades = {
 		siege_artillery
@@ -153,9 +145,6 @@ siege_artillery = {
 		manpower = 1
 		armament = 4
 	}
-	maintenance_commodity_costs = {
-		wealth = 100
-	}
 	upgrades = {
 		railroad_guns
 	}
@@ -185,8 +174,5 @@ railroad_guns = {
 		wealth = 9000
 		manpower = 1
 		armament = 8
-	}
-	maintenance_commodity_costs = {
-		wealth = 200
 	}
 }
