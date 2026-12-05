@@ -1,0 +1,16 @@
+#taghlamt = {
+#	name = "Taghlamt"
+#	type = trade_route
+#	start_site = agades
+#	end_site = bilma
+#	path_provinces = {
+#		air
+#		bilma
+#	}
+#	province_conditions = {
+#		pathway = trail
+#	}
+#	province_modifier = {
+#		trade_efficiency = 10
+#	}
+#}
