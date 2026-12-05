@@ -1,0 +1,14 @@
+vijaya = {
+	name = "Vijaya"
+	world = earth
+	geocoordinate = { 109.07507 13.92869 }
+	type = holding
+	holding_type = royal_palace #royal capital
+	province = qui_nhon
+	
+	history = {
+		875 = {
+			developed = true #was the capital of the kingdom of Champa in the 875-1471 period; Source: "History of the World Map by Map", 2023, pp. 138-139.
+		}
+	}
+}

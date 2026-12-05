@@ -1,0 +1,9 @@
+qui_nhon = {
+	name = "Qui Nhon"
+	color = { 112 176 96 }
+	terrain = plains
+	default_provincial_capital = vijaya #qui_nhon
+	regions = {
+		asia
+	}
+}

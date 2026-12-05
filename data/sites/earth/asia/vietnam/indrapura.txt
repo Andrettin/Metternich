@@ -1,0 +1,14 @@
+indrapura = {
+	name = "Indrapura"
+	world = earth
+	geocoordinate = { 108.38305555555556 15.666944444444445 }
+	type = holding
+	holding_type = royal_palace #royal capital
+	province = qui_nhon
+	
+	history = {
+		875 = {
+			developed = true #became the capital of the kingdom of Champa in 875; Source: "History of the World Map by Map", 2023, pp. 138-139.
+		}
+	}
+}
