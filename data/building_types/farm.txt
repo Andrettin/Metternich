@@ -37,6 +37,9 @@ cattle_ranch = {
 			multiplier = 1
 		}
 	}
+	domain_modifier = {
+		scripted_modifier_effect = farm
+	}
 	free_on_start_conditions = {
 	}
 }
@@ -80,6 +83,9 @@ sheep_ranch = {
 			capacity_type = sheep_ranching
 			multiplier = 1
 		}
+	}
+	domain_modifier = {
+		scripted_modifier_effect = farm
 	}
 	free_on_start_conditions = {
 	}

@@ -37,6 +37,9 @@ grain_farm = {
 			multiplier = 1
 		}
 	}
+	domain_modifier = {
+		scripted_modifier_effect = farm
+	}
 	free_on_start_conditions = {
 	}
 }
@@ -81,6 +84,9 @@ grain_estate = {
 			multiplier = 2
 		}
 	}
+	domain_modifier = {
+		scripted_modifier_effect = farm
+	}
 }
 
 mechanized_grain_estate = {
@@ -123,6 +129,9 @@ mechanized_grain_estate = {
 			multiplier = 3
 		}
 	}
+	domain_modifier = {
+		scripted_modifier_effect = farm
+	}
 }
 
 industrial_grain_estate = {
@@ -164,5 +173,8 @@ industrial_grain_estate = {
 			capacity_type = grain_farming
 			multiplier = 4
 		}
+	}
+	domain_modifier = {
+		scripted_modifier_effect = farm
 	}
 }

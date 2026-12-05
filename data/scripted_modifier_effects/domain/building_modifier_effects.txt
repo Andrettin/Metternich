@@ -18,6 +18,10 @@ city_wall = {
 	unrest = -2
 }
 
+farm = {
+	consumption = -2
+}
+
 granary = {
 	loyalty = 1
 	stability = 1

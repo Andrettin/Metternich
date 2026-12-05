@@ -38,6 +38,9 @@ sugar_plantation = {
 			multiplier = 1
 		}
 	}
+	domain_modifier = {
+		scripted_modifier_effect = farm
+	}
 	free_on_start_conditions = {
 	}
 }
@@ -82,6 +85,9 @@ large_sugar_plantation = {
 			multiplier = 2
 		}
 	}
+	domain_modifier = {
+		scripted_modifier_effect = farm
+	}
 }
 
 mechanized_sugar_plantation = {
@@ -124,6 +130,9 @@ mechanized_sugar_plantation = {
 			multiplier = 3
 		}
 	}
+	domain_modifier = {
+		scripted_modifier_effect = farm
+	}
 }
 
 industrial_sugar_plantation = {
@@ -165,5 +174,8 @@ industrial_sugar_plantation = {
 			capacity_type = sugar_planting
 			multiplier = 4
 		}
+	}
+	domain_modifier = {
+		scripted_modifier_effect = farm
 	}
 }
