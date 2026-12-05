@@ -282,12 +282,13 @@ green_corn_celebration = {
 	subcategory = farming
 	portrait = stable
 	icon = grain
-	period = bronze_age
+	period = dark_age
 	cultures = {
 		creek
 	}
 	prerequisites = {
-		wood_plow #earlier agricultural technology
+		two_field_system #earlier agricultural technology
+		mysticism #seems reasonable
 	}
 	modifier = {
 		grain_output_modifier = 10
