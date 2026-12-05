@@ -824,25 +824,30 @@ void site_game_data::on_population_main_culture_changed(const metternich::cultur
 	}
 }
 
-void site_game_data::set_religion(const metternich::religion *religion)
+QCoro::Task<void> site_game_data::set_religion(const metternich::religion *religion)
 {
 	if (religion == this->get_religion()) {
-		return;
+		co_return;
 	}
 
 	this->religion = religion;
 
-	emit religion_changed();
+	if (game::get()->is_running()) {
+		//check routes, since e.g. pilgrimage routes can depend on the religion of their connected holdings
+		co_await this->check_routes();
+
+		emit religion_changed();
+	}
 }
 
-void site_game_data::on_population_main_religion_changed(const metternich::religion *religion)
+QCoro::Task<void> site_game_data::on_population_main_religion_changed(const metternich::religion *religion)
 {
 	if (religion != nullptr) {
-		this->set_religion(religion);
+		co_await this->set_religion(religion);
 	} else if (this->get_province() != nullptr) {
-		this->set_religion(this->get_province()->get_game_data()->get_religion());
+		co_await this->set_religion(this->get_province()->get_game_data()->get_religion());
 	} else {
-		this->set_religion(nullptr);
+		co_await this->set_religion(nullptr);
 	}
 }
 
@@ -1398,6 +1403,13 @@ const portrait *site_game_data::get_portrait() const
 	}
 
 	return nullptr;
+}
+
+QCoro::Task<void> site_game_data::check_routes()
+{
+	for (const route *route : this->site->get_routes()) {
+		co_await route->get_game_data()->check_active();
+	}
 }
 
 QVariantList site_game_data::get_features_qvariant_list() const

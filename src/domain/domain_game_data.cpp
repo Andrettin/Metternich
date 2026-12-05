@@ -1186,7 +1186,7 @@ QCoro::Task<void> domain_game_data::set_religion(const metternich::religion *rel
 
 	for (const province *province : this->get_provinces()) {
 		if (province->get_game_data()->get_population()->get_main_religion() == nullptr) {
-			province->get_game_data()->set_religion(this->get_religion());
+			co_await province->get_game_data()->set_religion(this->get_religion());
 		}
 	}
 

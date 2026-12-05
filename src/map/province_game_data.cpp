@@ -544,7 +544,7 @@ QCoro::Task<void> province_game_data::set_owner(const domain *domain)
 		}
 
 		if (this->get_population()->get_main_religion() == nullptr) {
-			this->set_religion(this->get_owner()->get_game_data()->get_religion());
+			co_await this->set_religion(this->get_owner()->get_game_data()->get_religion());
 		}
 	} else {
 		//remove population if this province becomes unowned
@@ -630,10 +630,10 @@ void province_game_data::on_population_main_culture_changed(const metternich::cu
 	}
 }
 
-void province_game_data::set_religion(const metternich::religion *religion)
+QCoro::Task<void> province_game_data::set_religion(const metternich::religion *religion)
 {
 	if (religion == this->get_religion()) {
-		return;
+		co_return;
 	}
 
 	this->religion = religion;
@@ -644,7 +644,7 @@ void province_game_data::set_religion(const metternich::religion *religion)
 		}
 
 		if (site->get_game_data()->get_population()->get_main_religion() == nullptr) {
-			site->get_game_data()->set_religion(this->get_religion());
+			co_await site->get_game_data()->set_religion(this->get_religion());
 		}
 	}
 
@@ -659,14 +659,14 @@ void province_game_data::set_religion(const metternich::religion *religion)
 	emit religion_changed();
 }
 
-void province_game_data::on_population_main_religion_changed(const metternich::religion *religion)
+QCoro::Task<void> province_game_data::on_population_main_religion_changed(const metternich::religion *religion)
 {
 	if (religion != nullptr) {
-		this->set_religion(religion);
+		co_await this->set_religion(religion);
 	} else if (this->get_owner() != nullptr) {
-		this->set_religion(this->get_owner()->get_game_data()->get_religion());
+		co_await this->set_religion(this->get_owner()->get_game_data()->get_religion());
 	} else {
-		this->set_religion(nullptr);
+		co_await this->set_religion(nullptr);
 	}
 }
 
@@ -1356,9 +1356,7 @@ QCoro::Task<void> province_game_data::set_pathway(const metternich::pathway *pat
 	}
 
 	if (game::get()->is_running()) {
-		for (const route *route : this->province->get_routes()) {
-			co_await route->get_game_data()->check_active();
-		}
+		co_await this->check_routes();
 
 		emit pathway_changed();
 	}
@@ -1487,6 +1485,13 @@ void province_game_data::change_pathway_construction_progress(const decimillesim
 
 	this->pathway_construction_progress += change;
 	assert_throw(this->pathway_construction_progress >= 0);
+}
+
+QCoro::Task<void> province_game_data::check_routes()
+{
+	for (const route *route : this->province->get_routes()) {
+		co_await route->get_game_data()->check_active();
+	}
 }
 
 centesimal_int province_game_data::get_fortification_level() const

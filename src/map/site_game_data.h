@@ -187,8 +187,8 @@ public:
 		return this->religion;
 	}
 
-	void set_religion(const metternich::religion *religion);
-	void on_population_main_religion_changed(const metternich::religion *religion);
+	[[nodiscard]] QCoro::Task<void> set_religion(const metternich::religion *religion);
+	[[nodiscard]] QCoro::Task<void> on_population_main_religion_changed(const metternich::religion *religion);
 
 	const metternich::holding_type *get_holding_type() const
 	{
@@ -269,6 +269,8 @@ public:
 
 	const icon *get_icon() const;
 	const portrait *get_portrait() const;
+
+	[[nodiscard]] QCoro::Task<void> check_routes();
 
 	const data_entry_set<site_feature> &get_features() const
 	{

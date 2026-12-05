@@ -139,8 +139,8 @@ public:
 		return this->religion;
 	}
 
-	void set_religion(const metternich::religion *religion);
-	void on_population_main_religion_changed(const metternich::religion *religion);
+	[[nodiscard]] QCoro::Task<void> set_religion(const metternich::religion *religion);
+	[[nodiscard]] QCoro::Task<void> on_population_main_religion_changed(const metternich::religion *religion);
 
 	const std::string &get_current_cultural_name() const;
 
@@ -244,6 +244,8 @@ public:
 	Q_INVOKABLE qint64 get_pathway_construction_progress_commodity_quantity() const;
 	Q_INVOKABLE QString get_pathway_construction_progress_qstring() const;
 	void change_pathway_construction_progress(const decimillesimal_int &change);
+
+	[[nodiscard]] QCoro::Task<void> check_routes();
 
 	centesimal_int get_fortification_level() const;
 	int get_fortification_level_int() const;

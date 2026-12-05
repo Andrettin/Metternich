@@ -624,7 +624,7 @@ QCoro::Task<void> game::apply_history(const QDate &start_date)
 				}
 
 				province_game_data->set_culture(province_history->get_main_culture());
-				province_game_data->set_religion(province_history->get_religion());
+				co_await province_game_data->set_religion(province_history->get_religion());
 
 				const pathway *pathway = province_history->get_pathway();
 				for (const route *route : province->get_routes()) {
@@ -1201,9 +1201,9 @@ QCoro::Task<void> game::apply_site_buildings(const site *site)
 		}
 
 		if (site_history->get_religion() != nullptr) {
-			holding_game_data->set_religion(site_history->get_religion());
+			co_await holding_game_data->set_religion(site_history->get_religion());
 		} else {
-			holding_game_data->set_religion(holding_game_data->get_province()->get_game_data()->get_religion());
+			co_await holding_game_data->set_religion(holding_game_data->get_province()->get_game_data()->get_religion());
 		}
 	}
 
