@@ -21,7 +21,7 @@ constantinople = {
 		}
 		
 		526 = {
-			developed = true #important settlement in 526; Source: William R. Shepherd, "Historical Atlas", 1911, p. 52.
+			#important settlement in 526; Source: William R. Shepherd, "Historical Atlas", 1911, p. 52.
 		}
 		
 		high_middle_ages = {
@@ -34,7 +34,7 @@ constantinople = {
 		}
 		
 		1360 = {
-			developed = true #important settlement in 1360; Source: William R. Shepherd, "Historical Atlas", 1911, p. 77.
+			#important settlement in 1360; Source: William R. Shepherd, "Historical Atlas", 1911, p. 77.
 		}
 		
 		1861 = {

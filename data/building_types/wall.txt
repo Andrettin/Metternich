@@ -153,11 +153,11 @@ theodosian_wall = {
 	portrait = fort
 	icon = wall
 	fortification_level = 10.5
-	base_building = huge_stone_wall
+	base_building = huge_city_wall #huge_stone_wall
 	required_technology = huge_castle
 	free_on_start_extra_technology = 0
 	holding_types = {
-		castle
+		guild #castle
 	}
 	builder_civilian_unit_types = {
 		ruler
