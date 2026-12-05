@@ -972,7 +972,7 @@ QCoro::Task<void> game::apply_sites()
 
 		if (site->get_holding_type() != nullptr && site_history->is_developed()) {
 			if (site_province->get_game_data()->get_owner() == nullptr) {
-				log::log_error("Holding site \"{}\" is developed, but has no owner.");
+				log::log_error(std::format("Holding site \"{}\" is developed, but its province has no owner.", site->get_identifier()));
 				continue;
 			}
 
