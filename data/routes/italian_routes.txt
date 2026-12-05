@@ -10,7 +10,7 @@ aemilian_way = {
 		modena
 		parma
 	}
-	conditions = {
+	province_conditions = {
 		pathway = road
 	}
 	
@@ -32,7 +32,7 @@ appian_way = {
 		benevento
 		taranto
 	}
-	conditions = {
+	province_conditions = {
 		pathway = road
 	}
 	
@@ -55,7 +55,7 @@ cassian_way = {
 		tuscany
 		bologna
 	}
-	conditions = {
+	province_conditions = {
 		pathway = road
 	}
 	
@@ -77,7 +77,7 @@ flaminian_way = {
 		perugia
 		rimini
 	}
-	conditions = {
+	province_conditions = {
 		pathway = road
 	}
 	
@@ -98,7 +98,7 @@ postumian_way = {
 		piedmont
 		parma
 	}
-	conditions = {
+	province_conditions = {
 		pathway = road
 	}
 	

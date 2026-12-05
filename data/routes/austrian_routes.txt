@@ -8,7 +8,7 @@ linz_budweis = {
 		freistadt
 		budweis
 	}
-	conditions = {
+	province_conditions = {
 		pathway = experimental_railroad
 	}
 	
@@ -30,7 +30,7 @@ pest_zagreb_fiume = {
 		zalaegerszeg
 		croatia
 	}
-	conditions = {
+	province_conditions = {
 		pathway = iron_railroad
 	}
 	
@@ -52,7 +52,7 @@ vienna_brunn = {
 		hodonin
 		brunn
 	}
-	conditions = {
+	province_conditions = {
 		pathway = early_railroad
 	}
 	
@@ -75,7 +75,7 @@ vienna_trieste = {
 		carniola
 		istria
 	}
-	conditions = {
+	province_conditions = {
 		pathway = iron_railroad
 	}
 	

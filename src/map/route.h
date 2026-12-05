@@ -80,14 +80,24 @@ public:
 		return this->hidden;
 	}
 
+	const std::vector<const site *> &get_connected_holdings() const
+	{
+		return this->connected_holdings;
+	}
+
 	const std::vector<const province *> &get_path_provinces() const
 	{
 		return this->path_provinces;
 	}
 
-	const and_condition<province> *get_conditions() const
+	const and_condition<site> *get_holding_conditions() const
 	{
-		return this->conditions.get();
+		return this->holding_conditions.get();
+	}
+
+	const and_condition<province> *get_province_conditions() const
+	{
+		return this->province_conditions.get();
 	}
 
 signals:
@@ -98,8 +108,10 @@ private:
 	site *start_site = nullptr;
 	site *end_site = nullptr;
 	bool hidden = false;
+	std::vector<const site *> connected_holdings;
 	std::vector<const province *> path_provinces;
-	std::unique_ptr<const and_condition<province>> conditions;
+	std::unique_ptr<const and_condition<site>> holding_conditions; //conditions for the connected holdings
+	std::unique_ptr<const and_condition<province>> province_conditions; //conditions for the path provinces
 	qunique_ptr<route_history> history;
 	qunique_ptr<route_game_data> game_data;
 };

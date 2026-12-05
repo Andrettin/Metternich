@@ -34,10 +34,14 @@ void route::process_gsml_scope(const gsml_data &scope)
 			province->add_route(this);
 			this->path_provinces.push_back(province);
 		}
-	} else if (tag == "conditions") {
+	} else if (tag == "holding_conditions") {
+		auto conditions = std::make_unique<and_condition<site>>();
+		conditions->process_gsml_data(scope);
+		this->holding_conditions = std::move(conditions);
+	} else if (tag == "province_conditions") {
 		auto conditions = std::make_unique<and_condition<province>>();
 		conditions->process_gsml_data(scope);
-		this->conditions = std::move(conditions);
+		this->province_conditions = std::move(conditions);
 	} else {
 		named_data_entry::process_gsml_scope(scope);
 	}
@@ -50,6 +54,8 @@ void route::initialize()
 
 		assert_throw(!this->get_path_provinces().empty());
 		assert_throw(this->get_start_site()->get_province() == this->get_path_provinces().front());
+
+		this->connected_holdings.push_back(this->get_start_site());
 	}
 
 	if (this->get_end_site() != nullptr) {
@@ -57,6 +63,8 @@ void route::initialize()
 
 		assert_throw(!this->get_path_provinces().empty());
 		assert_throw(this->get_end_site()->get_province() == this->get_path_provinces().back());
+
+		this->connected_holdings.push_back(this->get_end_site());
 	}
 
 	named_data_entry::initialize();
@@ -69,8 +77,10 @@ void route::check() const
 	} else if (this->get_start_site() == nullptr || this->get_end_site() == nullptr) {
 		log::log_error(std::format("Route \"{}\" has a type, but no start or end sites.", this->get_identifier()));
 	} else {
-		if (!this->get_type()->has_holding_type(this->get_start_site()->get_holding_type()) || !this->get_type()->has_holding_type(this->get_end_site()->get_holding_type())) {
-			throw std::runtime_error(std::format("The holding type of the connected sites for route \"{}\" does not match the allowed holding types for its route type.", this->get_identifier()));
+		for (const site *holding_site : this->get_connected_holdings()) {
+			if (!this->get_type()->has_holding_type(holding_site->get_holding_type())) {
+				throw std::runtime_error(std::format("The holding type of the connected sites for route \"{}\" does not match the allowed holding types for its route type.", this->get_identifier()));
+			}
 		}
 	}
 

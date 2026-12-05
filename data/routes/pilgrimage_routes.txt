@@ -9,9 +9,11 @@ via_di_francesco = { #Source: "Exploration Map by Map", 2025, p. 50.
 		spoleto
 		latium
 	}
-	conditions = {
-		pathway = trail
+	holding_conditions = {
 		religion = catholic
+	}
+	province_conditions = {
+		pathway = trail
 	}
 	
 	history = {

@@ -85,12 +85,10 @@ bool route_game_data::is_on_map() const
 		return false;
 	}
 
-	if (this->route->get_start_site() != nullptr && !this->route->get_start_site()->get_map_data()->is_on_map()) {
-		return false;
-	}
-
-	if (this->route->get_end_site() != nullptr && !this->route->get_end_site()->get_map_data()->is_on_map()) {
-		return false;
+	for (const site *holding_site : this->route->get_connected_holdings()) {
+		if (!holding_site->get_map_data()->is_on_map()) {
+			return false;
+		}
 	}
 
 	for (const province *province : this->route->get_path_provinces()) {
@@ -125,19 +123,23 @@ void route_game_data::check_active()
 		return;
 	}
 
-	if (this->route->get_start_site() != nullptr && !this->route->get_start_site()->get_game_data()->is_built()) {
-		this->set_active(false);
-		return;
+	for (const site *holding_site : this->route->get_connected_holdings()) {
+		if (!holding_site->get_game_data()->is_built()) {
+			this->set_active(false);
+			return;
+		}
+
+		if (this->route->get_holding_conditions() != nullptr) {
+			if (!this->route->get_holding_conditions()->check(holding_site)) {
+				this->set_active(false);
+				return;
+			}
+		}
 	}
 
-	if (this->route->get_end_site() != nullptr && !this->route->get_end_site()->get_game_data()->is_built()) {
-		this->set_active(false);
-		return;
-	}
-
-	if (this->route->get_conditions() != nullptr) {
+	if (this->route->get_province_conditions() != nullptr) {
 		for (const province *province : this->route->get_path_provinces()) {
-			if (!this->route->get_conditions()->check(province, read_only_context(province))) {
+			if (!this->route->get_province_conditions()->check(province)) {
 				this->set_active(false);
 				return;
 			}
@@ -153,10 +155,14 @@ decimillesimal_int route_game_data::get_output() const
 		return decimillesimal_int(0);
 	}
 
-	const centesimal_int total_holding_level = this->route->get_start_site()->get_game_data()->get_holding_level() + this->route->get_end_site()->get_game_data()->get_holding_level();
+	centesimal_int total_holding_level;
+	for (const site *holding_site : this->route->get_connected_holdings()) {
+		total_holding_level += holding_site->get_game_data()->get_holding_level();
+	}
 
-	decimillesimal_int output(this->route->get_output_multiplier());
-	output *= total_holding_level;
+	const centesimal_int average_holding_level = total_holding_level / this->route->get_connected_holdings().size();
+
+	decimillesimal_int output = this->route->get_output_multiplier() * average_holding_level;
 
 	if (this->route->get_output_commodity()->is_wealth()) {
 		int trade_efficiency_modifier = 0;
@@ -178,8 +184,7 @@ decimillesimal_int route_game_data::get_output() const
 		output /= 100;
 	}
 
-	output /= 2; //average of the holding levels of the two connected sites
-	output /= 2; //the half-share for each of the two connected sites
+	output /= this->route->get_connected_holdings().size(); //the share for each of the connected sites
 	return output;
 }
 
@@ -196,8 +201,9 @@ void route_game_data::apply_output(const int multiplier)
 
 	assert_throw(this->route->get_output_commodity() != nullptr);
 
-	this->route->get_start_site()->get_game_data()->change_base_commodity_output(this->route->get_output_commodity(), output * multiplier);
-	this->route->get_end_site()->get_game_data()->change_base_commodity_output(this->route->get_output_commodity(), output * multiplier);
+	for (const site *holding_site : this->route->get_connected_holdings()) {
+		holding_site->get_game_data()->change_base_commodity_output(this->route->get_output_commodity(), output * multiplier);
+	}
 }
 
 QString route_game_data::get_site_modifier_string() const
