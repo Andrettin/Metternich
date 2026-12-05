@@ -82,6 +82,7 @@ class province_game_data final :
 	Q_PROPERTY(QString province_loyalty_name READ get_province_loyalty_name NOTIFY province_loyalty_changed)
 	Q_PROPERTY(const metternich::pathway* pathway READ get_pathway NOTIFY pathway_changed)
 	Q_PROPERTY(const metternich::pathway* under_construction_pathway READ get_under_construction_pathway WRITE set_under_construction_pathway NOTIFY under_construction_pathway_changed)
+	Q_PROPERTY(int fortification_level READ get_fortification_level_int NOTIFY fortification_level_changed)
 	Q_PROPERTY(QVariantList visible_sites READ get_visible_sites_qvariant_list NOTIFY visible_sites_changed)
 	Q_PROPERTY(QVariantList ruin_sites READ get_ruin_sites_qvariant_list NOTIFY ruin_sites_changed)
 	Q_PROPERTY(QVariantList features READ get_features_qvariant_list NOTIFY features_changed)
@@ -243,6 +244,10 @@ public:
 	Q_INVOKABLE qint64 get_pathway_construction_progress_commodity_quantity() const;
 	Q_INVOKABLE QString get_pathway_construction_progress_qstring() const;
 	void change_pathway_construction_progress(const decimillesimal_int &change);
+
+	centesimal_int get_fortification_level() const;
+	int get_fortification_level_int() const;
+	int get_fortification_defense() const;
 
 	const std::vector<QPoint> &get_resource_tiles() const;
 	const std::vector<const site *> &get_sites() const;
@@ -584,6 +589,7 @@ signals:
 	void province_loyalty_changed();
 	void pathway_changed();
 	void under_construction_pathway_changed();
+	void fortification_level_changed();
 	void features_changed();
 	void map_image_changed();
 	void map_mode_image_changed(QString map_mode_identifier);

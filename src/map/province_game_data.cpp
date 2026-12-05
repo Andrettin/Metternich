@@ -24,6 +24,7 @@
 #include "game/event_trigger.h"
 #include "game/game.h"
 #include "game/province_event.h"
+#include "infrastructure/holding_defines.h"
 #include "infrastructure/holding_type.h"
 #include "infrastructure/pathway.h"
 #include "map/diplomatic_map_mode.h"
@@ -1484,6 +1485,39 @@ void province_game_data::change_pathway_construction_progress(const decimillesim
 
 	this->pathway_construction_progress += change;
 	assert_throw(this->pathway_construction_progress >= 0);
+}
+
+centesimal_int province_game_data::get_fortification_level() const
+{
+	centesimal_int fortification_level;
+
+	for (const site *holding_site : this->get_holding_sites()) {
+		if (!holding_site->get_game_data()->is_built()) {
+			continue;
+		}
+
+		if (holding_site->get_game_data()->get_owner() != this->get_owner()) {
+			//only holdings owned by the province's owner count for its fortification level
+			continue;
+		}
+
+		const centesimal_int &holding_fortification_level = holding_site->get_game_data()->get_construction_level(holding_defines::get()->get_fortification_construction_type());
+		if (holding_fortification_level > fortification_level) {
+			fortification_level = holding_fortification_level;
+		}
+	}
+
+	return fortification_level;
+}
+
+int province_game_data::get_fortification_level_int() const
+{
+	return this->get_fortification_level().to_int();
+}
+
+int province_game_data::get_fortification_defense() const
+{
+	return this->get_fortification_level().to_int();
 }
 
 const std::vector<QPoint> &province_game_data::get_resource_tiles() const

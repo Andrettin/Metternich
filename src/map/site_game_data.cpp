@@ -31,6 +31,7 @@
 #include "infrastructure/building_slot_type.h"
 #include "infrastructure/building_type.h"
 #include "infrastructure/construction_type.h"
+#include "infrastructure/holding_defines.h"
 #include "infrastructure/holding_type.h"
 #include "infrastructure/pathway.h"
 #include "infrastructure/wonder.h"
@@ -1233,6 +1234,10 @@ QCoro::Task<void> site_game_data::set_construction_level(const construction_type
 
 	if (game::get()->is_running()) {
 		emit construction_levels_changed();
+
+		if (construction_type == holding_defines::get()->get_fortification_construction_type()) {
+			emit this->get_province()->get_game_data()->fortification_level_changed();
+		}
 	}
 }
 

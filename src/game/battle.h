@@ -106,6 +106,11 @@ public:
 	virtual int get_max_range_of_units() const override;
 	virtual int get_spell_range(const spell *spell) const override;
 
+	void set_fortification_defense(const int fortification_defense)
+	{
+		this->fortification_defense = fortification_defense;
+	}
+
 	void set_defender_neutral(const bool defender_neutral)
 	{
 		this->defender_neutral = defender_neutral;
@@ -204,6 +209,7 @@ public:
 private:
 	army *attacking_army = nullptr;
 	army *defending_army = nullptr;
+	int fortification_defense = 0;
 	bool defender_neutral = false; //the defender will not attack until attacked first
 	bool surprise = false;
 	int attacker_to_hit_modifier = 0;
