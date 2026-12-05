@@ -164,6 +164,11 @@ decimillesimal_int route_game_data::get_output() const
 
 	decimillesimal_int output = this->route->get_output_multiplier() * average_holding_level;
 
+	if (this->route->get_connected_holdings().size() > 2) {
+		//if a trade route connects more than two holdings, every holding beyond the first results in added output to the trade route (otherwise those routes would always yield worse results for each holding than a two-holding route)
+		output += this->route->get_output_multiplier() * (this->route->get_connected_holdings().size() - 2);
+	}
+
 	if (this->route->get_output_commodity()->is_wealth()) {
 		int trade_efficiency_modifier = 0;
 		int trade_efficiency_province_count = 0;
