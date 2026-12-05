@@ -3,6 +3,9 @@ smolensk = {
 	color = { 126 0 84 }
 	terrain = forest
 	default_provincial_capital = smolensk
+	features = {
+		daugava_river
+	}
 	regions = {
 		european_russia
 	}
