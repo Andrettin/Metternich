@@ -1357,7 +1357,7 @@ QCoro::Task<void> province_game_data::set_pathway(const metternich::pathway *pat
 
 	if (game::get()->is_running()) {
 		for (const route *route : this->province->get_routes()) {
-			route->get_game_data()->check_active();
+			co_await route->get_game_data()->check_active();
 		}
 
 		emit pathway_changed();

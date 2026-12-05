@@ -14,6 +14,7 @@
 #include "map/site_game_data.h"
 #include "map/site_map_data.h"
 #include "script/condition/and_condition.h"
+#include "script/modifier.h"
 #include "ui/ui_defines.h"
 #include "util/assert_util.h"
 #include "util/point_util.h"
@@ -100,39 +101,39 @@ bool route_game_data::is_on_map() const
 	return true;
 }
 
-void route_game_data::set_active(const bool active)
+QCoro::Task<void> route_game_data::set_active(const bool active)
 {
 	if (active == this->is_active()) {
-		return;
+		co_return;
 	}
 
 	this->active = active;
 
 	if (active) {
-		this->apply_output(1);
+		co_await this->apply(1);
 	} else {
-		this->apply_output(-1);
+		co_await this->apply(-1);
 	}
 
 	emit active_changed();
 }
 
-void route_game_data::check_active()
+QCoro::Task<void> route_game_data::check_active()
 {
 	if (!this->is_on_map()) {
-		return;
+		co_return;
 	}
 
 	for (const site *holding_site : this->route->get_connected_holdings()) {
 		if (!holding_site->get_game_data()->is_built()) {
-			this->set_active(false);
-			return;
+			co_await this->set_active(false);
+			co_return;
 		}
 
 		if (this->route->get_holding_conditions() != nullptr) {
 			if (!this->route->get_holding_conditions()->check(holding_site)) {
-				this->set_active(false);
-				return;
+				co_await this->set_active(false);
+				co_return;
 			}
 		}
 	}
@@ -140,13 +141,13 @@ void route_game_data::check_active()
 	if (this->route->get_province_conditions() != nullptr) {
 		for (const province *province : this->route->get_path_provinces()) {
 			if (!this->route->get_province_conditions()->check(province)) {
-				this->set_active(false);
-				return;
+				co_await this->set_active(false);
+				co_return;
 			}
 		}
 	}
 
-	this->set_active(true);
+	co_await this->set_active(true);
 }
 
 decimillesimal_int route_game_data::get_output() const
@@ -191,6 +192,24 @@ decimillesimal_int route_game_data::get_output() const
 
 	output /= this->route->get_connected_holdings().size(); //the share for each of the connected sites
 	return output;
+}
+
+QCoro::Task<void> route_game_data::apply(const int multiplier)
+{
+	//this needs to be done first, because the subsequent modifiers may cause the output to be reapplied due to a modifier effect changing e.g. trade efficiency
+	this->apply_output(multiplier);
+
+	if (this->route->get_holding_modifier() != nullptr) {
+		for (const site *holding_site : this->route->get_connected_holdings()) {
+			co_await this->route->get_holding_modifier()->apply(holding_site, multiplier);
+		}
+	}
+
+	if (this->route->get_province_modifier() != nullptr) {
+		for (const province *path_province : this->route->get_path_provinces()) {
+			co_await this->route->get_province_modifier()->apply(path_province, multiplier);
+		}
+	}
 }
 
 void route_game_data::apply_output(const int multiplier)

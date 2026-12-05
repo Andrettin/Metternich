@@ -1800,7 +1800,7 @@ QCoro::Task<void> game::on_setup_finished()
 			continue;
 		}
 
-		route->get_game_data()->check_active();
+		co_await route->get_game_data()->check_active();
 	}
 
 	for (const domain *domain : this->get_domains()) {

@@ -9,6 +9,7 @@
 #include "map/route_type.h"
 #include "map/site.h"
 #include "script/condition/and_condition.h"
+#include "script/modifier.h"
 #include "util/assert_util.h"
 #include "util/log_util.h"
 
@@ -42,6 +43,14 @@ void route::process_gsml_scope(const gsml_data &scope)
 		auto conditions = std::make_unique<and_condition<province>>();
 		conditions->process_gsml_data(scope);
 		this->province_conditions = std::move(conditions);
+	} else if (tag == "holding_modifier") {
+		auto modifier = std::make_unique<metternich::modifier<const site>>();
+		modifier->process_gsml_data(scope);
+		this->holding_modifier = std::move(modifier);
+	} else if (tag == "province_modifier") {
+		auto modifier = std::make_unique<metternich::modifier<const province>>();
+		modifier->process_gsml_data(scope);
+		this->province_modifier = std::move(modifier);
 	} else {
 		named_data_entry::process_gsml_scope(scope);
 	}

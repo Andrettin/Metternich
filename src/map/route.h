@@ -19,6 +19,9 @@ class site;
 template <typename scope_type>
 class and_condition;
 
+template <typename scope_type>
+class modifier;
+
 class route final : public named_data_entry, public data_type<route>
 {
 	Q_OBJECT
@@ -100,6 +103,16 @@ public:
 		return this->province_conditions.get();
 	}
 
+	const modifier<const site> *get_holding_modifier() const
+	{
+		return this->holding_modifier.get();
+	}
+
+	const modifier<const province> *get_province_modifier() const
+	{
+		return this->province_modifier.get();
+	}
+
 signals:
 	void changed();
 
@@ -112,6 +125,8 @@ private:
 	std::vector<const province *> path_provinces;
 	std::unique_ptr<const and_condition<site>> holding_conditions; //conditions for the connected holdings
 	std::unique_ptr<const and_condition<province>> province_conditions; //conditions for the path provinces
+	std::unique_ptr<const modifier<const site>> holding_modifier; //modifier for the connected holdings
+	std::unique_ptr<const modifier<const province>> province_modifier; //modifier for the path provinces
 	qunique_ptr<route_history> history;
 	qunique_ptr<route_game_data> game_data;
 };

@@ -34,8 +34,8 @@ public:
 		return this->active;
 	}
 
-	void set_active(const bool active);
-	void check_active();
+	[[nodiscard]] QCoro::Task<void> set_active(const bool active);
+	[[nodiscard]] QCoro::Task<void> check_active();
 
 	const QRect &get_map_rect() const
 	{
@@ -43,6 +43,7 @@ public:
 	}
 
 	decimillesimal_int get_output() const;
+	[[nodiscard]] QCoro::Task<void> apply(const int multiplier);
 	void apply_output(const int multiplier);
 
 	Q_INVOKABLE QString get_site_modifier_string() const;
