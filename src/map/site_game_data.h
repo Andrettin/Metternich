@@ -60,6 +60,9 @@ class tile;
 enum class food_type;
 struct population_unit_percentages;
 
+template <typename scope_type>
+class modifier;
+
 class site_game_data final :
 	public QObject,
 	public scripted_modifier_scope<site_game_data, const metternich::site>
@@ -653,6 +656,7 @@ signals:
 	void holding_level_changed();
 	void weighted_holding_level_changed();
 	void construction_levels_changed();
+	void fortification_level_changed();
 	void holding_type_name_changed();
 	void ruin_changed();
 	void icon_changed();

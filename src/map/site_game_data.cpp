@@ -94,6 +94,12 @@ site_game_data::site_game_data(const metternich::site *site) : site(site)
 	connect(this->get_population(), &population::type_size_changed, this, &site_game_data::on_population_type_size_changed);
 	connect(this->get_population(), &population::main_culture_changed, this, &site_game_data::on_population_main_culture_changed);
 	connect(this->get_population(), &population::main_religion_changed, this, &site_game_data::on_population_main_religion_changed);
+
+	if (this->get_province() != nullptr) {
+		connect(this, &site_game_data::fortification_level_changed, this->get_province()->get_game_data(), &province_game_data::fortification_level_changed);
+		connect(this, &site_game_data::holding_type_changed, this->get_province()->get_game_data(), &province_game_data::fortification_level_changed);
+		connect(this, &site_game_data::owner_changed, this->get_province()->get_game_data(), &province_game_data::fortification_level_changed);
+	}
 }
 
 void site_game_data::process_gsml_property(const gsml_property &property)
@@ -1236,7 +1242,7 @@ QCoro::Task<void> site_game_data::set_construction_level(const construction_type
 		emit construction_levels_changed();
 
 		if (construction_type == holding_defines::get()->get_fortification_construction_type()) {
-			emit this->get_province()->get_game_data()->fortification_level_changed();
+			emit fortification_level_changed();
 		}
 	}
 }
