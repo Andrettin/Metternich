@@ -1,0 +1,14 @@
+pyongyang = {
+	name = "Pyongyang"
+	world = earth
+	geocoordinate = { 125.752745 39.021385 } #from Natural Earth
+	type = holding
+	holding_type = royal_palace #royal capital
+	province = pyongyang
+	
+	history = {
+		370 = {
+			developed = true #was the capital of the kingdom of Koguryo in the 370-668 period; Source: "History of the World Map by Map", 2023, pp. 132-133.
+		}
+	}
+}

@@ -1,0 +1,9 @@
+pyongyang = {
+	name = "Pyongyang"
+	color = { 240 16 0 }
+	terrain = plains
+	default_provincial_capital = pyongyang
+	regions = {
+		asia
+	}
+}

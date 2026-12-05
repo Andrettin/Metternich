@@ -1,0 +1,9 @@
+pohang = {
+	name = "Pohang"
+	color = { 49 208 0 }
+	terrain = plains
+	default_provincial_capital = kyongju #pohang
+	regions = {
+		asia
+	}
+}

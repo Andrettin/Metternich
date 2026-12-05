@@ -1,0 +1,14 @@
+gaegyeong = {
+	name = "Gaegyeong"
+	world = earth
+	geocoordinate = { 126.564409 37.963999 } #from Natural Earth (Kaesong)
+	type = holding
+	holding_type = royal_palace #royal capital
+	province = pyongyang
+	
+	history = {
+		935 = {
+			developed = true #was the capital of the kingdom of Goryeo in the 935-1392 period; Source: "History of the World Map by Map", 2023, pp. 132-133.
+		}
+	}
+}

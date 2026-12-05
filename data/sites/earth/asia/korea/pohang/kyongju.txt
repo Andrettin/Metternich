@@ -1,0 +1,14 @@
+kyongju = {
+	name = "Kyongju"
+	world = earth
+	geocoordinate = { 129.211689 35.842759 } #from Natural Earth (Gyeongju)
+	type = holding
+	holding_type = royal_palace #royal capital
+	province = pohang
+	
+	history = {
+		889 = {
+			developed = true #was the capital of the kingdom of Silla in the 889-935 period; Source: "History of the World Map by Map", 2023, pp. 132-133.
+		}
+	}
+}
