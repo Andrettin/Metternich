@@ -654,7 +654,6 @@ void military_unit::set_stat(const military_unit_stat stat, const centesimal_int
 
 	if (this->get_owner() != nullptr) {
 		this->get_owner()->get_game_data()->change_military_score(-this->get_score());
-		this->get_owner()->get_game_data()->change_consumption(-this->get_type()->get_consumption());
 	}
 
 	if (value == 0) {
@@ -1077,6 +1076,7 @@ QCoro::Task<void> military_unit::disband(const bool dead)
 
 	if (this->get_owner() != nullptr) {
 		this->get_owner()->get_game_data()->change_military_score(-this->get_score());
+		this->get_owner()->get_game_data()->change_consumption(-this->get_type()->get_consumption());
 		co_await this->get_owner()->get_military()->remove_military_unit(this);
 	}
 }
