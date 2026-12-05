@@ -654,6 +654,7 @@ void military_unit::set_stat(const military_unit_stat stat, const centesimal_int
 
 	if (this->get_owner() != nullptr) {
 		this->get_owner()->get_game_data()->change_military_score(-this->get_score());
+		this->get_owner()->get_game_data()->change_consumption(-this->get_type()->get_consumption());
 	}
 
 	if (value == 0) {

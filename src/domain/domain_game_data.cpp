@@ -702,7 +702,7 @@ QCoro::Task<void> domain_game_data::pay_maintenance()
 		//increase unrest by decreasing province loyalty
 		this->change_province_loyalty(-2);
 
-		decimillesimal_int remaining_unpaid_consumption_cost = consumption_cost - paid_consumption_cost;
+		decimillesimal_int remaining_unpaid_consumption_cost = (consumption_cost - paid_consumption_cost) / defines::get()->get_domain_income_unit_value();
 
 		for (auto iterator = this->get_military()->get_military_units().rbegin(); iterator != this->get_military()->get_military_units().rend(); ++iterator) {
 			const qunique_ptr<military_unit> &military_unit = *iterator;
@@ -2734,7 +2734,7 @@ void domain_game_data::change_domain_size(const int change)
 	const centesimal_int new_domain_maintenance_cost(this->get_domain_maintenance_cost());
 
 	if (new_domain_maintenance_cost != old_domain_maintenance_cost) {
-		this->change_consumption(new_domain_maintenance_cost - old_domain_maintenance_cost);
+		this->change_consumption((new_domain_maintenance_cost - old_domain_maintenance_cost) / defines::get()->get_domain_income_unit_value());
 	}
 
 	if (game::get()->is_running()) {
