@@ -15,8 +15,6 @@ QString expense_transaction::get_name() const
 	switch (this->get_type()) {
 		case expense_transaction_type::consumption:
 			return "Consumption";
-		case expense_transaction_type::domain_maintenance:
-			return "Domain Maintenance";
 		case expense_transaction_type::military_maintenance:
 			return "Military Maintenance";
 		case expense_transaction_type::tribute:
@@ -30,7 +28,6 @@ const icon *expense_transaction::get_icon() const
 {
 	switch (this->get_type()) {
 		case expense_transaction_type::consumption:
-		case expense_transaction_type::domain_maintenance:
 		case expense_transaction_type::military_maintenance:
 			return defines::get()->get_wealth_commodity()->get_icon();
 		case expense_transaction_type::tribute:
@@ -52,9 +49,6 @@ QString expense_transaction::get_description() const
 			break;
 		case expense_transaction_type::consumption:
 			str = std::format("Paid {} in consumption", amount_str);
-			break;
-		case expense_transaction_type::domain_maintenance:
-			str = std::format("Paid {} in domain maintenance", amount_str);
 			break;
 		case expense_transaction_type::military_maintenance:
 		{

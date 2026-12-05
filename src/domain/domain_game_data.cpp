@@ -685,13 +685,6 @@ void domain_game_data::collect_regency()
 
 QCoro::Task<void> domain_game_data::pay_maintenance()
 {
-	const decimillesimal_int domain_maintenance_cost = decimillesimal_int::min(this->get_domain_maintenance_cost(), this->get_economy()->get_stored_commodity(defines::get()->get_wealth_commodity()));
-	if (domain_maintenance_cost != 0) {
-		this->get_economy()->change_stored_commodity(defines::get()->get_wealth_commodity(), decimillesimal_int(-domain_maintenance_cost));
-
-		this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::domain_maintenance, domain_maintenance_cost, nullptr, decimillesimal_int(0), this->domain);
-	}
-
 	const int effective_consumption = std::max(this->get_consumption_int(), 0);
 	const decimillesimal_int consumption_cost = decimillesimal_int(effective_consumption) * defines::get()->get_domain_income_unit_value();
 	const decimillesimal_int paid_consumption_cost = decimillesimal_int::min(consumption_cost, this->get_economy()->get_stored_commodity(defines::get()->get_wealth_commodity()));
@@ -2715,7 +2708,15 @@ void domain_game_data::change_domain_size(const int change)
 		return;
 	}
 
+	const centesimal_int old_domain_maintenance_cost(this->get_domain_maintenance_cost());
+
 	this->domain_size += change;
+
+	const centesimal_int new_domain_maintenance_cost(this->get_domain_maintenance_cost());
+
+	if (new_domain_maintenance_cost != old_domain_maintenance_cost) {
+		this->change_consumption(new_domain_maintenance_cost - old_domain_maintenance_cost);
+	}
 
 	if (game::get()->is_running()) {
 		emit domain_size_changed();
@@ -3877,14 +3878,17 @@ QCoro::Task<void> domain_game_data::set_free_building_class_count(const building
 decimillesimal_int domain_game_data::get_domain_maintenance_cost() const
 {
 	const int domain_size = this->get_domain_size();
-	assert_throw(domain_size > 0);
+
+	if (domain_size == 0) {
+		return decimillesimal_int(0);
+	}
 
 	return defines::get()->get_domain_maintenance_cost_for_domain_size(domain_size);
 }
 
 decimillesimal_int domain_game_data::get_maintenance_cost() const
 {
-	decimillesimal_int maintenance_cost = this->get_domain_maintenance_cost();
+	decimillesimal_int maintenance_cost;
 
 	for (const qunique_ptr<military_unit> &military_unit : this->get_military()->get_military_units()) {
 		const auto find_iterator = military_unit->get_type()->get_maintenance_commodity_costs().find(defines::get()->get_wealth_commodity());
