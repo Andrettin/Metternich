@@ -37,6 +37,9 @@ orchard = {
 			multiplier = 1
 		}
 	}
+	domain_modifier = {
+		scripted_modifier_effect = farm
+	}
 	free_on_start_conditions = {
 	}
 }
@@ -81,6 +84,9 @@ improved_orchard = {
 			multiplier = 2
 		}
 	}
+	domain_modifier = {
+		scripted_modifier_effect = farm
+	}
 }
 
 mechanized_orchard = {
@@ -123,6 +129,9 @@ mechanized_orchard = {
 			multiplier = 3
 		}
 	}
+	domain_modifier = {
+		scripted_modifier_effect = farm
+	}
 }
 
 industrial_orchard = {
@@ -164,5 +173,8 @@ industrial_orchard = {
 			capacity_type = fruit_farming
 			multiplier = 4
 		}
+	}
+	domain_modifier = {
+		scripted_modifier_effect = farm
 	}
 }
