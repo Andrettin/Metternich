@@ -19,7 +19,7 @@ city_wall = {
 }
 
 farm = {
-	consumption = -2
+	consumption = -3
 }
 
 granary = {
