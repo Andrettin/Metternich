@@ -1,0 +1,8 @@
+mankameshwar = {
+	name = "Mankameshwar"
+	world = earth
+	geocoordinate = { 78.0175 27.18368 } #Mankameshwar Temple
+	type = holding
+	holding_type = temple
+	province = mathura #Agra, Uttar Pradesh
+}

@@ -1,0 +1,8 @@
+khanwa = {
+	name = "Khanwa"
+	world = earth
+	geocoordinate = { 77.543055555556 27.035277777778 }
+	type = holding
+	holding_type = guild
+	province = haryana #Bharatpur, Rajasthan
+}

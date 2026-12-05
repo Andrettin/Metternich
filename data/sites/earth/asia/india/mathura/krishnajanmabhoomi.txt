@@ -1,0 +1,8 @@
+krishnajanmabhoomi = {
+	name = "Krishnajanmabhoomi"
+	world = earth
+	geocoordinate = { 77.669754 27.504748 } #Krishna Janmasthan Temple Complex
+	type = holding
+	holding_type = temple
+	province = mathura
+}

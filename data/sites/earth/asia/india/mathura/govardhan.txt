@@ -1,0 +1,8 @@
+govardhan = {
+	name = "Govardhan"
+	world = earth
+	geocoordinate = { 77.46277777777777 27.495833333333334 }
+	type = holding
+	holding_type = guild
+	province = mathura
+}

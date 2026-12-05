@@ -1,0 +1,9 @@
+mathura = {
+	name = "Mathura"
+	color = { 169 30 207 }
+	terrain = plains
+	default_provincial_capital = mathura
+	regions = {
+		india
+	}
+}

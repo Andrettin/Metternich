@@ -1,0 +1,8 @@
+mathura = {
+	name = "Mathura"
+	world = earth
+	geocoordinate = { 77.670029 27.499987 } #from Natural Earth
+	type = holding
+	holding_type = castle
+	province = mathura
+}

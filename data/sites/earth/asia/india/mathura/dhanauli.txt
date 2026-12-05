@@ -1,0 +1,8 @@
+dhanauli = {
+	name = "Dhanauli"
+	world = earth
+	geocoordinate = { 77.963333333333 27.141666666667 }
+	type = holding
+	holding_type = guild
+	province = mathura #Agra, Uttar Pradesh
+}
