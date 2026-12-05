@@ -55,7 +55,7 @@ Grid {
 	Item {
 		width: consumption_icon.width + (16 * scale_factor) + 4 * scale_factor
 		height: Math.max(consumption_icon.height, consumption_label.height)
-		visible: domain && domain.game_data && domain.game_data.consumption !== 0
+		visible: domain && domain.game_data && domain.game_data.consumption > 0
 		
 		Image {
 			id: consumption_icon
