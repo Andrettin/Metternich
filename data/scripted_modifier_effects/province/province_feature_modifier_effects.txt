@@ -1,0 +1,3 @@
+major_river = {
+	max_level = 1
+}

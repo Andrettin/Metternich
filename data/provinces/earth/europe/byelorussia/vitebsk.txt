@@ -2,6 +2,9 @@ vitebsk = {
 	name = "Vitebsk"
 	color = { 192 160 224 }
 	default_provincial_capital = vitebsk
+	features = {
+		daugava_river
+	}
 	regions = {
 		byelorussia
 		poland_lithuania

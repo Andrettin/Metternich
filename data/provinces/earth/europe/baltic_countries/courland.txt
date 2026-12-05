@@ -2,6 +2,9 @@ courland = {
 	name = "Courland"
 	color = { 1 224 33 }
 	default_provincial_capital = mitau
+	features = {
+		daugava_river
+	}
 	regions = {
 		latvia
 	}

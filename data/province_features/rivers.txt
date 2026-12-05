@@ -1,0 +1,22 @@
+major_river = {
+	name = "Major River"
+	icon = oasis
+	modifier = {
+		scripted_modifier_effect = major_river
+	}
+	domain_modifier = {
+		scripted_modifier_effect = river
+	}
+}
+
+daugava_river = {
+	name = "Daugava River"
+	icon = oasis
+	modifier = {
+		scripted_modifier_effect = major_river
+		trade_efficiency = 10
+	}
+	domain_modifier = {
+		scripted_modifier_effect = river
+	}
+}

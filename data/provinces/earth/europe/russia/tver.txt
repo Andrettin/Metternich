@@ -2,6 +2,9 @@ tver = {
 	name = "Tver"
 	color = { 223 180 18 }
 	default_provincial_capital = tver
+	features = {
+		daugava_river
+	}
 	regions = {
 		european_russia
 	}

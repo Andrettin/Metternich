@@ -2,6 +2,9 @@ livonia = {
 	name = "Livonia"
 	color = { 0 160 160 }
 	default_provincial_capital = riga
+	features = {
+		daugava_river
+	}
 	regions = {
 		latvia
 		poland_lithuania

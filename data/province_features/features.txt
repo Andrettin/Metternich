@@ -13,15 +13,3 @@ fertile = {
 		max_level = 1
 	}
 }
-
-major_river = {
-	name = "Major River"
-	icon = oasis
-	modifier = {
-		max_level = 1
-	}
-	domain_modifier = {
-		economy = 0.25
-		stability = 0.125
-	}
-}

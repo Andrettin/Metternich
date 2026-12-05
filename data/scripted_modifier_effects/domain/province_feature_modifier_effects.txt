@@ -1,0 +1,4 @@
+river = {
+	economy = 0.25
+	stability = 0.125
+}
