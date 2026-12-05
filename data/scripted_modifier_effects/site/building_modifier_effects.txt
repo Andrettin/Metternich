@@ -6,6 +6,11 @@ cathedral = {
 	law = 2
 }
 
+military_academy = {
+	law = 1
+	lore = 1
+}
+
 trade_shop = {
 	productivity = 1
 }

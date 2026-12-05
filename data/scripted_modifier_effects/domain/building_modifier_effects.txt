@@ -27,6 +27,12 @@ granary = {
 	stability = 1
 }
 
+military_academy = {
+	loyalty = 2
+	stability = 1
+	#fame = 1
+}
+
 mine = {
 	economy = 2
 }

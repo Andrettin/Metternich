@@ -23,12 +23,9 @@ military_academy = {
 		wealth = 36gb
 	}
 	modifier = {
-		law = 1
-		lore = 1
+		scripted_modifier_effect = military_academy
 	}
 	domain_modifier = {
-		loyalty = 2
-		stability = 1
-		#fame = 1
+		scripted_modifier_effect = military_academy
 	}
 }
