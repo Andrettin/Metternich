@@ -276,3 +276,20 @@ mechanical_reaper = {
 		steel_plow
 	}
 }
+
+green_corn_celebration = {
+	name = "Green Corn Celebration"
+	subcategory = farming
+	portrait = stable
+	icon = grain
+	period = bronze_age
+	cultures = {
+		creek
+	}
+	prerequisites = {
+		wood_plow #earlier agricultural technology
+	}
+	modifier = {
+		grain_output_modifier = 10
+	}
+}
