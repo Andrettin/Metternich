@@ -3619,6 +3619,26 @@ std::vector<const trait *> character_game_data::get_potential_traits_from_list(c
 			continue;
 		}
 
+		if (!this->target_traits.empty() && !vector::contains(this->target_traits, trait)) {
+			//do not allow acquiring the trait if it belongs to a trait type that a target trait has, and if that trait type has a maximum amount of traits
+			bool has_forbidden_trait_type = false;
+			for (const metternich::trait *target_trait : this->target_traits) {
+				for (const trait_type *target_trait_type : target_trait->get_types()) {
+					if (vector::contains(trait->get_types(), target_trait_type) && target_trait_type->get_max_traits() != 0 && (target_trait_type->get_max_traits() - this->get_trait_count_for_type(target_trait_type) == 1)) {
+						has_forbidden_trait_type = true;
+						break;
+					}
+				}
+
+				if (has_forbidden_trait_type) {
+					break;
+				}
+			}
+			if (has_forbidden_trait_type) {
+				continue;
+			}
+		}
+
 		if (this->character == game::get()->get_player_character()) {
 			potential_traits.push_back(trait);
 		} else {
