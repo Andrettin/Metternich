@@ -248,6 +248,7 @@ Rectangle {
 				+ ("\nTerrain: " + selected_province.map_data.terrain.name)
 				+ (selected_province.game_data.owner !== null ? ("\nProvince Loyalty: " + selected_province.game_data.province_loyalty_name) : "")
 				+ (population_visible ? ("\nPopulation: " + number_string(selected_province.game_data.population.size)) : "")
+				+ (selected_province.game_data.fortification_level > 0 ? ("\nFortification Level: " + selected_province.game_data.fortification_level) : "")
 				+ (selected_province.game_data.province_level_taxation > 0 ? ("\nTaxation Income: " + metternich.defines.wealth_commodity.value_to_qstring(selected_province.game_data.province_level_taxation)) : "")
 			) : ""
 		)
@@ -273,7 +274,7 @@ Rectangle {
 		
 		readonly property var holding_type: selected_site_game_data ? selected_site_game_data.holding_type : null
 		readonly property bool is_ruin: selected_site_game_data ? selected_site_game_data.ruin : null
-		readonly property string construction_levels_string: selected_site.holding_type !== null && !is_ruin && selected_site_game_data.construction_levels.length > 0 ? get_construction_levels_string(selected_site_game_data.construction_levels) : ""
+		readonly property string construction_levels_string: selected_site && selected_site.holding_type !== null && !is_ruin && selected_site_game_data.construction_levels.length > 0 ? get_construction_levels_string(selected_site_game_data.construction_levels) : ""
 		
 		function get_construction_levels_string(construction_levels) {
 			var str = ""
