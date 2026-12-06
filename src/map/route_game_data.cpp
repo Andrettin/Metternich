@@ -140,8 +140,17 @@ QCoro::Task<void> route_game_data::check_active()
 		}
 	}
 
-	if (this->route->get_province_conditions() != nullptr) {
-		for (const province *province : this->route->get_path_provinces()) {
+	for (const province *province : this->route->get_path_provinces()) {
+		if (province->is_water_zone()) {
+			continue;
+		}
+
+		if (province->get_game_data()->get_owner() == nullptr) {
+			co_await this->set_active(false);
+			co_return;
+		}
+
+		if (this->route->get_province_conditions() != nullptr) {
 			if (!this->route->get_province_conditions()->check(province)) {
 				co_await this->set_active(false);
 				co_return;
