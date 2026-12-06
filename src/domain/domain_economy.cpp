@@ -634,34 +634,53 @@ qint64 domain_economy::get_commodity_storage_capacity(const commodity *commodity
 	return archimedes::map::get_or_default(this->commodity_storage_capacities, commodity);
 }
 
-QCoro::Task<void> domain_economy::change_commodity_storage_capacity(const commodity *commodity, const int64_t change)
+QCoro::Task<void> domain_economy::set_commodity_storage_capacity(const commodity *commodity, const int64_t capacity)
 {
 	assert_throw(commodity->has_special_storage_capacity());
 
-	if (change == 0) {
+	const int64_t old_capacity = this->get_commodity_storage_capacity(commodity);
+	if (capacity == old_capacity) {
 		co_return;
 	}
 
-	const int64_t new_capacity = (this->commodity_storage_capacities[commodity] += change);
+	this->commodity_storage_capacities[commodity] = capacity;
 
-	if (commodity->is_manpower() && new_capacity < 0) {
+	if (commodity->is_manpower() && capacity < 0) {
 		co_await this->decrease_manpower_commodity_usage(commodity);
 		co_return;
 	}
 
-	assert_throw(new_capacity >= 0);
+	assert_throw(capacity >= 0);
 
-	if (new_capacity == 0) {
+	if (capacity == 0) {
 		this->commodity_storage_capacities.erase(commodity);
 	}
 
-	if (change < 0 && this->get_stored_commodity(commodity) > decimillesimal_int(new_capacity)) {
-		this->set_stored_commodity(commodity, decimillesimal_int(new_capacity));
+	const int64_t change = capacity - old_capacity;
+	if (change < 0 && this->get_stored_commodity(commodity) > decimillesimal_int(capacity)) {
+		this->set_stored_commodity(commodity, decimillesimal_int(capacity));
 	}
 
 	if (game::get()->is_running()) {
 		emit commodity_storage_capacities_changed();
 	}
+}
+
+QCoro::Task<void> domain_economy::change_commodity_storage_capacity(const commodity *commodity, const int64_t change)
+{
+	co_await this->set_commodity_storage_capacity(commodity, this->get_commodity_storage_capacity(commodity) + change);
+}
+
+QCoro::Task<void> domain_economy::update_regency_storage_capacity()
+{
+	const character *ruler = this->domain->get_government()->get_ruler();
+	if (ruler == nullptr) {
+		co_await this->set_commodity_storage_capacity(defines::get()->get_regency_commodity(), 0);
+		co_return;
+	}
+
+	//the maximum possible stored regency is 2x the reputation of the ruler
+	co_await this->set_commodity_storage_capacity(defines::get()->get_regency_commodity(), ruler->get_game_data()->get_reputation() * 2);
 }
 
 int64_t domain_economy::get_storage_capacity_for_commodity(const commodity *commodity) const

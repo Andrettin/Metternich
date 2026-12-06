@@ -153,7 +153,7 @@ public:
 	gsml_data to_gsml_data() const;
 
 	[[nodiscard]] QCoro::Task<void> apply_history(const QDate &start_date);
-	void apply_ruler_history(const QDate &start_date);
+	[[nodiscard]] QCoro::Task<void> apply_ruler_history(const QDate &start_date);
 
 	[[nodiscard]]
 	QCoro::Task<void> do_turn();
@@ -643,7 +643,7 @@ public:
 		this->historical_rulers = historical_rulers;
 	}
 
-	void add_historical_ruler(const character *character);
+	[[nodiscard]] QCoro::Task<void> add_historical_ruler(const character *character);
 	QDate get_historical_ruler_start_date(const character *character) const;
 	QDate get_historical_ruler_end_date(const character *character) const;
 

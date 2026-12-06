@@ -183,7 +183,9 @@ public:
 	QVariantList get_commodity_storage_capacities_qvariant_list() const;
 
 	Q_INVOKABLE qint64 get_commodity_storage_capacity(const metternich::commodity *commodity) const;
+	[[nodiscard]] QCoro::Task<void> set_commodity_storage_capacity(const commodity *commodity, const int64_t capacity);
 	[[nodiscard]] QCoro::Task<void> change_commodity_storage_capacity(const commodity *commodity, const int64_t change);
+	[[nodiscard]] QCoro::Task<void> update_regency_storage_capacity();
 
 	int64_t get_storage_capacity_for_commodity(const commodity *commodity) const;
 	[[nodiscard]] QCoro::Task<void> decrease_manpower_commodity_usage(const commodity *commodity);

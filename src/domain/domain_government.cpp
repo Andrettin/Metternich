@@ -541,8 +541,10 @@ QCoro::Task<void> domain_government::set_office_holder(const office *office, con
 		}
 
 		if (character != nullptr && (this->get_game_data()->get_historical_rulers().empty() || this->get_game_data()->get_historical_rulers().rbegin()->second != character)) {
-			this->get_game_data()->add_historical_ruler(character);
+			co_await this->get_game_data()->add_historical_ruler(character);
 		}
+
+		co_await this->domain->get_economy()->update_regency_storage_capacity();
 
 		if (game::get()->is_running()) {
 			co_await this->set_office_holder(defines::get()->get_heir_office(), this->calculate_heir());

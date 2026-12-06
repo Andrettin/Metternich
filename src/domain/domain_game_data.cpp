@@ -509,14 +509,14 @@ QCoro::Task<void> domain_game_data::apply_history(const QDate &start_date)
 	domain_economy->set_wealth(domain_history->get_wealth());
 }
 
-void domain_game_data::apply_ruler_history(const QDate &start_date)
+QCoro::Task<void> domain_game_data::apply_ruler_history(const QDate &start_date)
 {
 	const domain_history *domain_history = this->domain->get_history();
 
 	this->historical_rulers = domain_history->get_historical_rulers();
 	this->historical_monarchs = domain_history->get_historical_monarchs();
 	for (const auto &[date, historical_ruler] : this->get_historical_rulers()) {
-		historical_ruler->get_game_data()->add_ruled_domain(this->domain);
+		co_await historical_ruler->get_game_data()->add_ruled_domain(this->domain);
 	}
 	for (const auto &[date, historical_monarch] : this->get_historical_monarchs()) {
 		historical_monarch->get_game_data()->add_reigned_domain(this->domain);
@@ -3167,13 +3167,13 @@ QVariantList domain_game_data::get_historical_rulers_qvariant_list() const
 	return archimedes::map::to_qvariant_list(this->get_historical_rulers());
 }
 
-void domain_game_data::add_historical_ruler(const character *character)
+QCoro::Task<void> domain_game_data::add_historical_ruler(const character *character)
 {
 	assert_throw(character != nullptr);
 
 	const QDate current_date = game::get()->get_date();
 	this->historical_rulers[current_date] = character;
-	character->get_game_data()->add_ruled_domain(this->domain);
+	co_await character->get_game_data()->add_ruled_domain(this->domain);
 
 	if (this->get_government_type() != nullptr && this->get_government_type()->has_regnal_numbering()) {
 		this->historical_monarchs[current_date] = character;

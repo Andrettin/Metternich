@@ -909,7 +909,7 @@ QCoro::Task<void> character_game_data::apply_bloodline(const bool apply_history)
 	if (this->character->get_bloodline() != nullptr) {
 		assert_throw(this->character->get_bloodline_strength() > 0);
 		co_await this->set_bloodline(this->character->get_bloodline());
-		this->set_bloodline_strength(this->character->get_bloodline_strength());
+		co_await this->set_bloodline_strength(this->character->get_bloodline_strength());
 		co_return;
 	}
 
@@ -963,7 +963,7 @@ QCoro::Task<void> character_game_data::apply_bloodline_from_parents()
 
 	if (bloodline_strength > 0) {
 		co_await this->set_bloodline(vector::get_random(potential_bloodlines));
-		this->set_bloodline_strength(bloodline_strength);
+		co_await this->set_bloodline_strength(bloodline_strength);
 		log_trace(std::format("Set bloodline for character \"{}\": {} ({}).", this->character->get_identifier(), this->get_bloodline()->get_identifier(), bloodline_strength));
 	}
 }
@@ -1909,7 +1909,7 @@ QCoro::Task<void> character_game_data::on_level_gained(const int affected_level,
 	}
 
 	if (character_class->get_reputation_bonus_table() != nullptr) {
-		this->change_reputation(character_class->get_reputation_bonus_table()->get_value_for_level(affected_level) * multiplier);
+		co_await this->change_reputation(character_class->get_reputation_bonus_table()->get_value_for_level(affected_level) * multiplier);
 	}
 
 	if (character_class->get_to_hit_bonus_table() != nullptr) {
@@ -2268,10 +2268,10 @@ QCoro::Task<void> character_game_data::set_bloodline(const metternich::bloodline
 	}
 }
 
-void character_game_data::set_bloodline_strength(const int bloodline_strength)
+QCoro::Task<void> character_game_data::set_bloodline_strength(const int bloodline_strength)
 {
 	if (bloodline_strength == this->get_bloodline_strength()) {
-		return;
+		co_return;
 	}
 
 	//the bloodline must always be set before the bloodline strength
@@ -2283,7 +2283,7 @@ void character_game_data::set_bloodline_strength(const int bloodline_strength)
 
 	//FIXME: apply bloodline effects
 
-	this->change_reputation(change);
+	co_await this->change_reputation(change);
 
 	if (game::get()->is_running()) {
 		emit bloodline_strength_changed();
@@ -2306,7 +2306,7 @@ QCoro::Task<void> character_game_data::inherit_bloodline_from(const metternich::
 		co_await this->set_bloodline(other_character->get_game_data()->get_bloodline());
 	}
 
-	this->set_bloodline_strength(other_character->get_game_data()->get_bloodline_strength());
+	co_await this->set_bloodline_strength(other_character->get_game_data()->get_bloodline_strength());
 }
 
 const creature_size *character_game_data::get_creature_size() const
@@ -2355,17 +2355,27 @@ QCoro::Task<void> character_game_data::change_weight(const int change)
 	co_await this->set_weight(this->get_weight() + change);
 }
 
-void character_game_data::set_reputation(const int reputation)
+QCoro::Task<void> character_game_data::set_reputation(const int reputation)
 {
 	if (reputation == this->get_reputation()) {
-		return;
+		co_return;
 	}
 
 	this->reputation = reputation;
 
+	if (this->is_ruler()) {
+		//regency storage capacity depends on reputation
+		co_await this->get_domain()->get_economy()->update_regency_storage_capacity();
+	}
+
 	if (game::get()->is_running()) {
 		emit reputation_changed();
 	}
+}
+
+QCoro::Task<void> character_game_data::change_reputation(const int change)
+{
+	co_await this->set_reputation(this->get_reputation() + change);
 }
 
 int character_game_data::get_stat_value(const character_stat *stat) const
@@ -5210,12 +5220,12 @@ void character_game_data::set_base_opinion_of(const metternich::character *other
 	this->base_opinions[other] = opinion;
 }
 
-void character_game_data::add_ruled_domain(const metternich::domain *domain)
+QCoro::Task<void> character_game_data::add_ruled_domain(const metternich::domain *domain)
 {
 	if (this->get_ruled_domains().empty()) {
 		//if this is the first time that the character has become a ruler, add generated ruler reputation for the character
 		const int result = random::get()->roll_dice(character_defines::get()->get_ruler_reputation_dice());
-		this->change_reputation(result);
+		co_await this->change_reputation(result);
 	}
 
 	assert_throw(this->get_reputation() >= 1);

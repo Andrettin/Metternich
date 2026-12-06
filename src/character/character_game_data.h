@@ -340,7 +340,7 @@ public:
 		return this->bloodline_strength;
 	}
 
-	void set_bloodline_strength(const int bloodline_strength);
+	[[nodiscard]] QCoro::Task<void> set_bloodline_strength(const int bloodline_strength);
 	[[nodiscard]] QCoro::Task<void> inherit_bloodline_from(const metternich::character *other_character);
 
 	int get_reputation() const
@@ -348,12 +348,8 @@ public:
 		return this->reputation;
 	}
 
-	void set_reputation(const int reputation);
-
-	void change_reputation(const int change)
-	{
-		this->set_reputation(this->get_reputation() + change);
-	}
+	[[nodiscard]] QCoro::Task<void> set_reputation(const int reputation);
+	[[nodiscard]] QCoro::Task<void> change_reputation(const int change);
 
 	const creature_size *get_creature_size() const;
 	[[nodiscard]] QCoro::Task<void> set_creature_size(const metternich::creature_size *creature_size);
@@ -975,7 +971,7 @@ public:
 		return this->ruled_domains;
 	}
 
-	void add_ruled_domain(const metternich::domain *domain);
+	QCoro::Task<void> add_ruled_domain(const metternich::domain *domain);
 	
 	const domain_set &get_reigned_domains() const
 	{
