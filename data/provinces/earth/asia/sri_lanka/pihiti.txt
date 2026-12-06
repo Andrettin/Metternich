@@ -1,0 +1,9 @@
+pihiti = {
+	name = "Pihiti"
+	color = { 1 177 225 }
+	terrain = plains
+	default_provincial_capital = anuradhapura
+	regions = {
+		asia
+	}
+}

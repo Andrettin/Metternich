@@ -1,0 +1,8 @@
+mannara = {
+	name = "Mannara"
+	world = earth
+	geocoordinate = { 79.9137786 8.9772444 } #Mannar
+	type = holding
+	holding_type = guild
+	province = pihiti #Mannar
+}

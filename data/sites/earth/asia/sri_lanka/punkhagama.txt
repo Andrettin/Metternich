@@ -1,0 +1,8 @@
+punkhagama = {
+	name = "Punkhagama"
+	world = earth
+	geocoordinate = { 80.2704 7.2153 } #Dedigama
+	type = holding
+	holding_type = guild
+	province = pihiti #Kegalle
+}

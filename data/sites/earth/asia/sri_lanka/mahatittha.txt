@@ -1,0 +1,8 @@
+mahatittha = {
+	name = "Mahatittha"
+	world = earth
+	geocoordinate = { 79.96667 8.95 } #Mantai
+	type = holding
+	holding_type = guild
+	province = pihiti #Mannar
+}

@@ -1,0 +1,8 @@
+mihintale = {
+	name = "Mihintale"
+	world = earth
+	geocoordinate = { 80.516945 8.350594 }
+	type = holding
+	holding_type = temple
+	province = pihiti
+}

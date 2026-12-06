@@ -1,0 +1,8 @@
+anuradhapura = {
+	name = "Anuradhapura"
+	world = earth
+	geocoordinate = { 80.383300 8.349993 } #from Natural Earth
+	type = holding
+	holding_type = castle
+	province = pihiti
+}

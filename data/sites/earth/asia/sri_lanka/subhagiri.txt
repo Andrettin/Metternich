@@ -1,0 +1,8 @@
+subhagiri = {
+	name = "Subhagiri"
+	world = earth
+	geocoordinate = { 80.316666666667 7.8166666666667 } #Yapahuwa
+	type = holding
+	holding_type = castle
+	province = pihiti #Kurunegala
+}

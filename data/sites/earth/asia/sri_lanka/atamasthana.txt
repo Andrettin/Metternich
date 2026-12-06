@@ -1,0 +1,8 @@
+atamasthana = {
+	name = "Atamasthana"
+	world = earth
+	geocoordinate = { 80.396666666667 8.3447222222222 } #Sri Maha Bodhi
+	type = holding
+	holding_type = temple
+	province = pihiti
+}
