@@ -443,11 +443,11 @@ QCoro::Task<void> population_unit::change_size(const int64_t change, const popul
 		co_await this->get_site()->get_game_data()->change_effective_employment_size(this->get_employment_type(), -old_effective_employment_size, change_input_storage);
 	}
 
-	this->get_site()->get_game_data()->get_population()->on_population_unit_lost(this);
+	co_await this->get_site()->get_game_data()->get_population()->on_population_unit_lost(this);
 
 	this->size = new_size;
 
-	this->get_site()->get_game_data()->get_population()->on_population_unit_gained(this);
+	co_await this->get_site()->get_game_data()->get_population()->on_population_unit_gained(this);
 
 	if (this->get_employment_type() != nullptr) {
 		this->get_site()->get_game_data()->change_employment_size(this->get_employment_type(), this->get_size());

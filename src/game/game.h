@@ -2,6 +2,7 @@
 
 #include "database/data_entry_container.h"
 #include "economy/commodity_container.h"
+#include "population/population_holder.h"
 #include "util/decimillesimal_int.h"
 #include "util/qunique_ptr.h"
 #include "util/singleton.h"
@@ -38,7 +39,10 @@ struct population_group_key;
 template <typename scope_type>
 class delayed_effect_instance;
 
-class game final : public QObject, public singleton<game>
+class game final :
+	public QObject,
+	public singleton<game>,
+	public population_holder
 {
 	Q_OBJECT
 
@@ -342,11 +346,6 @@ public:
 
 	QVariantList get_active_routes_qvariant_list() const;
 
-	metternich::population *get_population() const
-	{
-		return this->population.get();
-	}
-
 signals:
 	void running_changed();
 	void setup_finished();
@@ -380,7 +379,6 @@ private:
 	std::tuple<delayed_effect_vector<character>, delayed_effect_vector<domain>, delayed_effect_vector<province>, delayed_effect_vector<site>> delayed_effects;
 	std::set<const metternich::event *> fired_events;
 	qunique_ptr<combat_base> current_combat;
-	qunique_ptr<metternich::population> population;
 };
 
 }

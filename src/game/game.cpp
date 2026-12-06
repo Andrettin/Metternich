@@ -255,7 +255,7 @@ void game::process_gsml_scope(const gsml_data &scope)
 			}
 		});
 	} else if (tag == "population") {
-		scope.process(this->population.get());
+		scope.process(this->get_population());
 	} else {
 		throw std::runtime_error(std::format("Invalid game data scope: \"{}\".", tag));
 	}
@@ -348,7 +348,7 @@ gsml_data game::to_gsml_data() const
 		data.add_child(std::move(fired_events_data));
 	}
 
-	data.add_child(this->population->to_gsml_data());
+	data.add_child(this->get_population()->to_gsml_data());
 
 	return data;
 }
@@ -576,7 +576,7 @@ QCoro::Task<void> game::clear_coro(const bool clear_map)
 
 QCoro::Task<void> game::reset_game_data()
 {
-	this->population = make_qunique<metternich::population>();
+	this->reset_population();
 
 	//clear data related to the game (i.e. the data determined by history), but not that related only to the map
 	//this is so that game setup speed can be faster if changing from one scenario to another with the same map template

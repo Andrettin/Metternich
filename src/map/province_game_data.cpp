@@ -76,13 +76,6 @@ namespace metternich {
 province_game_data::province_game_data(const metternich::province *province)
 	: province(province)
 {
-	this->population = make_qunique<metternich::population>();
-	connect(this->get_population(), &population::type_size_changed, this, &province_game_data::on_population_type_size_changed);
-	connect(this->get_population(), &population::main_culture_changed, this, &province_game_data::on_population_main_culture_changed);
-	connect(this->get_population(), &population::main_religion_changed, this, &province_game_data::on_population_main_religion_changed);
-
-	this->get_population()->add_upper_population(game::get()->get_population());
-
 	connect(this, &province_game_data::provincial_capital_changed, this, &province_game_data::visible_sites_changed);
 
 	this->province_loyalty = static_cast<int>(province_loyalty_level::loyal);
@@ -101,7 +94,7 @@ void province_game_data::process_gsml_property(const gsml_property &property)
 
 	if (key == "domain") {
 		this->owner = domain::get(value);
-		this->population->add_upper_population(this->owner->get_game_data()->get_country_population());
+		QCoro::waitFor(this->get_population()->add_upper_population(this->owner->get_game_data()->get_country_population()));
 	} else if (key == "culture") {
 		this->culture = culture::get(value);
 	} else if (key == "religion") {
@@ -159,7 +152,7 @@ void province_game_data::process_gsml_scope(const gsml_data &scope)
 	} else if (tag == "scripted_modifiers") {
 		scope.to_map(this->get_scripted_modifiers());
 	} else if (tag == "population") {
-		scope.process(this->population.get());
+		scope.process(this->get_population());
 	} else if (tag == "domain_skill_total_holding_levels") {
 		scope.to_map(this->domain_skill_total_holding_levels);
 	} else if (tag == "site_feature_counts") {
@@ -292,7 +285,7 @@ gsml_data province_game_data::to_gsml_data() const
 		data.add_child(gsml_data::from_map(this->get_scripted_modifiers(), "scripted_modifiers"));
 	}
 
-	data.add_child(this->population->to_gsml_data());
+	data.add_child(this->get_population()->to_gsml_data());
 
 	if (!this->population_type_modifier_multipliers.empty()) {
 		data.add_child(gsml_data::from_map(this->population_type_modifier_multipliers, "population_type_modifier_multipliers"));
@@ -339,6 +332,8 @@ gsml_data province_game_data::to_gsml_data() const
 
 QCoro::Task<void> province_game_data::initialize()
 {
+	co_await this->get_population()->add_upper_population(game::get()->get_population());
+
 	const terrain_type *terrain = this->get_terrain();
 	if (terrain != nullptr && terrain->get_province_modifier() != nullptr) {
 		co_await terrain->get_province_modifier()->apply(this->province);
@@ -531,13 +526,13 @@ QCoro::Task<void> province_game_data::set_owner(const domain *domain)
 	}
 
 	if (old_owner != nullptr) {
-		this->population->remove_upper_population(old_owner->get_game_data()->get_country_population());
+		co_await this->get_population()->remove_upper_population(old_owner->get_game_data()->get_country_population());
 		co_await old_owner->get_game_data()->remove_province(this->province);
 	}
 
 	if (this->get_owner() != nullptr) {
 		co_await this->get_owner()->get_game_data()->add_province(this->province);
-		this->population->add_upper_population(this->get_owner()->get_game_data()->get_country_population());
+		co_await this->get_population()->add_upper_population(this->get_owner()->get_game_data()->get_country_population());
 
 		if (this->get_population()->get_main_culture() == nullptr) {
 			this->set_culture(this->get_owner()->get_game_data()->get_culture());

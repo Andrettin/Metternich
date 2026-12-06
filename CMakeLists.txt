@@ -220,6 +220,7 @@ set(population_SRCS
 	src/population/population_class_container.cpp
 	src/population/population_defines.cpp
 	src/population/population_group_map.cpp
+	src/population/population_holder.cpp
 	src/population/population_type.cpp
 	src/population/population_type_container.cpp
 	src/population/population_unit.cpp
@@ -621,6 +622,7 @@ set(population_HDRS
 	src/population/population_class_container.h
 	src/population/population_defines.h
 	src/population/population_group_map.h
+	src/population/population_holder.h
 	src/population/population_strata.h
 	src/population/population_type.h
 	src/population/population_type_container.h

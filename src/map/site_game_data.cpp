@@ -90,11 +90,6 @@ site_game_data::site_game_data(const metternich::site *site) : site(site)
 	connect(this, &site_game_data::holding_type_changed, this, &site_game_data::portrait_changed);
 	connect(this, &site_game_data::ruin_changed, this, &site_game_data::portrait_changed);
 
-	this->population = make_qunique<metternich::population>();
-	connect(this->get_population(), &population::type_size_changed, this, &site_game_data::on_population_type_size_changed);
-	connect(this->get_population(), &population::main_culture_changed, this, &site_game_data::on_population_main_culture_changed);
-	connect(this->get_population(), &population::main_religion_changed, this, &site_game_data::on_population_main_religion_changed);
-
 	if (this->get_province() != nullptr) {
 		connect(this, &site_game_data::fortification_level_changed, this->get_province()->get_game_data(), &province_game_data::fortification_level_changed);
 		connect(this, &site_game_data::holding_type_changed, this->get_province()->get_game_data(), &province_game_data::fortification_level_changed);
@@ -110,7 +105,7 @@ void site_game_data::process_gsml_property(const gsml_property &property)
 	if (key == "owner") {
 		this->owner = domain::get(value);
 		if (this->can_have_population()) {
-			this->population->add_upper_population(this->owner->get_game_data()->get_population());
+			QCoro::waitFor(this->get_population()->add_upper_population(this->owner->get_game_data()->get_population()));
 		}
 	} else if (key == "culture") {
 		this->culture = culture::get(value);
@@ -199,10 +194,10 @@ void site_game_data::process_gsml_scope(const gsml_data &scope)
 	} else if (tag == "population") {
 		if (this->get_province() != nullptr) {
 			//add province population as an upper population here, since when loading a game that won't be done during initialization
-			this->population->add_upper_population(this->get_province()->get_game_data()->get_population());
+			QCoro::waitFor(this->get_population()->add_upper_population(this->get_province()->get_game_data()->get_population()));
 		}
 
-		scope.process(this->population.get());
+		scope.process(this->get_population());
 	} else if (tag == "employment_sizes") {
 		scope.to_map(this->employment_sizes);
 	} else if (tag == "effective_employment_sizes") {
@@ -325,7 +320,7 @@ gsml_data site_game_data::to_gsml_data() const
 		data.add_child(std::move(population_units_data));
 	}
 
-	data.add_child(this->population->to_gsml_data());
+	data.add_child(this->get_population()->to_gsml_data());
 
 	if (this->population_capacity_level != 0) {
 		data.add_property("population_capacity_level", this->population_capacity_level.to_string());
@@ -427,7 +422,7 @@ QCoro::Task<void> site_game_data::initialize()
 	}
 
 	if (this->get_province() != nullptr) {
-		this->get_population()->add_upper_population(this->get_province()->get_game_data()->get_population());
+		co_await this->get_population()->add_upper_population(this->get_province()->get_game_data()->get_population());
 	}
 
 	if (resource != nullptr && resource->get_modifier() != nullptr) {
@@ -683,7 +678,7 @@ QCoro::Task<void> site_game_data::set_owner(const domain *owner)
 
 	if (old_owner != nullptr) {
 		if (this->can_have_population()) {
-			this->population->remove_upper_population(old_owner->get_game_data()->get_population());
+			co_await this->get_population()->remove_upper_population(old_owner->get_game_data()->get_population());
 		}
 
 		if (this->site->is_holding() && this->is_built()) {
@@ -731,7 +726,7 @@ QCoro::Task<void> site_game_data::set_owner(const domain *owner)
 		}
 
 		if (this->can_have_population()) {
-			this->population->add_upper_population(this->get_owner()->get_game_data()->get_population());
+			co_await this->get_population()->add_upper_population(this->get_owner()->get_game_data()->get_population());
 		}
 
 		if (this->site->is_holding() && this->is_built()) {
@@ -2262,7 +2257,7 @@ QVariantList site_game_data::get_population_units_qvariant_list() const
 
 QCoro::Task<void> site_game_data::add_population_unit(qunique_ptr<population_unit> &&population_unit, const bool change_input_storage)
 {
-	this->get_population()->on_population_unit_gained(population_unit.get());
+	co_await this->get_population()->on_population_unit_gained(population_unit.get());
 
 	if (population_unit->get_employment_type() != nullptr) {
 		this->change_employment_size(population_unit->get_employment_type(), population_unit->get_size());
@@ -2296,7 +2291,7 @@ QCoro::Task<qunique_ptr<population_unit>> site_game_data::pop_population_unit(po
 			population_unit->get_province()->get_game_data()->remove_population_unit(population_unit);
 			population_unit->set_site(nullptr);
 
-			this->get_population()->on_population_unit_lost(population_unit);
+			co_await this->get_population()->on_population_unit_lost(population_unit);
 
 			if (this->is_capital()) {
 				//recalculate commodity outputs, because there could be a capital commodity population bonus
@@ -2368,7 +2363,7 @@ QCoro::Task<void> site_game_data::change_population(const population_type *type,
 	}
 }
 
-void site_game_data::on_population_type_size_changed(const population_type *population_type, const int64_t change)
+QCoro::Task<void> site_game_data::on_population_type_size_changed(const population_type *population_type, const int64_t change)
 {
 	if (population_type->get_output_commodity() != nullptr) {
 		const int64_t new_population_type_size = this->get_population()->get_type_size(population_type);
@@ -2379,6 +2374,8 @@ void site_game_data::on_population_type_size_changed(const population_type *popu
 
 		this->change_base_commodity_output(population_type->get_output_commodity(), output_change);
 	}
+
+	co_return;
 }
 
 const population_class *site_game_data::get_default_population_class() const

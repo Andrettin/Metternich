@@ -117,10 +117,9 @@ domain_game_data::domain_game_data(metternich::domain *domain)
 	connect(this, &domain_game_data::religion_changed, this, &domain_game_data::title_name_changed);
 	connect(this, &domain_game_data::rank_changed, this, &domain_game_data::type_name_changed);
 
-	this->population = make_qunique<metternich::population>();
 	connect(this->get_population(), &population::population_unit_gained, this, &domain_game_data::on_population_unit_gained);
 
-	this->country_population = make_qunique<metternich::population>();
+	this->country_population = make_qunique<metternich::population>(this);
 
 	connect(this, &domain_game_data::provinces_changed, this, &domain_game_data::maintenance_cost_changed);
 	connect(this, &domain_game_data::sites_changed, this, &domain_game_data::maintenance_cost_changed);
@@ -196,7 +195,7 @@ void domain_game_data::process_gsml_scope(const gsml_data &scope)
 			this->characters.push_back(game::get()->get_character(value));
 		}
 	} else if (tag == "population") {
-		scope.process(this->population.get());
+		scope.process(this->get_population());
 	} else if (tag == "country_population") {
 		scope.process(this->country_population.get());
 	} else if (tag == "holding_building_counts") {
@@ -325,7 +324,7 @@ gsml_data domain_game_data::to_gsml_data() const
 	}
 	data.add_child(std::move(characters_data));
 
-	data.add_child(this->population->to_gsml_data());
+	data.add_child(this->get_population()->to_gsml_data());
 	data.add_child(this->country_population->to_gsml_data("country_population"));
 
 	if (!this->holding_building_counts.empty()) {

@@ -5,6 +5,7 @@
 #include "infrastructure/building_type_container.h"
 #include "map/province_container.h"
 #include "map/terrain_type_container.h"
+#include "population/population_holder.h"
 #include "population/population_type_container.h"
 #include "script/scripted_modifier_scope.h"
 #include "species/phenotype_container.h"
@@ -84,7 +85,8 @@ class modifier;
 
 class domain_game_data final :
 	public QObject,
-	public scripted_modifier_scope<domain_game_data, const metternich::domain>
+	public scripted_modifier_scope<domain_game_data, const metternich::domain>,
+	public population_holder
 {
 	Q_OBJECT
 
@@ -580,12 +582,12 @@ public:
 	void add_population_unit(population_unit *population_unit);
 	void remove_population_unit(population_unit *population_unit);
 
-	metternich::population *get_population() const
+	metternich::population *get_country_population()
 	{
-		return this->population.get();
+		return this->country_population.get();
 	}
 
-	metternich::population *get_country_population() const
+	const metternich::population *get_country_population() const
 	{
 		return this->country_population.get();
 	}
@@ -899,7 +901,6 @@ private:
 	int domain_size = 0; //number of provinces and holdings owned by the domain
 	int domain_power = 0;
 	std::vector<population_unit *> population_units;
-	qunique_ptr<metternich::population> population;
 	qunique_ptr<metternich::population> country_population; //population in the domain's provinces
 	building_type_map<int> holding_building_counts;
 	std::vector<const character *> characters;

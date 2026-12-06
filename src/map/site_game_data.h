@@ -4,6 +4,7 @@
 #include "economy/commodity_container.h"
 #include "infrastructure/building_slot_type_container.h"
 #include "map/site_container.h"
+#include "population/population_holder.h"
 #include "script/scripted_modifier_scope.h"
 #include "util/centesimal_int.h"
 #include "util/decimillesimal_int.h"
@@ -65,7 +66,8 @@ class modifier;
 
 class site_game_data final :
 	public QObject,
-	public scripted_modifier_scope<site_game_data, const metternich::site>
+	public scripted_modifier_scope<site_game_data, const metternich::site>,
+	public population_holder
 {
 	Q_OBJECT
 
@@ -173,7 +175,7 @@ public:
 	}
 
 	void set_culture(const metternich::culture *culture);
-	void on_population_main_culture_changed(const metternich::culture *culture);
+	virtual void on_population_main_culture_changed(const metternich::culture *culture) override;
 
 	const std::string &get_current_cultural_name() const;
 
@@ -188,7 +190,7 @@ public:
 	}
 
 	[[nodiscard]] QCoro::Task<void> set_religion(const metternich::religion *religion);
-	[[nodiscard]] QCoro::Task<void> on_population_main_religion_changed(const metternich::religion *religion);
+	[[nodiscard]] virtual QCoro::Task<void> on_population_main_religion_changed(const metternich::religion *religion) override;
 
 	const metternich::holding_type *get_holding_type() const
 	{
@@ -369,12 +371,7 @@ public:
 	population_unit *get_population_unit(const population_type *type, const metternich::culture *culture, const metternich::religion *religion, const phenotype *phenotype, const employment_type *employment_type) const;
 	[[nodiscard]] QCoro::Task<void> change_population(const population_type *type, const metternich::culture *culture, const metternich::religion *religion, const phenotype *phenotype, const employment_type *employment_type, const int64_t size_change, const population_unit_percentages &percentages, const decimillesimal_int &wealth, const bool change_input_storage);
 
-	metternich::population *get_population() const
-	{
-		return this->population.get();
-	}
-
-	void on_population_type_size_changed(const population_type *population_type, const int64_t change);
+	[[nodiscard]] virtual QCoro::Task<void> on_population_type_size_changed(const population_type *population_type, const int64_t change) override;
 
 	const population_class *get_default_population_class() const;
 	const population_type *get_default_population_type() const;
@@ -692,7 +689,6 @@ private:
 	std::vector<qunique_ptr<building_slot>> building_slots;
 	building_slot_type_map<building_slot *> building_slot_map;
 	std::vector<qunique_ptr<population_unit>> population_units;
-	qunique_ptr<metternich::population> population;
 	decimillesimal_int population_capacity_level;
 	int64_t base_population_capacity = 0;
 	centesimal_int population_capacity_modifier;

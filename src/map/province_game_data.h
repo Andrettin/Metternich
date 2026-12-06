@@ -4,13 +4,13 @@
 #include "economy/commodity_container.h"
 #include "economy/resource_container.h"
 #include "map/site_container.h"
+#include "population/population_holder.h"
 #include "population/population_type_container.h"
 #include "script/scripted_modifier_scope.h"
 #include "technology/technology_container.h"
 #include "unit/military_unit_type_container.h"
 #include "util/centesimal_int.h"
 #include "util/decimillesimal_int.h"
-#include "util/qunique_ptr.h"
 
 Q_MOC_INCLUDE("culture/culture.h")
 Q_MOC_INCLUDE("domain/domain.h")
@@ -58,7 +58,8 @@ class modifier;
 
 class province_game_data final :
 	public QObject,
-	public scripted_modifier_scope<province_game_data, const metternich::province>
+	public scripted_modifier_scope<province_game_data, const metternich::province>,
+	public population_holder
 {
 	Q_OBJECT
 
@@ -132,7 +133,7 @@ public:
 	}
 
 	void set_culture(const metternich::culture *culture);
-	void on_population_main_culture_changed(const metternich::culture *culture);
+	virtual void on_population_main_culture_changed(const metternich::culture *culture) override;
 
 	const metternich::religion *get_religion() const
 	{
@@ -140,7 +141,7 @@ public:
 	}
 
 	[[nodiscard]] QCoro::Task<void> set_religion(const metternich::religion *religion);
-	[[nodiscard]] QCoro::Task<void> on_population_main_religion_changed(const metternich::religion *religion);
+	[[nodiscard]] virtual QCoro::Task<void> on_population_main_religion_changed(const metternich::religion *religion) override;
 
 	const std::string &get_current_cultural_name() const;
 
@@ -363,12 +364,7 @@ public:
 	void remove_population_unit(population_unit *population_unit);
 	void clear_population_units();
 
-	metternich::population *get_population() const
-	{
-		return this->population.get();
-	}
-
-	[[nodiscard]] QCoro::Task<void> on_population_type_size_changed(const population_type *population_type, const int64_t change);
+	[[nodiscard]] virtual QCoro::Task<void> on_population_type_size_changed(const population_type *population_type, const int64_t change) override;
 
 	const centesimal_int &get_population_type_modifier_multiplier(const population_type *population_type) const;
 	[[nodiscard]] QCoro::Task<void> set_population_type_modifier_multiplier(const population_type *population_type, const centesimal_int &value);
@@ -631,7 +627,6 @@ private:
 	data_entry_map<site_feature, int> site_feature_counts;
 	technology_set technologies;
 	std::vector<population_unit *> population_units;
-	qunique_ptr<metternich::population> population;
 	population_type_map<centesimal_int> population_type_modifier_multipliers;
 	data_entry_map<employment_capacity_type, int64_t> employment_capacity_modifiers;
 	std::vector<military_unit *> military_units;

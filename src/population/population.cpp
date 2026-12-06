@@ -5,6 +5,7 @@
 #include "culture/culture.h"
 #include "database/gsml_data.h"
 #include "game/game.h"
+#include "population/population_holder.h"
 #include "population/population_strata.h"
 #include "population/population_type.h"
 #include "population/population_unit.h"
@@ -147,10 +148,10 @@ qint64 population::get_type_size(const metternich::population_type *type) const
 	return archimedes::map::get_or_default(this->get_type_sizes(), type);
 }
 
-void population::change_type_size(const population_type *type, const int64_t change)
+QCoro::Task<void> population::change_type_size(const population_type *type, const int64_t change)
 {
 	if (change == 0) {
-		return;
+		co_return;
 	}
 
 	const int64_t size = (this->type_sizes[type] += change);
@@ -162,14 +163,16 @@ void population::change_type_size(const population_type *type, const int64_t cha
 	}
 
 	for (population *upper_population : this->upper_populations) {
-		upper_population->change_type_size(type, change);
+		co_await upper_population->change_type_size(type, change);
 	}
 
 	if (game::get()->is_running()) {
 		emit type_sizes_changed();
 	}
 
-	emit type_size_changed(type, change);
+	if (this->population_holder != nullptr) {
+		co_await this->population_holder->on_population_type_size_changed(type, change);
+	}
 }
 
 QVariantList population::get_culture_sizes_qvariant_list() const
@@ -211,6 +214,19 @@ void population::change_culture_size(const culture *culture, const int64_t chang
 	}
 }
 
+void population::set_main_culture(const culture *culture)
+{
+	if (culture == this->main_culture) {
+		return;
+	}
+
+	this->main_culture = culture;
+
+	if (this->population_holder != nullptr) {
+		this->population_holder->on_population_main_culture_changed(culture);
+	}
+}
+
 void population::calculate_main_culture()
 {
 	const std::optional<const culture *> main_culture = archimedes::map::get_highest_value_key(this->get_culture_sizes());
@@ -227,10 +243,10 @@ QVariantList population::get_religion_sizes_qvariant_list() const
 	return sizes;
 }
 
-void population::change_religion_size(const metternich::religion *religion, const int64_t change)
+QCoro::Task<void> population::change_religion_size(const metternich::religion *religion, const int64_t change)
 {
 	if (change == 0) {
-		return;
+		co_return;
 	}
 
 	const int64_t size = (this->religion_sizes[religion] += change);
@@ -242,21 +258,34 @@ void population::change_religion_size(const metternich::religion *religion, cons
 	}
 
 	for (population *upper_population : this->upper_populations) {
-		upper_population->change_religion_size(religion, change);
+		co_await upper_population->change_religion_size(religion, change);
 	}
 
-	this->calculate_main_religion();
+	co_await this->calculate_main_religion();
 
 	if (game::get()->is_running()) {
 		emit religion_sizes_changed();
 	}
 }
 
-void population::calculate_main_religion()
+QCoro::Task<void> population::set_main_religion(const religion *religion)
+{
+	if (religion == this->main_religion) {
+		co_return;
+	}
+
+	this->main_religion = religion;
+
+	if (this->population_holder != nullptr) {
+		co_await this->population_holder->on_population_main_religion_changed(religion);
+	}
+}
+
+QCoro::Task<void> population::calculate_main_religion()
 {
 	const std::optional<const religion *> main_religion = archimedes::map::get_highest_value_key(this->get_religion_sizes());
 
-	this->set_main_religion(main_religion.value_or(nullptr));
+	co_await this->set_main_religion(main_religion.value_or(nullptr));
 }
 
 QVariantList population::get_phenotype_sizes_qvariant_list() const
@@ -320,40 +349,68 @@ void population::change_literate_size(const int64_t change)
 	}
 }
 
-void population::add_upper_population(population *upper_population)
+QCoro::Task<void> population::add_upper_population(population *upper_population)
 {
 	assert_throw(upper_population != nullptr);
 	assert_throw(!vector::contains(this->upper_populations, upper_population));
 	
-	upper_population->change_from(this, 1);
+	co_await upper_population->change_from(this, 1);
 
 	this->upper_populations.push_back(upper_population);
 }
 
-void population::remove_upper_population(population *upper_population)
+QCoro::Task<void> population::remove_upper_population(population *upper_population)
 {
 	assert_throw(upper_population != nullptr);
 	assert_throw(vector::contains(this->upper_populations, upper_population));
 
-	upper_population->change_from(this, -1);
+	co_await upper_population->change_from(this, -1);
 
 	std::erase(this->upper_populations, upper_population);
 }
 
-void population::on_population_unit_gained(const population_unit *population_unit, const int multiplier)
+QCoro::Task<void> population::change_from(population *other_population, const int change)
+{
+	this->change_population_unit_count(other_population->get_population_unit_count() * change);
+	this->change_size(other_population->get_size() * change);
+	this->change_literate_size(other_population->get_literate_size() * change);
+
+	for (const auto &[type, size] : other_population->get_type_sizes()) {
+		co_await this->change_type_size(type, size * change);
+	}
+
+	for (const auto &[culture, size] : other_population->get_culture_sizes()) {
+		this->change_culture_size(culture, size * change);
+	}
+
+	for (const auto &[religion, size] : other_population->get_religion_sizes()) {
+		co_await this->change_religion_size(religion, size * change);
+	}
+
+	for (const auto &[phenotype, size] : other_population->get_phenotype_sizes()) {
+		this->change_phenotype_size(phenotype, size * change);
+	}
+}
+
+QCoro::Task<void> population::on_population_unit_gained(const population_unit *population_unit, const int multiplier)
 {
 	this->change_population_unit_count(multiplier);
 
 	const int64_t size = population_unit->get_size();
 	this->change_size(size * multiplier);
 
-	this->change_type_size(population_unit->get_type(), size * multiplier);
+	co_await this->change_type_size(population_unit->get_type(), size * multiplier);
 	this->change_culture_size(population_unit->get_culture(), size * multiplier);
-	this->change_religion_size(population_unit->get_religion(), size * multiplier);
+	co_await this->change_religion_size(population_unit->get_religion(), size * multiplier);
 	this->change_phenotype_size(population_unit->get_phenotype(), size * multiplier);
 	this->change_literate_size(population_unit->get_literate_size() * multiplier);
 
 	emit population_unit_gained(population_unit, multiplier);
+}
+
+QCoro::Task<void> population::on_population_unit_lost(const population_unit *population_unit)
+{
+	co_await this->on_population_unit_gained(population_unit, -1);
 }
 
 }

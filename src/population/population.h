@@ -13,6 +13,7 @@ namespace archimedes {
 
 namespace metternich {
 
+class population_holder;
 class population_unit;
 
 //a class which keeps track of population counts
@@ -30,6 +31,10 @@ class population final : public QObject
 	Q_PROPERTY(qint64 literate_size READ get_literate_size NOTIFY literate_size_changed)
 
 public:
+	explicit population(population_holder *population_holder) : population_holder(population_holder)
+	{
+	}
+
 	void process_gsml_property(const gsml_property &property);
 	void process_gsml_scope(const gsml_data &scope);
 
@@ -59,7 +64,7 @@ public:
 	QVariantList get_type_sizes_qvariant_list() const;
 
 	Q_INVOKABLE qint64 get_type_size(const metternich::population_type *type) const;
-	void change_type_size(const population_type *type, const int64_t change);
+	[[nodiscard]] QCoro::Task<void> change_type_size(const population_type *type, const int64_t change);
 
 	const culture_map<int64_t> &get_culture_sizes() const
 	{
@@ -75,16 +80,7 @@ public:
 		return this->main_culture;
 	}
 
-	void set_main_culture(const culture *culture)
-	{
-		if (culture == this->main_culture) {
-			return;
-		}
-
-		this->main_culture = culture;
-		emit main_culture_changed(culture);
-	}
-
+	void set_main_culture(const culture *culture);
 	void calculate_main_culture();
 
 	const religion_map<int64_t> &get_religion_sizes() const
@@ -93,24 +89,15 @@ public:
 	}
 
 	QVariantList get_religion_sizes_qvariant_list() const;
-	void change_religion_size(const religion *religion, const int64_t change);
+	[[nodiscard]] QCoro::Task<void> change_religion_size(const religion *religion, const int64_t change);
 
 	const religion *get_main_religion() const
 	{
 		return this->main_religion;
 	}
 
-	void set_main_religion(const religion *religion)
-	{
-		if (religion == this->main_religion) {
-			return;
-		}
-
-		this->main_religion = religion;
-		emit main_religion_changed(religion);
-	}
-
-	void calculate_main_religion();
+	[[nodiscard]] QCoro::Task<void> set_main_religion(const religion *religion);
+	[[nodiscard]] QCoro::Task<void> calculate_main_religion();
 
 	const phenotype_map<int64_t> &get_phenotype_sizes() const
 	{
@@ -142,53 +129,26 @@ public:
 		return QString::fromStdString(this->get_literacy_rate().to_string());
 	}
 
-	void add_upper_population(population *upper_population);
-	void remove_upper_population(population *upper_population);
+	[[nodiscard]] QCoro::Task<void> add_upper_population(population *upper_population);
+	[[nodiscard]] QCoro::Task<void> remove_upper_population(population *upper_population);
 
-	void change_from(population *other_population, const int change)
-	{
-		this->change_population_unit_count(other_population->get_population_unit_count() * change);
-		this->change_size(other_population->get_size() * change);
-		this->change_literate_size(other_population->get_literate_size() * change);
+	[[nodiscard]] QCoro::Task<void> change_from(population *other_population, const int change);
 
-		for (const auto &[type, size] : other_population->get_type_sizes()) {
-			this->change_type_size(type, size * change);
-		}
-
-		for (const auto &[culture, size] : other_population->get_culture_sizes()) {
-			this->change_culture_size(culture, size * change);
-		}
-
-		for (const auto &[religion, size] : other_population->get_religion_sizes()) {
-			this->change_religion_size(religion, size * change);
-		}
-
-		for (const auto &[phenotype, size] : other_population->get_phenotype_sizes()) {
-			this->change_phenotype_size(phenotype, size * change);
-		}
-	}
-
-	void on_population_unit_gained(const population_unit *population_unit, const int multiplier = 1);
-
-	void on_population_unit_lost(const population_unit *population_unit)
-	{
-		this->on_population_unit_gained(population_unit, -1);
-	}
+	[[nodiscard]] QCoro::Task<void> on_population_unit_gained(const population_unit *population_unit, const int multiplier = 1);
+	[[nodiscard]] QCoro::Task<void> on_population_unit_lost(const population_unit *population_unit);
 
 signals:
 	void population_unit_count_changed();
 	void size_changed();
 	void type_sizes_changed();
-	void type_size_changed(const population_type *population_type, const int64_t change);
 	void culture_sizes_changed();
-	void main_culture_changed(const culture *culture);
 	void religion_sizes_changed();
-	void main_religion_changed(const religion *religion);
 	void phenotype_sizes_changed();
 	void literate_size_changed();
 	void population_unit_gained(const population_unit *population_unit, const int multiplier);
 
 private:
+	metternich::population_holder *population_holder = nullptr;
 	int population_unit_count = 0;
 	int64_t size = 0;
 	population_type_map<int64_t> type_sizes;
