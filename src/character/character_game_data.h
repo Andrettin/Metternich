@@ -971,7 +971,7 @@ public:
 		return this->ruled_domains;
 	}
 
-	QCoro::Task<void> add_ruled_domain(const metternich::domain *domain);
+	[[nodiscard]] QCoro::Task<void> add_ruled_domain(const metternich::domain *domain);
 	
 	const domain_set &get_reigned_domains() const
 	{
