@@ -675,7 +675,7 @@ QCoro::Task<void> domain_economy::update_regency_storage_capacity()
 {
 	const character *ruler = this->domain->get_government()->get_ruler();
 	if (ruler == nullptr) {
-		co_await this->set_commodity_storage_capacity(defines::get()->get_regency_commodity(), 0);
+		//do not update the regency capacity when the domain has no ruler, since this may be a transitional state between rulers
 		co_return;
 	}
 
