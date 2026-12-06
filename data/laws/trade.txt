@@ -1,0 +1,36 @@
+no_trade_policy = {
+	name = "No Policy"
+	group = trade
+	icon = chest
+	#required_technology = global_trade
+	commodity_costs = {
+		wealth = 1gb
+	}
+	conditions = {
+		or = { #since this law has no effect, it only makes sense to display it if the domain can switch to a different law
+			domain = england
+			domain = great_britain
+		}
+	}
+	modifier = {
+	}
+}
+
+navigation_acts = {
+	name = "Navigation Acts"
+	group = trade
+	icon = chest
+	#required_technology = global_trade
+	commodity_costs = {
+		wealth = 1gb
+	}
+	conditions = {
+		or = {
+			domain = england
+			domain = great_britain
+		}
+	}
+	modifier = {
+		trade_efficiency = 10
+	}
+}

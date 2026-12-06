@@ -38,6 +38,11 @@ taxation = {
 	default_law = moderate_taxation
 }
 
+trade = {
+	name = "Trade"
+	default_law = no_trade_policy
+}
+
 press_rights = {
 	name = "Press Rights"
 	default_law = state_press
