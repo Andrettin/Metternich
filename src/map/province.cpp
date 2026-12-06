@@ -247,6 +247,15 @@ QVariantList province::get_routes_qvariant_list() const
 	return container::to_qvariant_list(this->get_routes());
 }
 
+void province::add_route(const route *route)
+{
+	if (vector::contains(this->get_routes(), route)) {
+		return;
+	}
+
+	this->routes.push_back(route);
+}
+
 }
 
 #include "moc_province.cpp"

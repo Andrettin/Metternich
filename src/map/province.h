@@ -272,11 +272,7 @@ public:
 	}
 
 	QVariantList get_routes_qvariant_list() const;
-
-	void add_route(const route *route)
-	{
-		this->routes.push_back(route);
-	}
+	void add_route(const route *route);
 
 	const std::vector<std::unique_ptr<QGeoShape>> &get_geopolygons() const
 	{
