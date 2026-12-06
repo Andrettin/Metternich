@@ -1,6 +1,5 @@
 seafaring = {
 	name = "Seafaring"
-	show_level = true
 	level_commodity_costs_per_level = {
 		wealth = 2gb
 	}
