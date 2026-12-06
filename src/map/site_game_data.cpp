@@ -2843,6 +2843,13 @@ QCoro::Task<void> site_game_data::check_employment()
 				if (!employment_type->get_input_commodities().empty()) {
 					employee_size = std::min(employee_size, population_unit->get_employment_size_from_effective_size(employment_type, available_employment_input_capacity, employed_population_type, population_unit->get_sick_and_starving_percent(), false));
 				}
+
+				if (employee_size == 0) {
+					//the input capacity was not enough for a single employee, e.g. due to the employee having higher throughput
+					++i;
+					continue;
+				}
+
 				assert_throw(employee_size > 0);
 
 				const int64_t effective_employee_size = population_unit->get_effective_employment_size(employment_type, employee_size, employed_population_type, population_unit->get_sick_and_starving_percent());
