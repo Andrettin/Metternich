@@ -25,6 +25,8 @@
 #include "infrastructure/building_type.h"
 #include "map/province.h"
 #include "map/province_game_data.h"
+#include "map/route.h"
+#include "map/route_game_data.h"
 #include "map/site.h"
 #include "map/site_game_data.h"
 #include "population/population.h"
@@ -86,6 +88,8 @@ void domain_economy::process_gsml_property(const gsml_property &property)
 		this->output_modifier = centesimal_int(value);
 	} else if (key == "throughput_modifier") {
 		this->throughput_modifier = std::stoi(value);
+	} else if (key == "trade_efficiency_modifier") {
+		this->trade_efficiency_modifier = std::stoi(value);
 	} else {
 		throw std::runtime_error(std::format("Invalid domain economy property: \"{}\".", key));
 	}
@@ -231,6 +235,10 @@ gsml_data domain_economy::to_gsml_data() const
 
 	if (!this->capital_commodity_bonuses_per_population.empty()) {
 		data.add_child(gsml_data::from_map(this->capital_commodity_bonuses_per_population, "capital_commodity_bonuses_per_population"));
+	}
+
+	if (this->get_trade_efficiency_modifier() != 0) {
+		data.add_property("trade_efficiency_modifier", std::to_string(this->get_trade_efficiency_modifier()));
 	}
 
 	return data;
@@ -1506,6 +1514,36 @@ void domain_economy::change_capital_commodity_bonus_per_population(const commodi
 
 	if (this->get_game_data()->get_capital() != nullptr) {
 		this->get_game_data()->get_capital()->get_game_data()->calculate_commodity_outputs();
+	}
+}
+
+void domain_economy::set_trade_efficiency_modifier(const int value)
+{
+	if (value == this->get_trade_efficiency_modifier()) {
+		return;
+	}
+
+	std::vector<const route *> routes;
+	for (const province *province : this->get_game_data()->get_provinces()) {
+		for (const route *route : province->get_routes()) {
+			if (!vector::contains(routes, route)) {
+				routes.push_back(route);
+			}
+		}
+	}
+
+	for (const route *route : routes) {
+		if (route->get_game_data()->is_active() && route->get_output_commodity() != nullptr && route->get_output_commodity()->is_wealth()) {
+			route->get_game_data()->apply_output(-1);
+		}
+	}
+
+	this->trade_efficiency_modifier = value;
+
+	for (const route *route : routes) {
+		if (route->get_game_data()->is_active() && route->get_output_commodity() != nullptr && route->get_output_commodity()->is_wealth()) {
+			route->get_game_data()->apply_output(1);
+		}
 	}
 }
 

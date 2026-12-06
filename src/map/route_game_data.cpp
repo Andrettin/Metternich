@@ -3,6 +3,8 @@
 #include "map/route_game_data.h"
 
 #include "database/preferences.h"
+#include "domain/domain.h"
+#include "domain/domain_economy.h"
 #include "economy/commodity.h"
 #include "game/game.h"
 #include "map/province.h"
@@ -178,8 +180,12 @@ decimillesimal_int route_game_data::get_output() const
 			if (province->is_water_zone()) {
 				continue;
 			}
+
+			const domain *province_owner = province->get_game_data()->get_owner();
+			assert_throw(province_owner != nullptr);
 			
 			trade_efficiency_modifier += province->get_game_data()->get_trade_efficiency_modifier();
+			trade_efficiency_modifier += province_owner->get_economy()->get_trade_efficiency_modifier();
 			++trade_efficiency_province_count;
 		}
 

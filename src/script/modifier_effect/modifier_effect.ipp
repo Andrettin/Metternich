@@ -267,8 +267,6 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<movement_cost_modifier_effect>(value);
 		} else if (key == "technology_spread_modifier") {
 			return std::make_unique<technology_spread_modifier_effect>(value);
-		} else if (key == "trade_efficiency") {
-			return std::make_unique<trade_efficiency_modifier_effect<scope_type>>(value);
 		}
 	} else if constexpr (std::is_same_v<scope_type, const site>) {
 		static const std::string level_suffix = "_level";
@@ -306,7 +304,9 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 	if constexpr (std::is_same_v<scope_type, const domain> || std::is_same_v<scope_type, const province>) {
 		static const std::string commodity_bonus_for_tile_threshold_suffix = "_bonus_for_tile_threshold";
 
-		if (key.ends_with(commodity_bonus_for_tile_threshold_suffix)) {
+		if (key == "trade_efficiency") {
+			return std::make_unique<trade_efficiency_modifier_effect<scope_type>>(value);
+		} else if (key.ends_with(commodity_bonus_for_tile_threshold_suffix)) {
 			const size_t commodity_identifier_size = key.size() - commodity_bonus_for_tile_threshold_suffix.size();
 			const commodity *commodity = commodity::get(key.substr(0, commodity_identifier_size));
 

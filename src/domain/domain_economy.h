@@ -530,6 +530,18 @@ public:
 	const centesimal_int &get_capital_commodity_bonus_per_population(const commodity *commodity) const;
 	void change_capital_commodity_bonus_per_population(const commodity *commodity, const centesimal_int &change);
 
+	int get_trade_efficiency_modifier() const
+	{
+		return this->trade_efficiency_modifier;
+	}
+
+	void set_trade_efficiency_modifier(const int value);
+
+	void change_trade_efficiency_modifier(const int change)
+	{
+		this->set_trade_efficiency_modifier(this->get_trade_efficiency_modifier() + change);
+	}
+
 signals:
 	void resource_counts_changed();
 	void vassal_resource_counts_changed();
@@ -577,6 +589,7 @@ private:
 	commodity_map<centesimal_int> holding_commodity_bonuses;
 	commodity_map<centesimal_int> capital_commodity_bonuses;
 	commodity_map<centesimal_int> capital_commodity_bonuses_per_population;
+	int trade_efficiency_modifier = 0;
 };
 
 }
