@@ -1,0 +1,5 @@
+is_seaport = {
+	any_holding = {
+		seafaring >= 4
+	}
+}
