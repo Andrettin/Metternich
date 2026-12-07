@@ -15,6 +15,9 @@ class site;
 class terrain_type;
 
 template <typename scope_type>
+class and_condition;
+
+template <typename scope_type>
 class modifier;
 
 class site_feature final : public named_data_entry, public data_type<site_feature>
@@ -61,6 +64,11 @@ public:
 		return this->terrain_types;
 	}
 
+	const and_condition<site> *get_conditions() const
+	{
+		return this->conditions.get();
+	}
+
 	const modifier<const site> *get_modifier() const
 	{
 		return this->modifier.get();
@@ -82,6 +90,7 @@ private:
 	const technology *discovery_technology = nullptr; //technology which is obtained when holdings with this feature are explored
 	std::vector<const holding_type *> holding_types;
 	std::vector<const terrain_type *> terrain_types;
+	std::unique_ptr<and_condition<site>> conditions;
 	std::unique_ptr<metternich::modifier<const site>> modifier;
 	std::unique_ptr<metternich::modifier<const domain>> domain_modifier;
 };

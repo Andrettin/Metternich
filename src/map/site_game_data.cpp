@@ -1455,6 +1455,10 @@ bool site_game_data::can_have_feature(const site_feature *feature) const
 	}
 	*/
 
+	if (feature->get_conditions() != nullptr && !feature->get_conditions()->check(this->site)) {
+		return false;
+	}
+
 	return true;
 }
 

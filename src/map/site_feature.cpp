@@ -7,6 +7,7 @@
 #include "map/site.h"
 #include "map/site_game_data.h"
 #include "map/terrain_type.h"
+#include "script/condition/and_condition.h"
 #include "script/modifier.h"
 #include "technology/technology.h"
 
@@ -33,6 +34,9 @@ void site_feature::process_gsml_scope(const gsml_data &scope)
 		for (const std::string &value : values) {
 			this->terrain_types.push_back(terrain_type::get(value));
 		}
+	} else if (tag == "conditions") {
+		this->conditions = std::make_unique<and_condition<site>>();
+		this->conditions->process_gsml_data(scope);
 	} else if (tag == "modifier") {
 		this->modifier = std::make_unique<metternich::modifier<const site>>();
 		this->modifier->process_gsml_data(scope);
