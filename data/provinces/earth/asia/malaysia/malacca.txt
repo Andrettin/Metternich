@@ -1,0 +1,9 @@
+malacca = {
+	name = "Malacca"
+	color = { 128 128 176 }
+	terrain = plains
+	default_provincial_capital = malacca
+	regions = {
+		asia
+	}
+}

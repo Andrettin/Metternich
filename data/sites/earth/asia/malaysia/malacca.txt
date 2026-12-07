@@ -1,0 +1,18 @@
+malacca = {
+	name = "Malacca"
+	world = earth
+	geocoordinate = { 102.246462 2.206414 } #from Natural Earth
+	type = holding
+	holding_type = guild #trading post/fort
+	province = malacca
+	
+	history = {
+		1700 = {
+			#was a Dutch trading post/fort in 1700; Source: "History of the World Map by Map", 2023, pp. 166-167.
+			developed = true
+			owner = netherlands
+			culture = dutch
+			religion = protestant
+		}
+	}
+}
