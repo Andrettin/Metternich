@@ -1,0 +1,8 @@
+nyagyn = {
+	name = "Nyagyn"
+	world = earth
+	geocoordinate = { 65.381425 62.146528 } #from Natural Earth (Nyagan)
+	type = holding
+	holding_type = castle
+	province = khantia
+}

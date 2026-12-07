@@ -1,0 +1,9 @@
+narim = {
+	name = "Narim"
+	color = { 1 207 130 }
+	terrain = tundra #arctic
+	default_provincial_capital = narim
+	regions = {
+		siberia
+	}
+}

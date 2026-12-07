@@ -1,0 +1,8 @@
+priobe = {
+	name = "Priob'e"
+	world = earth
+	geocoordinate = { 65.626111111111 62.546111111111 } #Priobye
+	type = holding
+	holding_type = castle
+	province = khantia
+}

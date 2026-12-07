@@ -1,0 +1,8 @@
+narim = {
+	name = "Narim"
+	world = earth
+	geocoordinate = { 81.596111111111 58.927777777778 } #Narym
+	type = holding
+	holding_type = castle
+	province = narim
+}

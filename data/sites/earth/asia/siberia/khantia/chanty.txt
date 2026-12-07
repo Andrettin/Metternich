@@ -1,0 +1,8 @@
+chanty = {
+	name = "Chanty"
+	world = earth
+	geocoordinate = { 69.001514 61.001534 } #from Natural Earth (Khanty-Mansiysk)
+	type = holding
+	holding_type = castle
+	province = khantia
+}

@@ -1,0 +1,8 @@
+berezovo = {
+	name = "Berezovo"
+	world = earth
+	geocoordinate = { 65.041944444444 63.938055555556 } #Beryozovo
+	type = holding
+	holding_type = castle
+	province = khantia
+}

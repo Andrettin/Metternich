@@ -1,0 +1,9 @@
+khantia = {
+	name = "Khantia"
+	color = { 127 27 129 }
+	terrain = tundra #arctic
+	default_provincial_capital = chanty
+	regions = {
+		siberia
+	}
+}

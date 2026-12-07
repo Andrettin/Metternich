@@ -1,0 +1,9 @@
+abakan = {
+	name = "Abakan"
+	color = { 169 159 177 }
+	terrain = mountains
+	default_provincial_capital = abakan
+	regions = {
+		siberia
+	}
+}

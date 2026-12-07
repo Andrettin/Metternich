@@ -1,0 +1,9 @@
+kuznetsk = {
+	name = "Kuznetsk"
+	color = { 43 165 178 }
+	terrain = plains
+	default_provincial_capital = kuznetsk
+	regions = {
+		siberia
+	}
+}

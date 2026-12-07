@@ -1,0 +1,8 @@
+abakan = {
+	name = "Abakan"
+	world = earth
+	geocoordinate = { 91.445002 53.703685 } #from Natural Earth
+	type = holding
+	holding_type = castle
+	province = abakan
+}

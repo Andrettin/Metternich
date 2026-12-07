@@ -1,0 +1,8 @@
+sherkala = {
+	name = "Sherkala"
+	world = earth
+	geocoordinate = { 65.475277777778 62.758055555556 } #Sherkaly
+	type = holding
+	holding_type = castle
+	province = khantia
+}

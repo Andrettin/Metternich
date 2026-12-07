@@ -1,0 +1,8 @@
+beloyar = {
+	name = "Beloyar"
+	world = earth
+	geocoordinate = { 66.66666 63.7088 } #Beloyarsky District, Khanty-Mansia
+	type = holding
+	holding_type = guild
+	province = khantia
+}

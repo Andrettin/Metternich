@@ -1,0 +1,8 @@
+kuznetsk = {
+	name = "Kuznetsk"
+	world = earth
+	geocoordinate = { 87.114982 53.750012 } #from Natural Earth (Novokuznetsk)
+	type = holding
+	holding_type = castle
+	province = kuznetsk
+}
