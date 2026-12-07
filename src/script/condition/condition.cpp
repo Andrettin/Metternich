@@ -38,6 +38,7 @@
 #include "script/condition/coastal_condition.h"
 #include "script/condition/commodity_condition.h"
 #include "script/condition/condition_base.ipp"
+#include "script/condition/construction_level_condition.h"
 #include "script/condition/core_condition.h"
 #include "script/condition/cultural_group_condition.h"
 #include "script/condition/culture_condition.h"
@@ -262,6 +263,8 @@ std::unique_ptr<const condition_base<scope_type, read_only_context>> condition<s
 			return std::make_unique<river_condition>(value, condition_operator);
 		} else if (key == "site") {
 			return std::make_unique<site_condition>(value, condition_operator);
+		} else if (construction_type::try_get(key) != nullptr) {
+			return std::make_unique<construction_level_condition>(construction_type::get(key), value, condition_operator);
 		} else if (site_attribute::try_get(key) != nullptr) {
 			return std::make_unique<site_attribute_condition>(site_attribute::get(key), value, condition_operator);
 		}

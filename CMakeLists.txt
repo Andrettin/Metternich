@@ -697,6 +697,7 @@ set(script_condition_HDRS
 	src/script/condition/coastal_condition.h
 	src/script/condition/commodity_condition.h
 	src/script/condition/condition.h
+	src/script/condition/construction_level_condition.h
 	src/script/condition/core_condition.h
 	src/script/condition/cultural_group_condition.h
 	src/script/condition/culture_condition.h
