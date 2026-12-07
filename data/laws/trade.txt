@@ -2,7 +2,7 @@ no_trade_policy = {
 	name = "No Policy"
 	group = trade
 	icon = chest
-	#required_technology = global_trade
+	required_technology = global_trade
 	commodity_costs = {
 		wealth = 1gb
 	}
@@ -20,7 +20,7 @@ navigation_acts = {
 	name = "Navigation Acts"
 	group = trade
 	icon = chest
-	#required_technology = global_trade
+	required_technology = global_trade
 	commodity_costs = {
 		wealth = 1gb
 	}
