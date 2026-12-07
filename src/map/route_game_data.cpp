@@ -196,6 +196,15 @@ decimillesimal_int route_game_data::get_output() const
 
 		for (const site *holding_site : this->route->get_connected_holdings()) {
 			trade_efficiency_modifier += holding_site->get_game_data()->get_trade_efficiency_modifier();
+
+			const province_game_data *holding_province_game_data = holding_site->get_game_data()->get_province()->get_game_data();
+			int province_trade_efficiency_modifier = holding_province_game_data->get_trade_efficiency_modifier();
+			if (holding_province_game_data->get_owner() != nullptr) {
+				//count the province trade efficiency modifier for the holding, but not the trade efficiency modifier of its owner, since the modifier of the holding's own owner is already taken into account
+				province_trade_efficiency_modifier -= holding_province_game_data->get_owner()->get_economy()->get_trade_efficiency_modifier();
+			}
+			trade_efficiency_modifier += province_trade_efficiency_modifier;
+
 			++trade_efficiency_location_count;
 		}
 
