@@ -49,6 +49,7 @@
 #include "population/population_type.h"
 #include "population/population_unit.h"
 #include "religion/religion.h"
+#include "script/condition/and_condition.h"
 #include "script/modifier.h"
 #include "script/scripted_province_modifier.h"
 #include "technology/technology.h"
@@ -344,11 +345,7 @@ QCoro::Task<void> province_game_data::initialize()
 		this->change_max_level(1);
 	}
 
-	for (const province_feature *feature : this->province->get_features()) {
-		assert_throw(feature->get_terrain_types().empty() || vector::contains(feature->get_terrain_types(), this->get_terrain()));
-
-		co_await this->add_feature(feature);
-	}
+	co_await this->check_features();
 }
 
 QCoro::Task<void> province_game_data::do_turn()
@@ -1544,6 +1541,19 @@ QVariantList province_game_data::get_features_qvariant_list() const
 	return archimedes::container::to_qvariant_list(this->get_features());
 }
 
+bool province_game_data::can_have_feature(const province_feature *feature) const
+{
+	if (!this->province->can_have_feature(feature)) {
+		return false;
+	}
+
+	if (feature->get_conditions() != nullptr && !feature->get_conditions()->check(this->province)) {
+		return false;
+	}
+
+	return true;
+}
+
 QCoro::Task<void> province_game_data::add_feature(const province_feature *feature)
 {
 	assert_throw(!this->has_feature(feature));
@@ -1579,6 +1589,24 @@ QCoro::Task<void> province_game_data::remove_feature(const province_feature *fea
 
 	if (game::get()->is_running()) {
 		emit features_changed();
+	}
+}
+
+QCoro::Task<void> province_game_data::check_features()
+{
+	//remove features that this province can no longer have
+	const data_entry_set<province_feature> features = this->get_features();
+	for (const province_feature *feature : features) {
+		if (!this->can_have_feature(feature)) {
+			co_await this->remove_feature(feature);
+		}
+	}
+
+	//add features that this province can now have
+	for (const province_feature *feature : this->province->get_features()) {
+		if (!this->has_feature(feature) && this->can_have_feature(feature)) {
+			co_await this->add_feature(feature);
+		}
 	}
 }
 

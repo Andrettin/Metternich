@@ -13,7 +13,7 @@ class province;
 class terrain_type;
 
 template <typename scope_type>
-class factor;
+class and_condition;
 
 template <typename scope_type>
 class modifier;
@@ -45,6 +45,11 @@ public:
 		return this->terrain_types;
 	}
 
+	const and_condition<province> *get_conditions() const
+	{
+		return this->conditions.get();
+	}
+
 	const modifier<const province> *get_modifier() const
 	{
 		return this->modifier.get();
@@ -63,6 +68,7 @@ signals:
 private:
 	const metternich::icon *icon = nullptr;
 	std::vector<const terrain_type *> terrain_types;
+	std::unique_ptr<and_condition<province>> conditions;
 	std::unique_ptr<metternich::modifier<const province>> modifier;
 	std::unique_ptr<metternich::modifier<const domain>> domain_modifier;
 };

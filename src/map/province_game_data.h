@@ -268,8 +268,10 @@ public:
 		return this->get_features().contains(feature);
 	}
 
+	bool can_have_feature(const province_feature *feature) const;
 	[[nodiscard]] QCoro::Task<void> add_feature(const province_feature *feature);
 	[[nodiscard]] QCoro::Task<void> remove_feature(const province_feature *feature);
+	[[nodiscard]] QCoro::Task<void> check_features();
 
 	const QColor &get_map_color() const;
 	QColor get_technology_map_color() const;
