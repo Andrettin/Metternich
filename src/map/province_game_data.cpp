@@ -552,9 +552,9 @@ QCoro::Task<void> province_game_data::set_owner(const domain *domain)
 	//clear military unit recruitment if the owner changes
 	this->clear_military_unit_recruitment_counts();
 
-	co_await this->check_routes();
-
 	if (game::get()->is_running()) {
+		co_await this->check_routes();
+
 		map::get()->update_minimap_rect(this->get_territory_rect());
 
 		if (old_owner == nullptr) {
