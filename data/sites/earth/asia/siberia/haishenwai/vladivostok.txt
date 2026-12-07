@@ -1,0 +1,14 @@
+vladivostok = {
+	name = "Vladivostok"
+	world = earth
+	geocoordinate = { 131.910026 43.130015 } #from Natural Earth
+	type = holding
+	holding_type = harbor
+	province = haishenwai
+	
+	history = {
+		1860 = {
+			buildings += waterfront #the port of Vladivostok was founded in 1860; Source: "History of the World Map by Map", 2023, pp. 252-253.
+		}
+	}
+}

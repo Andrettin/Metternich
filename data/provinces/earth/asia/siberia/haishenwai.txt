@@ -1,0 +1,12 @@
+haishenwai = {
+	name = "Haishenwai"
+	color = { 96 208 128 }
+	terrain = hills
+	default_provincial_capital = vladivostok
+	cultural_names = {
+		russian = "Vladivostok"
+	}
+	regions = {
+		siberia
+	}
+}

@@ -1,0 +1,15 @@
+yakutsk = {
+	name = "Yakutsk"
+	world = earth
+	geocoordinate = { 129.735016 62.034959 } #from Natural Earth
+	type = holding
+	holding_type = castle #fort
+	province = yakutsk
+	
+	history = {
+		1632 = {
+			developed = true #the ostrog (small wooden fort) of Yakutsk was founded in 1632; Source: "Exploration Map by Map", 2025, pp. 112-113.
+			buildings += wooden_palisade
+		}
+	}
+}
