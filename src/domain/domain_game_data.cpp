@@ -1743,6 +1743,8 @@ QCoro::Task<void> domain_game_data::on_site_gained(const site *site, const int m
 		}
 	}
 
+	site->get_game_data()->change_trade_efficiency_modifier(this->get_economy()->get_trade_efficiency_modifier() * multiplier);
+
 	const resource *site_resource = site->get_game_data()->get_resource();
 	if (site_resource != nullptr) {
 		if (site_resource->get_domain_modifier() != nullptr) {

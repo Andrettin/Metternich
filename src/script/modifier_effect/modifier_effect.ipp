@@ -304,9 +304,7 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 	if constexpr (std::is_same_v<scope_type, const domain> || std::is_same_v<scope_type, const province>) {
 		static const std::string commodity_bonus_for_tile_threshold_suffix = "_bonus_for_tile_threshold";
 
-		if (key == "trade_efficiency") {
-			return std::make_unique<trade_efficiency_modifier_effect<scope_type>>(value);
-		} else if (key.ends_with(commodity_bonus_for_tile_threshold_suffix)) {
+		if (key.ends_with(commodity_bonus_for_tile_threshold_suffix)) {
 			const size_t commodity_identifier_size = key.size() - commodity_bonus_for_tile_threshold_suffix.size();
 			const commodity *commodity = commodity::get(key.substr(0, commodity_identifier_size));
 
@@ -334,6 +332,8 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<output_modifier_effect<scope_type>>(value);
 		} else if (key == "resource_output_modifier") {
 			return std::make_unique<resource_output_modifier_effect<scope_type>>(value);
+		} else if (key == "trade_efficiency") {
+			return std::make_unique<trade_efficiency_modifier_effect<scope_type>>(value);
 		} else if (key.ends_with(output_modifier_suffix) && commodity::try_get(key.substr(0, key.size() - output_modifier_suffix.size())) != nullptr) {
 			const commodity *commodity = commodity::get(key.substr(0, key.size() - output_modifier_suffix.size()));
 			return std::make_unique<commodity_output_modifier_effect<scope_type>>(commodity, value);

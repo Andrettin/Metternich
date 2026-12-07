@@ -1530,6 +1530,10 @@ void domain_economy::set_trade_efficiency_modifier(const int value)
 	for (const province *province : this->get_game_data()->get_provinces()) {
 		province->get_game_data()->change_trade_efficiency_modifier(change);
 	}
+
+	for (const site *site : this->get_game_data()->get_sites()) {
+		site->get_game_data()->change_trade_efficiency_modifier(change);
+	}
 }
 
 }

@@ -139,6 +139,8 @@ void site_game_data::process_gsml_property(const gsml_property &property)
 		this->output_modifier = centesimal_int(value);
 	} else if (key == "holding_level_income") {
 		this->holding_level_income = std::stoll(value);
+	} else if (key == "trade_efficiency_modifier") {
+		this->trade_efficiency_modifier = std::stoi(value);
 	} else if (key == "naval_range") {
 		this->naval_range = std::stoi(value);
 	} else {
@@ -388,6 +390,10 @@ gsml_data site_game_data::to_gsml_data() const
 
 	if (!this->taxes_by_holding.empty()) {
 		data.add_child(gsml_data::from_map(this->taxes_by_holding, "taxes_by_holding"));
+	}
+
+	if (this->get_trade_efficiency_modifier() != 0) {
+		data.add_property("trade_efficiency_modifier", std::to_string(this->get_trade_efficiency_modifier()));
 	}
 
 	if (this->naval_range != 0) {
@@ -3165,6 +3171,27 @@ void site_game_data::update_holding_level_income()
 
 	for (const auto &[taxing_holding, taxes] : this->taxes_by_holding) {
 		taxing_holding->get_game_data()->change_base_commodity_output(defines::get()->get_wealth_commodity(), decimillesimal_int(taxes));
+	}
+}
+
+void site_game_data::set_trade_efficiency_modifier(const int value)
+{
+	if (value == this->get_trade_efficiency_modifier()) {
+		return;
+	}
+
+	for (const route *route : this->site->get_routes()) {
+		if (route->get_game_data()->is_active() && route->get_output_commodity() != nullptr && route->get_output_commodity()->is_wealth()) {
+			route->get_game_data()->apply_output(-1);
+		}
+	}
+
+	this->trade_efficiency_modifier = value;
+
+	for (const route *route : this->site->get_routes()) {
+		if (route->get_game_data()->is_active() && route->get_output_commodity() != nullptr && route->get_output_commodity()->is_wealth()) {
+			route->get_game_data()->apply_output(1);
+		}
 	}
 }
 

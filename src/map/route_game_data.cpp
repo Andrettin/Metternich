@@ -183,7 +183,7 @@ decimillesimal_int route_game_data::get_output() const
 
 	if (this->route->get_output_commodity()->is_wealth()) {
 		int trade_efficiency_modifier = 0;
-		int trade_efficiency_province_count = 0;
+		int trade_efficiency_location_count = 0;
 
 		for (const province *province : this->route->get_path_provinces()) {
 			if (province->is_water_zone()) {
@@ -191,11 +191,16 @@ decimillesimal_int route_game_data::get_output() const
 			}
 
 			trade_efficiency_modifier += province->get_game_data()->get_trade_efficiency_modifier();
-			++trade_efficiency_province_count;
+			++trade_efficiency_location_count;
 		}
 
-		assert_throw(trade_efficiency_province_count > 0);
-		trade_efficiency_modifier /= trade_efficiency_province_count;
+		for (const site *holding_site : this->route->get_connected_holdings()) {
+			trade_efficiency_modifier += holding_site->get_game_data()->get_trade_efficiency_modifier();
+			++trade_efficiency_location_count;
+		}
+
+		assert_throw(trade_efficiency_location_count > 0);
+		trade_efficiency_modifier /= trade_efficiency_location_count;
 
 		output *= 100 + trade_efficiency_modifier;
 		output /= 100;
