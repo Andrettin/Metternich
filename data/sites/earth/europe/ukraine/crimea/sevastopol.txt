@@ -3,6 +3,7 @@ sevastopol = {
 	world = earth
 	geocoordinate = { 33.46497513710 44.59997662260 } #from Natural Earth
 	type = holding
+	province = crimea
 	
 	history = {
 		1360 = {

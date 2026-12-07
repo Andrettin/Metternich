@@ -1,0 +1,11 @@
+avlita = {
+	name = "Avlita"
+	world = earth
+	geocoordinate = { 33.60583333333334 44.618611111111115 } #Inkerman
+	type = holding
+	holding_type = harbor
+	province = crimea
+	features = {
+		port_avlita
+	}
+}

@@ -1,0 +1,10 @@
+port_avlita = {
+	name = "Port Avlita"
+	icon = anchor
+	conditions = {
+		has_building_class = waterfront
+	}
+	modifier = {
+		trade_efficiency = 10
+	}
+}
