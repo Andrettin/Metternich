@@ -1,0 +1,9 @@
+prome = {
+	name = "Prome"
+	color = { 144 112 223 }
+	terrain = forest #jungle
+	default_provincial_capital = sri_ksetra
+	regions = {
+		asia
+	}
+}
