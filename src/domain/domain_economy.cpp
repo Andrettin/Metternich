@@ -1523,27 +1523,12 @@ void domain_economy::set_trade_efficiency_modifier(const int value)
 		return;
 	}
 
-	std::vector<const route *> routes;
-	for (const province *province : this->get_game_data()->get_provinces()) {
-		for (const route *route : province->get_routes()) {
-			if (!vector::contains(routes, route)) {
-				routes.push_back(route);
-			}
-		}
-	}
-
-	for (const route *route : routes) {
-		if (route->get_game_data()->is_active() && route->get_output_commodity() != nullptr && route->get_output_commodity()->is_wealth()) {
-			route->get_game_data()->apply_output(-1);
-		}
-	}
+	const int change = value - this->get_trade_efficiency_modifier();
 
 	this->trade_efficiency_modifier = value;
 
-	for (const route *route : routes) {
-		if (route->get_game_data()->is_active() && route->get_output_commodity() != nullptr && route->get_output_commodity()->is_wealth()) {
-			route->get_game_data()->apply_output(1);
-		}
+	for (const province *province : this->get_game_data()->get_provinces()) {
+		province->get_game_data()->change_trade_efficiency_modifier(change);
 	}
 }
 

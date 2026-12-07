@@ -947,6 +947,8 @@ QCoro::Task<void> site_game_data::set_holding_type(const metternich::holding_typ
 		this->get_owner()->get_game_data()->on_coastal_province_naval_range_changed(this->get_province(), new_province_naval_range - old_province_naval_range);
 	}
 
+	co_await this->check_routes();
+
 	if (game::get()->is_running()) {
 		emit holding_type_changed();
 		emit map::get()->tile_holding_type_changed(this->get_tile_pos());

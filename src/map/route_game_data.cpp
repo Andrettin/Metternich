@@ -190,11 +190,7 @@ decimillesimal_int route_game_data::get_output() const
 				continue;
 			}
 
-			const domain *province_owner = province->get_game_data()->get_owner();
-			assert_throw(province_owner != nullptr);
-			
 			trade_efficiency_modifier += province->get_game_data()->get_trade_efficiency_modifier();
-			trade_efficiency_modifier += province_owner->get_economy()->get_trade_efficiency_modifier();
 			++trade_efficiency_province_count;
 		}
 

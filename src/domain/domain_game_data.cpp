@@ -1551,6 +1551,8 @@ QCoro::Task<void> domain_game_data::on_province_gained(const province *province,
 		co_await province_game_data->get_pathway()->get_domain_modifier()->apply(this->domain, multiplier);
 	}
 
+	province_game_data->change_trade_efficiency_modifier(this->get_economy()->get_trade_efficiency_modifier() * multiplier);
+
 	for (const province_feature *feature : province_game_data->get_features()) {
 		if (feature->get_domain_modifier() != nullptr) {
 			co_await feature->get_domain_modifier()->apply(this->domain, multiplier);
