@@ -50,6 +50,7 @@ atlantic = {
 		guyana
 		kyushu
 		mindanao
+		qeqqata
 	}
 }
 
