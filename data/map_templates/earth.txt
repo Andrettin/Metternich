@@ -38,24 +38,18 @@ africa = {
 
 atlantic = {
 	name = "Atlantic"
-	size = { 13312 2816 }
+	size = { 13312 3584 }
 	world = earth
 	main_map_template = earth
-	map_start_pos = { 0 2816 }
+	map_start_pos = { 0 2048 }
 	minimap_tile_scale = 0.125
 	diplomatic_map_tile_scale = 0.5
 	ignored_provinces = {
 		bolivar
 		cotonou
-		dvina
 		guyana
-		karelia
 		kyushu
-		lake_onega
 		mindanao
-		satakunta
-		sermersooq
-		syktyvkar
 	}
 }
 
