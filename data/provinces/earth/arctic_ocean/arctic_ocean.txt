@@ -8,9 +8,45 @@ arctic_ocean = {
 	}
 }
 
+baffin_bay = {
+	name = "Baffin Bay"
+	color = { 107 221 251 }
+	bay = true
+	regions = {
+		arctic_ocean
+	}
+}
+
 barents_sea = {
 	name = "Barents Sea"
 	color = { 2 123 175 }
+	sea = true
+	regions = {
+		arctic_ocean
+	}
+}
+
+beaufort_sea = {
+	name = "Beaufort Sea"
+	color = { 207 104 196 }
+	sea = true
+	regions = {
+		arctic_ocean
+	}
+}
+
+chukchi_sea = {
+	name = "Chukchi Sea"
+	color = { 183 84 125 }
+	sea = true
+	regions = {
+		arctic_ocean
+	}
+}
+
+east_siberian_sea = {
+	name = "East Siberian Sea"
+	color = { 193 235 79 }
 	sea = true
 	regions = {
 		arctic_ocean
@@ -71,6 +107,24 @@ kara_sea = {
 	}
 }
 
+laptev_sea = {
+	name = "Laptev Sea"
+	color = { 131 86 220 }
+	sea = true
+	regions = {
+		arctic_ocean
+	}
+}
+
+northwest_passage = {
+	name = "Northwest Passage"
+	color = { 8 77 71 }
+	sea = true
+	regions = {
+		arctic_ocean
+	}
+}
+
 ungava_bay = {
 	name = "Ungava Bay"
 	color = { 172 221 59 }
@@ -84,6 +138,15 @@ white_sea = {
 	name = "White Sea"
 	color = { 14 200 250 }
 	sea = true
+	regions = {
+		arctic_ocean
+	}
+}
+
+yana_bay = {
+	name = "Yana Bay"
+	color = { 227 127 222 }
+	bay = true
 	regions = {
 		arctic_ocean
 	}
