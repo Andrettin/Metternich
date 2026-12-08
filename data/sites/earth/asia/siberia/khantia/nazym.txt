@@ -1,0 +1,8 @@
+nazym = {
+	name = "Nazym"
+	world = earth
+	geocoordinate = { 68.78333 61.58333 } #Novyy Nazym
+	type = holding
+	holding_type = castle
+	province = khantia
+}

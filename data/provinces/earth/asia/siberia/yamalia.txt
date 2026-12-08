@@ -1,0 +1,9 @@
+yamalia = {
+	name = "Yamalia"
+	color = { 1 18 0 }
+	terrain = tundra #arctic
+	default_provincial_capital = polnovat_vozh
+	regions = {
+		siberia
+	}
+}

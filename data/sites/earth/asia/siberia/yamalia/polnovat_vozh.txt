@@ -1,0 +1,8 @@
+polnovat_vozh = {
+	name = "Polnovat-Vozh" #also known as Obdorsk
+	world = earth
+	geocoordinate = { 66.609980 66.535020 } #from Natural Earth (Salekhard)
+	type = holding
+	holding_type = castle #or guild
+	province = yamalia
+}

@@ -1,0 +1,8 @@
+itu_yakha = {
+	name = "Itu-Yakha"
+	world = earth
+	geocoordinate = { 75.616511 63.166544 } #from Natural Earth (Noyabrsk)
+	type = holding
+	holding_type = castle
+	province = yamalia
+}

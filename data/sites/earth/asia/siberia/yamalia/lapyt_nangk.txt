@@ -1,0 +1,8 @@
+lapyt_nangk = {
+	name = "Lapyt Nangk"
+	world = earth
+	geocoordinate = { 66.4 66.65 } #Labytnangi
+	type = holding
+	holding_type = temple
+	province = yamalia
+}

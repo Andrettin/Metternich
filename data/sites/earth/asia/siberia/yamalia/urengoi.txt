@@ -1,0 +1,8 @@
+urengoi = {
+	name = "Urengoi"
+	world = earth
+	geocoordinate = { 78.463611111111 65.960277777778 } #Urengoy
+	type = holding
+	holding_type = castle
+	province = yamalia
+}
