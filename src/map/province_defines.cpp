@@ -6,6 +6,7 @@
 #include "economy/commodity.h"
 #include "economy/province_taxation_type.h"
 #include "population/population_defines.h"
+#include "script/modifier.h"
 #include "util/assert_util.h"
 #include "util/centesimal_int.h"
 #include "util/string_conversion_util.h"
@@ -40,6 +41,10 @@ void province_defines::process_gsml_scope(const gsml_data &scope)
 				this->province_taxation_per_level[taxation_type][level] = std::move(dice);
 			});
 		});
+	} else if (tag == "coastal_province_modifier") {
+		auto modifier = std::make_unique<metternich::modifier<const province>>();
+		modifier->process_gsml_data(scope);
+		this->coastal_province_modifier = std::move(modifier);
 	} else {
 		defines_base::process_gsml_scope(scope);
 	}

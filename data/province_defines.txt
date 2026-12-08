@@ -51,3 +51,7 @@ province_taxation_per_level = {
 		10 = 2d10+2
 	}
 }
+
+coastal_province_modifier = {
+	max_level = 1
+}

@@ -340,9 +340,8 @@ QCoro::Task<void> province_game_data::initialize()
 		co_await terrain->get_province_modifier()->apply(this->province);
 	}
 
-	//coastal provinces receive +1 max level
-	if (this->is_coastal()) {
-		this->change_max_level(1);
+	if (this->is_coastal() && province_defines::get()->get_coastal_province_modifier() != nullptr) {
+		co_await province_defines::get()->get_coastal_province_modifier()->apply(this->province);
 	}
 
 	co_await this->check_features();

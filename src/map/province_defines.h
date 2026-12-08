@@ -12,6 +12,9 @@ namespace metternich {
 class terrain_type;
 enum class province_taxation_type;
 
+template <typename scope_type>
+class modifier;
+
 class province_defines final : public defines_base, public singleton<province_defines>
 {
 	Q_OBJECT
@@ -70,6 +73,11 @@ public:
 
 	const dice &get_province_taxation_for_level(const province_taxation_type taxation_type, const int level) const;
 
+	const modifier<const province> *get_coastal_province_modifier() const
+	{
+		return this->coastal_province_modifier.get();
+	}
+
 signals:
 	void changed();
 
@@ -82,6 +90,7 @@ private:
 	int free_food_consumption_per_province = 0;
 	commodity_map<int> province_level_commodity_costs_per_level;
 	std::map<province_taxation_type, std::map<int, dice>> province_taxation_per_level;
+	std::unique_ptr<const modifier<const province>> coastal_province_modifier;
 };
 
 }
