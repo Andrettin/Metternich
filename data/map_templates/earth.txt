@@ -50,7 +50,6 @@ atlantic = {
 		mindanao
 		mombasa
 		qeqqata
-		uda
 	}
 }
 
