@@ -5,12 +5,4 @@ cayenne = {
 	regions = {
 		south_america
 	}
-	
-	history = {
-		-4000 = {
-			owner = tupi
-			culture = tupi
-			religion = animist
-		}
-	}
 }
