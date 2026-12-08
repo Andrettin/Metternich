@@ -1,0 +1,9 @@
+zanzibar = {
+	name = "Zanzibar"
+	color = { 224 32 176 }
+	terrain = plains
+	default_provincial_capital = zanzibar
+	regions = {
+		africa
+	}
+}

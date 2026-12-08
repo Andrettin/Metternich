@@ -1,0 +1,14 @@
+mombasa = {
+	name = "Mombasa"
+	world = earth
+	geocoordinate = { 39.687972 -4.038080 } #from Natural Earth
+	type = holding
+	holding_type = guild #trading post
+	province = mombasa
+	
+	history = {
+		1500 = {
+			developed = true #was a slave-trading factory (trading post) in the 1500-1866 period; Source: "History of the World Map by Map", 2023, pp. 202-203.
+		}
+	}
+}

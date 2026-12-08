@@ -1,0 +1,9 @@
+mombasa = {
+	name = "Mombasa"
+	color = { 33 160 144 }
+	terrain = plains
+	default_provincial_capital = mombasa
+	regions = {
+		africa
+	}
+}

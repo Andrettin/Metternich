@@ -1,0 +1,14 @@
+zanzibar = {
+	name = "Zanzibar"
+	world = earth
+	geocoordinate = { 39.200026 -6.160000 } #from Natural Earth
+	type = holding
+	holding_type = guild #trading post
+	province = zanzibar
+	
+	history = {
+		1500 = {
+			developed = true #was a slave-trading factory (trading post) in the 1500-1866 period; Source: "History of the World Map by Map", 2023, pp. 202-203.
+		}
+	}
+}
