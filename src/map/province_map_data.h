@@ -126,7 +126,7 @@ public:
 		return this->polygons;
 	}
 
-	QString get_polygon_path() const;
+	const QString &get_polygon_path() const;
 	void create_polygon_path();
 	QVariantList get_polygon_paths_qvariant_list() const;
 	QVariantList get_polygon_rects_qvariant_list() const;

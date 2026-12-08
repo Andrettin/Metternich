@@ -329,7 +329,7 @@ QVariantList province_map_data::get_sites_qvariant_list() const
 	return container::to_qvariant_list(this->get_sites());
 }
 
-QString province_map_data::get_polygon_path() const
+const QString &province_map_data::get_polygon_path() const
 {
 	return this->polygon_path;
 }
