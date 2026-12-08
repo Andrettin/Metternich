@@ -1,0 +1,15 @@
+irkutsk = {
+	name = "Irkutsk"
+	world = earth
+	geocoordinate = { 104.245048 52.319971 } #from Natural Earth
+	type = holding
+	holding_type = castle #fort
+	province = irkutsk
+	
+	history = {
+		1628 = {
+			developed = true #had an ostrog (small wooden fort) in the 1628-1631 period; Source: "Exploration Map by Map", 2025, pp. 112-113.
+			buildings += wooden_palisade
+		}
+	}
+}

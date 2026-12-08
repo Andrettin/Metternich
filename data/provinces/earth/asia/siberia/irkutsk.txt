@@ -1,0 +1,9 @@
+irkutsk = {
+	name = "Irkutsk"
+	color = { 104 34 110 }
+	terrain = forest
+	default_provincial_capital = irkutsk
+	regions = {
+		siberia
+	}
+}

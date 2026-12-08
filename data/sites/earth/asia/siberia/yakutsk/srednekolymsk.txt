@@ -1,0 +1,15 @@
+srednekolymsk = {
+	name = "Srednekolymsk"
+	world = earth
+	geocoordinate = { 153.710039 67.450003 } #from Natural Earth
+	type = holding
+	holding_type = castle #fort
+	province = yakutsk
+	
+	history = {
+		1643 = {
+			developed = true #the ostrog (small wooden fort) of Srednekolymsk was founded in 1643; Source: "Exploration Map by Map", 2025, pp. 112-113.
+			buildings += wooden_palisade
+		}
+	}
+}
