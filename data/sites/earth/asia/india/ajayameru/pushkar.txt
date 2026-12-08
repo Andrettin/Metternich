@@ -1,0 +1,8 @@
+pushkar = {
+	name = "Pushkar"
+	world = earth
+	geocoordinate = { 74.55416666666666 26.490277777777777 }
+	type = holding
+	holding_type = temple
+	province = ajayameru
+}

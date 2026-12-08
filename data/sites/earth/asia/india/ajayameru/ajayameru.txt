@@ -1,0 +1,8 @@
+ajayameru = {
+	name = "Ajayameru"
+	world = earth
+	geocoordinate = { 74.639981 26.449999 } #from Natural Earth (Ajmer)
+	type = holding
+	holding_type = guild
+	province = ajayameru
+}

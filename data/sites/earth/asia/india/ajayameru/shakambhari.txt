@@ -1,0 +1,8 @@
+shakambhari = {
+	name = "Shakambhari"
+	world = earth
+	geocoordinate = { 75.185833333333 26.910277777778 } #Sambhar
+	type = holding
+	holding_type = castle
+	province = ajayameru
+}

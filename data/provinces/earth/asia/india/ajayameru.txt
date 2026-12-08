@@ -1,0 +1,9 @@
+ajayameru = {
+	name = "Ajayameru"
+	color = { 43 204 73 }
+	terrain = plains
+	default_provincial_capital = ajayameru
+	regions = {
+		india
+	}
+}

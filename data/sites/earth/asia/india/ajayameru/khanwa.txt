@@ -4,5 +4,5 @@ khanwa = {
 	geocoordinate = { 77.543055555556 27.035277777778 }
 	type = holding
 	holding_type = guild
-	province = haryana #Bharatpur, Rajasthan
+	province = ajayameru #Bharatpur, Rajasthan
 }

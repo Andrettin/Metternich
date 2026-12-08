@@ -1,0 +1,8 @@
+lawah = {
+	name = "Lawah"
+	world = earth
+	geocoordinate = { 75.55991 26.35473 } #Lawa
+	type = holding
+	holding_type = castle
+	province = ajayameru
+}

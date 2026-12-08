@@ -1,0 +1,8 @@
+taragarh = {
+	name = "Taragarh"
+	world = earth
+	geocoordinate = { 74.61833333333334 26.442222222222224 } #Taragarh Fort
+	type = holding
+	holding_type = castle
+	province = ajayameru
+}

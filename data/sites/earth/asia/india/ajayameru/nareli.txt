@@ -1,0 +1,8 @@
+nareli = {
+	name = "Nareli"
+	world = earth
+	geocoordinate = { 74.70444444 26.45888889 } #Nareli Jain Temple
+	type = holding
+	holding_type = temple
+	province = ajayameru
+}
