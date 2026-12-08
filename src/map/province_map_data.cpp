@@ -331,7 +331,7 @@ QVariantList province_map_data::get_sites_qvariant_list() const
 
 QString province_map_data::get_polygon_path() const
 {
-	return QString::fromStdString(this->polygon_path);
+	return this->polygon_path;
 }
 
 void province_map_data::create_polygon_path()
@@ -353,7 +353,7 @@ void province_map_data::create_polygon_path()
 		polygon_path += "z";
 	}
 
-	this->polygon_path = std::move(polygon_path);
+	this->polygon_path = QString::fromStdString(polygon_path);
 }
 
 QVariantList province_map_data::get_polygon_paths_qvariant_list() const

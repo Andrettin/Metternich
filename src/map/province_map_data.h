@@ -151,7 +151,7 @@ private:
 	std::vector<const site *> holding_sites; //includes all holdings, even if unbuilt
 	resource_map<int> resource_counts;
 	std::vector<QPolygon> polygons;
-	std::string polygon_path;
+	QString polygon_path; //cache this as a QString, since that's what's returned to QML
 };
 
 }
