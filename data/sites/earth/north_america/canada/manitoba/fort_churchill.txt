@@ -1,0 +1,16 @@
+fort_churchill = {
+	name = "Fort Churchill"
+	world = earth
+	geocoordinate = { -94.201442 58.787049 }
+	type = holding
+	holding_type = guild #fur trading post
+	province = manitoba
+	
+	history = {
+		1717 = {
+			developed = true #British fur trading post founded in 1717; Source: "History of the World Map by Map", 2023, pp. 160-161.
+			culture = english
+			religion = protestant
+		}
+	}
+}

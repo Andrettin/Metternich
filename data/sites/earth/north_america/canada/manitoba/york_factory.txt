@@ -1,0 +1,16 @@
+york_factory = {
+	name = "York Factory"
+	world = earth
+	geocoordinate = { -92.304722222222 57.002777777778 }
+	type = holding
+	holding_type = guild #fur trading post
+	province = manitoba
+	
+	history = {
+		1682 = {
+			developed = true #British fur trading post founded in 1682; Source: "History of the World Map by Map", 2023, pp. 160-161.
+			culture = english
+			religion = protestant
+		}
+	}
+}

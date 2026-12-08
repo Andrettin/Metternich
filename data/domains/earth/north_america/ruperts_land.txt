@@ -5,7 +5,7 @@ ruperts_land = {
 	default_religion = protestant
 	default_tier = duchy
 	default_government_type = republic
-	default_capital = winnipeg #probably not correct
+	default_capital = york_factory
 	core_provinces = {
 		manitoba
 	}
