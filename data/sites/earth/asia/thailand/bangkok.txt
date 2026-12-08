@@ -1,0 +1,8 @@
+bangkok = {
+	name = "Bangkok"
+	world = earth
+	geocoordinate = { 100.514699 13.751945 } #from Natural Earth
+	type = holding
+	holding_type = royal_palace #Grand Palace of Bangkok
+	province = bangkok
+}

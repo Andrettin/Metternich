@@ -1,0 +1,9 @@
+bangkok = {
+	name = "Bangkok"
+	color = { 16 175 224 }
+	terrain = forest #jungle
+	default_provincial_capital = bangkok
+	regions = {
+		asia
+	}
+}
