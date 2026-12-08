@@ -139,6 +139,8 @@ void province_map_data::on_map_created()
 		}
 	}
 
+	this->create_polygon_path();
+
 	this->calculate_territory_centroid();
 	this->calculate_center_tile_pos();
 
@@ -329,7 +331,12 @@ QVariantList province_map_data::get_sites_qvariant_list() const
 
 QString province_map_data::get_polygon_path() const
 {
-	QString polygon_path;
+	return QString::fromStdString(this->polygon_path);
+}
+
+void province_map_data::create_polygon_path()
+{
+	std::string polygon_path;
 
 	for (const QPolygon &polygon : this->get_polygons()) {
 		bool first = true;
@@ -346,7 +353,7 @@ QString province_map_data::get_polygon_path() const
 		polygon_path += "z";
 	}
 
-	return polygon_path;
+	this->polygon_path = std::move(polygon_path);
 }
 
 QVariantList province_map_data::get_polygon_paths_qvariant_list() const

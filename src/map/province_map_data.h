@@ -127,6 +127,7 @@ public:
 	}
 
 	QString get_polygon_path() const;
+	void create_polygon_path();
 	QVariantList get_polygon_paths_qvariant_list() const;
 	QVariantList get_polygon_rects_qvariant_list() const;
 
@@ -150,6 +151,7 @@ private:
 	std::vector<const site *> holding_sites; //includes all holdings, even if unbuilt
 	resource_map<int> resource_counts;
 	std::vector<QPolygon> polygons;
+	std::string polygon_path;
 };
 
 }
