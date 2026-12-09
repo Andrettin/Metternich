@@ -1,0 +1,8 @@
+eikundarsund = {
+	name = "Eikundarsund"
+	world = earth
+	geocoordinate = { 6.0630555555556 58.478333333333 } #Eigersund Municipality
+	type = holding
+	holding_type = castle
+	province = rogaland
+}

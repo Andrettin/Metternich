@@ -1,0 +1,8 @@
+hesby = {
+	name = "Hesby"
+	world = earth
+	geocoordinate = { 5.815 59.175 }
+	type = holding
+	holding_type = temple
+	province = rogaland
+}

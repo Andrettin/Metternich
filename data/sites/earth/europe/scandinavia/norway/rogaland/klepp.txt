@@ -1,0 +1,8 @@
+klepp = {
+	name = "Klepp"
+	world = earth
+	geocoordinate = { 5.596667 58.777222 } #Klepp Municipality
+	type = holding
+	holding_type = guild
+	province = rogaland
+}

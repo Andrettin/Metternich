@@ -1,0 +1,8 @@
+naerbo = {
+	name = "Naerbo" #"Nærbø"
+	world = earth
+	geocoordinate = { 5.65 58.66666667 }
+	type = holding
+	holding_type = castle
+	province = rogaland
+}

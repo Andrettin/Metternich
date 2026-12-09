@@ -1,6 +1,7 @@
 rogaland = {
 	name = "Rogaland"
-	color = { 3 80 255 }
+	color = { 168 168 162 }
+	terrain = plains
 	default_provincial_capital = stavanger
 	regions = {
 		norway

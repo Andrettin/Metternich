@@ -1,0 +1,8 @@
+bygdeborg = {
+	name = "Bygdeborg"
+	world = earth
+	geocoordinate = { 5.65888889 58.91388889 } #Ytraberget
+	type = holding
+	holding_type = castle
+	province = rogaland
+}

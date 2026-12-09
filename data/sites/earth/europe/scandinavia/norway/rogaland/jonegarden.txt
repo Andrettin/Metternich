@@ -1,0 +1,8 @@
+jonegarden = {
+	name = "Jonegarden"
+	world = earth
+	geocoordinate = { 6.267 59.57 } #Jonegarden på Hustveit
+	type = holding
+	holding_type = castle
+	province = rogaland
+}
