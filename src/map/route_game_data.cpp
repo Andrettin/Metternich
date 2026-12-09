@@ -223,10 +223,10 @@ int route_game_data::get_total_trade_power() const
 	int total_trade_power = 0;
 
 	for (const site *holding_site : this->route->get_connected_holdings()) {
-		total_trade_power += holding_site->get_game_data()->get_trade_power_modifier();
+		total_trade_power += 100 + holding_site->get_game_data()->get_trade_power_modifier();
 	}
 
-	return total_trade_power;
+	return std::max(total_trade_power, 1);
 }
 
 QCoro::Task<void> route_game_data::apply(const int multiplier)
@@ -263,12 +263,12 @@ void route_game_data::apply_output(const int multiplier)
 	const int total_trade_power = this->get_total_trade_power();
 
 	for (const site *holding_site : this->route->get_connected_holdings()) {
-		decimillesimal_int holding_output_share;
+		decimillesimal_int holding_output_share = output;
 		if (this->route->is_trade_route()) {
 			holding_output_share *= 100 + holding_site->get_game_data()->get_trade_power_modifier();
 			holding_output_share /= total_trade_power;
 		} else {
-			holding_output_share = output / this->route->get_connected_holdings().size();
+			holding_output_share /= this->route->get_connected_holdings().size();
 		}
 
 		holding_site->get_game_data()->change_base_commodity_output(this->route->get_output_commodity(), holding_output_share * multiplier);
@@ -280,11 +280,15 @@ QString route_game_data::get_site_modifier_string(const metternich::site *site) 
 	std::string str;
 
 	if (this->route->get_output_commodity() != nullptr) {
-		const decimillesimal_int output = this->get_output();
+		const decimillesimal_int output = this->get_output() * (100 + site->get_game_data()->get_trade_power_modifier()) / this->get_total_trade_power();
 		const std::string number_str = "+" + this->route->get_output_commodity()->value_to_string(output, false);
 		const QColor &number_color = ui_defines::get()->get_green_text_color();
 		const std::string colored_number_str = string::colored(number_str, number_color);
-		str += std::format("{} Output: {}", this->route->get_output_commodity()->get_name(), colored_number_str);
+		if (this->route->get_output_commodity()->is_wealth()) {
+			str += std::format("Income: {}", colored_number_str);
+		} else {
+			str += std::format("{} Output: {}", this->route->get_output_commodity()->get_name(), colored_number_str);
+		}
 	}
 
 	if (this->route->get_holding_modifier() != nullptr) {
