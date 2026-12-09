@@ -694,6 +694,12 @@ MenuBase {
 		
 		metternich.game.setup_scenario(selected_scenario).then(() => {
 			select_random_domain()
+			
+			if (selected_scenario !== metternich.preferences.last_selected_scenario) {
+				metternich.preferences.last_selected_scenario = selected_scenario
+				metternich.preferences.save()
+			}
+			
 			loading_scenario = false
 			map_template_loaded = true
 		})
