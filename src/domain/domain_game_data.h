@@ -664,7 +664,7 @@ public:
 		return this->civilian_units;
 	}
 
-	bool create_civilian_unit(const civilian_unit_type *civilian_unit_type, const province *deployment_province, const skill *task_skill);
+	bool create_civilian_unit(const std::vector<const civilian_unit_type *> &civilian_unit_types, const province *deployment_province, const skill *task_skill);
 	void add_civilian_unit(qunique_ptr<civilian_unit> &&civilian_unit);
 	void remove_civilian_unit(civilian_unit *civilian_unit);
 

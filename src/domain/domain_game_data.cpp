@@ -27,6 +27,7 @@
 #include "domain/government_type.h"
 #include "domain/journal_entry.h"
 #include "domain/law.h"
+#include "domain/office.h"
 #include "domain/subject_type.h"
 #include "economy/commodity.h"
 #include "economy/employment_type.h"
@@ -763,7 +764,7 @@ void domain_game_data::do_civilian_unit_recruitment()
 			assert_throw(recruitment_count > 0);
 
 			for (int i = 0; i < recruitment_count; ++i) {
-				const bool created = this->create_civilian_unit(civilian_unit_type, nullptr, nullptr);
+				const bool created = this->create_civilian_unit({ civilian_unit_type }, nullptr, nullptr);
 				const bool restore_costs = !created;
 				this->change_civilian_unit_recruitment_count(civilian_unit_type, -1, restore_costs);
 			}
@@ -3214,7 +3215,7 @@ QDate domain_game_data::get_historical_ruler_end_date(const character *character
 	return QDate();
 }
 
-bool domain_game_data::create_civilian_unit(const civilian_unit_type *civilian_unit_type, const province *deployment_province, const skill *task_skill)
+bool domain_game_data::create_civilian_unit(const std::vector<const civilian_unit_type *> &civilian_unit_types, const province *deployment_province, const skill *task_skill)
 {
 	assert_throw(!this->is_under_anarchy());
 
@@ -3228,7 +3229,7 @@ bool domain_game_data::create_civilian_unit(const civilian_unit_type *civilian_u
 	int best_skill = std::numeric_limits<int>::min();
 
 	for (const character *character : this->get_characters()) {
-		if (character->get_game_data()->get_deployable_civilian_unit_type() != civilian_unit_type) {
+		if (!vector::contains(civilian_unit_types, character->get_game_data()->get_deployable_civilian_unit_type())) {
 			continue;
 		}
 
@@ -3263,7 +3264,7 @@ bool domain_game_data::create_civilian_unit(const civilian_unit_type *civilian_u
 
 	const character *chosen_character = vector::get_random(potential_characters);
 
-	qunique_ptr<civilian_unit> civilian_unit = make_qunique<metternich::civilian_unit>(civilian_unit_type, this->domain, chosen_character);
+	qunique_ptr<civilian_unit> civilian_unit = make_qunique<metternich::civilian_unit>(chosen_character->get_game_data()->get_deployable_civilian_unit_type(), this->domain, chosen_character);
 
 	assert_throw(civilian_unit != nullptr);
 
