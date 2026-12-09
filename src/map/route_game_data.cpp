@@ -237,7 +237,7 @@ int route_game_data::get_total_trade_power() const
 	int total_trade_power = 0;
 
 	for (const site *holding_site : this->route->get_connected_holdings()) {
-		total_trade_power += 100 + holding_site->get_game_data()->get_trade_power_modifier();
+		total_trade_power += std::max(100 + holding_site->get_game_data()->get_trade_power_modifier(), 0);
 	}
 
 	return std::max(total_trade_power, 1);
