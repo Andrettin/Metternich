@@ -1,9 +1,0 @@
-russian_prospector = {
-	type = prospector
-	
-	history = {
-		1820 = {
-			province = moscow
-		}
-	}
-}

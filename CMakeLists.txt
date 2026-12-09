@@ -335,7 +335,6 @@ set(unit_SRCS
 	src/unit/civilian_unit_class.cpp
 	src/unit/civilian_unit_class_container.cpp
 	src/unit/civilian_unit_type.cpp
-	src/unit/historical_civilian_unit.cpp
 	src/unit/historical_military_unit.cpp
 	src/unit/military_unit.cpp
 	src/unit/military_unit_class.cpp
@@ -1024,8 +1023,6 @@ set(unit_HDRS
 	src/unit/civilian_unit_class.h
 	src/unit/civilian_unit_class_container.h
 	src/unit/civilian_unit_type.h
-	src/unit/historical_civilian_unit.h
-	src/unit/historical_civilian_unit_history.h
 	src/unit/historical_military_unit.h
 	src/unit/historical_military_unit_history.h
 	src/unit/military_unit.h

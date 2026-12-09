@@ -1,9 +1,0 @@
-ottoman_prospector = {
-	type = prospector
-	
-	history = {
-		1820 = {
-			province = thrace #constantinople
-		}
-	}
-}

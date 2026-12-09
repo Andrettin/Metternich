@@ -1,9 +1,0 @@
-portuguese_builder = {
-	type = builder
-	
-	history = {
-		1492 = {
-			province = estremadura #lisbon
-		}
-	}
-}
