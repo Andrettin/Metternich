@@ -249,7 +249,7 @@ QCoro::Task<bool> domain_military::create_military_unit(const military_unit_type
 				continue;
 			}
 
-			if (character->get_game_data()->get_military_unit() != nullptr) {
+			if (character->get_game_data()->is_deployed()) {
 				continue;
 			}
 
@@ -261,7 +261,7 @@ QCoro::Task<bool> domain_military::create_military_unit(const military_unit_type
 				continue;
 			}
 
-			if (character->get_conditions() != nullptr && !character->get_conditions()->check(this->domain, read_only_context(this->domain))) {
+			if (character->get_conditions() != nullptr && !character->get_conditions()->check(this->domain)) {
 				continue;
 			}
 

@@ -768,52 +768,6 @@ QCoro::Task<void> game::apply_history(const QDate &start_date)
 
 		co_await this->apply_character_history(start_date);
 
-		/*
-		for (const historical_civilian_unit *historical_civilian_unit : historical_civilian_unit::get_all()) {
-			try {
-				const historical_civilian_unit_history *historical_civilian_unit_history = historical_civilian_unit->get_history();
-
-				if (!historical_civilian_unit_history->is_active()) {
-					continue;
-				}
-
-				const province *province = historical_civilian_unit_history->get_province();
-
-				assert_throw(province != nullptr);
-
-				if (!province->get_game_data()->is_on_map()) {
-					continue;
-				}
-
-				const domain *owner = historical_civilian_unit->get_owner();
-
-				if (owner == nullptr && province != nullptr) {
-					owner = province->get_game_data()->get_owner();
-				}
-
-				assert_throw(owner != nullptr);
-
-				domain_game_data *owner_game_data = owner->get_game_data();
-
-				assert_throw(owner_game_data->is_alive());
-				assert_throw(!owner_game_data->is_under_anarchy());
-
-				const civilian_unit_type *type = historical_civilian_unit->get_type();
-				assert_throw(type != nullptr);
-
-				if (type->get_required_technology() != nullptr) {
-					co_await province->get_game_data()->add_technology_with_prerequisites(type->get_required_technology());
-				}
-
-				const phenotype *phenotype = historical_civilian_unit->get_phenotype();
-				const bool created = owner_game_data->create_civilian_unit(historical_civilian_unit->get_type(), province, phenotype);
-				assert_throw(created);
-			} catch (...) {
-				std::throw_with_nested(std::runtime_error(std::format("Failed to apply historical civilian unit \"{}\".", historical_civilian_unit->get_identifier())));
-			}
-		}
-		*/
-
 		for (const site *site : map::get()->get_sites()) {
 			//check employment because it could be necessary for providing manpower before applying military units
 			co_await site->get_game_data()->check_employment();

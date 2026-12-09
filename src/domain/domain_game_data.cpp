@@ -3214,7 +3214,7 @@ QDate domain_game_data::get_historical_ruler_end_date(const character *character
 	return QDate();
 }
 
-bool domain_game_data::create_civilian_unit(const civilian_unit_type *civilian_unit_type, const province *deployment_province, const phenotype *phenotype)
+bool domain_game_data::create_civilian_unit(const civilian_unit_type *civilian_unit_type, const province *deployment_province, const skill *task_skill)
 {
 	assert_throw(!this->is_under_anarchy());
 
@@ -3224,20 +3224,46 @@ bool domain_game_data::create_civilian_unit(const civilian_unit_type *civilian_u
 
 	assert_throw(deployment_province != nullptr);
 
-	qunique_ptr<civilian_unit> civilian_unit;
+	std::vector<const character *> potential_characters;
+	int best_skill = 0;
 
-	if (phenotype == nullptr) {
-		const phenotype_map<int64_t> phenotype_weights = this->get_phenotype_weights();
-		if (phenotype_weights.empty()) {
-			return false;
+	for (const character *character : this->get_characters()) {
+		if (character->get_civilian_unit_type() != character->get_game_data()->get_deployable_civilian_unit_type()) {
+			continue;
 		}
 
-		phenotype = archimedes::map::get_random_weight_map_key(phenotype_weights);
+		if (character->get_game_data()->is_deployed()) {
+			continue;
+		}
+
+		if (character->get_game_data()->is_dead()) {
+			continue;
+		}
+
+		if (character->get_conditions() != nullptr && !character->get_conditions()->check(this->domain)) {
+			continue;
+		}
+
+		if (task_skill != nullptr) {
+			const int character_skill_value = character->get_game_data()->get_skill_value(task_skill);
+			if (character_skill_value < best_skill) {
+				continue;
+			} else if (character_skill_value > best_skill) {
+				best_skill = character_skill_value;
+				potential_characters.clear();
+			}
+		}
+
+		potential_characters.push_back(character);
 	}
 
-	assert_throw(phenotype != nullptr);
+	if (potential_characters.empty()) {
+		return false;
+	}
 
-	civilian_unit = make_qunique<metternich::civilian_unit>(civilian_unit_type, this->domain, phenotype);
+	const character *chosen_character = vector::get_random(potential_characters);
+
+	qunique_ptr<civilian_unit> civilian_unit = make_qunique<metternich::civilian_unit>(civilian_unit_type, this->domain, chosen_character->get_phenotype());
 
 	assert_throw(civilian_unit != nullptr);
 

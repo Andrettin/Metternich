@@ -763,7 +763,7 @@ bool domain_government::can_have_office_holder(const office *office, const chara
 		return false;
 	}
 
-	if (character->get_conditions() != nullptr && !character->get_conditions()->check(this->domain, read_only_context(this->domain))) {
+	if (character->get_conditions() != nullptr && !character->get_conditions()->check(this->domain)) {
 		return false;
 	}
 
