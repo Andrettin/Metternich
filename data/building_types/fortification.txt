@@ -4,6 +4,7 @@ watchtower = {
 	portrait = fort
 	icon = wall
 	fortification_level = 2
+	construction_skill = siegecraft
 	wealth_cost = 12gb
 	holding_types = {
 		castle
@@ -34,6 +35,7 @@ castle = {
 	icon = wall
 	fortification_level = 4
 	base_building = watchtower
+	construction_skill = siegecraft
 	wealth_cost = 42gb
 	required_technology = medium_castle
 	holding_types = {

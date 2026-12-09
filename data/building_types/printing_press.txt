@@ -3,6 +3,7 @@ printing_press = {
 	building_class = printing_press
 	portrait = trading_post
 	icon = newspaper
+	construction_skill = engineering
 	required_technology = printing_press
 	holding_types = {
 		guild
@@ -31,6 +32,7 @@ newspaper = {
 	portrait = trading_post
 	icon = newspaper
 	base_building = printing_press
+	construction_skill = engineering
 	required_technology = printing_press
 	holding_types = {
 		guild

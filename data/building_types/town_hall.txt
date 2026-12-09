@@ -4,6 +4,7 @@ town_hall = {
 	portrait = town
 	icon = flag
 	min_holding_level = 5
+	construction_skill = administration
 	wealth_cost = 22gb
 	holding_types = {
 		castle

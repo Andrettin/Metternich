@@ -3,6 +3,7 @@ trade_shop = {
 	building_class = trade_shop
 	portrait = trading_post
 	icon = wealth
+	construction_skill = carpentry
 	wealth_cost = 10gb
 	holding_types = {
 		guild

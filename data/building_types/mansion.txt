@@ -4,6 +4,7 @@ mansion = {
 	portrait = aristocratic_palace
 	icon = heater_shield
 	holding_level = 1
+	construction_skill = stonemasonry
 	#free_on_start_extra_technology = 0
 	holding_types = {
 		patrician_palace
@@ -33,6 +34,7 @@ great_mansion = {
 	icon = heater_shield
 	holding_level = 2
 	base_building = mansion
+	construction_skill = stonemasonry
 	#free_on_start_extra_technology = 2
 	holding_types = {
 		patrician_palace
@@ -68,6 +70,7 @@ palace = {
 	icon = heater_shield
 	holding_level = 3
 	base_building = great_mansion
+	construction_skill = engineering
 	#free_on_start_extra_technology = 3.5
 	holding_types = {
 		patrician_palace
@@ -100,6 +103,7 @@ grand_palace = {
 	icon = heater_shield
 	holding_level = 4
 	base_building = palace
+	construction_skill = engineering
 	#free_on_start_extra_technology = 5
 	holding_types = {
 		patrician_palace

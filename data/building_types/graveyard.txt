@@ -3,6 +3,7 @@ graveyard = {
 	building_class = graveyard
 	portrait = temple
 	icon = skull
+	construction_skill = religion
 	wealth_cost = 4gb
 	holding_types = {
 		mausoleum

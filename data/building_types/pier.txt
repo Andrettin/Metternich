@@ -5,6 +5,7 @@ pier = {
 	icon = anchor
 	holding_level = 2
 	seafaring_level = 1
+	construction_skill = seamanship
 	wealth_cost = 16gb
 	required_technology = map_making
 	holding_types = {
@@ -40,6 +41,7 @@ waterfront = {
 	holding_level = 4
 	seafaring_level = 3
 	base_building = pier
+	construction_skill = seamanship
 	wealth_cost = 74gb
 	holding_types = {
 		harbor

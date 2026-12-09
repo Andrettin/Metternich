@@ -3,6 +3,7 @@ mill = {
 	building_class = mill
 	portrait = smithy
 	icon = cog
+	construction_skill = engineering
 	wealth_cost = 6gb
 	holding_types = {
 		guild

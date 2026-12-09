@@ -4,6 +4,7 @@ orchard = {
 	portrait = stable
 	icon = fruit
 	resource_level = 1
+	construction_skill = agriculture
 	wealth_cost = 2gb
 	holding_types = {
 		castle
@@ -51,6 +52,7 @@ improved_orchard = {
 	icon = fruit
 	resource_level = 2
 	base_building = orchard
+	construction_skill = agriculture
 	required_technology = seed_drill
 	holding_types = {
 		castle
@@ -96,6 +98,7 @@ mechanized_orchard = {
 	icon = fruit
 	resource_level = 3
 	base_building = improved_orchard
+	construction_skill = agriculture
 	required_technology = steel_plow
 	holding_types = {
 		castle
@@ -141,6 +144,7 @@ industrial_orchard = {
 	icon = fruit
 	resource_level = 4
 	base_building = mechanized_orchard
+	construction_skill = agriculture
 	required_technology = commercial_fertilizer
 	holding_types = {
 		castle

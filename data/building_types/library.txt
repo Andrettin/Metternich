@@ -4,6 +4,7 @@ library = {
 	portrait = university
 	icon = book
 	holding_level = 2
+	construction_skill = stonemasonry
 	wealth_cost = 6gb
 	required_technology = literature
 	holding_types = {
@@ -32,6 +33,7 @@ great_library = {
 	icon = book
 	holding_level = 4
 	base_building = library
+	construction_skill = engineering
 	holding_types = {
 		library
 	}
@@ -54,6 +56,7 @@ history_collection = {
 	building_class = history_collection
 	portrait = university
 	icon = book
+	construction_skill = engineering
 	wealth_cost = 47400gp
 	required_technology = chronicle_writing
 	holding_types = {
@@ -77,6 +80,7 @@ poetry_and_drama_collection = {
 	building_class = poetry_and_drama_collection
 	portrait = university
 	icon = book
+	construction_skill = artistic_ability
 	wealth_cost = 47400gp
 	holding_types = {
 		library
@@ -99,6 +103,7 @@ scribe_room = {
 	building_class = scribe_room
 	portrait = university
 	icon = book
+	construction_skill = engineering
 	wealth_cost = 47400gp
 	holding_types = {
 		library

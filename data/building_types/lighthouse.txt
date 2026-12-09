@@ -3,6 +3,7 @@ lighthouse = {
 	building_class = lighthouse
 	portrait = dock
 	icon = anchor
+	construction_skill = engineering
 	holding_types = {
 		harbor
 	}

@@ -4,6 +4,7 @@ grain_farm = {
 	portrait = stable
 	icon = grain
 	resource_level = 1
+	construction_skill = agriculture
 	wealth_cost = 2gb
 	holding_types = {
 		castle
@@ -51,6 +52,7 @@ grain_estate = {
 	icon = grain
 	resource_level = 2
 	base_building = grain_farm
+	construction_skill = agriculture
 	required_technology = land_enclosure
 	holding_types = {
 		castle
@@ -96,6 +98,7 @@ mechanized_grain_estate = {
 	icon = grain
 	resource_level = 3
 	base_building = grain_estate
+	construction_skill = agriculture
 	required_technology = seed_drill
 	holding_types = {
 		castle
@@ -141,6 +144,7 @@ industrial_grain_estate = {
 	icon = grain
 	resource_level = 4
 	base_building = mechanized_grain_estate
+	construction_skill = agriculture
 	required_technology = mechanical_reaper
 	holding_types = {
 		castle

@@ -3,6 +3,7 @@ aqueduct = {
 	building_class = aqueduct
 	portrait = hospital
 	icon = architecture
+	construction_skill = engineering
 	holding_types = {
 		guild
 	}

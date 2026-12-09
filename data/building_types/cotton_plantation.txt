@@ -4,6 +4,7 @@ cotton_plantation = {
 	portrait = stable
 	icon = cotton
 	resource_level = 1
+	construction_skill = agriculture
 	wealth_cost = 2gb
 	required_technology = cotton_planting
 	holding_types = {
@@ -52,6 +53,7 @@ large_cotton_plantation = {
 	icon = cotton
 	resource_level = 2
 	base_building = cotton_plantation
+	construction_skill = agriculture
 	required_technology = large_cotton_plantations
 	holding_types = {
 		castle
@@ -97,6 +99,7 @@ mechanized_cotton_plantation = {
 	icon = cotton
 	resource_level = 3
 	base_building = large_cotton_plantation
+	construction_skill = agriculture
 	required_technology = cotton_gin
 	holding_types = {
 		castle
@@ -142,6 +145,7 @@ industrial_cotton_plantation = {
 	icon = cotton
 	resource_level = 4
 	base_building = mechanized_cotton_plantation
+	construction_skill = agriculture
 	required_technology = cotton_gin
 	holding_types = {
 		castle

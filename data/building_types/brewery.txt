@@ -3,6 +3,7 @@ brewery = {
 	building_class = brewery
 	portrait = trading_post
 	icon = wine
+	construction_skill = brewing
 	wealth_cost = 6gb
 	holding_types = {
 		guild

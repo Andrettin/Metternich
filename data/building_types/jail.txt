@@ -3,6 +3,7 @@ jail = {
 	building_class = jail
 	portrait = fort
 	icon = skull
+	construction_skill = administration
 	wealth_cost = 14gb
 	holding_types = {
 		castle

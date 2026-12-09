@@ -4,6 +4,7 @@ military_academy = {
 	portrait = fort
 	icon = crossed_sabers
 	military_academy_level = 1
+	construction_skill = strategy
 	holding_types = {
 		castle
 	}

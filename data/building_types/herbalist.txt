@@ -3,6 +3,7 @@ herbalist = {
 	building_class = herbalist
 	portrait = university
 	icon = tobacco
+	construction_skill = herbalism
 	holding_types = {
 		temple
 	}

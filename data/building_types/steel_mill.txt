@@ -4,6 +4,7 @@ steel_mill = {
 	portrait = smithy
 	icon = steel
 	manufacturing_level = 1
+	construction_skill = blacksmithing #steelmaking
 	#required_technology = crucible_process
 	holding_types = {
 		guild

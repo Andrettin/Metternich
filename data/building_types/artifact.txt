@@ -4,6 +4,7 @@ artifact = {
 	portrait = oil_lamp
 	icon = bell
 	wonder_only = true
+	construction_skill = artistic_ability
 	holding_types = {
 		castle
 		temple

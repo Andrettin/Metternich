@@ -4,6 +4,7 @@ lead_smelter = {
 	portrait = smithy
 	icon = iron
 	manufacturing_level = 1
+	construction_skill = blacksmithing #smelting
 	holding_types = {
 		guild
 	}

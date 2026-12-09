@@ -3,6 +3,7 @@ sewer_system = {
 	building_class = sewer_system
 	portrait = hospital
 	icon = architecture
+	construction_skill = engineering
 	wealth_cost = 24gb
 	holding_types = {
 		castle

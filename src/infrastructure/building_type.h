@@ -7,6 +7,7 @@
 #include "util/centesimal_int.h"
 #include "util/decimillesimal_int.h"
 
+Q_MOC_INCLUDE("character/skill.h")
 Q_MOC_INCLUDE("culture/cultural_group.h")
 Q_MOC_INCLUDE("culture/culture.h")
 Q_MOC_INCLUDE("infrastructure/building_class.h")
@@ -31,6 +32,7 @@ class population_unit;
 class portrait;
 class province;
 class site;
+class skill;
 class technology;
 enum class military_unit_category;
 
@@ -67,6 +69,7 @@ class building_type final : public named_data_entry, public data_type<building_t
 	Q_PROPERTY(bool ruin MEMBER ruin READ is_ruin NOTIFY changed)
 	Q_PROPERTY(archimedes::centesimal_int holding_level MEMBER holding_level READ get_holding_level NOTIFY changed)
 	Q_PROPERTY(metternich::building_type* base_building MEMBER base_building NOTIFY changed)
+	Q_PROPERTY(const metternich::skill* construction_skill MEMBER construction_skill READ get_construction_skill NOTIFY changed)
 	Q_PROPERTY(metternich::technology* required_technology MEMBER required_technology NOTIFY changed)
 	Q_PROPERTY(int min_holding_level MEMBER min_holding_level READ get_min_holding_level NOTIFY changed)
 	Q_PROPERTY(std::optional<archimedes::centesimal_int> free_on_start_extra_technology MEMBER free_on_start_extra_technology READ get_free_on_start_extra_technology NOTIFY changed)
@@ -241,6 +244,11 @@ public:
 		return this->required_buildings;
 	}
 
+	const skill *get_construction_skill() const
+	{
+		return this->construction_skill;
+	}
+
 	const technology *get_required_technology() const
 	{
 		return this->required_technology;
@@ -345,6 +353,7 @@ private:
 	building_type *base_building = nullptr;
 	std::vector<const building_type *> derived_buildings; //buildings which are based on this one
 	std::vector<const building_type *> required_buildings;
+	const skill *construction_skill = nullptr;
 	technology *required_technology = nullptr;
 	int min_holding_level = 0;
 	commodity_map<decimillesimal_int> commodity_costs;

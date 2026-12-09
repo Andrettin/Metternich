@@ -4,6 +4,7 @@ tobacco_plantation = {
 	portrait = stable
 	icon = tobacco
 	resource_level = 1
+	construction_skill = agriculture
 	wealth_cost = 2gb
 	required_technology = tobacco_planting
 	holding_types = {
@@ -52,6 +53,7 @@ large_tobacco_plantation = {
 	icon = tobacco
 	resource_level = 2
 	base_building = tobacco_plantation
+	construction_skill = agriculture
 	required_technology = large_tobacco_plantations
 	holding_types = {
 		castle
@@ -97,6 +99,7 @@ mechanized_tobacco_plantation = {
 	icon = tobacco
 	resource_level = 3
 	base_building = large_tobacco_plantation
+	construction_skill = agriculture
 	required_technology = tobacco_industry
 	holding_types = {
 		castle
@@ -142,6 +145,7 @@ industrial_tobacco_plantation = {
 	icon = tobacco
 	resource_level = 4
 	base_building = mechanized_tobacco_plantation
+	construction_skill = agriculture
 	required_technology = tobacco_industry
 	holding_types = {
 		castle

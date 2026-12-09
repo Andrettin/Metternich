@@ -3,6 +3,7 @@ armory = {
 	building_class = armory
 	portrait = smithy
 	icon = tools
+	construction_skill = weaponsmithing #gunsmithing
 	holding_types = {
 		guild
 	}
@@ -35,6 +36,7 @@ magazine = {
 	portrait = smithy
 	icon = tools
 	base_building = armory
+	construction_skill = weaponsmithing #gunsmithing
 	holding_types = {
 		guild
 	}
@@ -67,6 +69,7 @@ arsenal = {
 	portrait = smithy
 	icon = tools
 	base_building = magazine
+	construction_skill = weaponsmithing #gunsmithing
 	holding_types = {
 		guild
 	}

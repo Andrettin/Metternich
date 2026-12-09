@@ -3,6 +3,7 @@ arena = {
 	building_class = arena
 	portrait = fort
 	icon = architecture
+	construction_skill = engineering
 	holding_types = {
 		guild
 	}

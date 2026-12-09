@@ -4,6 +4,7 @@ shrine = {
 	portrait = temple
 	icon = wooden_cross
 	holding_level = 1
+	construction_skill = religion
 	holding_types = {
 		temple
 	}
@@ -37,6 +38,7 @@ temple = {
 	icon = wooden_cross
 	holding_level = 2
 	base_building = shrine
+	construction_skill = religion
 	wealth_cost = 24gb
 	required_technology = basilican_structures
 	holding_types = {
@@ -72,6 +74,7 @@ large_temple = {
 	icon = wooden_cross
 	holding_level = 3
 	base_building = temple
+	construction_skill = religion
 	required_technology = brickwork_structures
 	holding_types = {
 		temple
@@ -106,6 +109,7 @@ cathedral = {
 	icon = golden_cross_detailed
 	holding_level = 4
 	base_building = large_temple
+	construction_skill = religion
 	wealth_cost = 26gb
 	required_technology = romanesque_vaulting
 	holding_types = {
@@ -149,6 +153,7 @@ large_cathedral = {
 	icon = golden_cross_detailed
 	holding_level = 5
 	base_building = cathedral
+	construction_skill = religion
 	required_technology = cylindrical_structures
 	holding_types = {
 		temple
@@ -191,6 +196,7 @@ grand_cathedral = {
 	icon = golden_cross_detailed
 	holding_level = 6
 	base_building = large_cathedral
+	construction_skill = religion
 	required_technology = gothic_buttresses
 	holding_types = {
 		temple
@@ -231,6 +237,7 @@ monastery = {
 	building_class = monastery
 	portrait = temple
 	icon = wooden_cross
+	construction_skill = religion
 	wealth_cost = 16gb
 	required_technology = asceticism
 	holding_types = {

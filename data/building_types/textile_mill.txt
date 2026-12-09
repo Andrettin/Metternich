@@ -4,6 +4,7 @@ weavers_house = {
 	portrait = smithy
 	icon = fabric
 	manufacturing_level = 1
+	construction_skill = weaving
 	required_technology = weaving
 	holding_types = {
 		guild
@@ -39,6 +40,7 @@ weavers_shop = {
 	icon = fabric
 	manufacturing_level = 2
 	base_building = weavers_house
+	construction_skill = weaving
 	wealth_cost = 10gb #as Trade Shop
 	required_technology = clothmaking
 	holding_types = {
@@ -78,6 +80,7 @@ textile_mill = {
 	icon = fabric
 	manufacturing_level = 3
 	base_building = weavers_shop
+	construction_skill = weaving
 	required_technology = industrialization
 	holding_types = {
 		guild

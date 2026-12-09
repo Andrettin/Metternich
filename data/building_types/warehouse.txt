@@ -4,6 +4,7 @@ warehouse = {
 	portrait = trading_post
 	icon = chest
 	free_in_capital = true
+	construction_skill = carpentry
 	wealth_cost = 8gb
 	holding_types = {
 		castle

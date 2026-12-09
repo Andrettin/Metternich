@@ -4,6 +4,7 @@ observatory = {
 	portrait = university
 	icon = research
 	wealth_cost = 12gb
+	construction_skill = engineering
 	required_technology = astronomy
 	holding_types = {
 		university

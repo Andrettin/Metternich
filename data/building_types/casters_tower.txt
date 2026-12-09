@@ -4,6 +4,7 @@ casters_tower = {
 	portrait = temple
 	icon = wall
 	holding_level = 1
+	construction_skill = arcanology
 	holding_types = {
 		magic_source
 	}

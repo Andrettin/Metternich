@@ -4,6 +4,7 @@ furniture_factory = {
 	portrait = smithy
 	icon = furniture
 	manufacturing_level = 1
+	construction_skill = carpentry
 	holding_types = {
 		guild
 	}

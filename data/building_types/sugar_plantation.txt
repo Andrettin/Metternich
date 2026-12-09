@@ -5,6 +5,7 @@ sugar_plantation = {
 	icon = sugar_cane
 	resource_level = 1
 	wealth_cost = 2gb
+	construction_skill = agriculture
 	required_technology = sugar_planting
 	holding_types = {
 		castle
@@ -52,6 +53,7 @@ large_sugar_plantation = {
 	icon = sugar_cane
 	resource_level = 2
 	base_building = sugar_plantation
+	construction_skill = agriculture
 	required_technology = large_sugar_plantations
 	holding_types = {
 		castle
@@ -97,6 +99,7 @@ mechanized_sugar_plantation = {
 	icon = sugar_cane
 	resource_level = 3
 	base_building = large_sugar_plantation
+	construction_skill = agriculture
 	required_technology = sugar_industry
 	holding_types = {
 		castle
@@ -142,6 +145,7 @@ industrial_sugar_plantation = {
 	icon = sugar_cane
 	resource_level = 4
 	base_building = mechanized_sugar_plantation
+	construction_skill = agriculture
 	required_technology = sugar_industry
 	holding_types = {
 		castle

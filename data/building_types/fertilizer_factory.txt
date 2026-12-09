@@ -4,6 +4,7 @@ fertilizer_factory = {
 	portrait = smithy
 	icon = sulfur
 	manufacturing_level = 1
+	construction_skill = engineering
 	holding_types = {
 		guild
 	}

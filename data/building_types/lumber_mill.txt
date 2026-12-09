@@ -4,6 +4,7 @@ lumber_mill = {
 	portrait = smithy
 	icon = lumber
 	manufacturing_level = 1
+	construction_skill = carpentry #woodworking
 	wealth_cost = 12gb
 	holding_types = {
 		guild

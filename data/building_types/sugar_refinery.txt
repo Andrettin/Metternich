@@ -4,6 +4,7 @@ sugar_refinery = {
 	portrait = smithy
 	icon = refined_sugar
 	manufacturing_level = 1
+	construction_skill = engineering
 	required_technology = sugar_refining
 	holding_types = {
 		guild

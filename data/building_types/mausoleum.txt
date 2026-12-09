@@ -4,6 +4,7 @@ mausoleum = {
 	portrait = temple
 	icon = skull
 	holding_level = 2
+	construction_skill = religion
 	holding_types = {
 		mausoleum
 	}
@@ -23,6 +24,7 @@ grand_mausoleum = {
 	icon = skull
 	holding_level = 4
 	base_building = mausoleum
+	construction_skill = religion
 	holding_types = {
 		mausoleum
 	}

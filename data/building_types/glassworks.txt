@@ -4,6 +4,7 @@ glassworks = {
 	portrait = smithy
 	icon = glass
 	manufacturing_level = 1
+	construction_skill = engineering
 	required_technology = glassblowing
 	holding_types = {
 		guild

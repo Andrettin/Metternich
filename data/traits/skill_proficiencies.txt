@@ -156,6 +156,20 @@ bowyer = {
 	}
 }
 
+brewing = {
+	name = "Brewing"
+	icon = wine
+	types = {
+		general_proficiency
+	}
+	conditions = {
+		class_skill = brewing
+	}
+	modifier = {
+		skill_training = brewing
+	}
+}
+
 carpentry = {
 	name = "Carpentry"
 	icon = lumber
@@ -367,6 +381,20 @@ mining = {
 	}
 	modifier = {
 		skill_training = mining
+	}
+}
+
+musical_instrument = {
+	name = "Musical Instrument"
+	icon = music
+	types = {
+		general_proficiency
+	}
+	conditions = {
+		class_skill = musical_instrument
+	}
+	modifier = {
+		skill_training = musical_instrument
 	}
 }
 

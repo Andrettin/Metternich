@@ -118,6 +118,16 @@ bowyer = {
 	}
 }
 
+brewing = {
+	name = "Brewing"
+	icon = wine
+	check_dice = 1d20
+	base_attribute = intelligence
+	groups = {
+		general
+	}
+}
+
 carpentry = {
 	name = "Carpentry"
 	icon = lumber
@@ -300,6 +310,18 @@ mining = {
 	}
 }
 
+musical_instrument = {
+	name = "Musical Instrument"
+	icon = music
+	check_dice = 1d20
+	base_attribute = dexterity
+	base_value = -1
+	groups = {
+		priest
+		rogue
+	}
+}
+
 pottery = {
 	name = "Pottery"
 	icon = glass
@@ -395,11 +417,32 @@ strategy = {
 	}
 }
 
+survival = {
+	name = "Survival"
+	icon = lion
+	check_dice = 1d20
+	base_attribute = intelligence
+	groups = {
+		warrior
+	}
+}
+
 swimming = {
 	name = "Swimming"
 	icon = anchor
 	check_dice = 1d20
 	base_attribute = stamina
+	groups = {
+		general
+	}
+}
+
+tailoring = {
+	name = "Tailoring"
+	icon = clothing
+	check_dice = 1d20
+	base_attribute = dexterity
+	base_value = -1
 	groups = {
 		general
 	}

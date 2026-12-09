@@ -3,6 +3,7 @@ lair = {
 	building_class = lair
 	portrait = fort
 	icon = lion
+	construction_skill = survival
 	holding_types = {
 		castle
 	}

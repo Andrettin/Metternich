@@ -4,6 +4,7 @@ cattle_ranch = {
 	portrait = stable
 	icon = cattle
 	resource_level = 1
+	construction_skill = agriculture
 	wealth_cost = 2gb
 	holding_types = {
 		castle
@@ -51,6 +52,7 @@ sheep_ranch = {
 	portrait = stable
 	icon = wool
 	resource_level = 1
+	construction_skill = agriculture
 	wealth_cost = 2gb
 	holding_types = {
 		castle

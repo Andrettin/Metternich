@@ -4,6 +4,7 @@ small_merchant_enclave = {
 	portrait = trading_post
 	icon = wealth
 	holding_level = 1
+	construction_skill = appraising
 	required_technology = minor_merchant_houses
 	holding_types = {
 		guild
@@ -22,6 +23,7 @@ merchant_enclave = {
 	icon = wealth
 	holding_level = 2
 	base_building = small_merchant_enclave
+	construction_skill = appraising
 	required_technology = local_merchant_houses
 	holding_types = {
 		guild
@@ -40,6 +42,7 @@ large_merchant_enclave = {
 	icon = wealth
 	holding_level = 3
 	base_building = merchant_enclave
+	construction_skill = appraising
 	required_technology = local_merchant_houses
 	holding_types = {
 		guild
@@ -58,6 +61,7 @@ guildhall = {
 	icon = wealth
 	holding_level = 4
 	base_building = large_merchant_enclave
+	construction_skill = appraising
 	required_technology = guilds
 	free_on_start_extra_technology = 0.8
 	holding_types = {

@@ -3,6 +3,7 @@ castle_garden = {
 	building_class = castle_garden
 	portrait = aristocratic_palace
 	icon = oasis
+	construction_skill = herbalism #gardening
 	wealth_cost = 4gb #same as the park
 	holding_types = {
 		castle
@@ -22,6 +23,7 @@ park = {
 	building_class = park
 	portrait = aristocratic_palace
 	icon = oasis
+	construction_skill = herbalism #gardening
 	wealth_cost = 4gb
 	holding_types = {
 		guild

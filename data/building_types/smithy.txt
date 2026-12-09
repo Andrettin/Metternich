@@ -3,6 +3,7 @@ smithy = {
 	building_class = smithy
 	portrait = smithy
 	icon = tools
+	construction_skill = blacksmithing
 	wealth_cost = 6gb
 	holding_types = {
 		guild
@@ -31,6 +32,7 @@ swordsmithy = {
 	building_class = swordsmithy
 	portrait = smithy
 	icon = saber
+	construction_skill = weaponsmithing
 	wealth_cost = 6gb #as Smithy
 	required_technology = short_sword
 	free_on_start_extra_technology = 2.5

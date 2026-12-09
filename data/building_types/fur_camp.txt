@@ -4,6 +4,7 @@ fur_camp = {
 	portrait = stable
 	icon = furs
 	resource_level = 1
+	construction_skill = hunting
 	required_technology = furs
 	holding_types = {
 		castle
@@ -38,6 +39,7 @@ improved_fur_camp = {
 	icon = furs
 	resource_level = 2
 	base_building = fur_camp
+	construction_skill = hunting
 	required_technology = improved_trapping_techniques
 	holding_types = {
 		castle
@@ -70,6 +72,7 @@ advanced_fur_camp = {
 	icon = furs
 	resource_level = 3
 	base_building = improved_fur_camp
+	construction_skill = hunting
 	required_technology = riverboats
 	holding_types = {
 		castle
@@ -102,6 +105,7 @@ industrial_fur_camp = {
 	icon = furs
 	resource_level = 4
 	base_building = advanced_fur_camp
+	construction_skill = hunting
 	required_technology = excessive_fur_harvesting
 	holding_types = {
 		castle

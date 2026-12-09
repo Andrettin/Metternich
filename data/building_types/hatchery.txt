@@ -3,6 +3,7 @@ hatchery = {
 	building_class = hatchery
 	portrait = hospital
 	icon = frog
+	construction_skill = survival
 	wealth_cost = 32gb #as temple (including the shrine costs as well)
 	required_technology = egg_laying
 	holding_types = {
