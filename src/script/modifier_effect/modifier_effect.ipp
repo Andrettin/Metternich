@@ -335,7 +335,7 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<resource_output_modifier_effect<scope_type>>(value);
 		} else if (key == "trade_efficiency") {
 			return std::make_unique<trade_efficiency_modifier_effect<scope_type>>(value);
-		} else if (key == "trade_power") {
+		} else if (key == "trade_power_modifier") {
 			return std::make_unique<trade_power_modifier_effect<scope_type>>(value);
 		} else if (key.ends_with(output_modifier_suffix) && commodity::try_get(key.substr(0, key.size() - output_modifier_suffix.size())) != nullptr) {
 			const commodity *commodity = commodity::get(key.substr(0, key.size() - output_modifier_suffix.size()));

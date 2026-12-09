@@ -14,7 +14,7 @@ public:
 
 	virtual const std::string &get_identifier() const override
 	{
-		static const std::string identifier = "trade_efficiency_modifier";
+		static const std::string identifier = "trade_efficiency";
 		return identifier;
 	}
 

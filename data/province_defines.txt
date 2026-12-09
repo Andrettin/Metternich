@@ -54,4 +54,5 @@ province_taxation_per_level = {
 
 coastal_province_modifier = {
 	max_level = 1
+	trade_power_modifier = 25
 }
