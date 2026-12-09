@@ -3225,10 +3225,10 @@ bool domain_game_data::create_civilian_unit(const civilian_unit_type *civilian_u
 	assert_throw(deployment_province != nullptr);
 
 	std::vector<const character *> potential_characters;
-	int best_skill = 0;
+	int best_skill = std::numeric_limits<int>::min();
 
 	for (const character *character : this->get_characters()) {
-		if (character->get_civilian_unit_type() != character->get_game_data()->get_deployable_civilian_unit_type()) {
+		if (character->get_game_data()->get_deployable_civilian_unit_type() != civilian_unit_type) {
 			continue;
 		}
 
@@ -3263,7 +3263,7 @@ bool domain_game_data::create_civilian_unit(const civilian_unit_type *civilian_u
 
 	const character *chosen_character = vector::get_random(potential_characters);
 
-	qunique_ptr<civilian_unit> civilian_unit = make_qunique<metternich::civilian_unit>(civilian_unit_type, this->domain, chosen_character->get_phenotype());
+	qunique_ptr<civilian_unit> civilian_unit = make_qunique<metternich::civilian_unit>(civilian_unit_type, this->domain, chosen_character);
 
 	assert_throw(civilian_unit != nullptr);
 
