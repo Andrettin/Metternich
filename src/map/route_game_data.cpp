@@ -223,7 +223,7 @@ decimillesimal_int route_game_data::get_holding_output_share(const site *holding
 	decimillesimal_int holding_output_share = output;
 
 	if (this->route->is_trade_route()) {
-		holding_output_share *= 100 + holding_site->get_game_data()->get_trade_power_modifier();
+		holding_output_share *= std::max(100 + holding_site->get_game_data()->get_trade_power_modifier(), 0);
 		holding_output_share /= total_trade_power;
 	} else {
 		holding_output_share /= this->route->get_connected_holdings().size();
