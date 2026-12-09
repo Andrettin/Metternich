@@ -181,7 +181,7 @@ decimillesimal_int route_game_data::get_output() const
 		output += this->route->get_output_multiplier() * (this->route->get_connected_holdings().size() - 2);
 	}
 
-	if (this->route->get_output_commodity()->is_wealth()) {
+	if (this->route->is_trade_route()) {
 		int trade_efficiency_modifier = 0;
 		int trade_efficiency_location_count = 0;
 
@@ -264,7 +264,7 @@ void route_game_data::apply_output(const int multiplier)
 
 	for (const site *holding_site : this->route->get_connected_holdings()) {
 		decimillesimal_int holding_output_share;
-		if (this->route->get_output_commodity()->is_wealth()) {
+		if (this->route->is_trade_route()) {
 			holding_output_share *= 100 + holding_site->get_game_data()->get_trade_power_modifier();
 			holding_output_share /= total_trade_power;
 		} else {

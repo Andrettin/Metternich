@@ -68,6 +68,8 @@ public:
 	const commodity *get_output_commodity() const;
 	const decimillesimal_int &get_output_multiplier() const;
 
+	bool is_trade_route() const;
+
 	const site *get_start_site() const
 	{
 		return this->start_site;

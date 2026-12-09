@@ -3191,7 +3191,7 @@ void site_game_data::set_trade_efficiency_modifier(const int value)
 	}
 
 	for (const route *route : this->site->get_routes()) {
-		if (route->get_game_data()->is_active() && route->get_output_commodity() != nullptr && route->get_output_commodity()->is_wealth()) {
+		if (route->get_game_data()->is_active() && route->is_trade_route()) {
 			route->get_game_data()->apply_output(-1);
 		}
 	}
@@ -3199,7 +3199,7 @@ void site_game_data::set_trade_efficiency_modifier(const int value)
 	this->trade_efficiency_modifier = value;
 
 	for (const route *route : this->site->get_routes()) {
-		if (route->get_game_data()->is_active() && route->get_output_commodity() != nullptr && route->get_output_commodity()->is_wealth()) {
+		if (route->get_game_data()->is_active() && route->is_trade_route()) {
 			route->get_game_data()->apply_output(1);
 		}
 	}
@@ -3212,7 +3212,7 @@ void site_game_data::set_trade_power_modifier(const int value)
 	}
 
 	for (const route *route : this->site->get_routes()) {
-		if (route->get_game_data()->is_active() && route->get_output_commodity() != nullptr && route->get_output_commodity()->is_wealth()) {
+		if (route->get_game_data()->is_active() && route->is_trade_route()) {
 			route->get_game_data()->apply_output(-1);
 		}
 	}
@@ -3220,7 +3220,7 @@ void site_game_data::set_trade_power_modifier(const int value)
 	this->trade_power_modifier = value;
 
 	for (const route *route : this->site->get_routes()) {
-		if (route->get_game_data()->is_active() && route->get_output_commodity() != nullptr && route->get_output_commodity()->is_wealth()) {
+		if (route->get_game_data()->is_active() && route->is_trade_route()) {
 			route->get_game_data()->apply_output(1);
 		}
 	}

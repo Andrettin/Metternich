@@ -132,6 +132,12 @@ const decimillesimal_int &route::get_output_multiplier() const
 	return this->get_type()->get_output_multiplier();
 }
 
+bool route::is_trade_route() const
+{
+	const commodity *output_commodity = this->get_output_commodity();
+	return output_commodity != nullptr && output_commodity->is_wealth();
+}
+
 }
 
 #include "moc_route.cpp"
