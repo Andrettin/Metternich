@@ -31,7 +31,6 @@ class building_slot final : public QObject
 	Q_PROPERTY(const metternich::building_type* building READ get_building NOTIFY building_changed)
 	Q_PROPERTY(const metternich::building_type* under_construction_building READ get_under_construction_building WRITE set_under_construction_building NOTIFY under_construction_building_changed)
 	Q_PROPERTY(const metternich::wonder* wonder READ get_wonder NOTIFY wonder_changed)
-	Q_PROPERTY(const metternich::wonder* under_construction_wonder READ get_under_construction_wonder WRITE set_under_construction_wonder NOTIFY under_construction_wonder_changed)
 	Q_PROPERTY(QString modifier_string READ get_modifier_string NOTIFY modifier_changed)
 	Q_PROPERTY(QVariantList item_slots READ get_item_slots_qvariant_list CONSTANT)
 	Q_PROPERTY(QVariantList filled_item_slots READ get_filled_item_slots_qvariant_list NOTIFY items_changed)
@@ -85,18 +84,9 @@ public:
 
 	[[nodiscard]] QCoro::Task<void> set_wonder(const wonder *wonder);
 
-	const wonder *get_under_construction_wonder() const
-	{
-		return this->under_construction_wonder;
-	}
-
-	void set_under_construction_wonder(const wonder *wonder);
-
 	bool can_have_wonder(const wonder *wonder) const;
 	bool can_gain_wonder(const wonder *wonder) const;
 	bool can_build_wonder(const wonder *wonder) const;
-
-	void build_wonder(const wonder *wonder);
 
 	Q_INVOKABLE void build_building(const metternich::building_type *building);
 	Q_INVOKABLE void cancel_construction();
@@ -130,7 +120,6 @@ signals:
 	void building_changed();
 	void under_construction_building_changed();
 	void wonder_changed();
-	void under_construction_wonder_changed();
 	void modifier_changed();
 	void items_changed();
 
@@ -140,7 +129,6 @@ private:
 	const building_type *building = nullptr;
 	const building_type *under_construction_building = nullptr;
 	const metternich::wonder *wonder = nullptr;
-	const metternich::wonder *under_construction_wonder = nullptr;
 	decimillesimal_int construction_progress;
 	std::vector<qunique_ptr<building_item_slot>> item_slots;
 };

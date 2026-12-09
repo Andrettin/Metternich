@@ -54,8 +54,6 @@ void building_slot::process_gsml_property(const gsml_property &property)
 		this->under_construction_building = building_type::get(value);
 	} else if (key == "wonder") {
 		this->wonder = wonder::get(value);
-	} else if (key == "under_construction_wonder") {
-		this->under_construction_wonder = wonder::get(value);
 	} else if (key == "construction_progress") {
 		this->construction_progress = decimillesimal_int(value);
 	} else {
@@ -91,10 +89,6 @@ gsml_data building_slot::to_gsml_data() const
 
 	if (this->get_wonder() != nullptr) {
 		data.add_property("wonder", this->get_wonder()->get_identifier());
-	}
-
-	if (this->get_under_construction_wonder() != nullptr) {
-		data.add_property("under_construction_wonder", this->get_under_construction_wonder()->get_identifier());
 	}
 
 	if (this->get_construction_progress() != 0) {
@@ -395,19 +389,6 @@ QCoro::Task<void> building_slot::set_wonder(const metternich::wonder *wonder)
 	}
 }
 
-void building_slot::set_under_construction_wonder(const metternich::wonder *wonder)
-{
-	if (wonder == this->get_under_construction_wonder()) {
-		return;
-	}
-
-	this->under_construction_wonder = wonder;
-
-	if (game::get()->is_running()) {
-		emit under_construction_wonder_changed();
-	}
-}
-
 bool building_slot::can_have_wonder(const metternich::wonder *wonder) const
 {
 	if (!wonder->is_enabled()) {
@@ -473,25 +454,6 @@ bool building_slot::can_build_wonder(const metternich::wonder *wonder) const
 	return this->can_gain_wonder(wonder);
 }
 
-void building_slot::build_wonder(const metternich::wonder *wonder)
-{
-	if (this->get_under_construction_building() != nullptr || this->get_under_construction_wonder() != nullptr) {
-		this->cancel_construction();
-	}
-
-	domain_economy *domain_economy = this->get_domain()->get_economy();
-	const decimillesimal_int wealth_cost = wonder->get_wealth_cost_for_domain(this->get_domain());
-	if (wealth_cost > 0) {
-		domain_economy->change_wealth(-wealth_cost);
-	}
-
-	for (const auto &[commodity, cost] : wonder->get_commodity_costs_for_domain(this->get_domain())) {
-		domain_economy->change_stored_commodity(commodity, -cost);
-	}
-
-	this->set_under_construction_wonder(wonder);
-}
-
 void building_slot::build_building(const building_type *building)
 {
 	assert_throw(building != nullptr);
@@ -511,21 +473,6 @@ void building_slot::build_building(const building_type *building)
 
 void building_slot::cancel_construction()
 {
-	if (this->get_under_construction_wonder() != nullptr) {
-		domain_economy *domain_economy = this->get_domain()->get_economy();
-		const decimillesimal_int wealth_cost = this->get_under_construction_wonder()->get_wealth_cost_for_domain(this->get_domain());
-		if (wealth_cost > 0) {
-			domain_economy->change_wealth(wealth_cost);
-		}
-
-		for (const auto &[commodity, cost] : this->get_under_construction_wonder()->get_commodity_costs_for_domain(this->get_domain())) {
-			domain_economy->change_stored_commodity(commodity, cost);
-		}
-
-		this->set_under_construction_wonder(nullptr);
-		return;
-	}
-
 	if (this->get_under_construction_building() == nullptr) {
 		return;
 	}

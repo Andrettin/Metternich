@@ -33,7 +33,7 @@ Flickable {
 					anchors.horizontalCenter: parent.horizontalCenter
 					anchors.verticalCenter: parent.verticalCenter
 					source: "image://icon/cog"
-					visible: building_slot.under_construction_building !== null || building_slot.under_construction_wonder !== null
+					visible: building_slot.under_construction_building !== null
 				}
 				
 				onClicked: {
