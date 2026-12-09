@@ -43,6 +43,7 @@ public:
 	}
 
 	decimillesimal_int get_output() const;
+	int get_total_trade_power() const;
 	[[nodiscard]] QCoro::Task<void> apply(const int multiplier);
 	void apply_output(const int multiplier);
 

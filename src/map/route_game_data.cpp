@@ -215,8 +215,18 @@ decimillesimal_int route_game_data::get_output() const
 		output /= 100;
 	}
 
-	output /= this->route->get_connected_holdings().size(); //the share for each of the connected sites
 	return output;
+}
+
+int route_game_data::get_total_trade_power() const
+{
+	int total_trade_power = 0;
+
+	for (const site *holding_site : this->route->get_connected_holdings()) {
+		total_trade_power += holding_site->get_game_data()->get_trade_power_modifier();
+	}
+
+	return total_trade_power;
 }
 
 QCoro::Task<void> route_game_data::apply(const int multiplier)
@@ -250,8 +260,18 @@ void route_game_data::apply_output(const int multiplier)
 
 	assert_throw(this->route->get_output_commodity() != nullptr);
 
+	const int total_trade_power = this->get_total_trade_power();
+
 	for (const site *holding_site : this->route->get_connected_holdings()) {
-		holding_site->get_game_data()->change_base_commodity_output(this->route->get_output_commodity(), output * multiplier);
+		decimillesimal_int holding_output_share;
+		if (this->route->get_output_commodity()->is_wealth()) {
+			holding_output_share *= 100 + holding_site->get_game_data()->get_trade_power_modifier();
+			holding_output_share /= total_trade_power;
+		} else {
+			holding_output_share = output / this->route->get_connected_holdings().size();
+		}
+
+		holding_site->get_game_data()->change_base_commodity_output(this->route->get_output_commodity(), holding_output_share * multiplier);
 	}
 }
 

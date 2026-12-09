@@ -88,6 +88,7 @@
 #include "script/modifier_effect/technology_spread_modifier_effect.h"
 #include "script/modifier_effect/throughput_modifier_effect.h"
 #include "script/modifier_effect/trade_efficiency_modifier_effect.h"
+#include "script/modifier_effect/trade_power_modifier_effect.h"
 #include "script/modifier_effect/trait_modifier_effect.h"
 #include "script/modifier_effect/trait_of_type_modifier_effect.h"
 #include "script/modifier_effect/unit_upgrade_cost_modifier_effect.h"
@@ -334,6 +335,8 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<resource_output_modifier_effect<scope_type>>(value);
 		} else if (key == "trade_efficiency") {
 			return std::make_unique<trade_efficiency_modifier_effect<scope_type>>(value);
+		} else if (key == "trade_power") {
+			return std::make_unique<trade_power_modifier_effect<scope_type>>(value);
 		} else if (key.ends_with(output_modifier_suffix) && commodity::try_get(key.substr(0, key.size() - output_modifier_suffix.size())) != nullptr) {
 			const commodity *commodity = commodity::get(key.substr(0, key.size() - output_modifier_suffix.size()));
 			return std::make_unique<commodity_output_modifier_effect<scope_type>>(commodity, value);

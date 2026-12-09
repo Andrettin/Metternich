@@ -549,6 +549,18 @@ public:
 		this->set_trade_efficiency_modifier(this->get_trade_efficiency_modifier() + change);
 	}
 
+	int get_trade_power_modifier() const
+	{
+		return this->trade_power_modifier;
+	}
+
+	void set_trade_power_modifier(const int value);
+
+	void change_trade_power_modifier(const int change)
+	{
+		this->set_trade_power_modifier(this->get_trade_power_modifier() + change);
+	}
+
 	int get_technology_category_spread_modifier(const technology_category *category) const;
 
 	void change_technology_category_spread_modifier(const technology_category *category, const int change)
@@ -644,6 +656,7 @@ private:
 	int64_t province_level_taxation = 0; //taxation from the province level
 	site_map<int64_t> taxes_by_holding; //taxes paid to different holdings in the province
 	int trade_efficiency_modifier = 0;
+	int trade_power_modifier = 0;
 	data_entry_map<technology_category, int> technology_category_spread_modifiers;
 	int movement_cost_modifier = 0;
 };
