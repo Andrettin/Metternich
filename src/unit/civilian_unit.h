@@ -27,6 +27,7 @@ class icon;
 class pathway;
 class phenotype;
 class province;
+class skill;
 
 class civilian_unit final : public QObject
 {
@@ -73,22 +74,13 @@ public:
 		return QString::fromStdString(this->get_name());
 	}
 
-	void generate_name();
-
 	const civilian_unit_type *get_type() const
 	{
 		return this->type;
 	}
 
-	void set_type(const civilian_unit_type *type)
-	{
-		if (type == this->get_type()) {
-			return;
-		}
-
-		this->type = type;
-		emit type_changed();
-	}
+	void set_type(const civilian_unit_type *type);
+	bool can_have_type(const civilian_unit_type *type) const;
 
 	const icon *get_icon() const;
 
@@ -113,6 +105,8 @@ public:
 	{
 		return this->character;
 	}
+
+	void set_character(const metternich::character *character);
 
 	const province *get_province() const;
 	void set_province(const province *province);
@@ -189,6 +183,8 @@ public:
 	{
 		return this->disband(false);
 	}
+
+	const skill *get_task_skill() const;
 
 signals:
 	void type_changed();

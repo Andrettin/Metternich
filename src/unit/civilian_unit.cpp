@@ -59,17 +59,12 @@ civilian_unit::civilian_unit(const civilian_unit_type *type, const domain *owner
 	assert_throw(this->get_type() != nullptr);
 	assert_throw(this->get_owner() != nullptr);
 	assert_throw(this->get_phenotype() != nullptr);
-
-	this->generate_name();
 }
 
 civilian_unit::civilian_unit(const civilian_unit_type *type, const domain *owner, const metternich::character *character)
 	: civilian_unit(type, owner, character->get_phenotype())
 {
-	this->character = character;
-	this->name = character->get_game_data()->get_full_name();
-
-	character->get_game_data()->set_civilian_unit(this);
+	this->set_character(character);
 }
 
 civilian_unit::civilian_unit(const gsml_data &scope) : civilian_unit()
@@ -219,24 +214,39 @@ QCoro::Task<void> civilian_unit::do_turn()
 	}
 }
 
-void civilian_unit::generate_name()
+void civilian_unit::set_type(const civilian_unit_type *type)
 {
-	const std::map<std::string, int> &used_name_counts = this->get_owner() ? this->get_owner()->get_game_data()->get_unit_name_counts() : archimedes::map::empty_string_to_int_map;
-
-	const culture_base *culture = this->get_culture();
-	if (culture == nullptr) {
-		culture = this->get_cultural_group();
-	}
-
-	if (culture == nullptr) {
+	if (type == this->get_type()) {
 		return;
 	}
 
-	this->name = culture->generate_given_name(gender::male, used_name_counts);
+	this->type = type;
+	emit type_changed();
+}
 
-	if (!this->get_name().empty()) {
-		log_trace(std::format("Generated name \"{}\" for civilian unit of type \"{}\" and culture \"{}\".", this->get_name(), this->get_type()->get_identifier(), culture->get_identifier()));
+bool civilian_unit::can_have_type(const civilian_unit_type *type) const
+{
+	if (type == this->get_type()) {
+		return true;
 	}
+
+	if (this->exploring && !type->is_explorer()) {
+		return false;
+	}
+
+	if (this->prospecting && !type->is_prospector()) {
+		return false;
+	}
+
+	if (this->get_under_construction_building() != nullptr && !type->can_build_building(this->get_under_construction_building())) {
+		return false;
+	}
+
+	if (this->under_construction_pathway != nullptr && !type->can_build_pathway(this->under_construction_pathway)) {
+		return false;
+	}
+
+	return true;
 }
 
 const icon *civilian_unit::get_icon() const
@@ -290,6 +300,24 @@ const metternich::cultural_group *civilian_unit::get_cultural_group() const
 	}
 
 	return nullptr;
+}
+
+void civilian_unit::set_character(const metternich::character *character)
+{
+	if (character == this->get_character()) {
+		return;
+	}
+
+	if (this->get_character() != nullptr && this->get_character()->get_game_data()->get_civilian_unit() == this) {
+		character->get_game_data()->set_civilian_unit(nullptr);
+	}
+
+	this->character = character;
+
+	if (this->get_character() != nullptr) {
+		this->name = character->get_game_data()->get_full_name();
+		character->get_game_data()->set_civilian_unit(this);
+	}
 }
 
 const province *civilian_unit::get_province() const
@@ -836,6 +864,15 @@ QCoro::Task<void> civilian_unit::disband(const bool dead)
 	this->set_province(nullptr);
 
 	this->get_owner()->get_game_data()->remove_civilian_unit(this);
+}
+
+const skill *civilian_unit::get_task_skill() const
+{
+	if (this->get_under_construction_building() != nullptr) {
+		return this->get_under_construction_building()->get_construction_skill();
+	}
+
+	return nullptr;
 }
 
 }

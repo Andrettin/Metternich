@@ -663,7 +663,8 @@ public:
 		return this->civilian_units;
 	}
 
-	civilian_unit *create_civilian_unit(std::vector<const civilian_unit_type *> civilian_unit_types, const province *deployment_province, const skill *task_skill);
+	const character *get_best_civilian_unit_character(std::vector<const civilian_unit_type *> civilian_unit_types, const skill *task_skill) const;
+	civilian_unit *create_civilian_unit(const std::vector<const civilian_unit_type *> &civilian_unit_types, const province *deployment_province, const skill *task_skill);
 	void add_civilian_unit(qunique_ptr<civilian_unit> &&civilian_unit);
 	void remove_civilian_unit(civilian_unit *civilian_unit);
 	bool can_gain_civilian_unit(const metternich::civilian_unit_type *civilian_unit_type) const;

@@ -3190,7 +3190,7 @@ QDate domain_game_data::get_historical_ruler_end_date(const character *character
 	return QDate();
 }
 
-civilian_unit *domain_game_data::create_civilian_unit(std::vector<const civilian_unit_type *> civilian_unit_types, const province *deployment_province, const skill *task_skill)
+const character *domain_game_data::get_best_civilian_unit_character(std::vector<const civilian_unit_type *> civilian_unit_types, const skill *task_skill) const
 {
 	assert_throw(!this->is_under_anarchy());
 
@@ -3201,12 +3201,6 @@ civilian_unit *domain_game_data::create_civilian_unit(std::vector<const civilian
 	if (civilian_unit_types.empty()) {
 		return nullptr;
 	}
-
-	if (deployment_province == nullptr) {
-		deployment_province = this->get_capital_province();
-	}
-
-	assert_throw(deployment_province != nullptr);
 
 	std::vector<const character *> potential_characters;
 	int best_skill = std::numeric_limits<int>::min();
@@ -3245,7 +3239,20 @@ civilian_unit *domain_game_data::create_civilian_unit(std::vector<const civilian
 		return nullptr;
 	}
 
-	const character *chosen_character = vector::get_random(potential_characters);
+	return vector::get_random(potential_characters);
+}
+
+civilian_unit *domain_game_data::create_civilian_unit(const std::vector<const civilian_unit_type *> &civilian_unit_types, const province *deployment_province, const skill *task_skill)
+{
+	assert_throw(!this->is_under_anarchy());
+
+	if (deployment_province == nullptr) {
+		deployment_province = this->get_capital_province();
+	}
+
+	assert_throw(deployment_province != nullptr);
+
+	const character *chosen_character = this->get_best_civilian_unit_character(civilian_unit_types, task_skill);
 
 	qunique_ptr<civilian_unit> civilian_unit = make_qunique<metternich::civilian_unit>(chosen_character->get_game_data()->get_deployable_civilian_unit_type(), this->domain, chosen_character);
 
@@ -3261,15 +3268,12 @@ civilian_unit *domain_game_data::create_civilian_unit(std::vector<const civilian
 
 void domain_game_data::add_civilian_unit(qunique_ptr<civilian_unit> &&civilian_unit)
 {
-	this->add_unit_name(civilian_unit->get_name());
 	this->civilian_units.push_back(std::move(civilian_unit));
 }
 
 void domain_game_data::remove_civilian_unit(civilian_unit *civilian_unit)
 {
 	assert_throw(civilian_unit != nullptr);
-
-	this->remove_unit_name(civilian_unit->get_name());
 
 	for (size_t i = 0; i < this->civilian_units.size(); ++i) {
 		if (this->civilian_units[i].get() == civilian_unit) {

@@ -3713,8 +3713,23 @@ QCoro::Task<void> character_game_data::set_office(const metternich::office *offi
 	const civilian_unit_type *deployable_civilian_unit_type = this->get_deployable_civilian_unit_type();
 
 	if (this->get_civilian_unit() != nullptr && old_deployable_civilian_unit_type != deployable_civilian_unit_type) {
-		//if the character's deployable civilian unit type changed as a consequence of the office change, undeploy them
-		co_await this->undeploy();
+		assert_throw(old_deployable_civilian_unit_type != nullptr);
+
+		//if the character's deployable civilian unit type changed as a consequence of the office change, try the following, in succession:
+		//1. check if their new civilian unit type can continue the current work
+		//2. check if the character can be replaced by another
+		//3. the above, undeploy the civilian unit
+
+		if (deployable_civilian_unit_type != nullptr && this->get_civilian_unit()->can_have_type(deployable_civilian_unit_type)) {
+			this->get_civilian_unit()->set_type(deployable_civilian_unit_type);
+		} else {
+			const metternich::character *best_replacement_character = this->get_domain()->get_game_data()->get_best_civilian_unit_character({ old_deployable_civilian_unit_type }, this->get_civilian_unit()->get_task_skill());
+			if (best_replacement_character != nullptr) {
+				this->get_civilian_unit()->set_character(best_replacement_character);
+			} else {
+				co_await this->undeploy();
+			}
+		}
 	}
 
 	if (game::get()->is_running()) {
