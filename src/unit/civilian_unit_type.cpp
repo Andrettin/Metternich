@@ -5,21 +5,14 @@
 #include "culture/cultural_group.h"
 #include "culture/culture.h"
 #include "database/gsml_data.h"
-#include "economy/commodity.h"
 #include "economy/resource.h"
 #include "infrastructure/building_type.h"
 #include "infrastructure/pathway.h"
 #include "technology/technology.h"
 #include "unit/civilian_unit_class.h"
 #include "util/assert_util.h"
-#include "util/map_util.h"
 
 namespace metternich {
-
-const std::set<std::string> civilian_unit_type::database_dependencies = {
-	//so that commodity units are present
-	commodity::class_identifier
-};
 
 void civilian_unit_type::process_gsml_scope(const gsml_data &scope)
 {

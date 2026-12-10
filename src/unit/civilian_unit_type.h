@@ -39,8 +39,6 @@ public:
 	static constexpr const char property_class_identifier[] = "metternich::civilian_unit_type*";
 	static constexpr const char database_folder[] = "civilian_unit_types";
 
-	static const std::set<std::string> database_dependencies;
-
 public:
 	explicit civilian_unit_type(const std::string &identifier) : named_data_entry(identifier)
 	{
