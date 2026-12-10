@@ -80,6 +80,7 @@ class defines final : public defines_base, public singleton<defines>
 	Q_PROPERTY(QString default_menu_background_filepath READ get_default_menu_background_filepath_qstring NOTIFY changed)
 	Q_PROPERTY(archimedes::decimillesimal_int default_diplomatic_map_tile_scale MEMBER default_diplomatic_map_tile_scale READ get_default_diplomatic_map_tile_scale NOTIFY changed)
 	Q_PROPERTY(const metternich::commodity_unit* domain_income_unit MEMBER domain_income_unit READ get_domain_income_unit NOTIFY changed)
+	Q_PROPERTY(int base_toll_percent MEMBER base_toll_percent READ get_base_toll_percent NOTIFY changed)
 	Q_PROPERTY(const metternich::sound* click_sound MEMBER click_sound READ get_click_sound NOTIFY changed)
 	Q_PROPERTY(const metternich::sound* error_sound MEMBER error_sound READ get_error_sound NOTIFY changed)
 	Q_PROPERTY(const metternich::music* main_menu_music MEMBER main_menu_music READ get_main_menu_music NOTIFY changed)
@@ -369,6 +370,12 @@ public:
 	}
 
 	decimillesimal_int get_domain_income_unit_value() const;
+
+	int get_base_toll_percent() const
+	{
+		return this->base_toll_percent;
+	}
+
 	decimillesimal_int get_domain_maintenance_cost_for_domain_size(const int domain_size) const;
 
 	const std::vector<int> &get_river_adjacency_subtiles(const terrain_adjacency &adjacency) const;
@@ -442,6 +449,7 @@ private:
 	std::filesystem::path default_menu_background_filepath;
 	decimillesimal_int default_diplomatic_map_tile_scale = decimillesimal_int(1);
 	const commodity_unit *domain_income_unit = nullptr;
+	int base_toll_percent = 0;
 	std::map<int, decimillesimal_int> domain_maintenance_cost_per_domain_size;
 	std::map<terrain_adjacency, std::vector<int>> river_adjacency_subtiles;
 	std::map<terrain_adjacency, int> rivermouth_adjacency_tiles;

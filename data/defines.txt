@@ -38,6 +38,7 @@ tariff_icon = wealth
 treasure_fleet_icon = chest
 
 domain_income_unit = gb
+base_toll_percent = 25
 
 domain_maintenance_cost_per_domain_size = {
 	1 = 0 #gb

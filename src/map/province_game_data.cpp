@@ -128,6 +128,8 @@ void province_game_data::process_gsml_property(const gsml_property &property)
 		this->output_modifier = centesimal_int(value);
 	} else if (key == "province_level_taxation") {
 		this->province_level_taxation = decimillesimal_int(value);
+	} else if (key == "tolls") {
+		this->tolls = decimillesimal_int(value);
 	} else if (key == "trade_efficiency_modifier") {
 		this->trade_efficiency_modifier = std::stoi(value);
 	} else if (key == "trade_power_modifier") {
@@ -251,6 +253,7 @@ gsml_data province_game_data::to_gsml_data() const
 	}
 
 	data.add_property("province_level_taxation", this->province_level_taxation.to_string());
+	data.add_property("tolls", this->tolls.to_string());
 
 	if (this->get_trade_efficiency_modifier() != 0) {
 		data.add_property("trade_efficiency_modifier", std::to_string(this->get_trade_efficiency_modifier()));
@@ -2828,6 +2831,28 @@ decimillesimal_int province_game_data::process_taxable_target_income(const decim
 	taxed_income = decimillesimal_int::max(taxed_income, decimillesimal_int(0));
 
 	return taxed_income;
+}
+
+QString province_game_data::get_tolls_qstring() const
+{
+	return defines::get()->get_wealth_commodity()->value_to_qstring(this->get_tolls());
+}
+
+void province_game_data::change_tolls(const decimillesimal_int &change)
+{
+	if (change == 0) {
+		return;
+	}
+
+	this->tolls += change;
+
+	if (this->get_owner() != nullptr) {
+		this->get_owner()->get_economy()->change_commodity_output(defines::get()->get_wealth_commodity(), change);
+	}
+
+	if (game::get()->is_running()) {
+		emit tolls_changed();
+	}
 }
 
 void province_game_data::set_trade_efficiency_modifier(const int value)

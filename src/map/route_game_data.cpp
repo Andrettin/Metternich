@@ -2,6 +2,7 @@
 
 #include "map/route_game_data.h"
 
+#include "database/defines.h"
 #include "database/preferences.h"
 #include "domain/domain.h"
 #include "domain/domain_economy.h"
@@ -278,7 +279,15 @@ void route_game_data::apply_output(const int multiplier)
 
 	for (const site *holding_site : this->route->get_connected_holdings()) {
 		const decimillesimal_int holding_output_share = this->get_holding_output_share(holding_site, output, total_trade_power);
-		holding_site->get_game_data()->change_base_commodity_output(this->route->get_output_commodity(), holding_output_share * multiplier);
+
+		if (this->route->is_trade_route()) {
+			const decimillesimal_int toll = holding_output_share * defines::get()->get_base_toll_percent() / 100;
+			const decimillesimal_int taxed_holding_output_share = holding_output_share - toll;
+			holding_site->get_game_data()->change_base_commodity_output(this->route->get_output_commodity(), taxed_holding_output_share * multiplier);
+			holding_site->get_game_data()->get_province()->get_game_data()->change_tolls(toll * multiplier);
+		} else {
+			holding_site->get_game_data()->change_base_commodity_output(this->route->get_output_commodity(), holding_output_share * multiplier);
+		}
 	}
 }
 

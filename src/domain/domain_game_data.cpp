@@ -1522,6 +1522,7 @@ QCoro::Task<void> domain_game_data::on_province_gained(const province *province,
 	this->change_unrest((static_cast<int>(province_loyalty_level::loyal) - province_game_data->get_province_loyalty()) * multiplier);
 
 	this->get_economy()->change_commodity_output(defines::get()->get_wealth_commodity(), province_game_data->get_province_level_taxation() * multiplier);
+	this->get_economy()->change_commodity_output(defines::get()->get_wealth_commodity(), province_game_data->get_tolls() * multiplier);
 	
 	if (province_game_data->get_pathway() != nullptr && province_game_data->get_pathway()->get_domain_modifier() != nullptr) {
 		co_await province_game_data->get_pathway()->get_domain_modifier()->apply(this->domain, multiplier);

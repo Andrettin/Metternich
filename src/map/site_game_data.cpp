@@ -3155,15 +3155,15 @@ void site_game_data::update_holding_level_income()
 		return;
 	}
 
-	const int64_t income = average_result.to_int64();
-	const int64_t taxed_income = this->get_province()->get_game_data()->process_taxable_target_income(income, this->get_weighted_holding_level().to_int(), this->taxes_by_holding);
+	const decimillesimal_int income = average_result;
+	const decimillesimal_int taxed_income = this->get_province()->get_game_data()->process_taxable_target_income(income, this->get_weighted_holding_level().to_int(), this->taxes_by_holding);
 
 	this->holding_level_income = taxed_income;
 
-	this->change_base_commodity_output(defines::get()->get_wealth_commodity(), decimillesimal_int(this->holding_level_income));
+	this->change_base_commodity_output(defines::get()->get_wealth_commodity(), this->holding_level_income);
 
 	for (const auto &[taxing_holding, taxes] : this->taxes_by_holding) {
-		taxing_holding->get_game_data()->change_base_commodity_output(defines::get()->get_wealth_commodity(), decimillesimal_int(taxes));
+		taxing_holding->get_game_data()->change_base_commodity_output(defines::get()->get_wealth_commodity(), taxes);
 	}
 }
 

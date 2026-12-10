@@ -251,6 +251,7 @@ Rectangle {
 				+ (population_visible ? ("\nPopulation: " + number_string(selected_province.game_data.population.size)) : "")
 				+ (selected_province.game_data.fortification_level > 0 ? ("\nFortification Level: " + selected_province.game_data.fortification_level) : "")
 				+ (selected_province.game_data.province_level_taxation > 0 ? ("\nTaxation Income: " + selected_province.game_data.province_level_taxation) : "")
+				+ (selected_province.game_data.province_level_taxation > 0 ? ("\nTolls: " + selected_province.game_data.tolls) : "")
 			) : ""
 		)
 		visible: selected_province && !selected_garrison && !viewing_population

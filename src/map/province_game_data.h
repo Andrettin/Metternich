@@ -97,6 +97,7 @@ class province_game_data final :
 	Q_PROPERTY(QVariantList military_unit_recruitment_counts READ get_military_unit_recruitment_counts_qvariant_list NOTIFY military_unit_recruitment_counts_changed)
 	Q_PROPERTY(QVariantList civilian_units READ get_civilian_units_qvariant_list NOTIFY civilian_units_changed)
 	Q_PROPERTY(QString province_level_taxation READ get_province_level_taxation_qstring NOTIFY province_level_taxation_changed)
+	Q_PROPERTY(QString tolls READ get_tolls_qstring NOTIFY tolls_changed)
 
 public:
 	explicit province_game_data(const metternich::province *province);
@@ -536,6 +537,15 @@ public:
 
 	QString get_province_level_taxation_qstring() const;
 	void update_province_level_taxation();
+	decimillesimal_int process_taxable_target_income(const decimillesimal_int &income, const int target_level, site_map<decimillesimal_int> &taxes_by_holding) const;
+
+	const decimillesimal_int &get_tolls() const
+	{
+		return this->tolls;
+	}
+
+	QString get_tolls_qstring() const;
+	void change_tolls(const decimillesimal_int &change);
 
 	int get_trade_efficiency_modifier() const
 	{
@@ -617,6 +627,7 @@ signals:
 	void military_unit_recruitment_counts_changed();
 	void civilian_units_changed();
 	void province_level_taxation_changed();
+	void tolls_changed();
 
 private:
 	const metternich::province *province = nullptr;
@@ -654,6 +665,8 @@ private:
 	commodity_map<int> commodity_throughput_modifiers;
 	commodity_map<std::map<int, int>> commodity_bonuses_for_tile_thresholds;
 	decimillesimal_int province_level_taxation; //taxation from the province level
+	site_map<decimillesimal_int> taxes_by_holding; //taxes paid to different holdings in the province
+	decimillesimal_int tolls; //tolls paid to the province's owner
 	int trade_efficiency_modifier = 0;
 	int trade_power_modifier = 0;
 	data_entry_map<technology_category, int> technology_category_spread_modifiers;
