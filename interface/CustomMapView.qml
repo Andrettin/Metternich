@@ -30,8 +30,6 @@ Item {
 	readonly property var character_class_choice_dialog_component: Qt.createComponent("dialogs/CharacterClassChoiceDialog.qml")
 	readonly property var trait_choice_dialog_component: Qt.createComponent("dialogs/TraitChoiceDialog.qml")
 	
-	property int next_civilian_unit_index: 0
-	
 	Rectangle {
 		id: map_view_background
 		color: "black"
@@ -268,10 +266,6 @@ Item {
 		function onTurn_changed() {
 			//FIXME: add preference to display the balance book every turn
 			//menu_stack.push("TradeView.qml")
-			
-			if (selected_civilian_unit === null) {
-				go_to_next_civilian_unit(false)
-			}
 		}
 		
 		function onCombat_running_changed() {
@@ -414,7 +408,6 @@ Item {
 	
 	Component.onCompleted: {
 		province_map.center_on_domain_capital(metternich.game.player_domain)
-		go_to_next_civilian_unit(false)
 	}
 	
 	function select_civilian_unit(civilian_unit) {
@@ -422,65 +415,5 @@ Item {
 		selected_site = null
 		selected_province = null
 		selected_garrison = false
-		
-		const active_civilian_unit_index = metternich.active_civilian_units.indexOf(selected_civilian_unit)
-		if (active_civilian_unit_index != -1) {
-			next_civilian_unit_index = active_civilian_unit_index + 1
-			if (next_civilian_unit_index >= metternich.active_civilian_units.length) {
-				next_civilian_unit_index = 0
-			}
-		} else {
-			next_civilian_unit_index = 0
-		}
-	}
-	
-	function does_civilian_unit_have_available_actions(civilian_unit) {
-		return civilian_unit.buildable_provinces.length > 0
-	}
-	
-	function get_next_civilian_unit() {
-		var initial_index = next_civilian_unit_index
-		
-		var civilian_unit = metternich.active_civilian_units[next_civilian_unit_index]
-		
-		while (does_civilian_unit_have_available_actions(civilian_unit) === false) {
-			next_civilian_unit_index = next_civilian_unit_index + 1
-			if (next_civilian_unit_index >= metternich.active_civilian_units.length) {
-				next_civilian_unit_index = 0
-			}
-			
-			if (next_civilian_unit_index === initial_index) {
-				//if we circled around and didn't find a suitable unit, return null
-				return null
-			}
-			
-			civilian_unit = metternich.active_civilian_units[next_civilian_unit_index]
-		}
-		
-		return civilian_unit
-	}
-	
-	function go_to_next_civilian_unit(selected_unit_is_unavailable) {
-		if (metternich.active_civilian_units.length > 0) {
-			if (selected_unit_is_unavailable) {
-				next_civilian_unit_index -= 1
-				if (next_civilian_unit_index < 0) {
-					next_civilian_unit_index = metternich.active_civilian_units.length - 1
-				}
-			}
-			
-			var civilian_unit = get_next_civilian_unit()
-			if (civilian_unit === null) {
-				selected_civilian_unit = null
-				next_civilian_unit_index = 0
-				return
-			}
-			
-			select_civilian_unit(civilian_unit)
-			province_map.center_on_province(selected_civilian_unit.province)
-		} else {
-			selected_civilian_unit = null
-			next_civilian_unit_index = 0
-		}
 	}
 }

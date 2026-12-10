@@ -330,20 +330,8 @@ void civilian_unit::set_original_province(const metternich::province *province)
 		return;
 	}
 
-	const bool was_moving = this->is_moving();
-
 	this->original_province = province;
 	emit original_province_changed();
-
-	if (this->get_owner() == game::get()->get_player_domain()) {
-		if (was_moving != this->is_moving()) {
-			if (was_moving) {
-				engine_interface::get()->add_active_civilian_unit(this);
-			} else {
-				engine_interface::get()->remove_active_civilian_unit(this);
-			}
-		}
-	}
 }
 
 bool civilian_unit::can_move_to(const metternich::province *province) const
@@ -782,8 +770,6 @@ void civilian_unit::set_work_progress(const std::optional<decimillesimal_int> &p
 		return;
 	}
 
-	const bool was_working = this->is_working();
-
 	this->work_progress = progress;
 
 	building_slot *under_construction_building_slot = this->get_under_construction_building_slot();
@@ -792,16 +778,6 @@ void civilian_unit::set_work_progress(const std::optional<decimillesimal_int> &p
 	}
 
 	emit work_progress_changed();
-
-	if (this->get_owner() == game::get()->get_player_domain()) {
-		if (was_working != this->is_working()) {
-			if (was_working) {
-				engine_interface::get()->add_active_civilian_unit(this);
-			} else {
-				engine_interface::get()->remove_active_civilian_unit(this);
-			}
-		}
-	}
 }
 
 void civilian_unit::increment_work_progress()

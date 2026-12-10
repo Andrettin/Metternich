@@ -36,7 +36,6 @@
 #include "ui/cursor.h"
 #include "ui/ui_defines.h"
 #include "unit/army.h"
-#include "unit/civilian_unit.h"
 #include "unit/military_unit.h"
 #include "unit/military_unit_category.h"
 #include "unit/military_unit_type.h"
@@ -362,21 +361,6 @@ void engine_interface::move_selected_military_units_to(const QPoint &tile_pos)
 bool engine_interface::is_military_unit_category_selectable(const metternich::military_unit_category category)
 {
 	return metternich::is_military_unit_category_selectable(category);
-}
-
-QVariantList engine_interface::get_active_civilian_units_qvariant_list() const
-{
-	return container::to_qvariant_list(this->get_active_civilian_units());
-}
-
-void engine_interface::reset_active_civilian_units()
-{
-	this->active_civilian_units.clear();
-	emit active_civilian_units_changed();
-
-	for (const qunique_ptr<civilian_unit> &civilian_unit : game::get()->get_player_domain()->get_game_data()->get_civilian_units()) {
-		this->add_active_civilian_unit(civilian_unit.get());
-	}
 }
 
 QString engine_interface::date_to_string(const QDate &date) const

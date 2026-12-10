@@ -508,8 +508,6 @@ QCoro::Task<void> game::start_coro(const bool is_new_game)
 			}
 		}
 
-		engine_interface::get()->reset_active_civilian_units();
-
 		this->set_running(true);
 
 		//clear map template province images, since it is no longer necessary to keep those in memory
