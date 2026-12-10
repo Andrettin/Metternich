@@ -6,7 +6,6 @@ blacksmith = {
 		strength
 		constitution
 	}
-	civilian_unit_class = blacksmith
 	burgher = true
 	max_level = 20
 	starting_age_category = self_taught

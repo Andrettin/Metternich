@@ -9,7 +9,7 @@ smithy = {
 		guild
 	}
 	builder_civilian_unit_types = {
-		blacksmith
+		builder
 	}
 	conditions = {
 		or = {
@@ -44,7 +44,7 @@ swordsmithy = {
 		great_mansion
 	}
 	builder_civilian_unit_types = {
-		blacksmith
+		builder
 	}
 	commodity_cost_weights = {
 		lumber = 64 #as Smithy
