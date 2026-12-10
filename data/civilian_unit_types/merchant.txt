@@ -3,8 +3,4 @@ merchant = {
 	unit_class = merchant
 	icon = merchant
 	developer = true
-	commodity_costs = {
-		wealth = 5gb
-		paper = 3
-	}
 }

@@ -2,10 +2,6 @@ farmer = {
 	name = "Farmer"
 	unit_class = farmer
 	icon = slaves_light
-	commodity_costs = {
-		wealth = 10gb
-		paper = 2
-	}
 	improvable_resources = {
 		coffee
 		cotton

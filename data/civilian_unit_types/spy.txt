@@ -3,8 +3,4 @@ spy = {
 	unit_class = spy
 	icon = spy
 	spy = true
-	commodity_costs = {
-		wealth = 5gb
-		paper = 3
-	}
 }

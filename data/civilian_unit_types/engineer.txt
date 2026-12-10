@@ -2,10 +2,6 @@ engineer = {
 	name = "Engineer"
 	unit_class = engineer
 	icon = engineer
-	commodity_costs = {
-		wealth = 20gb
-		paper = 2
-	}
 	buildable_pathways = {
 		trail
 		road

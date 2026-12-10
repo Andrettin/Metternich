@@ -2,10 +2,6 @@ rancher = {
 	name = "Rancher"
 	unit_class = rancher
 	icon = rancher
-	commodity_costs = {
-		wealth = 10gb
-		paper = 2
-	}
 	improvable_resources = {
 		cattle
 		horses

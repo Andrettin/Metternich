@@ -26,9 +26,7 @@ void civilian_unit_type::process_gsml_scope(const gsml_data &scope)
 	const std::string &tag = scope.get_tag();
 	const std::vector<std::string> &values = scope.get_values();
 
-	if (tag == "commodity_costs") {
-		commodity::parse_values(scope, this->commodity_costs);
-	} else if (tag == "improvable_resources") {
+	if (tag == "improvable_resources") {
 		for (const std::string &value : values) {
 			this->improvable_resources.insert(resource::get(value));
 		}
@@ -76,18 +74,6 @@ void civilian_unit_type::initialize()
 void civilian_unit_type::check() const
 {
 	assert_throw(this->get_icon() != nullptr);
-}
-
-QVariantList civilian_unit_type::get_commodity_costs_qvariant_list() const
-{
-	const commodity_map<decimillesimal_int> &costs = this->get_commodity_costs();
-
-	commodity_map<std::string> cost_strings;
-	for (const auto &[commodity, cost] : costs) {
-		cost_strings[commodity] = commodity->value_to_string(cost, false);
-	}
-
-	return archimedes::map::to_qvariant_list(cost_strings);
 }
 
 }

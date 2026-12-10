@@ -2,10 +2,6 @@ fisherman = {
 	name = "Fisherman"
 	unit_class = fisherman
 	icon = fishermen
-	commodity_costs = {
-		wealth = 10gb
-		paper = 2
-	}
 	improvable_resources = {
 		fish
 		whales

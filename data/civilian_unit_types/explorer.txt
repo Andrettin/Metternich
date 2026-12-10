@@ -4,8 +4,4 @@ explorer = {
 	icon = arquebusiers
 	explorer = true
 	prospector = true
-	commodity_costs = {
-		wealth = 5gb
-		paper = 3
-	}
 }

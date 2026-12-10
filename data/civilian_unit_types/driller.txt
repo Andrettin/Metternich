@@ -3,10 +3,6 @@ driller = {
 	unit_class = driller
 	icon = miners
 	required_technology = industrialization
-	commodity_costs = {
-		wealth = 50gb
-		paper = 2
-	}
 	improvable_resources = {
 		oil
 	}

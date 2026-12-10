@@ -3,8 +3,4 @@ prospector = {
 	unit_class = prospector
 	icon = prospector
 	prospector = true
-	commodity_costs = {
-		wealth = 5gb
-		paper = 2
-	}
 }

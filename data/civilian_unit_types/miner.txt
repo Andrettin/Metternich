@@ -2,10 +2,6 @@ miner = {
 	name = "Miner"
 	unit_class = miner
 	icon = miners
-	commodity_costs = {
-		wealth = 15gb
-		paper = 2
-	}
 	improvable_resources = {
 		amber
 		cinnabar

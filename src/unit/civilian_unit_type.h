@@ -2,7 +2,6 @@
 
 #include "database/data_type.h"
 #include "database/named_data_entry.h"
-#include "economy/commodity_container.h"
 #include "economy/resource_container.h"
 #include "infrastructure/building_type_container.h"
 #include "infrastructure/pathway_container.h"
@@ -34,7 +33,6 @@ class civilian_unit_type final : public named_data_entry, public data_type<civil
 	Q_PROPERTY(bool developer MEMBER developer READ is_developer NOTIFY changed)
 	Q_PROPERTY(bool spy MEMBER spy READ is_spy NOTIFY changed)
 	Q_PROPERTY(metternich::technology* required_technology MEMBER required_technology NOTIFY changed)
-	Q_PROPERTY(QVariantList commodity_costs READ get_commodity_costs_qvariant_list CONSTANT)
 
 public:
 	static constexpr const char class_identifier[] = "civilian_unit_type";
@@ -97,13 +95,6 @@ public:
 		return this->required_technology;
 	}
 
-	const commodity_map<decimillesimal_int> &get_commodity_costs() const
-	{
-		return this->commodity_costs;
-	}
-
-	QVariantList get_commodity_costs_qvariant_list() const;
-
 	const resource_set &get_improvable_resources() const
 	{
 		return this->improvable_resources;
@@ -152,7 +143,6 @@ private:
 	bool developer = false;
 	bool spy = false;
 	technology *required_technology = nullptr;
-	commodity_map<decimillesimal_int> commodity_costs;
 	resource_set improvable_resources;
 	pathway_set buildable_pathways;
 	building_type_set buildable_buildings;
