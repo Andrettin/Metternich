@@ -58,7 +58,6 @@ class building_type final : public named_data_entry, public data_type<building_t
 	Q_PROPERTY(metternich::site* holding_site MEMBER holding_site NOTIFY changed)
 	Q_PROPERTY(const metternich::portrait* portrait MEMBER portrait READ get_portrait NOTIFY changed)
 	Q_PROPERTY(const metternich::icon* icon MEMBER icon READ get_icon NOTIFY changed)
-	Q_PROPERTY(QVariantList recruited_civilian_unit_types READ get_recruited_civilian_unit_types_qvariant_list NOTIFY changed)
 	Q_PROPERTY(QVariantList recruited_military_unit_categories READ get_recruited_military_unit_categories_qvariant_list NOTIFY changed)
 	Q_PROPERTY(bool capitol MEMBER capitol READ is_capitol NOTIFY changed)
 	Q_PROPERTY(bool provincial_capitol MEMBER provincial_capitol READ is_provincial_capitol NOTIFY changed)
@@ -143,13 +142,6 @@ public:
 	{
 		this->builder_civilian_unit_types.push_back(civilian_unit_type);
 	}
-
-	const std::vector<const civilian_unit_type *> &get_recruited_civilian_unit_types() const
-	{
-		return this->recruited_civilian_unit_types;
-	}
-
-	QVariantList get_recruited_civilian_unit_types_qvariant_list() const;
 
 	const std::vector<military_unit_category> &get_recruited_military_unit_categories() const
 	{
@@ -338,7 +330,6 @@ private:
 	int level = 0;
 	std::vector<const holding_type *> holding_types;
 	std::vector<const civilian_unit_type *> builder_civilian_unit_types;
-	std::vector<const civilian_unit_type *> recruited_civilian_unit_types;
 	std::vector<military_unit_category> recruited_military_unit_categories;
 	bool capitol = false;
 	bool provincial_capitol = false;

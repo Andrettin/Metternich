@@ -96,10 +96,6 @@ void building_type::process_gsml_scope(const gsml_data &scope)
 			civilian_unit_type->add_buildable_building(this);
 			this->builder_civilian_unit_types.push_back(civilian_unit_type);
 		}
-	} else if (tag == "recruited_civilian_unit_types") {
-		for (const std::string &value : values) {
-			this->recruited_civilian_unit_types.push_back(civilian_unit_type::get(value));
-		}
 	} else if (tag == "recruited_military_unit_categories") {
 		for (const std::string &value : values) {
 			this->recruited_military_unit_categories.push_back(string::to_enum<military_unit_category>(value));
@@ -290,11 +286,6 @@ void building_type::calculate_level()
 	} else {
 		this->level = 1;
 	}
-}
-
-QVariantList building_type::get_recruited_civilian_unit_types_qvariant_list() const
-{
-	return container::to_qvariant_list(this->get_recruited_civilian_unit_types());
 }
 
 QVariantList building_type::get_recruited_military_unit_categories_qvariant_list() const

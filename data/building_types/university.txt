@@ -102,18 +102,6 @@ university = {
 		magister
 		engineer
 	}
-	recruited_civilian_unit_types = {
-		miner
-		#explorer
-		prospector
-		farmer
-		forester
-		engineer
-		rancher
-		driller
-		#spy
-		#merchant
-	}
 	commodity_cost_weights = {
 		lumber = 200
 		iron = 100
@@ -159,18 +147,6 @@ large_university = {
 		ruler
 		magister
 		engineer
-	}
-	recruited_civilian_unit_types = {
-		miner
-		#explorer
-		prospector
-		farmer
-		forester
-		engineer
-		rancher
-		driller
-		#spy
-		#merchant
 	}
 	commodity_cost_weights = {
 		lumber = 200

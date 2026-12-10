@@ -3289,8 +3289,6 @@ bool domain_game_data::can_gain_civilian_unit(const civilian_unit_type *civilian
 		return false;
 	}
 
-	//FIXME: check whether the domain has a building capable of training the civilian unit type
-
 	return true;
 }
 
