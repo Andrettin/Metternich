@@ -163,7 +163,6 @@ public:
 	void collect_regency();
 	[[nodiscard]] QCoro::Task<void> pay_maintenance();
 	void check_item_slots();
-	void do_civilian_unit_recruitment();
 	[[nodiscard]] QCoro::Task<void> do_population_growth();
 	void do_population_literacy_change();
 	[[nodiscard]] QCoro::Task<void> do_population_cultural_change();
@@ -670,13 +669,6 @@ public:
 
 	Q_INVOKABLE bool can_gain_civilian_unit(const metternich::civilian_unit_type *civilian_unit_type) const;
 
-	Q_INVOKABLE int get_civilian_unit_recruitment_count(const metternich::civilian_unit_type *civilian_unit_type) const;
-	void change_civilian_unit_recruitment_count(const civilian_unit_type *civilian_unit_type, const int change, const bool change_input_storage = true);
-	Q_INVOKABLE bool can_increase_civilian_unit_recruitment(const metternich::civilian_unit_type *civilian_unit_type) const;
-	Q_INVOKABLE void increase_civilian_unit_recruitment(const metternich::civilian_unit_type *civilian_unit_type);
-	Q_INVOKABLE bool can_decrease_civilian_unit_recruitment(const metternich::civilian_unit_type *civilian_unit_type) const;
-	Q_INVOKABLE void decrease_civilian_unit_recruitment(const metternich::civilian_unit_type *civilian_unit_type, const bool restore_inputs);
-
 	const std::map<std::string, int> &get_unit_name_counts() const
 	{
 		return this->unit_name_counts;
@@ -907,7 +899,6 @@ private:
 	std::map<QDate, const character *> historical_rulers;
 	std::map<QDate, const character *> historical_monarchs; //used for regnal numbers
 	std::vector<qunique_ptr<civilian_unit>> civilian_units;
-	data_entry_map<civilian_unit_type, int> civilian_unit_recruitment_counts;
 	std::map<std::string, int> unit_name_counts;
 	population_type_map<centesimal_int> population_type_modifier_multipliers;
 	int building_cost_efficiency_modifier = 0;

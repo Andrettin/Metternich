@@ -215,8 +215,6 @@ void domain_game_data::process_gsml_scope(const gsml_data &scope)
 			auto civilian_unit = make_qunique<metternich::civilian_unit>(child_scope);
 			this->add_civilian_unit(std::move(civilian_unit));
 		});
-	} else if (tag == "civilian_unit_recruitment_counts") {
-		scope.to_map(this->civilian_unit_recruitment_counts);
 	} else if (tag == "population_type_modifier_multipliers") {
 		scope.to_map(this->population_type_modifier_multipliers);
 	} else if (tag == "building_class_cost_efficiency_modifiers") {
@@ -397,10 +395,6 @@ gsml_data domain_game_data::to_gsml_data() const
 			finished_journal_entries_data.add_value(journal_entry->get_identifier());
 		}
 		data.add_child(std::move(finished_journal_entries_data));
-	}
-
-	if (!this->civilian_unit_recruitment_counts.empty()) {
-		data.add_child(gsml_data::from_map(this->civilian_unit_recruitment_counts, "civilian_unit_recruitment_counts"));
 	}
 
 	if (!this->population_type_modifier_multipliers.empty()) {
@@ -586,7 +580,6 @@ QCoro::Task<void> domain_game_data::do_turn()
 			this->check_item_slots();
 		}
 
-		this->do_civilian_unit_recruitment();
 		co_await this->get_military()->do_military_unit_recruitment();
 		co_await this->get_technology()->do_research();
 		co_await this->get_technology()->do_technology_spread();
@@ -755,29 +748,6 @@ void domain_game_data::check_item_slots()
 		}
 
 		holding_site->get_game_data()->check_item_slots();
-	}
-}
-
-void domain_game_data::do_civilian_unit_recruitment()
-{
-	try {
-		assert_throw(!this->is_under_anarchy());
-
-		const data_entry_map<civilian_unit_type, int> recruitment_counts = this->civilian_unit_recruitment_counts;
-		for (const auto &[civilian_unit_type, recruitment_count] : recruitment_counts) {
-			assert_throw(recruitment_count > 0);
-
-			for (int i = 0; i < recruitment_count; ++i) {
-				const civilian_unit *civilian_unit = this->create_civilian_unit({ civilian_unit_type }, nullptr, nullptr);
-				const bool created = civilian_unit != nullptr;
-				const bool restore_costs = !created;
-				this->change_civilian_unit_recruitment_count(civilian_unit_type, -1, restore_costs);
-			}
-		}
-
-		assert_throw(this->civilian_unit_recruitment_counts.empty());
-	} catch (...) {
-		std::throw_with_nested(std::runtime_error(std::format("Error doing civilian unit recruitment for domain \"{}\".", this->domain->get_identifier())));
 	}
 }
 
@@ -3322,84 +3292,6 @@ bool domain_game_data::can_gain_civilian_unit(const civilian_unit_type *civilian
 	//FIXME: check whether the domain has a building capable of training the civilian unit type
 
 	return true;
-}
-
-int domain_game_data::get_civilian_unit_recruitment_count(const metternich::civilian_unit_type *civilian_unit_type) const
-{
-	return archimedes::map::get_or_default(this->civilian_unit_recruitment_counts, civilian_unit_type);
-}
-
-void domain_game_data::change_civilian_unit_recruitment_count(const civilian_unit_type *civilian_unit_type, const int change, const bool change_input_storage)
-{
-	if (change == 0) {
-		return;
-	}
-
-	const int count = (this->civilian_unit_recruitment_counts[civilian_unit_type] += change);
-
-	assert_throw(count >= 0);
-
-	if (count == 0) {
-		this->civilian_unit_recruitment_counts.erase(civilian_unit_type);
-	}
-
-	if (change_input_storage) {
-		const commodity_map<decimillesimal_int> &commodity_costs = civilian_unit_type->get_commodity_costs();
-		for (const auto &[commodity, cost] : commodity_costs) {
-			assert_throw(commodity->is_storable());
-
-			const decimillesimal_int cost_change = cost * change;
-
-			this->get_economy()->change_stored_commodity(commodity, -cost_change);
-		}
-	}
-}
-
-bool domain_game_data::can_increase_civilian_unit_recruitment(const civilian_unit_type *civilian_unit_type) const
-{
-	if (!this->can_gain_civilian_unit(civilian_unit_type)) {
-		return false;
-	}
-
-	for (const auto &[commodity, cost] : civilian_unit_type->get_commodity_costs()) {
-		assert_throw(commodity->is_storable());
-		if (this->get_economy()->get_stored_commodity(commodity) < cost) {
-			return false;
-		}
-	}
-
-	return true;
-}
-
-void domain_game_data::increase_civilian_unit_recruitment(const civilian_unit_type *civilian_unit_type)
-{
-	try {
-		assert_throw(this->can_increase_civilian_unit_recruitment(civilian_unit_type));
-
-		this->change_civilian_unit_recruitment_count(civilian_unit_type, 1);
-	} catch (...) {
-		std::throw_with_nested(std::runtime_error(std::format("Error increasing recruitment of the \"{}\" civilian unit type for domain \"{}\".", civilian_unit_type->get_identifier(), this->domain->get_identifier())));
-	}
-}
-
-bool domain_game_data::can_decrease_civilian_unit_recruitment(const civilian_unit_type *civilian_unit_type) const
-{
-	if (this->get_civilian_unit_recruitment_count(civilian_unit_type) == 0) {
-		return false;
-	}
-
-	return true;
-}
-
-void domain_game_data::decrease_civilian_unit_recruitment(const civilian_unit_type *civilian_unit_type, const bool restore_inputs)
-{
-	try {
-		assert_throw(this->can_decrease_civilian_unit_recruitment(civilian_unit_type));
-
-		this->change_civilian_unit_recruitment_count(civilian_unit_type, -1, restore_inputs);
-	} catch (...) {
-		std::throw_with_nested(std::runtime_error(std::format("Error decreasing recruitment of the \"{}\" civilian unit type for domain \"{}\".", civilian_unit_type->get_identifier(), this->domain->get_identifier())));
-	}
 }
 
 const centesimal_int &domain_game_data::get_population_type_modifier_multiplier(const population_type *type) const
