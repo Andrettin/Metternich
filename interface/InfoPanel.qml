@@ -886,7 +886,6 @@ Rectangle {
 			visible: selected_civilian_unit !== null
 			
 			onClicked: {
-				var was_busy = selected_civilian_unit.busy
 				selected_civilian_unit.disband()
 				selected_civilian_unit = null
 			}

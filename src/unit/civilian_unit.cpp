@@ -14,7 +14,6 @@
 #include "domain/domain_game_data.h"
 #include "domain/domain_technology.h"
 #include "economy/resource.h"
-#include "engine_interface.h"
 #include "game/game.h"
 #include "infrastructure/building_slot.h"
 #include "infrastructure/building_type.h"
