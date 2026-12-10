@@ -2095,7 +2095,8 @@ void game::add_domain(domain *domain)
 
 QCoro::Task<void> game::remove_domain(domain *domain)
 {
-	for (const character *character : domain->get_game_data()->get_characters()) {
+	const std::vector<const character *> domain_characters = domain->get_game_data()->get_characters();
+	for (const character *character : domain_characters) {
 		co_await character->get_game_data()->set_domain(nullptr);
 	}
 

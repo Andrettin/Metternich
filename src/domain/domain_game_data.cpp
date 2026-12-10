@@ -3192,6 +3192,10 @@ QDate domain_game_data::get_historical_ruler_end_date(const character *character
 
 const character *domain_game_data::get_best_civilian_unit_character(std::vector<const civilian_unit_type *> civilian_unit_types, const skill *task_skill) const
 {
+	if (this->is_under_anarchy()) {
+		return nullptr;
+	}
+
 	std::erase_if(civilian_unit_types, [this](const civilian_unit_type *civilian_unit_type) {
 		return !this->can_gain_civilian_unit(civilian_unit_type);
 	});

@@ -33,7 +33,7 @@ class civilian_unit final : public QObject
 {
 	Q_OBJECT
 
-	Q_PROPERTY(QString name READ get_name_qstring CONSTANT)
+	Q_PROPERTY(QString name READ get_name_qstring NOTIFY name_changed)
 	Q_PROPERTY(const metternich::civilian_unit_type* type READ get_type NOTIFY type_changed)
 	Q_PROPERTY(const metternich::icon* icon READ get_icon NOTIFY icon_changed)
 	Q_PROPERTY(const metternich::domain* owner READ get_owner CONSTANT)
@@ -73,6 +73,8 @@ public:
 	{
 		return QString::fromStdString(this->get_name());
 	}
+
+	void set_name(const std::string &name);
 
 	const civilian_unit_type *get_type() const
 	{
@@ -185,9 +187,11 @@ public:
 		return this->disband(false);
 	}
 
+	std::vector<const civilian_unit_type *> get_task_civilian_unit_types() const;
 	const skill *get_task_skill() const;
 
 signals:
+	void name_changed();
 	void type_changed();
 	void icon_changed();
 	void province_changed();

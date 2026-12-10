@@ -214,6 +214,19 @@ QCoro::Task<void> civilian_unit::do_turn()
 	}
 }
 
+void civilian_unit::set_name(const std::string &name)
+{
+	if (name == this->get_name()) {
+		return;
+	}
+
+	this->name = name;
+
+	if (game::get()->is_running()) {
+		emit name_changed();
+	}
+}
+
 void civilian_unit::set_type(const civilian_unit_type *type)
 {
 	if (type == this->get_type()) {
@@ -309,21 +322,21 @@ void civilian_unit::set_character(const metternich::character *character)
 	}
 
 	if (this->get_character() != nullptr && this->get_character()->get_game_data()->get_civilian_unit() == this) {
-		character->get_game_data()->set_civilian_unit(nullptr);
+		this->get_character()->get_game_data()->set_civilian_unit(nullptr);
 	}
 
 	this->character = character;
 
 	if (this->get_character() != nullptr) {
-		this->name = character->get_game_data()->get_full_name();
-		character->get_game_data()->set_civilian_unit(this);
+		this->set_name(character->get_game_data()->get_full_name());
+		this->get_character()->get_game_data()->set_civilian_unit(this);
 	}
 }
 
 QCoro::Task<void> civilian_unit::on_character_lost()
 {
 	//check if there is a valid replacement character for the civilian unit, and if not, disband it
-	const metternich::character *best_replacement_character = this->get_owner()->get_game_data()->get_best_civilian_unit_character({ this->get_type() }, this->get_task_skill());
+	const metternich::character *best_replacement_character = this->get_owner()->get_game_data()->get_best_civilian_unit_character(this->get_task_civilian_unit_types(), this->get_task_skill());
 	if (best_replacement_character != nullptr) {
 		this->set_character(best_replacement_character);
 	} else {
@@ -875,6 +888,15 @@ QCoro::Task<void> civilian_unit::disband(const bool dead)
 	this->set_province(nullptr);
 
 	this->get_owner()->get_game_data()->remove_civilian_unit(this);
+}
+
+std::vector<const civilian_unit_type *> civilian_unit::get_task_civilian_unit_types() const
+{
+	if (this->get_under_construction_building() != nullptr) {
+		return this->get_under_construction_building()->get_builder_civilian_unit_types();
+	}
+
+	return { this->get_type() };
 }
 
 const skill *civilian_unit::get_task_skill() const
