@@ -106,9 +106,8 @@ public:
 	Q_INVOKABLE const metternich::wonder *get_buildable_wonder() const;
 
 	const decimillesimal_int &get_construction_progress() const;
-	Q_INVOKABLE qint64 get_construction_progress_commodity_quantity() const;
 	Q_INVOKABLE QString get_construction_progress_qstring() const;
-	void change_construction_progress(const decimillesimal_int &change);
+	void set_construction_progress(const decimillesimal_int &progress);
 
 	const std::vector<qunique_ptr<building_item_slot>> &get_item_slots() const
 	{

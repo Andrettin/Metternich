@@ -533,23 +533,18 @@ const decimillesimal_int &building_slot::get_construction_progress() const
 	return this->construction_progress;
 }
 
-qint64 building_slot::get_construction_progress_commodity_quantity() const
-{
-	return 0;
-}
-
 QString building_slot::get_construction_progress_qstring() const
 {
 	return QString::fromStdString(std::to_string(this->get_construction_progress().to_int()));
 }
 
-void building_slot::change_construction_progress(const decimillesimal_int &change)
+void building_slot::set_construction_progress(const decimillesimal_int &progress)
 {
-	if (change == 0) {
+	if (progress == this->get_construction_progress()) {
 		return;
 	}
 
-	this->construction_progress += change;
+	this->construction_progress = progress;
 	assert_throw(this->construction_progress >= 0);
 }
 

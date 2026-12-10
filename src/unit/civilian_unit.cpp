@@ -198,7 +198,7 @@ QCoro::Task<void> civilian_unit::do_turn()
 
 				co_await this->under_construction_building_site->get_game_data()->add_building(this->under_construction_building);
 
-				this->get_under_construction_building_site()->get_game_data()->get_building_slot(this->get_under_construction_building()->get_slot_type())->set_under_construction_building(nullptr);
+				this->get_under_construction_building_slot()->set_under_construction_building(nullptr);
 
 				emit this->get_owner()->get_game_data()->building_built(this->get_under_construction_building(), this->get_under_construction_building_site());
 
@@ -402,6 +402,15 @@ void civilian_unit::cancel_move()
 	this->set_original_province(nullptr);
 }
 
+building_slot *civilian_unit::get_under_construction_building_slot() const
+{
+	if (this->get_under_construction_building() == nullptr || this->get_under_construction_building_site() == nullptr) {
+		return nullptr;
+	}
+
+	return this->get_under_construction_building_site()->get_game_data()->get_building_slot(this->get_under_construction_building()->get_slot_type());
+}
+
 std::vector<const building_type *> civilian_unit::get_buildable_buildings_for_site(const site *site) const
 {
 	assert_throw(site->is_holding());
@@ -503,7 +512,7 @@ void civilian_unit::build_building(const building_type *building_type, const sit
 		domain_economy->change_stored_commodity(commodity, -cost);
 	}
 
-	this->get_under_construction_building_site()->get_game_data()->get_building_slot(this->get_under_construction_building()->get_slot_type())->set_under_construction_building(this->get_under_construction_building());
+	this->get_under_construction_building_slot()->set_under_construction_building(this->get_under_construction_building());
 }
 
 std::vector<const metternich::province *> civilian_unit::get_buildable_provinces() const
@@ -583,7 +592,7 @@ QCoro::Task<void> civilian_unit::cancel_work(const bool disbanding)
 			domain_economy->change_stored_commodity(commodity, cost);
 		}
 
-		this->get_under_construction_building_site()->get_game_data()->get_building_slot(this->get_under_construction_building()->get_slot_type())->set_under_construction_building(nullptr);
+		this->get_under_construction_building_slot()->set_under_construction_building(nullptr);
 	}
 
 	if (this->under_construction_pathway != nullptr) {
@@ -776,6 +785,12 @@ void civilian_unit::set_work_progress(const std::optional<decimillesimal_int> &p
 	const bool was_working = this->is_working();
 
 	this->work_progress = progress;
+
+	building_slot *under_construction_building_slot = this->get_under_construction_building_slot();
+	if (under_construction_building_slot != nullptr) {
+		under_construction_building_slot->set_construction_progress(progress.value_or(decimillesimal_int(0)));
+	}
+
 	emit work_progress_changed();
 
 	if (this->get_owner() == game::get()->get_player_domain()) {

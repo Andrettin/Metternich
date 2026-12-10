@@ -18,6 +18,8 @@ namespace archimedes {
 
 namespace metternich {
 
+class building_slot;
+class building_type;
 class character;
 class civilian_unit_type;
 class domain;
@@ -146,6 +148,7 @@ public:
 		return this->under_construction_building_site;
 	}
 
+	building_slot *get_under_construction_building_slot() const;
 	std::vector<const building_type *> get_buildable_buildings_for_site(const site *site) const;
 	bool has_buildable_buildings_for_site(const site *site) const;
 	site_map<std::vector<const building_type *>> get_buildable_buildings() const;
