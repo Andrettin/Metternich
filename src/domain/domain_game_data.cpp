@@ -3190,9 +3190,17 @@ QDate domain_game_data::get_historical_ruler_end_date(const character *character
 	return QDate();
 }
 
-civilian_unit *domain_game_data::create_civilian_unit(const std::vector<const civilian_unit_type *> &civilian_unit_types, const province *deployment_province, const skill *task_skill)
+civilian_unit *domain_game_data::create_civilian_unit(std::vector<const civilian_unit_type *> civilian_unit_types, const province *deployment_province, const skill *task_skill)
 {
 	assert_throw(!this->is_under_anarchy());
+
+	std::erase_if(civilian_unit_types, [this](const civilian_unit_type *civilian_unit_type) {
+		return !this->can_gain_civilian_unit(civilian_unit_type);
+	});
+
+	if (civilian_unit_types.empty()) {
+		return nullptr;
+	}
 
 	if (deployment_province == nullptr) {
 		deployment_province = this->get_capital_province();
