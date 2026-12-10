@@ -31,7 +31,7 @@ public:
 
 	domain_game_data *get_game_data() const;
 
-	[[nodiscard]] QCoro::Task<void> do_turn();
+	void do_turn();
 
 	const technology *get_research_choice(const data_entry_map<technology_category, const technology *> &research_choice_map) const;
 

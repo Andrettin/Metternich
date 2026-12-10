@@ -16,7 +16,6 @@
 #include "map/province.h"
 #include "map/province_game_data.h"
 #include "technology/technology.h"
-#include "unit/civilian_unit.h"
 #include "unit/military_unit.h"
 #include "util/assert_util.h"
 #include "util/map_util.h"
@@ -73,7 +72,7 @@ domain_game_data *domain_ai::get_game_data() const
 	return this->domain->get_game_data();
 }
 
-QCoro::Task<void> domain_ai::do_turn()
+void domain_ai::do_turn()
 {
 	assert_throw(this->get_game_data()->is_ai());
 

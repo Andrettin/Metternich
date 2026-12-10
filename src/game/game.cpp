@@ -1838,7 +1838,7 @@ QCoro::Task<void> game::do_turn_coro()
 			domain->get_economy()->calculate_commodity_needs();
 
 			if (domain->get_game_data()->is_ai()) {
-				co_await domain->get_ai()->do_turn();
+				domain->get_ai()->do_turn();
 			}
 
 			old_bids[domain] = domain->get_economy()->get_bids();
