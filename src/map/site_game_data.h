@@ -526,27 +526,6 @@ public:
 	void set_commodity_output(const commodity *commodity, const decimillesimal_int &output);
 	void calculate_commodity_outputs();
 
-	const centesimal_int &get_output_modifier() const
-	{
-		return this->output_modifier;
-	}
-
-	void set_output_modifier(const centesimal_int &value)
-	{
-		if (value == this->get_output_modifier()) {
-			return;
-		}
-
-		this->output_modifier = value;
-
-		this->calculate_commodity_outputs();
-	}
-
-	void change_output_modifier(const centesimal_int &change)
-	{
-		this->set_output_modifier(this->get_output_modifier() + change);
-	}
-
 	const commodity_map<centesimal_int> &get_commodity_output_modifiers() const
 	{
 		return this->commodity_output_modifiers;
@@ -725,7 +704,6 @@ private:
 	data_entry_map<employment_capacity_type, int64_t> employment_capacities;
 	commodity_map<decimillesimal_int> base_commodity_outputs;
 	commodity_map<decimillesimal_int> commodity_outputs;
-	centesimal_int output_modifier;
 	commodity_map<centesimal_int> commodity_output_modifiers;
 	commodity_map<int> commodity_throughput_modifiers;
 	decimillesimal_int holding_level_income; //income from the holding's level

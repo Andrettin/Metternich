@@ -455,27 +455,6 @@ public:
 	const decimillesimal_int &get_local_commodity_output(const commodity *commodity) const;
 	void change_local_commodity_output(const commodity *commodity, const decimillesimal_int &change);
 
-	const centesimal_int &get_output_modifier() const
-	{
-		return this->output_modifier;
-	}
-
-	void set_output_modifier(const centesimal_int &value)
-	{
-		if (value == this->get_output_modifier()) {
-			return;
-		}
-
-		this->output_modifier = value;
-
-		this->calculate_site_commodity_outputs();
-	}
-
-	void change_output_modifier(const centesimal_int &change)
-	{
-		this->set_output_modifier(this->get_output_modifier() + change);
-	}
-
 	const commodity_map<centesimal_int> &get_commodity_output_modifiers() const
 	{
 		return this->commodity_output_modifiers;
@@ -660,7 +639,6 @@ private:
 	military_unit_type_map<int> military_unit_recruitment_counts;
 	std::vector<civilian_unit *> civilian_units;
 	commodity_map<decimillesimal_int> local_commodity_outputs;
-	centesimal_int output_modifier;
 	commodity_map<centesimal_int> commodity_output_modifiers;
 	commodity_map<int> commodity_throughput_modifiers;
 	commodity_map<std::map<int, int>> commodity_bonuses_for_tile_thresholds;

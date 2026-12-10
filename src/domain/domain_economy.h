@@ -42,7 +42,6 @@ class domain_economy final : public QObject
 	Q_PROPERTY(QVariantList max_commodity_storages READ get_max_commodity_storages_qvariant_list NOTIFY max_commodity_storages_changed)
 	Q_PROPERTY(QVariantList bids READ get_bids_qvariant_list NOTIFY bids_changed)
 	Q_PROPERTY(QVariantList offers READ get_offers_qvariant_list NOTIFY offers_changed)
-	Q_PROPERTY(int output_modifier READ get_output_modifier_int NOTIFY output_modifier_changed)
 	Q_PROPERTY(int throughput_modifier READ get_throughput_modifier NOTIFY throughput_modifier_changed)
 
 public:
@@ -394,23 +393,6 @@ public:
 		this->set_population_strata_tax_rate(strata, this->get_population_strata_tax_rate(strata) + change);
 	}
 
-	const centesimal_int &get_output_modifier() const
-	{
-		return this->output_modifier;
-	}
-
-	int get_output_modifier_int() const
-	{
-		return this->get_output_modifier().to_int();
-	}
-
-	void set_output_modifier(const centesimal_int &value);
-
-	void change_output_modifier(const centesimal_int &change)
-	{
-		this->set_output_modifier(this->get_output_modifier() + change);
-	}
-
 	const commodity_map<centesimal_int> &get_commodity_output_modifiers() const
 	{
 		return this->commodity_output_modifiers;
@@ -568,7 +550,6 @@ signals:
 	void max_commodity_storages_changed();
 	void bids_changed();
 	void offers_changed();
-	void output_modifier_changed();
 	void throughput_modifier_changed();
 
 private:
@@ -590,7 +571,6 @@ private:
 	commodity_map<decimillesimal_int> offers;
 	commodity_map<int> commodity_needs;
 	std::map<population_strata, int> population_strata_tax_rates;
-	centesimal_int output_modifier;
 	commodity_map<centesimal_int> commodity_output_modifiers;
 	commodity_map<centesimal_int> capital_commodity_output_modifiers;
 	int throughput_modifier = 0;

@@ -66,7 +66,6 @@
 #include "script/modifier_effect/natural_armor_class_modifier_effect.h"
 #include "script/modifier_effect/natural_weapon_modifier_effect.h"
 #include "script/modifier_effect/naval_range_modifier_effect.h"
-#include "script/modifier_effect/output_modifier_effect.h"
 #include "script/modifier_effect/population_capacity_modifier_effect.h"
 #include "script/modifier_effect/population_capacity_modifier_modifier_effect.h"
 #include "script/modifier_effect/population_strata_tax_rate_modifier_effect.h"
@@ -329,8 +328,6 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<industrial_throughput_modifier_effect<scope_type>>(value);
 		} else if (key == "mineral_output_modifier") {
 			return std::make_unique<mineral_output_modifier_effect<scope_type>>(value);
-		} else if (key == "output_modifier") {
-			return std::make_unique<output_modifier_effect<scope_type>>(value);
 		} else if (key == "resource_output_modifier") {
 			return std::make_unique<resource_output_modifier_effect<scope_type>>(value);
 		} else if (key == "trade_efficiency") {

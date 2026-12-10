@@ -135,8 +135,6 @@ void site_game_data::process_gsml_property(const gsml_property &property)
 		this->free_food_consumption = decimillesimal_int(value);
 	} else if (key == "quarterly_population_growth_rate") {
 		this->quarterly_population_growth_rate = decimillesimal_int(value);
-	} else if (key == "output_modifier") {
-		this->output_modifier = centesimal_int(value);
 	} else if (key == "holding_level_income") {
 		this->holding_level_income = decimillesimal_int(value);
 	} else if (key == "trade_efficiency_modifier") {
@@ -376,10 +374,6 @@ gsml_data site_game_data::to_gsml_data() const
 
 	if (!this->commodity_outputs.empty()) {
 		data.add_child(gsml_data::from_map(this->commodity_outputs, "commodity_outputs"));
-	}
-
-	if (this->output_modifier != 0) {
-		data.add_property("output_modifier", this->output_modifier.to_string());
 	}
 
 	if (!this->commodity_output_modifiers.empty()) {
@@ -2997,7 +2991,6 @@ void site_game_data::calculate_commodity_outputs()
 		outputs[commodity];
 	}
 
-	centesimal_int output_modifier = this->get_output_modifier();
 	commodity_map<centesimal_int> commodity_output_modifiers = this->get_commodity_output_modifiers();
 	commodity_map<int> commodity_throughput_modifiers = this->get_commodity_throughput_modifiers();
 
@@ -3031,8 +3024,6 @@ void site_game_data::calculate_commodity_outputs()
 			}
 		}
 
-		output_modifier += province->get_game_data()->get_output_modifier();
-
 		for (const auto &[commodity, modifier] : province->get_game_data()->get_commodity_output_modifiers()) {
 			commodity_output_modifiers[commodity] += modifier;
 		}
@@ -3043,8 +3034,6 @@ void site_game_data::calculate_commodity_outputs()
 	}
 
 	if (this->get_owner() != nullptr) {
-		output_modifier += this->get_owner()->get_economy()->get_output_modifier();
-
 		for (const auto &[commodity, modifier] : this->get_owner()->get_economy()->get_commodity_output_modifiers()) {
 			commodity_output_modifiers[commodity] += modifier;
 		}
@@ -3070,7 +3059,7 @@ void site_game_data::calculate_commodity_outputs()
 	}
 
 	for (auto &[commodity, output] : outputs) {
-		const centesimal_int modifier = output_modifier + commodity_output_modifiers[commodity];
+		const centesimal_int modifier = commodity_output_modifiers[commodity];
 
 		if (modifier != 0) {
 			output *= centesimal_int(100) + modifier;

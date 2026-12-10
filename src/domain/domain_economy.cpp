@@ -84,8 +84,6 @@ void domain_economy::process_gsml_property(const gsml_property &property)
 		this->province_taxation_type = string::to_enum<metternich::province_taxation_type>(value);
 	} else if (key == "attribute_taxation") {
 		this->attribute_taxation = decimillesimal_int(value);
-	} else if (key == "output_modifier") {
-		this->output_modifier = centesimal_int(value);
 	} else if (key == "throughput_modifier") {
 		this->throughput_modifier = std::stoi(value);
 	} else if (key == "trade_efficiency_modifier") {
@@ -156,7 +154,6 @@ gsml_data domain_economy::to_gsml_data() const
 	data.add_property("storage_capacity", std::to_string(this->get_storage_capacity()));
 	data.add_property("province_taxation_type", std::string(magic_enum::enum_name(this->get_province_taxation_type())));
 	data.add_property("attribute_taxation", this->attribute_taxation.to_string());
-	data.add_property("output_modifier", this->output_modifier.to_string());
 	data.add_property("throughput_modifier", std::to_string(this->throughput_modifier));
 
 	if (!this->available_commodities.empty()) {
@@ -1240,21 +1237,6 @@ void domain_economy::set_population_strata_tax_rate(const population_strata stra
 		this->population_strata_tax_rates.erase(strata);
 	} else {
 		this->population_strata_tax_rates[strata] = value;
-	}
-}
-
-void domain_economy::set_output_modifier(const centesimal_int &value)
-{
-	if (value == this->get_output_modifier()) {
-		return;
-	}
-
-	this->output_modifier = value;
-
-	this->calculate_site_commodity_outputs();
-
-	if (game::get()->is_running()) {
-		emit output_modifier_changed();
 	}
 }
 
