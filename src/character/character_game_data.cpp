@@ -3972,31 +3972,9 @@ QCoro::Task<void> character_game_data::deploy_as_military_unit_coro(const provin
 	co_await this->get_domain()->get_military()->add_military_unit(std::move(military_unit));
 }
 
-QCoro::Task<void> character_game_data::deploy_as_civilian_unit_coro(const province *province)
-{
-	assert_throw(this->get_domain() != nullptr);
-	assert_throw(province != nullptr);
-	assert_throw(!this->is_deployed());
-
-	const civilian_unit_type *civilian_unit_type = this->get_deployable_civilian_unit_type();
-	assert_throw(civilian_unit_type != nullptr);
-
-	auto civilian_unit = make_qunique<metternich::civilian_unit>(civilian_unit_type, this->get_domain(), this->character);
-
-	civilian_unit->set_province(province);
-
-	this->get_domain()->get_game_data()->add_civilian_unit(std::move(civilian_unit));
-	co_return;
-}
-
 QCoro::QmlTask character_game_data::deploy_as_military_unit()
 {
 	return this->deploy_as_military_unit_coro(this->get_domain()->get_game_data()->get_capital_province());
-}
-
-QCoro::QmlTask character_game_data::deploy_as_civilian_unit()
-{
-	return this->deploy_as_civilian_unit_coro(this->get_domain()->get_game_data()->get_capital_province());
 }
 
 QCoro::Task<void> character_game_data::undeploy()

@@ -672,11 +672,7 @@ public:
 	Q_INVOKABLE const metternich::civilian_unit_type *get_deployable_civilian_unit_type() const;
 
 	[[nodiscard]] QCoro::Task<void> deploy_as_military_unit_coro(const province *province);
-	[[nodiscard]] QCoro::Task<void> deploy_as_civilian_unit_coro(const province *province);
-
 	Q_INVOKABLE QCoro::QmlTask deploy_as_military_unit();
-	Q_INVOKABLE QCoro::QmlTask deploy_as_civilian_unit();
-
 	[[nodiscard]] QCoro::Task<void> undeploy();
 
 	[[nodiscard]] QCoro::Task<void> apply_modifier(const modifier<const metternich::character> *modifier, const int multiplier);
