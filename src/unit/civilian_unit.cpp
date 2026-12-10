@@ -233,8 +233,13 @@ void civilian_unit::set_type(const civilian_unit_type *type)
 		return;
 	}
 
+	assert_throw(type != nullptr);
+
 	this->type = type;
-	emit type_changed();
+
+	if (game::get()->is_running()) {
+		emit type_changed();
+	}
 }
 
 bool civilian_unit::can_have_type(const civilian_unit_type *type) const
@@ -330,6 +335,7 @@ void civilian_unit::set_character(const metternich::character *character)
 	if (this->get_character() != nullptr) {
 		this->set_name(character->get_game_data()->get_full_name());
 		this->get_character()->get_game_data()->set_civilian_unit(this);
+		this->phenotype = this->get_character()->get_phenotype();
 	}
 }
 
@@ -339,6 +345,7 @@ QCoro::Task<void> civilian_unit::on_character_lost()
 	const metternich::character *best_replacement_character = this->get_owner()->get_game_data()->get_best_civilian_unit_character(this->get_task_civilian_unit_types(), this->get_task_skill());
 	if (best_replacement_character != nullptr) {
 		this->set_character(best_replacement_character);
+		this->set_type(best_replacement_character->get_game_data()->get_deployable_civilian_unit_type());
 	} else {
 		co_await this->disband(false);
 	}
