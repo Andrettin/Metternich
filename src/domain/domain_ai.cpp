@@ -77,7 +77,7 @@ QCoro::Task<void> domain_ai::do_turn()
 {
 	assert_throw(this->get_game_data()->is_ai());
 
-	//FIXME: add AI for recruiting civilian units
+	//FIXME: add AI for constructing buildings in the domain's holdings
 
 	this->appoint_office_holders();
 
@@ -85,22 +85,8 @@ QCoro::Task<void> domain_ai::do_turn()
 		province->get_game_data()->do_ai_turn();
 	}
 
-	for (const qunique_ptr<civilian_unit> &civilian_unit : this->get_game_data()->get_civilian_units()) {
-		civilian_unit->do_ai_turn();
-	}
-
 	for (const qunique_ptr<military_unit> &military_unit : this->get_game_data()->get_military()->get_military_units()) {
 		military_unit->do_ai_turn();
-	}
-
-	for (size_t i = 0; i < this->get_game_data()->get_civilian_units().size();) {
-		civilian_unit *civilian_unit = this->get_game_data()->get_civilian_units().at(i).get();
-		if (civilian_unit->is_busy()) {
-			++i;
-		} else {
-			//if the civilian unit is idle, this means that nothing was found for it to do above; in that case, disband it
-			co_await civilian_unit->disband(false);
-		}
 	}
 
 	this->assign_trade_orders();

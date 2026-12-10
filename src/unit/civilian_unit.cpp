@@ -219,13 +219,6 @@ QCoro::Task<void> civilian_unit::do_turn()
 	}
 }
 
-void civilian_unit::do_ai_turn()
-{
-	if (this->is_busy()) {
-		return;
-	}
-}
-
 void civilian_unit::generate_name()
 {
 	const std::map<std::string, int> &used_name_counts = this->get_owner() ? this->get_owner()->get_game_data()->get_unit_name_counts() : archimedes::map::empty_string_to_int_map;

@@ -62,7 +62,6 @@ public:
 	gsml_data to_gsml_data() const;
 
 	[[nodiscard]] QCoro::Task<void> do_turn();
-	void do_ai_turn();
 
 	const std::string &get_name() const
 	{
