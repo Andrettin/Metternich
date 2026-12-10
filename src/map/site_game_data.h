@@ -728,8 +728,8 @@ private:
 	centesimal_int output_modifier;
 	commodity_map<centesimal_int> commodity_output_modifiers;
 	commodity_map<int> commodity_throughput_modifiers;
-	int64_t holding_level_income = 0; //income from the holding's level
-	site_map<int64_t> taxes_by_holding; //taxes paid to different holdings in the same province
+	decimillesimal_int holding_level_income; //income from the holding's level
+	site_map<decimillesimal_int> taxes_by_holding; //taxes paid to different holdings in the same province
 	int trade_efficiency_modifier = 0;
 	int trade_power_modifier = 0;
 	int naval_range = 0; //how much naval range this holding provides

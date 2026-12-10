@@ -127,7 +127,7 @@ void province_game_data::process_gsml_property(const gsml_property &property)
 	} else if (key == "output_modifier") {
 		this->output_modifier = centesimal_int(value);
 	} else if (key == "province_level_taxation") {
-		this->province_level_taxation = std::stoll(value);
+		this->province_level_taxation = decimillesimal_int(value);
 	} else if (key == "trade_efficiency_modifier") {
 		this->trade_efficiency_modifier = std::stoi(value);
 	} else if (key == "trade_power_modifier") {
@@ -250,7 +250,7 @@ gsml_data province_game_data::to_gsml_data() const
 		data.add_property("output_modifier", this->output_modifier.to_string());
 	}
 
-	data.add_property("province_level_taxation", std::to_string(this->province_level_taxation));
+	data.add_property("province_level_taxation", this->province_level_taxation.to_string());
 
 	if (this->get_trade_efficiency_modifier() != 0) {
 		data.add_property("trade_efficiency_modifier", std::to_string(this->get_trade_efficiency_modifier()));
@@ -2747,20 +2747,25 @@ void province_game_data::set_commodity_bonus_for_tile_threshold(const commodity 
 	this->calculate_site_commodity_output(commodity);
 }
 
+QString province_game_data::get_province_level_taxation_qstring() const
+{
+	return defines::get()->get_wealth_commodity()->value_to_qstring(this->get_province_level_taxation());
+}
+
 void province_game_data::update_province_level_taxation()
 {
 	if (this->get_owner() == nullptr) {
 		return;
 	}
 
-	this->get_owner()->get_economy()->change_commodity_output(defines::get()->get_wealth_commodity(), decimillesimal_int(-this->province_level_taxation));
+	this->get_owner()->get_economy()->change_commodity_output(defines::get()->get_wealth_commodity(), -this->province_level_taxation);
 
 	for (const auto &[taxing_holding, taxes] : this->taxes_by_holding) {
-		taxing_holding->get_game_data()->change_base_commodity_output(defines::get()->get_wealth_commodity(), decimillesimal_int(-taxes));
+		taxing_holding->get_game_data()->change_base_commodity_output(defines::get()->get_wealth_commodity(), -taxes);
 	}
 
 	//update taxation from the province level
-	this->province_level_taxation = 0;
+	this->province_level_taxation = decimillesimal_int(0);
 	this->taxes_by_holding.clear();
 
 	assert_throw(this->get_owner() != nullptr);
@@ -2774,55 +2779,53 @@ void province_game_data::update_province_level_taxation()
 		return;
 	}
 
-	const int64_t income = average_result.to_int64();
-	const int64_t taxed_income = this->process_taxable_target_income(income, this->get_level(), this->taxes_by_holding);
+	const decimillesimal_int income = average_result;
+	const decimillesimal_int taxed_income = this->process_taxable_target_income(income, this->get_level(), this->taxes_by_holding);
 
 	this->province_level_taxation = taxed_income;
 
-	this->get_owner()->get_economy()->change_commodity_output(defines::get()->get_wealth_commodity(), decimillesimal_int(this->province_level_taxation));
+	this->get_owner()->get_economy()->change_commodity_output(defines::get()->get_wealth_commodity(), this->province_level_taxation);
 
 	for (const auto &[taxing_holding, taxes] : this->taxes_by_holding) {
-		taxing_holding->get_game_data()->change_base_commodity_output(defines::get()->get_wealth_commodity(), decimillesimal_int(taxes));
+		taxing_holding->get_game_data()->change_base_commodity_output(defines::get()->get_wealth_commodity(), taxes);
 	}
 
 	emit province_level_taxation_changed();
 }
 
-int64_t province_game_data::process_taxable_target_income(const int64_t income, const int target_level, site_map<int64_t> &taxes_by_holding) const
+decimillesimal_int province_game_data::process_taxable_target_income(const decimillesimal_int &income, const int target_level, site_map<decimillesimal_int> &taxes_by_holding) const
 {
-	const decimillesimal_int income_in_domain_units = decimillesimal_int(income) / defines::get()->get_domain_income_unit_value();
+	const int income_in_domain_units = (income / defines::get()->get_domain_income_unit_value()).to_int();
 
 	if (income_in_domain_units <= 0) {
 		return income;
 	}
 
-	int64_t taxed_income = income;
+	decimillesimal_int taxed_income = income;
 
-	if (income_in_domain_units > 0) {
-		for (const metternich::site *holding : this->get_holding_sites()) {
-			if (!holding->get_game_data()->is_built()) {
-				continue;
-			}
-
-			const metternich::holding_type *holding_type = holding->get_game_data()->get_holding_type();
-			if (!holding_type->can_tax()) {
-				continue;
-			}
-
-			const dice &holding_taxation_dice = holding_type->get_taxation(holding->get_game_data()->get_weighted_holding_level().to_int() - target_level, income_in_domain_units.to_int());
-
-			const decimillesimal_int holding_taxation = holding_taxation_dice.get_average(defines::get()->get_domain_income_unit_value());
-
-			if (holding_taxation <= 0) {
-				continue;
-			}
-
-			taxes_by_holding[holding] = holding_taxation.to_int64();
-			taxed_income -= holding_taxation.to_int64();
+	for (const metternich::site *holding : this->get_holding_sites()) {
+		if (!holding->get_game_data()->is_built()) {
+			continue;
 		}
+
+		const metternich::holding_type *holding_type = holding->get_game_data()->get_holding_type();
+		if (!holding_type->can_tax()) {
+			continue;
+		}
+
+		const dice &holding_taxation_dice = holding_type->get_taxation(holding->get_game_data()->get_weighted_holding_level().to_int() - target_level, income_in_domain_units);
+
+		const decimillesimal_int holding_taxation = holding_taxation_dice.get_average(defines::get()->get_domain_income_unit_value());
+
+		if (holding_taxation <= 0) {
+			continue;
+		}
+
+		taxes_by_holding[holding] = holding_taxation;
+		taxed_income -= holding_taxation;
 	}
 
-	taxed_income = std::max(taxed_income, 0ll);
+	taxed_income = decimillesimal_int::max(taxed_income, decimillesimal_int(0));
 
 	return taxed_income;
 }

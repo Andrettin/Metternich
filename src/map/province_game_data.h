@@ -96,7 +96,7 @@ class province_game_data final :
 	Q_PROPERTY(QVariantList recruitable_military_unit_categories READ get_recruitable_military_unit_categories_qvariant_list NOTIFY owner_changed)
 	Q_PROPERTY(QVariantList military_unit_recruitment_counts READ get_military_unit_recruitment_counts_qvariant_list NOTIFY military_unit_recruitment_counts_changed)
 	Q_PROPERTY(QVariantList civilian_units READ get_civilian_units_qvariant_list NOTIFY civilian_units_changed)
-	Q_PROPERTY(qint64 province_level_taxation READ get_province_level_taxation NOTIFY province_level_taxation_changed)
+	Q_PROPERTY(QString province_level_taxation READ get_province_level_taxation_qstring NOTIFY province_level_taxation_changed)
 
 public:
 	explicit province_game_data(const metternich::province *province);
@@ -529,13 +529,13 @@ public:
 		this->set_commodity_bonus_for_tile_threshold(commodity, threshold, this->get_commodity_bonus_for_tile_threshold(commodity, threshold) + value);
 	}
 
-	int64_t get_province_level_taxation() const
+	const decimillesimal_int &get_province_level_taxation() const
 	{
 		return this->province_level_taxation;
 	}
 
+	QString get_province_level_taxation_qstring() const;
 	void update_province_level_taxation();
-	int64_t process_taxable_target_income(const int64_t income, const int target_level, site_map<int64_t> &taxes_by_holding) const;
 
 	int get_trade_efficiency_modifier() const
 	{
@@ -653,8 +653,7 @@ private:
 	commodity_map<centesimal_int> commodity_output_modifiers;
 	commodity_map<int> commodity_throughput_modifiers;
 	commodity_map<std::map<int, int>> commodity_bonuses_for_tile_thresholds;
-	int64_t province_level_taxation = 0; //taxation from the province level
-	site_map<int64_t> taxes_by_holding; //taxes paid to different holdings in the province
+	decimillesimal_int province_level_taxation; //taxation from the province level
 	int trade_efficiency_modifier = 0;
 	int trade_power_modifier = 0;
 	data_entry_map<technology_category, int> technology_category_spread_modifiers;

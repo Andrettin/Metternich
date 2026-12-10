@@ -138,7 +138,7 @@ void site_game_data::process_gsml_property(const gsml_property &property)
 	} else if (key == "output_modifier") {
 		this->output_modifier = centesimal_int(value);
 	} else if (key == "holding_level_income") {
-		this->holding_level_income = std::stoll(value);
+		this->holding_level_income = decimillesimal_int(value);
 	} else if (key == "trade_efficiency_modifier") {
 		this->trade_efficiency_modifier = std::stoi(value);
 	} else if (key == "trade_power_modifier") {
@@ -270,7 +270,7 @@ gsml_data site_game_data::to_gsml_data() const
 		data.add_property("weighted_holding_level", this->get_weighted_holding_level().to_string());
 	}
 
-	data.add_property("holding_level_income", std::to_string(this->holding_level_income));
+	data.add_property("holding_level_income", this->holding_level_income.to_string());
 
 	if (!this->get_construction_levels().empty()) {
 		data.add_child(gsml_data::from_map(this->construction_levels, "construction_levels"));
@@ -3122,14 +3122,14 @@ void site_game_data::update_holding_level_income()
 {
 	assert_throw(this->site->is_holding());
 
-	this->change_base_commodity_output(defines::get()->get_wealth_commodity(), decimillesimal_int(-this->holding_level_income));
+	this->change_base_commodity_output(defines::get()->get_wealth_commodity(), -this->holding_level_income);
 
 	for (const auto &[taxing_holding, taxes] : this->taxes_by_holding) {
-		taxing_holding->get_game_data()->change_base_commodity_output(defines::get()->get_wealth_commodity(), decimillesimal_int(-taxes));
+		taxing_holding->get_game_data()->change_base_commodity_output(defines::get()->get_wealth_commodity(), -taxes);
 	}
 
 	//update income from the holding's level
-	this->holding_level_income = 0;
+	this->holding_level_income = decimillesimal_int(0);
 	this->taxes_by_holding.clear();
 
 	if (!this->is_built()) {

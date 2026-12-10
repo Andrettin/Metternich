@@ -13,8 +13,6 @@ namespace metternich {
 QString income_transaction::get_name() const
 {
 	switch (this->get_type()) {
-		case income_transaction_type::holding_income:
-			return "Holding Income";
 		case income_transaction_type::income:
 			return "Income";
 		case income_transaction_type::taxation:
@@ -33,7 +31,6 @@ QString income_transaction::get_name() const
 const icon *income_transaction::get_icon() const
 {
 	switch (this->get_type()) {
-		case income_transaction_type::holding_income:
 		case income_transaction_type::income:
 		case income_transaction_type::taxation:
 			return defines::get()->get_wealth_commodity()->get_icon();
@@ -60,9 +57,6 @@ QString income_transaction::get_description() const
 			break;
 		case income_transaction_type::liquidated_riches:
 			str = std::format("Converted {} {} into {}", this->get_object_quantity().to_formatted_string(), std::get<const commodity *>(this->get_object())->get_name(), amount_str);
-			break;
-		case income_transaction_type::holding_income:
-			str = std::format("Received {} in holding income", amount_str, this->get_domain()->get_game_data()->get_name());
 			break;
 		case income_transaction_type::income:
 			str = std::format("Received {} in income", amount_str, this->get_domain()->get_game_data()->get_name());
