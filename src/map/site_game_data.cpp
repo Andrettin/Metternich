@@ -504,23 +504,6 @@ void site_game_data::check_item_slots()
 	item_slot->create_item();
 }
 
-QCoro::Task<void> site_game_data::do_construction()
-{
-	for (const auto &building_slot : this->get_building_slots()) {
-		if (building_slot->get_under_construction_building() != nullptr) {
-			building_slot->change_construction_progress(decimillesimal_int(100));
-
-			if (building_slot->get_construction_progress() >= 100) {
-				const building_type *building = building_slot->get_under_construction_building();
-				co_await building_slot->set_building(building_slot->get_under_construction_building());
-				building_slot->set_under_construction_building(nullptr);
-
-				emit this->get_owner()->get_game_data()->building_built(building, this->site);
-			}
-		}
-	}
-}
-
 const QPoint &site_game_data::get_tile_pos() const
 {
 	return this->site->get_map_data()->get_tile_pos();

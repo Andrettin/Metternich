@@ -115,7 +115,6 @@ public:
 	[[nodiscard]] QCoro::Task<void> do_turn();
 	[[nodiscard]] QCoro::Task<void> do_events();
 	void check_item_slots();
-	[[nodiscard]] QCoro::Task<void> do_construction();
 
 	const QPoint &get_tile_pos() const;
 	tile *get_tile() const;

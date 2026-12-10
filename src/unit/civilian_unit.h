@@ -136,6 +136,16 @@ public:
 		return this->is_moving() || this->is_working();
 	}
 
+	const building_type *get_under_construction_building() const
+	{
+		return this->under_construction_building;
+	}
+
+	const site *get_under_construction_building_site() const
+	{
+		return this->under_construction_building_site;
+	}
+
 	std::vector<const building_type *> get_buildable_buildings_for_site(const site *site) const;
 	bool has_buildable_buildings_for_site(const site *site) const;
 	site_map<std::vector<const building_type *>> get_buildable_buildings() const;
@@ -151,7 +161,12 @@ public:
 	Q_INVOKABLE bool can_build_on_tile() const;
 	Q_INVOKABLE void build_on_tile();
 
-	Q_INVOKABLE void cancel_work();
+	[[nodiscard]] QCoro::Task<void> cancel_work(const bool disbanding);
+
+	Q_INVOKABLE QCoro::QmlTask cancel_work()
+	{
+		return this->cancel_work(false);
+	}
 
 	resource_map<std::vector<QPoint>> get_improvable_resource_tiles() const;
 	QVariantList get_improvable_resource_tiles_qvariant_list() const;

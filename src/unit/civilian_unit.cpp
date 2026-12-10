@@ -198,6 +198,10 @@ QCoro::Task<void> civilian_unit::do_turn()
 
 				co_await this->under_construction_building_site->get_game_data()->add_building(this->under_construction_building);
 
+				this->get_under_construction_building_site()->get_game_data()->get_building_slot(this->get_under_construction_building()->get_slot_type())->set_under_construction_building(nullptr);
+
+				emit this->get_owner()->get_game_data()->building_built(this->get_under_construction_building(), this->get_under_construction_building_site());
+
 				this->under_construction_building = nullptr;
 				this->under_construction_building_site = nullptr;
 			}
@@ -209,6 +213,9 @@ QCoro::Task<void> civilian_unit::do_turn()
 
 				this->under_construction_pathway = nullptr;
 			}
+
+			//disband after work has stopped
+			co_await this->disband(false);
 		}
 	}
 }
@@ -389,10 +396,7 @@ void civilian_unit::move_to(const metternich::province *province)
 void civilian_unit::cancel_move()
 {
 	assert_throw(this->original_province != nullptr);
-
-	if (this->is_working()) {
-		this->cancel_work();
-	}
+	assert_throw(!this->is_working());
 
 	this->set_province(this->original_province);
 	this->set_original_province(nullptr);
@@ -498,6 +502,8 @@ void civilian_unit::build_building(const building_type *building_type, const sit
 	for (const auto &[commodity, cost] : building_type->get_commodity_costs_for_site(site)) {
 		domain_economy->change_stored_commodity(commodity, -cost);
 	}
+
+	this->get_under_construction_building_site()->get_game_data()->get_building_slot(this->get_under_construction_building()->get_slot_type())->set_under_construction_building(this->get_under_construction_building());
 }
 
 std::vector<const metternich::province *> civilian_unit::get_buildable_provinces() const
@@ -568,14 +574,16 @@ void civilian_unit::build_on_tile()
 {
 }
 
-void civilian_unit::cancel_work()
+QCoro::Task<void> civilian_unit::cancel_work(const bool disbanding)
 {
-	if (this->under_construction_building != nullptr) {
+	if (this->get_under_construction_building() != nullptr) {
 		domain_economy *domain_economy = this->get_owner()->get_economy();
 
-		for (const auto &[commodity, cost] : this->under_construction_building->get_commodity_costs_for_site(this->under_construction_building_site)) {
+		for (const auto &[commodity, cost] : this->get_under_construction_building()->get_commodity_costs_for_site(this->get_under_construction_building_site())) {
 			domain_economy->change_stored_commodity(commodity, cost);
 		}
+
+		this->get_under_construction_building_site()->get_game_data()->get_building_slot(this->get_under_construction_building()->get_slot_type())->set_under_construction_building(nullptr);
 	}
 
 	if (this->under_construction_pathway != nullptr) {
@@ -592,6 +600,11 @@ void civilian_unit::cancel_work()
 	this->under_construction_pathway = nullptr;
 	this->exploring = false;
 	this->prospecting = false;
+
+	if (!disbanding) {
+		//disband after work has stopped
+		co_await this->disband(false);
+	}
 }
 
 resource_map<std::vector<QPoint>> civilian_unit::get_improvable_resource_tiles() const
@@ -833,7 +846,7 @@ QCoro::Task<void> civilian_unit::disband(const bool dead)
 	}
 
 	if (this->is_working()) {
-		this->cancel_work();
+		co_await this->cancel_work(true);
 	}
 
 	assert_throw(this->get_province() != nullptr);

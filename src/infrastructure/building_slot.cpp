@@ -5,6 +5,7 @@
 #include "culture/culture.h"
 #include "domain/domain.h"
 #include "domain/domain_economy.h"
+#include "domain/domain_game_data.h"
 #include "domain/domain_technology.h"
 #include "game/game.h"
 #include "infrastructure/building_item_slot.h"
@@ -18,6 +19,7 @@
 #include "map/site_game_data.h"
 #include "script/condition/and_condition.h"
 #include "script/modifier.h"
+#include "unit/civilian_unit.h"
 #include "util/assert_util.h"
 #include "util/container_util.h"
 #include "util/vector_util.h"
@@ -454,36 +456,34 @@ bool building_slot::can_build_wonder(const metternich::wonder *wonder) const
 	return this->can_gain_wonder(wonder);
 }
 
-void building_slot::build_building(const building_type *building)
+QCoro::Task<void> building_slot::build_building_coro(const building_type *building)
 {
 	assert_throw(building != nullptr);
 
+	civilian_unit *builder = this->get_domain()->get_game_data()->create_civilian_unit(building->get_builder_civilian_unit_types(), this->get_holding()->get_game_data()->get_province(), building->get_construction_skill());
+	if (builder == nullptr) {
+		co_return;
+	}
+
 	if (this->get_under_construction_building() != nullptr) {
-		this->cancel_construction();
+		co_await this->cancel_construction_coro();
 	}
 
-	domain_economy *domain_economy = this->get_domain()->get_economy();
-
-	for (const auto &[commodity, cost] : building->get_commodity_costs_for_site(this->get_holding())) {
-		domain_economy->change_stored_commodity(commodity, -cost);
-	}
-
-	this->set_under_construction_building(building);
+	builder->build_building(building, this->get_holding());
 }
 
-void building_slot::cancel_construction()
+QCoro::Task<void> building_slot::cancel_construction_coro()
 {
 	if (this->get_under_construction_building() == nullptr) {
-		return;
+		co_return;
 	}
 
-	domain_economy *domain_economy = this->get_domain()->get_economy();
-
-	for (const auto &[commodity, cost] : this->get_under_construction_building()->get_commodity_costs_for_site(this->get_holding())) {
-		domain_economy->change_stored_commodity(commodity, cost);
+	for (civilian_unit *civilian_unit : this->get_holding()->get_game_data()->get_province()->get_game_data()->get_civilian_units()) {
+		if (civilian_unit->get_under_construction_building_site() == this->get_holding() && civilian_unit->get_under_construction_building() == this->get_under_construction_building()) {
+			co_await civilian_unit->cancel_work(false);
+			break;
+		}
 	}
-
-	this->set_under_construction_building(nullptr);
 }
 
 const building_type *building_slot::get_buildable_building() const

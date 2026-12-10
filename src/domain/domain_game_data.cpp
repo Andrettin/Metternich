@@ -602,7 +602,12 @@ QCoro::Task<void> domain_game_data::do_turn()
 
 		co_await this->do_decisions();
 
-		for (const qunique_ptr<civilian_unit> &civilian_unit : this->civilian_units) {
+		std::vector<civilian_unit *> civilian_units;
+		for (const qunique_ptr<civilian_unit> &civilian_unit : this->get_civilian_units()) {
+			//create a local civilian units vector, since their turn processing can result in the civilian unit's disbandment
+			civilian_units.push_back(civilian_unit.get());
+		}
+		for (civilian_unit *civilian_unit : civilian_units) {
 			co_await civilian_unit->do_turn();
 		}
 
@@ -763,7 +768,8 @@ void domain_game_data::do_civilian_unit_recruitment()
 			assert_throw(recruitment_count > 0);
 
 			for (int i = 0; i < recruitment_count; ++i) {
-				const bool created = this->create_civilian_unit({ civilian_unit_type }, nullptr, nullptr);
+				const civilian_unit *civilian_unit = this->create_civilian_unit({ civilian_unit_type }, nullptr, nullptr);
+				const bool created = civilian_unit != nullptr;
 				const bool restore_costs = !created;
 				this->change_civilian_unit_recruitment_count(civilian_unit_type, -1, restore_costs);
 			}
@@ -3214,7 +3220,7 @@ QDate domain_game_data::get_historical_ruler_end_date(const character *character
 	return QDate();
 }
 
-bool domain_game_data::create_civilian_unit(const std::vector<const civilian_unit_type *> &civilian_unit_types, const province *deployment_province, const skill *task_skill)
+civilian_unit *domain_game_data::create_civilian_unit(const std::vector<const civilian_unit_type *> &civilian_unit_types, const province *deployment_province, const skill *task_skill)
 {
 	assert_throw(!this->is_under_anarchy());
 
@@ -3258,7 +3264,7 @@ bool domain_game_data::create_civilian_unit(const std::vector<const civilian_uni
 	}
 
 	if (potential_characters.empty()) {
-		return false;
+		return nullptr;
 	}
 
 	const character *chosen_character = vector::get_random(potential_characters);
@@ -3269,9 +3275,10 @@ bool domain_game_data::create_civilian_unit(const std::vector<const civilian_uni
 
 	civilian_unit->set_province(deployment_province);
 
+	metternich::civilian_unit *civilian_unit_ptr = civilian_unit.get();
 	this->add_civilian_unit(std::move(civilian_unit));
 
-	return true;
+	return civilian_unit_ptr;
 }
 
 void domain_game_data::add_civilian_unit(qunique_ptr<civilian_unit> &&civilian_unit)

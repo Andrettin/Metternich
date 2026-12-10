@@ -88,8 +88,20 @@ public:
 	bool can_gain_wonder(const wonder *wonder) const;
 	bool can_build_wonder(const wonder *wonder) const;
 
-	Q_INVOKABLE void build_building(const metternich::building_type *building);
-	Q_INVOKABLE void cancel_construction();
+	[[nodiscard]] QCoro::Task<void> build_building_coro(const metternich::building_type *building);
+
+	Q_INVOKABLE QCoro::QmlTask build_building(const metternich::building_type *building)
+	{
+		return this->build_building_coro(building);
+	}
+
+	[[nodiscard]] QCoro::Task<void> cancel_construction_coro();
+
+	Q_INVOKABLE QCoro::QmlTask cancel_construction()
+	{
+		return this->cancel_construction_coro();
+	}
+
 	Q_INVOKABLE const metternich::building_type *get_buildable_building() const;
 	Q_INVOKABLE const metternich::wonder *get_buildable_wonder() const;
 
