@@ -868,6 +868,7 @@ Rectangle {
 			
 			onClicked: {
 				selected_civilian_unit.cancel_work()
+				selected_civilian_unit = null
 			}
 			
 			onHoveredChanged: {
