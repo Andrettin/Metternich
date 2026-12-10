@@ -2752,6 +2752,10 @@ void province_game_data::set_commodity_bonus_for_tile_threshold(const commodity 
 
 QString province_game_data::get_province_level_taxation_qstring() const
 {
+	if (this->get_province_level_taxation() == 0) {
+		return QString();
+	}
+
 	return defines::get()->get_wealth_commodity()->value_to_qstring(this->get_province_level_taxation());
 }
 
@@ -2835,6 +2839,10 @@ decimillesimal_int province_game_data::process_taxable_target_income(const decim
 
 QString province_game_data::get_tolls_qstring() const
 {
+	if (this->get_tolls() == 0) {
+		return QString();
+	}
+
 	return defines::get()->get_wealth_commodity()->value_to_qstring(this->get_tolls());
 }
 
