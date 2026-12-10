@@ -2096,7 +2096,7 @@ void game::add_domain(domain *domain)
 QCoro::Task<void> game::remove_domain(domain *domain)
 {
 	for (const character *character : domain->get_game_data()->get_characters()) {
-		character->get_game_data()->set_domain(nullptr);
+		co_await character->get_game_data()->set_domain(nullptr);
 	}
 
 	domain->get_military()->clear_leaders();

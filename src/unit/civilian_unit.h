@@ -107,6 +107,7 @@ public:
 	}
 
 	void set_character(const metternich::character *character);
+	[[nodiscard]] QCoro::Task<void> on_character_lost();
 
 	const province *get_province() const;
 	void set_province(const province *province);

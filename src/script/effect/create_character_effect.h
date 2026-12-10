@@ -87,7 +87,7 @@ public:
 			co_await created_character->get_game_data()->set_health(this->health);
 		}
 
-		created_character->get_game_data()->set_domain(scope);
+		co_await created_character->get_game_data()->set_domain(scope);
 		co_await scope->get_game_data()->on_character_recruited(created_character);
 
 		if (!this->saved_scope_name.empty()) {

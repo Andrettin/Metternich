@@ -483,7 +483,7 @@ QCoro::Task<void> domain_game_data::apply_history(const QDate &start_date)
 			throw std::runtime_error(std::format("Cannot set \"{}\" as an office holder for \"{}\", as they are already assigned to another domain.", office_holder->get_identifier(), this->domain->get_identifier()));
 		}
 
-		office_holder_game_data->set_domain(this->domain);
+		co_await office_holder_game_data->set_domain(this->domain);
 		co_await domain_government->set_office_holder(office, office_holder);
 	}
 
@@ -2984,7 +2984,7 @@ QCoro::Task<void> domain_game_data::check_characters()
 				continue;
 			}
 
-			site_character->get_game_data()->set_domain(this->domain);
+			co_await site_character->get_game_data()->set_domain(this->domain);
 
 			if (this->domain == game::get()->get_player_domain()) {
 				engine_interface::get()->add_notification(std::format("{} Joined Us", site_character->get_game_data()->get_full_name()), site_character, std::format("{} has joined our domain!", site_character->get_game_data()->get_full_name()));
@@ -3136,7 +3136,7 @@ QCoro::Task<void> domain_game_data::generate_ruler()
 	assert_throw(!ruler_character_classes.empty() || !government_type->get_ruler_monster_types().empty());
 
 	const character *ruler = co_await this->generate_character(ruler_character_classes, government_type->get_ruler_monster_types(), 1, gender::none);
-	ruler->get_game_data()->set_domain(this->domain);
+	co_await ruler->get_game_data()->set_domain(this->domain);
 
 	co_await this->on_character_recruited(ruler);
 	co_await this->get_government()->set_office_holder(defines::get()->get_ruler_office(), ruler);
@@ -3192,8 +3192,6 @@ QDate domain_game_data::get_historical_ruler_end_date(const character *character
 
 const character *domain_game_data::get_best_civilian_unit_character(std::vector<const civilian_unit_type *> civilian_unit_types, const skill *task_skill) const
 {
-	assert_throw(!this->is_under_anarchy());
-
 	std::erase_if(civilian_unit_types, [this](const civilian_unit_type *civilian_unit_type) {
 		return !this->can_gain_civilian_unit(civilian_unit_type);
 	});

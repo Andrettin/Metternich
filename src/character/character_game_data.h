@@ -179,7 +179,7 @@ public:
 		return this->domain;
 	}
 
-	void set_domain(const metternich::domain *domain);
+	[[nodiscard]] QCoro::Task<void> set_domain(const metternich::domain *domain);
 
 	int get_age() const;
 	age_category get_age_category() const;

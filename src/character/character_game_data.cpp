@@ -1160,7 +1160,7 @@ QCoro::Task<void> character_game_data::apply_history(const QDate &start_date)
 	if (domain != nullptr && domain->get_game_data()->is_alive()) {
 		assert_throw(!domain->get_game_data()->is_under_anarchy());
 
-		this->set_domain(domain);
+		co_await this->set_domain(domain);
 
 		if (this->character->get_military_unit_category() != military_unit_category::none) {
 			const province *deployment_province = character_history->get_deployment_province();
@@ -1173,7 +1173,7 @@ QCoro::Task<void> character_game_data::apply_history(const QDate &start_date)
 	}
 
 	if (this->get_domain() == nullptr && this->get_home_site() != nullptr) {
-		this->set_domain(this->get_home_site()->get_game_data()->get_owner());
+		co_await this->set_domain(this->get_home_site()->get_game_data()->get_owner());
 	}
 }
 
@@ -1363,13 +1363,17 @@ void character_game_data::check_portrait()
 	emit portrait_changed();
 }
 
-void character_game_data::set_domain(const metternich::domain *domain)
+QCoro::Task<void> character_game_data::set_domain(const metternich::domain *domain)
 {
 	if (domain == this->get_domain()) {
-		return;
+		co_return;
 	}
 
 	if (this->get_domain() != nullptr) {
+		if (this->get_civilian_unit() != nullptr) {
+			co_await this->get_civilian_unit()->on_character_lost();
+		}
+
 		this->get_domain()->get_game_data()->remove_character(this->character);
 	}
 
@@ -1447,7 +1451,7 @@ QCoro::Task<void> character_game_data::die()
 		}
 
 		if (this->get_civilian_unit() != nullptr) {
-			co_await this->get_civilian_unit()->disband(false);
+			co_await this->get_civilian_unit()->on_character_lost();
 		}
 
 		assert_throw(this->get_office() == nullptr);
@@ -1481,7 +1485,7 @@ QCoro::Task<void> character_game_data::die()
 		}
 
 		assert_throw(this->get_office() == nullptr);
-		this->set_domain(nullptr);
+		co_await this->set_domain(nullptr);
 	}
 
 	if (this->is_deity() && this->character->get_deity()->is_apotheotic()) {
@@ -3715,20 +3719,13 @@ QCoro::Task<void> character_game_data::set_office(const metternich::office *offi
 	if (this->get_civilian_unit() != nullptr && old_deployable_civilian_unit_type != deployable_civilian_unit_type) {
 		assert_throw(old_deployable_civilian_unit_type != nullptr);
 
-		//if the character's deployable civilian unit type changed as a consequence of the office change, try the following, in succession:
-		//1. check if their new civilian unit type can continue the current work
-		//2. check if the character can be replaced by another
-		//3. the above, undeploy the civilian unit
+		//if the character's deployable civilian unit type changed as a consequence of the office change, check if their new civilian unit type can continue the current work
+		//otherwise, inform the civilian unit that it must seek a replacement or disband itself
 
 		if (deployable_civilian_unit_type != nullptr && this->get_civilian_unit()->can_have_type(deployable_civilian_unit_type)) {
 			this->get_civilian_unit()->set_type(deployable_civilian_unit_type);
 		} else {
-			const metternich::character *best_replacement_character = this->get_domain()->get_game_data()->get_best_civilian_unit_character({ old_deployable_civilian_unit_type }, this->get_civilian_unit()->get_task_skill());
-			if (best_replacement_character != nullptr) {
-				this->get_civilian_unit()->set_character(best_replacement_character);
-			} else {
-				co_await this->undeploy();
-			}
+			co_await this->get_civilian_unit()->on_character_lost();
 		}
 	}
 

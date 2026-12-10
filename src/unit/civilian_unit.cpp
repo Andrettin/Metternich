@@ -320,6 +320,17 @@ void civilian_unit::set_character(const metternich::character *character)
 	}
 }
 
+QCoro::Task<void> civilian_unit::on_character_lost()
+{
+	//check if there is a valid replacement character for the civilian unit, and if not, disband it
+	const metternich::character *best_replacement_character = this->get_owner()->get_game_data()->get_best_civilian_unit_character({ this->get_type() }, this->get_task_skill());
+	if (best_replacement_character != nullptr) {
+		this->set_character(best_replacement_character);
+	} else {
+		co_await this->disband(false);
+	}
+}
+
 const province *civilian_unit::get_province() const
 {
 	return this->province;
