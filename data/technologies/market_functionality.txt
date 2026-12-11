@@ -43,6 +43,19 @@ business_regulations = {
 	modifier = {
 		taxation_efficiency = 1
 	}
+	weight_factor = {
+		modifier = {
+			factor = 1.05
+		}
+		modifier = {
+			factor = 1.2
+			rank >= great_power
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
+	}
 }
 
 limited_partnership_company = {

@@ -24,6 +24,31 @@ bank_inspection_board = {
 		capitalist_bonus = 5
 		taxation_efficiency = 5
 	}
+	weight_factor = {
+		modifier = {
+			factor = 1.1
+		}
+		modifier = {
+			factor = 1.5
+			rank >= secondary_power
+		}
+		#modifier = {
+		#	factor = 1.25
+		#	economic_policy = laissez_faire
+		#}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 30
+		}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 60
+		}
+	}
 }
 
 mutual_funds = {
@@ -38,5 +63,22 @@ mutual_funds = {
 	modifier = {
 		capitalist_bonus = 5
 		taxation_efficiency = 5
+	}
+	weight_factor = {
+		modifier = {
+			factor = 1.1
+		}
+		modifier = {
+			factor = 1.5
+			rank >= secondary_power
+		}
+		#modifier = {
+		#	factor = 1.25
+		#	economic_policy = laissez_faire
+		#}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
 	}
 }

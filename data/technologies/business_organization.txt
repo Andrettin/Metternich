@@ -12,6 +12,31 @@ organized_factories = {
 		capitalist_bonus = 5
 		industrial_output_modifier = 1
 	}
+	weight_factor = {
+		modifier = {
+			factor = 1.05
+		}
+		modifier = {
+			factor = 1.2
+			rank >= great_power
+		}
+		#modifier = {
+		#	factor = 1.25
+		#	economic_policy = laissez_faire
+		#}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 30
+		}
+		modifier = {
+			factor = 1.25
+			literacy_rate >= 60
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
+	}
 }
 
 scientific_management = {
@@ -26,6 +51,31 @@ scientific_management = {
 	modifier = {
 		capitalist_bonus = 5
 		industrial_output_modifier = 1
+	}
+	weight_factor = {
+		modifier = {
+			factor = 1.05
+		}
+		modifier = {
+			factor = 1.2
+			rank >= great_power
+		}
+		#modifier = {
+		#	factor = 1.5
+		#	economic_policy = laissez_faire
+		#}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 30
+		}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 60
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
 	}
 }
 
@@ -42,6 +92,19 @@ time_saving_measures = {
 		capitalist_bonus = 5
 		industrial_output_modifier = 1
 	}
+	weight_factor = {
+		modifier = {
+			factor = 1.05
+		}
+		modifier = {
+			factor = 1.2
+			rank >= great_power
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
+	}
 }
 
 management_strategy = {
@@ -56,6 +119,19 @@ management_strategy = {
 	modifier = {
 		capitalist_bonus = 5
 		industrial_output_modifier = 1
+	}
+	weight_factor = {
+		modifier = {
+			factor = 1.05
+		}
+		modifier = {
+			factor = 1.2
+			rank >= great_power
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
 	}
 }
 
@@ -158,5 +234,18 @@ organizational_development = {
 	modifier = {
 		capitalist_bonus = 5
 		industrial_output_modifier = 1
+	}
+	weight_factor = {
+		modifier = {
+			factor = 1.05
+		}
+		modifier = {
+			factor = 1.2
+			rank >= great_power
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
 	}
 }

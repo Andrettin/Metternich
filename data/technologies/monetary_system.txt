@@ -22,6 +22,31 @@ modern_central_bank_system = {
 	modifier = {
 		capitalist_bonus = 5
 	}
+	weight_factor = {
+		modifier = {
+			factor = 1.1
+		}
+		modifier = {
+			factor = 1.1
+			rank >= secondary_power
+		}
+		#modifier = {
+		#	factor = 1.25
+		#	economic_policy = laissez_faire
+		#}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 30
+		}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 60
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
+	}
 }
 
 market_determined_exchange_rates = {
@@ -35,5 +60,22 @@ market_determined_exchange_rates = {
 	}
 	modifier = {
 		capitalist_bonus = 5
+	}
+	weight_factor = {
+		modifier = {
+			factor = 1.1
+		}
+		#modifier = {
+		#	factor = 1.25
+		#	economic_policy = laissez_faire
+		#}
+		modifier = {
+			factor = 1.1
+			rank >= secondary_power
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
 	}
 }

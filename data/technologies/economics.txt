@@ -12,6 +12,23 @@ early_classical_theory_and_critique = {
 	modifier = {
 		capitalist_bonus = 2
 	}
+	weight_factor = {
+		modifier = {
+			factor = 2
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 30
+		}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 60
+		}
+	}
 }
 
 late_classical_theory = {
@@ -25,6 +42,23 @@ late_classical_theory = {
 	}
 	modifier = {
 		capitalist_bonus = 2
+	}
+	weight_factor = {
+		modifier = {
+			factor = 1.01
+		}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 30
+		}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 60
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
 	}
 }
 
@@ -40,6 +74,23 @@ collectivist_theory = {
 	modifier = {
 		capitalist_bonus = 2
 	}
+	weight_factor = {
+		modifier = {
+			factor = 1.01
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 30
+		}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 60
+		}
+	}
 }
 
 historical_theory = {
@@ -53,6 +104,23 @@ historical_theory = {
 	}
 	modifier = {
 		capitalist_bonus = 2
+	}
+	weight_factor = {
+		modifier = {
+			factor = 1.01
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 30
+		}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 60
+		}
 	}
 }
 
@@ -68,6 +136,20 @@ neoclassical_theory = {
 	modifier = {
 		capitalist_bonus = 2
 	}
+	weight_factor = {
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 30
+		}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 60
+		}
+	}
 }
 
 keynesian_economics = {
@@ -81,5 +163,22 @@ keynesian_economics = {
 	}
 	modifier = {
 		capitalist_bonus = 2
+	}
+	weight_factor = {
+		modifier = {
+			factor = 1.01
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 30
+		}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 60
+		}
 	}
 }
