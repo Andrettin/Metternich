@@ -151,6 +151,9 @@ colonialism = {
 	discovery_yearly_chance = {
 		base_value = 5
 	}
+	modifier = {
+		trade_power = 10
+	}
 }
 
 maritime_law = {
