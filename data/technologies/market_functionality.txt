@@ -1,3 +1,35 @@
+join_stock_company = {
+	name = "Joint-Stock Company"
+	subcategory = market_functionality
+	portrait = trading_post
+	icon = chest
+	period = revolutionary_age
+	spread_from_neighbor = false
+	prerequisites = {
+		global_trade #earlier trade practices technology
+		enlightenment #to place it in the appropriate period
+	}
+	modifier = {
+		capitalist_bonus = 3
+		taxation_efficiency = 1
+		trade_efficiency = 2
+	}
+	monthly_chance = {
+		base_value = 2
+		
+		modifier = {
+			additive = true
+			factor = 2
+			technology = limited_partnership_company
+		}
+		#modifier = {
+		#	additive = true
+		#	factor = 2
+		#	ruling_party_ideology = liberal
+		#}
+	}
+}
+
 business_regulations = {
 	name = "Business Regulations"
 	subcategory = market_functionality
@@ -42,35 +74,5 @@ limited_partnership_company = {
 				rank >= great_power
 			}
 		}
-	}
-}
-
-join_stock_company = {
-	name = "Joint-Stock Company"
-	subcategory = market_functionality
-	portrait = trading_post
-	icon = chest
-	period = industrial_age
-	spread_from_neighbor = false
-	prerequisites = {
-		business_regulations
-	}
-	modifier = {
-		capitalist_bonus = 3
-		taxation_efficiency = 1
-	}
-	monthly_chance = {
-		base_value = 2
-		
-		modifier = {
-			additive = true
-			factor = 2
-			technology = limited_partnership_company
-		}
-		#modifier = {
-		#	additive = true
-		#	factor = 2
-		#	ruling_party_ideology = liberal
-		#}
 	}
 }
