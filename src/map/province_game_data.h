@@ -531,12 +531,7 @@ public:
 		return this->taxation_efficiency_modifier;
 	}
 
-	void set_taxation_efficiency_modifier(const int value);
-
-	void change_taxation_efficiency_modifier(const int change)
-	{
-		this->set_taxation_efficiency_modifier(this->get_taxation_efficiency_modifier() + change);
-	}
+	void change_taxation_efficiency_modifier(const int change, const bool update_province_taxation = true);
 
 	int get_trade_efficiency_modifier() const
 	{

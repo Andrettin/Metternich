@@ -554,6 +554,9 @@ QCoro::Task<void> province_game_data::set_owner(const domain *domain)
 		}
 	}
 
+	//update province taxation, since the owner change might have resulted in a changed taxation efficiency
+	this->update_province_level_taxation();
+
 	//clear military unit recruitment if the owner changes
 	this->clear_military_unit_recruitment_counts();
 
@@ -2863,15 +2866,17 @@ void province_game_data::change_tolls(const decimillesimal_int &change)
 	}
 }
 
-void province_game_data::set_taxation_efficiency_modifier(const int value)
+void province_game_data::change_taxation_efficiency_modifier(const int change, const bool update_province_taxation)
 {
-	if (value == this->get_taxation_efficiency_modifier()) {
+	if (change == 0) {
 		return;
 	}
 
-	this->taxation_efficiency_modifier = value;
+	this->taxation_efficiency_modifier += change;
 
-	this->update_province_level_taxation();
+	if (update_province_taxation) {
+		this->update_province_level_taxation();
+	}
 }
 
 void province_game_data::set_trade_efficiency_modifier(const int value)

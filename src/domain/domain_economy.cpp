@@ -1511,15 +1511,13 @@ void domain_economy::change_capital_commodity_bonus_per_population(const commodi
 	}
 }
 
-void domain_economy::set_taxation_efficiency_modifier(const int value)
+void domain_economy::change_taxation_efficiency_modifier(const int change)
 {
-	if (value == this->get_taxation_efficiency_modifier()) {
+	if (change == 0) {
 		return;
 	}
 
-	const int change = value - this->get_taxation_efficiency_modifier();
-
-	this->taxation_efficiency_modifier = value;
+	this->taxation_efficiency_modifier += change;
 
 	for (const province *province : this->get_game_data()->get_provinces()) {
 		province->get_game_data()->change_taxation_efficiency_modifier(change);
