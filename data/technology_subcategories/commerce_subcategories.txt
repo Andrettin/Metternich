@@ -16,6 +16,12 @@ fairs_and_routes = {
 	icon = globe
 }
 
+market_functionality = {
+	name = "Market Functionality"
+	category = commerce
+	icon = settlement
+}
+
 trade_practices = {
 	name = "Trade Practices"
 	category = commerce

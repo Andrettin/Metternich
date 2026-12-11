@@ -1,0 +1,76 @@
+business_regulations = {
+	name = "Business Regulations"
+	subcategory = market_functionality
+	portrait = coinage
+	icon = chest
+	period = steam_age
+	prerequisites = {
+		global_trade #earlier trade practices technology
+		late_classical_theory #to place it in the appropriate period
+	}
+	modifier = {
+		taxation_efficiency = 1
+	}
+}
+
+limited_partnership_company = {
+	name = "Limited Partnership Company"
+	subcategory = market_functionality
+	portrait = trading_post
+	icon = chest
+	period = industrial_age
+	spread_from_neighbor = false
+	prerequisites = {
+		business_regulations
+	}
+	modifier = {
+		capitalist_bonus = 3
+		taxation_efficiency = 1
+	}
+	monthly_chance = {
+		base_value = 2
+		
+		#modifier = {
+		#	additive = true
+		#	factor = 2
+		#	economic_policy = laissez_faire
+		#}
+		modifier = {
+			additive = true
+			factor = 2
+			domain = {
+				rank >= great_power
+			}
+		}
+	}
+}
+
+join_stock_company = {
+	name = "Joint-Stock Company"
+	subcategory = market_functionality
+	portrait = trading_post
+	icon = chest
+	period = industrial_age
+	spread_from_neighbor = false
+	prerequisites = {
+		business_regulations
+	}
+	modifier = {
+		capitalist_bonus = 3
+		taxation_efficiency = 1
+	}
+	monthly_chance = {
+		base_value = 2
+		
+		modifier = {
+			additive = true
+			factor = 2
+			technology = limited_partnership_company
+		}
+		#modifier = {
+		#	additive = true
+		#	factor = 2
+		#	ruling_party_ideology = liberal
+		#}
+	}
+}
