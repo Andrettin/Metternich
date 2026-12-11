@@ -1,4 +1,4 @@
-join_stock_company = {
+joint_stock_company = {
 	name = "Joint-Stock Company"
 	subcategory = market_functionality
 	portrait = trading_post
