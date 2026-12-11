@@ -13,3 +13,73 @@ early_classical_theory_and_critique = {
 		capitalist_bonus = 2
 	}
 }
+
+late_classical_theory = {
+	name = "Late Classical Theory"
+	subcategory = economic_thought
+	portrait = coinage
+	icon = chest
+	period = napoleonic_age
+	prerequisites = {
+		early_classical_theory_and_critique
+	}
+	modifier = {
+		capitalist_bonus = 2
+	}
+}
+
+collectivist_theory = {
+	name = "Collectivist Theory"
+	subcategory = economic_thought
+	portrait = coinage
+	icon = chest
+	period = steam_age
+	prerequisites = {
+		late_classical_theory
+	}
+	modifier = {
+		capitalist_bonus = 2
+	}
+}
+
+historical_theory = {
+	name = "Historical Theory"
+	subcategory = economic_thought
+	portrait = coinage
+	icon = chest
+	period = industrial_age
+	prerequisites = {
+		collectivist_theory
+	}
+	modifier = {
+		capitalist_bonus = 2
+	}
+}
+
+neoclassical_theory = {
+	name = "Neoclassical Theory"
+	subcategory = economic_thought
+	portrait = coinage
+	icon = chest
+	period = imperial_age
+	prerequisites = {
+		historical_theory
+	}
+	modifier = {
+		capitalist_bonus = 2
+	}
+}
+
+keynesian_economics = {
+	name = "Keynesian Economics"
+	subcategory = economic_thought
+	portrait = coinage
+	icon = chest
+	period = modern_age
+	prerequisites = {
+		neoclassical_theory
+	}
+	modifier = {
+		capitalist_bonus = 2
+	}
+}
