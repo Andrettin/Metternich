@@ -152,7 +152,7 @@ colonialism = {
 		base_value = 5
 	}
 	modifier = {
-		trade_power = 10
+		trade_power_modifier = 10
 	}
 }
 
