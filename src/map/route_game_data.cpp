@@ -276,17 +276,19 @@ void route_game_data::apply_output(const int multiplier)
 	assert_throw(this->route->get_output_commodity() != nullptr);
 
 	if (this->route->is_trade_route()) {
-		std::vector<const province *> owned_path_provinces = this->route->get_path_provinces();
-		std::erase_if(owned_path_provinces, [](const province *province) {
-			return province->get_game_data()->get_owner() == nullptr;
+		std::vector<const province *> ownable_path_provinces = this->route->get_path_provinces();
+		std::erase_if(ownable_path_provinces, [](const province *province) {
+			return province->is_water_zone();
 		});
 
-		const decimillesimal_int base_toll_per_path_province = output * defines::get()->get_base_toll_percent() / 100 / owned_path_provinces.size();
+		if (!ownable_path_provinces.empty()) {
+			const decimillesimal_int base_toll_per_path_province = output * defines::get()->get_base_toll_percent() / 100 / ownable_path_provinces.size();
 
-		for (const province *path_province : owned_path_provinces) {
-			const decimillesimal_int toll = base_toll_per_path_province;
-			path_province->get_game_data()->change_tolls(toll * multiplier);
-			output -= toll;
+			for (const province *path_province : ownable_path_provinces) {
+				const decimillesimal_int toll = base_toll_per_path_province;
+				path_province->get_game_data()->change_tolls(toll * multiplier);
+				output -= toll;
+			}
 		}
 	}
 
