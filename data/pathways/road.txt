@@ -13,7 +13,7 @@ road = {
 	}
 	modifier = {
 		max_level = 1
-		movement_cost_modifier = -50 #halves movement cost
+		movement_speed_modifier = 100 #halves movement cost
 	}
 	domain_modifier = {
 		economy = 0.25

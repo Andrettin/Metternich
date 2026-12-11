@@ -924,7 +924,7 @@ set(script_modifier_effect_HDRS
 	src/script/modifier_effect/modifier_effect.ipp
 	src/script/modifier_effect/monthly_commodity_bonus_modifier_effect.h
 	src/script/modifier_effect/monthly_technology_category_research_modifier_effect.h
-	src/script/modifier_effect/movement_cost_modifier_effect.h
+	src/script/modifier_effect/movement_speed_modifier_effect.h
 	src/script/modifier_effect/natural_armor_class_modifier_effect.h
 	src/script/modifier_effect/natural_weapon_modifier_effect.h
 	src/script/modifier_effect/naval_range_modifier_effect.h

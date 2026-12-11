@@ -570,14 +570,14 @@ public:
 
 	decimillesimal_int get_movement_cost() const;
 
-	int get_movement_cost_modifier() const
+	int get_movement_speed_modifier() const
 	{
-		return this->movement_cost_modifier;
+		return this->movement_speed_modifier;
 	}
 
-	void change_movement_cost_modifier(const int change)
+	void change_movement_speed_modifier(const int change)
 	{
-		this->movement_cost_modifier += change;
+		this->movement_speed_modifier += change;
 	}
 
 	bool can_produce_commodity(const commodity *commodity) const;
@@ -656,7 +656,7 @@ private:
 	int trade_efficiency_modifier = 0;
 	int trade_power_modifier = 0;
 	data_entry_map<technology_category, int> technology_category_spread_modifiers;
-	int movement_cost_modifier = 0;
+	int movement_speed_modifier = 0;
 };
 
 }

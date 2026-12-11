@@ -134,8 +134,8 @@ void province_game_data::process_gsml_property(const gsml_property &property)
 		this->trade_efficiency_modifier = std::stoi(value);
 	} else if (key == "trade_power_modifier") {
 		this->trade_power_modifier = std::stoi(value);
-	} else if (key == "movement_cost_modifier") {
-		this->movement_cost_modifier = std::stoi(value);
+	} else if (key == "movement_speed_modifier") {
+		this->movement_speed_modifier = std::stoi(value);
 	} else {
 		throw std::runtime_error(std::format("Invalid province game data property: \"{}\".", key));
 	}
@@ -263,8 +263,8 @@ gsml_data province_game_data::to_gsml_data() const
 		data.add_property("trade_power_modifier", std::to_string(this->get_trade_power_modifier()));
 	}
 
-	if (this->get_movement_cost_modifier() != 0) {
-		data.add_property("movement_cost_modifier", std::to_string(this->get_movement_cost_modifier()));
+	if (this->get_movement_speed_modifier() != 0) {
+		data.add_property("movement_speed_modifier", std::to_string(this->get_movement_speed_modifier()));
 	}
 
 	if (!this->get_features().empty()) {
@@ -2924,8 +2924,8 @@ decimillesimal_int province_game_data::get_movement_cost() const
 {
 	decimillesimal_int movement_cost = decimillesimal_int(this->get_terrain()->get_movement_cost());
 
-	movement_cost *= 100 + this->get_movement_cost_modifier();
-	movement_cost /= 100;
+	movement_cost *= 100;
+	movement_cost /= std::max(100 + this->get_movement_speed_modifier(), 1);
 
 	return decimillesimal_int::max(movement_cost, decimillesimal_int::from_value(1));
 }
