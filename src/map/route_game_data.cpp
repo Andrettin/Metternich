@@ -268,26 +268,34 @@ void route_game_data::apply_output(const int multiplier)
 		return;
 	}
 
-	const decimillesimal_int output = this->get_output();
+	decimillesimal_int output = this->get_output();
 	if (output == 0) {
 		return;
 	}
 
 	assert_throw(this->route->get_output_commodity() != nullptr);
 
+	if (this->route->is_trade_route()) {
+		std::vector<const province *> owned_path_provinces = this->route->get_path_provinces();
+		std::erase_if(owned_path_provinces, [](const province *province) {
+			return province->get_game_data()->get_owner() == nullptr;
+		});
+
+		const decimillesimal_int base_toll_per_path_province = output * defines::get()->get_base_toll_percent() / 100 / owned_path_provinces.size();
+
+		for (const province *path_province : owned_path_provinces) {
+			const decimillesimal_int toll = base_toll_per_path_province;
+			path_province->get_game_data()->change_tolls(toll * multiplier);
+			output -= toll;
+		}
+	}
+
 	const int total_trade_power = this->get_total_trade_power();
 
 	for (const site *holding_site : this->route->get_connected_holdings()) {
 		const decimillesimal_int holding_output_share = this->get_holding_output_share(holding_site, output, total_trade_power);
 
-		if (this->route->is_trade_route()) {
-			const decimillesimal_int toll = holding_output_share * defines::get()->get_base_toll_percent() / 100;
-			const decimillesimal_int taxed_holding_output_share = holding_output_share - toll;
-			holding_site->get_game_data()->change_base_commodity_output(this->route->get_output_commodity(), taxed_holding_output_share * multiplier);
-			holding_site->get_game_data()->get_province()->get_game_data()->change_tolls(toll * multiplier);
-		} else {
-			holding_site->get_game_data()->change_base_commodity_output(this->route->get_output_commodity(), holding_output_share * multiplier);
-		}
+		holding_site->get_game_data()->change_base_commodity_output(this->route->get_output_commodity(), holding_output_share * multiplier);
 	}
 }
 
