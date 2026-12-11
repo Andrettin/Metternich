@@ -16,14 +16,26 @@ fairs_and_routes = {
 	icon = globe
 }
 
+financial_institutions = {
+	name = "Financial Institutions"
+	category = commerce
+	icon = gold
+}
+
 market_functionality = {
 	name = "Market Functionality"
 	category = commerce
 	icon = settlement
 }
 
+monetary_system = {
+	name = "Monetary System"
+	category = commerce
+	icon = wealth
+}
+
 trade_practices = {
 	name = "Trade Practices"
 	category = commerce
-	icon = wealth
+	icon = treaty
 }

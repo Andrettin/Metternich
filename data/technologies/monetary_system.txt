@@ -1,0 +1,39 @@
+coinage = {
+	name = "Coinage"
+	subcategory = monetary_system
+	portrait = coinage
+	icon = wealth
+	period = civic_age
+	prerequisites = {
+		mathematics
+	}
+}
+
+modern_central_bank_system = {
+	name = "Modern Central Bank System"
+	subcategory = financial_institutions
+	portrait = trading_post
+	icon = chest
+	period = imperial_age
+	prerequisites = {
+		coinage #earlier monetary technology
+		historical_theory #to place it in the appropriate period
+	}
+	modifier = {
+		capitalist_bonus = 5
+	}
+}
+
+market_determined_exchange_rates = {
+	name = "Market-Determined Exchange Rates"
+	subcategory = financial_institutions
+	portrait = trading_post
+	icon = chest
+	period = modern_age
+	prerequisites = {
+		modern_central_bank_system
+	}
+	modifier = {
+		capitalist_bonus = 5
+	}
+}

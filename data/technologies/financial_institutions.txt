@@ -1,0 +1,42 @@
+banking = {
+	name = "Banking"
+	subcategory = financial_institutions
+	portrait = coinage
+	icon = wealth
+	period = renaissance_age
+	prerequisites = {
+		letters_of_credit #seems reasonable
+		university
+	}
+}
+
+bank_inspection_board = {
+	name = "Bank Inspection Board"
+	subcategory = financial_institutions
+	portrait = coinage
+	icon = wealth
+	period = imperial_age
+	prerequisites = {
+		banking #earlier banking technology
+		historical_theory #to place it in the appropriate period
+	}
+	modifier = {
+		capitalist_bonus = 5
+		taxation_efficiency = 5
+	}
+}
+
+mutual_funds = {
+	name = "Mutual Funds"
+	subcategory = financial_institutions
+	portrait = coinage
+	icon = wealth
+	period = modern_age
+	prerequisites = {
+		bank_inspection_board
+	}
+	modifier = {
+		capitalist_bonus = 5
+		taxation_efficiency = 5
+	}
+}
