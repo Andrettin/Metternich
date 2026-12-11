@@ -48,7 +48,7 @@ management_strategy = {
 	name = "Management Strategy"
 	subcategory = business_organization
 	portrait = trading_post
-	icon = cog
+	icon = chest
 	period = imperial_age
 	prerequisites = {
 		time_saving_measures
