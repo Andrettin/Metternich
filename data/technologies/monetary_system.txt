@@ -11,7 +11,7 @@ coinage = {
 
 modern_central_bank_system = {
 	name = "Modern Central Bank System"
-	subcategory = financial_institutions
+	subcategory = monetary_system
 	portrait = trading_post
 	icon = chest
 	period = imperial_age
@@ -26,7 +26,7 @@ modern_central_bank_system = {
 
 market_determined_exchange_rates = {
 	name = "Market-Determined Exchange Rates"
-	subcategory = financial_institutions
+	subcategory = monetary_system
 	portrait = trading_post
 	icon = chest
 	period = modern_age

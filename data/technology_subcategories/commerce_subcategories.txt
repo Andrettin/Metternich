@@ -1,3 +1,9 @@
+business_organization = {
+	name = "Business Organization"
+	category = commerce
+	icon = cog
+}
+
 commerce_institutions = {
 	name = "Commerce Institutions"
 	category = commerce
