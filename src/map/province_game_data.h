@@ -526,6 +526,18 @@ public:
 	QString get_tolls_qstring() const;
 	void change_tolls(const decimillesimal_int &change);
 
+	int get_taxation_efficiency_modifier() const
+	{
+		return this->taxation_efficiency_modifier;
+	}
+
+	void set_taxation_efficiency_modifier(const int value);
+
+	void change_taxation_efficiency_modifier(const int change)
+	{
+		this->set_taxation_efficiency_modifier(this->get_taxation_efficiency_modifier() + change);
+	}
+
 	int get_trade_efficiency_modifier() const
 	{
 		return this->trade_efficiency_modifier;
@@ -645,6 +657,7 @@ private:
 	decimillesimal_int province_level_taxation; //taxation from the province level
 	site_map<decimillesimal_int> taxes_by_holding; //taxes paid to different holdings in the province
 	decimillesimal_int tolls; //tolls paid to the province's owner
+	int taxation_efficiency_modifier = 0;
 	int trade_efficiency_modifier = 0;
 	int trade_power_modifier = 0;
 	data_entry_map<technology_category, int> technology_category_spread_modifiers;

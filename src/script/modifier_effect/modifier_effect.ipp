@@ -83,6 +83,7 @@
 #include "script/modifier_effect/species_armor_class_bonus_modifier_effect.h"
 #include "script/modifier_effect/spell_modifier_effect.h"
 #include "script/modifier_effect/storage_capacity_modifier_effect.h"
+#include "script/modifier_effect/taxation_efficiency_modifier_effect.h"
 #include "script/modifier_effect/technology_cost_modifier_effect.h"
 #include "script/modifier_effect/technology_spread_modifier_effect.h"
 #include "script/modifier_effect/throughput_modifier_effect.h"
@@ -304,7 +305,9 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 	if constexpr (std::is_same_v<scope_type, const domain> || std::is_same_v<scope_type, const province>) {
 		static const std::string commodity_bonus_for_tile_threshold_suffix = "_bonus_for_tile_threshold";
 
-		if (key.ends_with(commodity_bonus_for_tile_threshold_suffix)) {
+		if (key == "taxation_efficiency") {
+			return std::make_unique<taxation_efficiency_modifier_effect<scope_type>>(value);
+		} else if (key.ends_with(commodity_bonus_for_tile_threshold_suffix)) {
 			const size_t commodity_identifier_size = key.size() - commodity_bonus_for_tile_threshold_suffix.size();
 			const commodity *commodity = commodity::get(key.substr(0, commodity_identifier_size));
 

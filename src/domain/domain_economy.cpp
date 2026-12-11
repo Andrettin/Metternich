@@ -86,6 +86,8 @@ void domain_economy::process_gsml_property(const gsml_property &property)
 		this->attribute_taxation = decimillesimal_int(value);
 	} else if (key == "throughput_modifier") {
 		this->throughput_modifier = std::stoi(value);
+	} else if (key == "taxation_efficiency_modifier") {
+		this->taxation_efficiency_modifier = std::stoi(value);
 	} else if (key == "trade_efficiency_modifier") {
 		this->trade_efficiency_modifier = std::stoi(value);
 	} else if (key == "trade_power_modifier") {
@@ -234,6 +236,10 @@ gsml_data domain_economy::to_gsml_data() const
 
 	if (!this->capital_commodity_bonuses_per_population.empty()) {
 		data.add_child(gsml_data::from_map(this->capital_commodity_bonuses_per_population, "capital_commodity_bonuses_per_population"));
+	}
+
+	if (this->get_taxation_efficiency_modifier() != 0) {
+		data.add_property("taxation_efficiency_modifier", std::to_string(this->get_taxation_efficiency_modifier()));
 	}
 
 	if (this->get_trade_efficiency_modifier() != 0) {
@@ -1502,6 +1508,21 @@ void domain_economy::change_capital_commodity_bonus_per_population(const commodi
 
 	if (this->get_game_data()->get_capital() != nullptr) {
 		this->get_game_data()->get_capital()->get_game_data()->calculate_commodity_outputs();
+	}
+}
+
+void domain_economy::set_taxation_efficiency_modifier(const int value)
+{
+	if (value == this->get_taxation_efficiency_modifier()) {
+		return;
+	}
+
+	const int change = value - this->get_taxation_efficiency_modifier();
+
+	this->taxation_efficiency_modifier = value;
+
+	for (const province *province : this->get_game_data()->get_provinces()) {
+		province->get_game_data()->change_taxation_efficiency_modifier(change);
 	}
 }
 
