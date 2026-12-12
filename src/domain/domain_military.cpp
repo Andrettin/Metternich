@@ -61,6 +61,8 @@ void domain_military::process_gsml_property(const gsml_property &property)
 		this->unit_upgrade_cost_modifier = std::stoi(value);
 	} else if (key == "leader_cost_modifier") {
 		this->leader_cost_modifier = std::stoi(value);
+	} else if (key == "fortification_defense_modifier") {
+		this->fortification_defense_modifier = std::stoi(value);
 	} else {
 		throw std::runtime_error(std::format("Invalid domain military property: \"{}\".", key));
 	}
@@ -155,6 +157,10 @@ gsml_data domain_military::to_gsml_data() const
 
 	if (!this->free_warship_promotion_counts.empty()) {
 		data.add_child(gsml_data::from_map(this->free_warship_promotion_counts, "free_warship_promotion_counts"));
+	}
+
+	if (this->get_fortification_defense_modifier() != 0) {
+		data.add_property("fortification_defense_modifier", std::to_string(this->get_fortification_defense_modifier()));
 	}
 
 	return data;
@@ -638,6 +644,15 @@ QCoro::Task<void> domain_military::set_free_warship_promotion_count(const promot
 			co_await military_unit->check_free_promotions();
 		}
 	}
+}
+
+void domain_military::change_fortification_defense_modifier(const int change)
+{
+	if (change == 0) {
+		return;
+	}
+
+	this->fortification_defense_modifier += change;
 }
 
 }

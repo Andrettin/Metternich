@@ -120,6 +120,8 @@ void province_game_data::process_gsml_property(const gsml_property &property)
 		this->under_construction_pathway = pathway::get(value);
 	} else if (key == "pathway_construction_progress") {
 		this->pathway_construction_progress = decimillesimal_int(value);
+	} else if (key == "fortification_defense_modifier") {
+		this->fortification_defense_modifier = std::stoi(value);
 	} else if (key == "holding_count") {
 		this->holding_count = std::stoi(value);
 	} else if (key == "total_holding_level") {
@@ -238,6 +240,10 @@ gsml_data province_game_data::to_gsml_data() const
 
 	if (this->get_pathway_construction_progress() != 0) {
 		data.add_property("pathway_construction_progress", this->get_pathway_construction_progress().to_string());
+	}
+
+	if (this->get_fortification_defense_modifier() != 0) {
+		data.add_property("fortification_defense_modifier", std::to_string(this->get_fortification_defense_modifier()));
 	}
 
 	if (this->holding_count != 0) {
@@ -1535,7 +1541,21 @@ int province_game_data::get_fortification_level_int() const
 
 int province_game_data::get_fortification_defense() const
 {
-	return this->get_fortification_level().to_int();
+	int fortification_defense_modifier = this->get_fortification_defense_modifier();
+	if (this->get_owner() != nullptr) {
+		fortification_defense_modifier += this->get_owner()->get_military()->get_fortification_defense_modifier();
+	}
+
+	return (this->get_fortification_level() * (100 + fortification_defense_modifier) / 100).to_int();
+}
+
+void province_game_data::change_fortification_defense_modifier(const int change)
+{
+	if (change == 0) {
+		return;
+	}
+
+	this->fortification_defense_modifier += change;
 }
 
 const std::vector<QPoint> &province_game_data::get_resource_tiles() const

@@ -209,6 +209,13 @@ public:
 		co_await this->set_free_warship_promotion_count(promotion, this->get_free_warship_promotion_count(promotion) + value);
 	}
 
+	int get_fortification_defense_modifier() const
+	{
+		return this->fortification_defense_modifier;
+	}
+
+	void change_fortification_defense_modifier(const int change);
+
 signals:
 	void leaders_changed();
 	void leader_recruited(const character *leader);
@@ -231,6 +238,7 @@ private:
 	promotion_map<int> free_cavalry_promotion_counts;
 	promotion_map<int> free_artillery_promotion_counts;
 	promotion_map<int> free_warship_promotion_counts;
+	int fortification_defense_modifier = 0;
 };
 
 }

@@ -253,6 +253,13 @@ public:
 	int get_fortification_level_int() const;
 	int get_fortification_defense() const;
 
+	int get_fortification_defense_modifier() const
+	{
+		return this->fortification_defense_modifier;
+	}
+
+	void change_fortification_defense_modifier(const int change);
+
 	const std::vector<QPoint> &get_resource_tiles() const;
 	const std::vector<const site *> &get_sites() const;
 	const std::vector<const site *> &get_holding_sites() const;
@@ -630,6 +637,7 @@ private:
 	const metternich::pathway *pathway = nullptr;
 	const metternich::pathway *under_construction_pathway = nullptr;
 	decimillesimal_int pathway_construction_progress;
+	int fortification_defense_modifier = 0;
 	data_entry_set<province_feature> features;
 	QRect text_rect;
 	int holding_count = 0; //only includes built holdings

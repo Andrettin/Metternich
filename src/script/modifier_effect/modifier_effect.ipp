@@ -37,6 +37,7 @@
 #include "script/modifier_effect/employment_capacity_modifier_modifier_effect.h"
 #include "script/modifier_effect/experience_modifier_effect.h"
 #include "script/modifier_effect/experience_cost_modifier_effect.h"
+#include "script/modifier_effect/fortification_defense_modifier_effect.h"
 #include "script/modifier_effect/free_artillery_promotion_modifier_effect.h"
 #include "script/modifier_effect/free_building_class_modifier_effect.h"
 #include "script/modifier_effect/free_cavalry_promotion_modifier_effect.h"
@@ -305,7 +306,9 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 	if constexpr (std::is_same_v<scope_type, const domain> || std::is_same_v<scope_type, const province>) {
 		static const std::string commodity_bonus_for_tile_threshold_suffix = "_bonus_for_tile_threshold";
 
-		if (key == "taxation_efficiency") {
+		if (key == "fortification_defense_modifier") {
+			return std::make_unique<fortification_defense_modifier_effect<scope_type>>(value);
+		} else if (key == "taxation_efficiency") {
 			return std::make_unique<taxation_efficiency_modifier_effect<scope_type>>(value);
 		} else if (key.ends_with(commodity_bonus_for_tile_threshold_suffix)) {
 			const size_t commodity_identifier_size = key.size() - commodity_bonus_for_tile_threshold_suffix.size();
