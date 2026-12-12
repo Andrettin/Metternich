@@ -5,6 +5,7 @@
 #include "database/gsml_data.h"
 #include "domain/domain.h"
 #include "domain/domain_game_data.h"
+#include "domain/domain_technology.h"
 #include "domain/domain_turn_data.h"
 #include "game/event.h"
 #include "game/event_instance.h"
@@ -377,7 +378,14 @@ std::optional<decimillesimal_int> scoped_event_base<scope_type>::calculate_mean_
 
 	if constexpr (std::is_same_v<scope_type, const province>) {
 		const province_event *province_event = static_cast<const metternich::province_event *>(this);
-		if (province_event->get_spread_technology() != nullptr && scope->get_game_data()->get_technology_category_spread_modifier(province_event->get_spread_technology()->get_category()) != 0) {
+		if (province_event->get_discovery_technology() != nullptr && scope->get_game_data()->get_owner() != nullptr) {
+			const domain *province_owner = scope->get_game_data()->get_owner();
+			const decimillesimal_int research_speed_modifier = decimillesimal_int(province_owner->get_technology()->get_research_speed_modifier() + province_owner->get_technology()->get_technology_category_research_speed_modifier(province_event->get_discovery_technology()->get_category()) + province_owner->get_technology()->get_technology_subcategory_research_speed_modifier(province_event->get_discovery_technology()->get_subcategory()));
+			if (research_speed_modifier != 0) {
+				mtth *= 100;
+				mtth /= 100 + research_speed_modifier;
+			}
+		} else if (province_event->get_spread_technology() != nullptr && scope->get_game_data()->get_technology_category_spread_modifier(province_event->get_spread_technology()->get_category()) != 0) {
 			mtth *= 100;
 			mtth /= 100 + scope->get_game_data()->get_technology_category_spread_modifier(province_event->get_spread_technology()->get_category());
 		}

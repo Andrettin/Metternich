@@ -16,6 +16,7 @@ class province_event final : public event, public data_type<province_event>, pub
 	Q_OBJECT
 
 	Q_PROPERTY(bool from_neighbor READ is_from_neighbor WRITE set_from_neighbor)
+	Q_PROPERTY(const metternich::technology* discovery_technology READ get_discovery_technology WRITE set_discovery_technology)
 	Q_PROPERTY(const metternich::technology* spread_technology READ get_spread_technology WRITE set_spread_technology)
 
 public:
@@ -102,6 +103,16 @@ public:
 		this->from_neighbor = value;
 	}
 
+	const technology *get_discovery_technology() const
+	{
+		return this->discovery_technology;
+	}
+
+	void set_discovery_technology(const technology *technology)
+	{
+		this->discovery_technology = technology;
+	}
+
 	const technology *get_spread_technology() const
 	{
 		return this->spread_technology;
@@ -155,6 +166,7 @@ public:
 
 private:
 	bool from_neighbor = false;
+	const technology *discovery_technology = nullptr;
 	const technology *spread_technology = nullptr;
 };
 

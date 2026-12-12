@@ -239,6 +239,7 @@ void technology::initialize()
 		event->set_portrait(this->get_portrait());
 		event->set_description(std::format("[root.domain.form_of_address], the {} technology has been discovered in [root.name]!", string::lowered(this->get_name())));
 		event->set_only_once(this->is_discovered_only_once());
+		event->set_discovery_technology(this);
 		if (this->discovery_monthly_chance != nullptr) {
 			event->set_monthly_chance(std::move(this->discovery_monthly_chance));
 		} else if (this->discovery_yearly_chance != nullptr) {
