@@ -27,6 +27,7 @@
 #include "domain/government_type.h"
 #include "domain/journal_entry.h"
 #include "domain/law.h"
+#include "domain/office.h"
 #include "domain/subject_type.h"
 #include "economy/commodity.h"
 #include "economy/employment_type.h"
@@ -3221,6 +3222,7 @@ const character *domain_game_data::get_best_civilian_unit_character(std::vector<
 
 	std::vector<const character *> potential_characters;
 	int best_skill = std::numeric_limits<int>::min();
+	bool found_non_office_civilian_unit_type = false;
 
 	for (const character *character : this->get_characters()) {
 		if (!vector::contains(civilian_unit_types, character->get_game_data()->get_deployable_civilian_unit_type())) {
@@ -3246,7 +3248,12 @@ const character *domain_game_data::get_best_civilian_unit_character(std::vector<
 			} else if (character_skill_value > best_skill) {
 				best_skill = character_skill_value;
 				potential_characters.clear();
+				found_non_office_civilian_unit_type = false;
 			}
+		}
+
+		if (character->get_game_data()->get_office() == nullptr || character->get_game_data()->get_office()->get_civilian_unit_class() == nullptr) {
+			found_non_office_civilian_unit_type = true;
 		}
 
 		potential_characters.push_back(character);
@@ -3254,6 +3261,14 @@ const character *domain_game_data::get_best_civilian_unit_character(std::vector<
 
 	if (potential_characters.empty()) {
 		return nullptr;
+	}
+
+	if (found_non_office_civilian_unit_type) {
+		std::erase_if(potential_characters, [this](const character *character) {
+			return character->get_game_data()->get_office() != nullptr && character->get_game_data()->get_office()->get_civilian_unit_class() != nullptr;
+		});
+
+		assert_throw(!potential_characters.empty());
 	}
 
 	return vector::get_random(potential_characters);
