@@ -3264,7 +3264,7 @@ const character *domain_game_data::get_best_civilian_unit_character(std::vector<
 	}
 
 	if (found_non_office_civilian_unit_type) {
-		std::erase_if(potential_characters, [this](const character *character) {
+		std::erase_if(potential_characters, [](const character *character) {
 			return character->get_game_data()->get_office() != nullptr && character->get_game_data()->get_office()->get_civilian_unit_class() != nullptr;
 		});
 
