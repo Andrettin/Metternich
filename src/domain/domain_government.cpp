@@ -340,6 +340,10 @@ bool domain_government::can_have_institution(const institution *institution) con
 		return false;
 	}
 
+	if (institution->get_obsolescence_technology() != nullptr && this->domain->get_technology()->has_technology(institution->get_obsolescence_technology())) {
+		return false;
+	}
+
 	if (institution->get_conditions() != nullptr && !institution->get_conditions()->check(this->domain)) {
 		return false;
 	}
