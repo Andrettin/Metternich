@@ -380,10 +380,10 @@ std::optional<decimillesimal_int> scoped_event_base<scope_type>::calculate_mean_
 		const province_event *province_event = static_cast<const metternich::province_event *>(this);
 		if (province_event->get_discovery_technology() != nullptr && scope->get_game_data()->get_owner() != nullptr) {
 			const domain *province_owner = scope->get_game_data()->get_owner();
-			const decimillesimal_int research_speed_modifier = decimillesimal_int::max(decimillesimal_int(province_owner->get_technology()->get_research_speed_modifier() + province_owner->get_technology()->get_technology_category_research_speed_modifier(province_event->get_discovery_technology()->get_category()) + province_owner->get_technology()->get_technology_subcategory_research_speed_modifier(province_event->get_discovery_technology()->get_subcategory())), 1);
+			const decimillesimal_int research_speed_modifier = decimillesimal_int(province_owner->get_technology()->get_research_speed_modifier() + province_owner->get_technology()->get_technology_category_research_speed_modifier(province_event->get_discovery_technology()->get_category()) + province_owner->get_technology()->get_technology_subcategory_research_speed_modifier(province_event->get_discovery_technology()->get_subcategory()));
 			if (research_speed_modifier != 0) {
 				mtth *= 100;
-				mtth /= 100 + research_speed_modifier;
+				mtth /= decimillesimal_int::max(100 + research_speed_modifier, 1);
 			}
 		} else if (province_event->get_spread_technology() != nullptr && scope->get_game_data()->get_technology_category_spread_modifier(province_event->get_spread_technology()->get_category()) != 0) {
 			mtth *= 100;
