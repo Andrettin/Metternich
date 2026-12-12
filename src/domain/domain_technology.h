@@ -16,6 +16,7 @@ namespace metternich {
 
 class domain;
 class domain_game_data;
+class technology;
 class technology_category;
 class technology_subcategory;
 
@@ -152,6 +153,8 @@ public:
 	{
 		this->set_technology_subcategory_research_speed_modifier(subcategory, this->get_technology_subcategory_research_speed_modifier(subcategory) + value);
 	}
+
+	centesimal_int get_research_speed_modifier_for_technology(const technology *technology) const;
 
 	int get_gain_technologies_known_by_others_count() const
 	{

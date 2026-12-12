@@ -453,7 +453,7 @@ commodity_map<decimillesimal_int> technology::get_commodity_costs_for_domain(con
 		}
 
 		cost *= 100;
-		cost /= decimillesimal_int::max(decimillesimal_int(centesimal_int(100) + domain->get_technology()->get_research_speed_modifier() + domain->get_technology()->get_technology_category_research_speed_modifier(this->get_category()) + domain->get_technology()->get_technology_subcategory_research_speed_modifier(this->get_subcategory())), 1);
+		cost /= decimillesimal_int::max(decimillesimal_int(centesimal_int(100) + domain->get_technology()->get_research_speed_modifier_for_technology(this)), 1);
 
 		if (this->get_cost_factor() != nullptr) {
 			cost = this->get_cost_factor()->calculate(domain->get_game_data()->get_capital_province(), cost);

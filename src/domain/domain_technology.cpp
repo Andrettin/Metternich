@@ -1009,6 +1009,11 @@ void domain_technology::set_technology_subcategory_research_speed_modifier(const
 	}
 }
 
+centesimal_int domain_technology::get_research_speed_modifier_for_technology(const technology *technology) const
+{
+	return this->get_research_speed_modifier() + this->get_technology_category_research_speed_modifier(technology->get_category()) + this->get_technology_subcategory_research_speed_modifier(technology->get_subcategory());
+}
+
 QCoro::Task<void> domain_technology::set_gain_technologies_known_by_others_count(const int value)
 {
 	const int old_value = this->get_gain_technologies_known_by_others_count();
