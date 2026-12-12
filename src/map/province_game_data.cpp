@@ -1546,7 +1546,7 @@ int province_game_data::get_fortification_defense() const
 		fortification_defense_modifier += this->get_owner()->get_military()->get_fortification_defense_modifier();
 	}
 
-	return (this->get_fortification_level() * (100 + fortification_defense_modifier) / 100).to_int();
+	return std::max((this->get_fortification_level() * (100 + fortification_defense_modifier) / 100).to_int(), 0);
 }
 
 void province_game_data::change_fortification_defense_modifier(const int change)

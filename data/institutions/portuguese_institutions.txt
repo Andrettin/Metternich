@@ -28,9 +28,9 @@ royal_academy_of_fortification_artillery_and_drawing = {
 	name = "Royal Academy of Fortification, Artillery and Drawing"
 	type = materiel_designer
 	portrait = fort
+	required_technology = post_napoleonic_thought #should require an artillery or fortification technology instead
 	conditions = {
 		domain = portugal
-		
 	}
 	#traits = {
 	#	artillery_designer
@@ -40,6 +40,4 @@ royal_academy_of_fortification_artillery_and_drawing = {
 		
 		#should also increase artillery missile rating
 	}
-	
-	#should require an artillery technology
 }
