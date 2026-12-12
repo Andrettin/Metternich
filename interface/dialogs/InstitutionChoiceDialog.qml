@@ -49,8 +49,8 @@ DialogBase {
 				readonly property string tooltip_string: modifier_string
 				
 				onClicked: {
-					if (metternich.game.player_domain.game_data.government.can_appoint_institution(institution_type, institution)) {
-						metternich.game.player_domain.game_data.government.set_institution(institution_type, institution)
+					if (metternich.game.player_domain.game_data.government.can_appoint_institution(institution)) {
+						metternich.game.player_domain.game_data.government.appoint_institution(institution)
 						dialog.close()
 					} else {
 						metternich.defines.error_sound.play()
