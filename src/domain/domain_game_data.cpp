@@ -919,6 +919,11 @@ QCoro::Task<void> domain_game_data::set_tier(const domain_tier tier)
 				}
 			}
 		}
+
+		if (this->is_unlanded() && this->get_diplomacy()->get_overlord() == nullptr) {
+			//if the domain's tier decreased and it is unlanded, then check if it can become a vassal of the owner of its capital's province
+			co_await this->get_diplomacy()->check_unlanded_vassalage();
+		}
 	} else if (tier > old_tier && this->get_diplomacy()->get_overlord() != nullptr && tier >= this->get_diplomacy()->get_overlord()->get_game_data()->get_tier()) {
 		if (this->get_diplomacy()->get_overlord() == game::get()->get_player_domain()) {
 			const portrait *foreign_minister_portrait = this->get_diplomacy()->get_overlord()->get_government()->get_foreign_minister_portrait();
@@ -1497,6 +1502,10 @@ QCoro::Task<void> domain_game_data::remove_province(const province *province)
 
 	if (this->get_provinces().empty()) {
 		game::get()->remove_country(this->domain);
+
+		if (this->is_alive()) {
+			co_await this->get_diplomacy()->check_unlanded_vassalage();
+		}
 	}
 
 	if (!this->is_alive()) {
@@ -1792,6 +1801,10 @@ QCoro::Task<void> domain_game_data::set_capital(const site *capital)
 			if (!old_capital_technologies.contains(technology)) {
 				co_await this->get_technology()->on_technology_added(technology);
 			}
+		}
+
+		if (this->is_unlanded() && capital_province != nullptr) {
+			co_await this->get_diplomacy()->check_unlanded_vassalage();
 		}
 	}
 

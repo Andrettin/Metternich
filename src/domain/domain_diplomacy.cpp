@@ -259,6 +259,49 @@ QCoro::Task<void> domain_diplomacy::set_subject_type(const metternich::subject_t
 	co_await this->get_game_data()->check_government_type();
 }
 
+QCoro::Task<void> domain_diplomacy::check_unlanded_vassalage()
+{
+	assert_throw(this->get_game_data()->is_alive());
+	assert_throw(this->get_game_data()->is_unlanded());
+	assert_throw(this->get_game_data()->get_capital() != nullptr);
+
+	const metternich::domain *capital_province_owner = this->get_game_data()->get_capital_province()->get_game_data()->get_owner();
+
+	if (capital_province_owner == nullptr) {
+		co_return;
+	}
+
+	if (capital_province_owner == this->domain) {
+		//we need to do this check here, because this function might be triggered while a domain is in the process of gaining its first province, so it already is marked as the province's owner but hasn't had it added to its province list yet
+		co_return;
+	}
+
+	//if a domain is unlanded, they should become vassals of the owner of their capital's province if possible
+
+	const metternich::domain *old_overlord = this->get_overlord();
+	if (old_overlord == capital_province_owner) {
+		//already a vassal of the owner of their capital's province
+		co_return;
+	}
+
+	if (this->get_game_data()->get_tier() >= capital_province_owner->get_game_data()->get_tier()) {
+		//cannot become a vassal of the capital's province owner if the domain's tier doesn't allow for that
+		co_return;
+	}
+
+	if (this->get_subject_type() == nullptr) {
+		co_await this->set_subject_type(defines::get()->get_default_unlanded_subject_type());
+	}
+
+	co_await this->set_diplomacy_state(capital_province_owner, diplomacy_state::vassal);
+	co_await capital_province_owner->get_diplomacy()->set_diplomacy_state(this->domain, get_diplomacy_state_counterpart(diplomacy_state::vassal));
+
+	if (old_overlord != nullptr) {
+		co_await this->set_diplomacy_state(old_overlord, diplomacy_state::peace);
+		co_await old_overlord->get_diplomacy()->set_diplomacy_state(this->domain, get_diplomacy_state_counterpart(diplomacy_state::peace));
+	}
+}
+
 QCoro::Task<void> domain_diplomacy::add_known_domain(const metternich::domain *other_domain)
 {
 	this->known_domains.insert(other_domain);

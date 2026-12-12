@@ -299,6 +299,11 @@ public:
 		return static_cast<int>(this->get_provinces().size());
 	}
 
+	bool is_unlanded() const
+	{
+		return this->get_provinces().empty();
+	}
+
 	province_set get_holding_provinces() const;
 	province_set get_accessible_provinces() const;
 

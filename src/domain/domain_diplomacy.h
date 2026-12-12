@@ -76,6 +76,7 @@ public:
 	}
 
 	[[nodiscard]] QCoro::Task<void> set_subject_type(const metternich::subject_type *subject_type);
+	[[nodiscard]] QCoro::Task<void> check_unlanded_vassalage();
 
 	const domain_set &get_known_domains() const
 	{
