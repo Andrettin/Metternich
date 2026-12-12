@@ -5,3 +5,7 @@ party = {
 industrial_company = {
 	name = "Industrial Company"
 }
+
+materiel_designer = {
+	name = "Materiel Designer"
+}

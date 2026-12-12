@@ -23,3 +23,23 @@
 #		industrial_company
 #	}
 #}
+
+royal_academy_of_fortification_artillery_and_drawing = {
+	name = "Royal Academy of Fortification, Artillery and Drawing"
+	type = materiel_designer
+	portrait = fort
+	conditions = {
+		domain = portugal
+		
+	}
+	#traits = {
+	#	artillery_designer
+	#}
+	modifier = {
+		fortification_defense_modifier = 10
+		
+		#should also increase artillery missile rating
+	}
+	
+	#should require an artillery technology
+}
