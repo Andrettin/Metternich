@@ -1,0 +1,7 @@
+party = {
+	name = "Party"
+}
+
+industrial_company = {
+	name = "Industrial Company"
+}

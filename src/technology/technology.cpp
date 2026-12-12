@@ -9,6 +9,7 @@
 #include "domain/domain_game_data.h"
 #include "domain/domain_technology.h"
 #include "domain/government_type.h"
+#include "domain/institution.h"
 #include "domain/law.h"
 #include "economy/commodity.h"
 #include "economy/employment_type.h"
@@ -362,6 +363,7 @@ void technology::check() const
 		&& this->get_enabled_employment_types().empty()
 		&& this->get_enabled_government_types().empty()
 		&& this->get_enabled_item_types().empty()
+		&& this->get_enabled_institutions().empty()
 		&& this->get_enabled_laws().empty()
 		&& this->get_enabled_military_units().empty()
 		&& this->get_enabled_pathway_terrains().empty()
@@ -617,6 +619,54 @@ void technology::add_enabled_law(const law *law)
 	});
 }
 
+void technology::add_enabled_institution(const institution *institution)
+{
+	this->enabled_institutions.push_back(institution);
+
+	std::sort(this->enabled_institutions.begin(), this->enabled_institutions.end(), [](const metternich::institution *lhs, const metternich::institution *rhs) {
+		return lhs->get_identifier() < rhs->get_identifier();
+	});
+}
+
+std::vector<const institution *> technology::get_enabled_institutions_for_domain(const domain *domain) const
+{
+	std::vector<const institution *> institutions;
+
+	for (const institution *institution : this->get_enabled_institutions()) {
+		if (institution->get_conditions() != nullptr && !institution->get_conditions()->check(domain)) {
+			continue;
+		}
+
+		institutions.push_back(institution);
+	}
+
+	return institutions;
+}
+
+void technology::add_disabled_institution(const institution *institution)
+{
+	this->disabled_institutions.push_back(institution);
+
+	std::sort(this->disabled_institutions.begin(), this->disabled_institutions.end(), [](const metternich::institution *lhs, const metternich::institution *rhs) {
+		return lhs->get_identifier() < rhs->get_identifier();
+	});
+}
+
+std::vector<const institution *> technology::get_disabled_institutions_for_domain(const domain *domain) const
+{
+	std::vector<const institution *> institutions;
+
+	for (const institution *institution : this->get_disabled_institutions()) {
+		if (institution->get_conditions() != nullptr && !institution->get_conditions()->check(domain)) {
+			continue;
+		}
+
+		institutions.push_back(institution);
+	}
+
+	return institutions;
+}
+
 std::vector<const deity *> technology::get_enabled_deities_for_domain(const domain *domain) const
 {
 	std::vector<const deity *> deities;
@@ -867,7 +917,7 @@ std::string technology::get_effects_string(const domain *domain) const
 
 	if (!this->get_enabled_laws().empty()) {
 		for (const law *law : this->get_enabled_laws()) {
-			if (law->get_conditions() != nullptr && !law->get_conditions()->check(domain, read_only_context(domain))) {
+			if (law->get_conditions() != nullptr && !law->get_conditions()->check(domain)) {
 				continue;
 			}
 
@@ -876,6 +926,28 @@ std::string technology::get_effects_string(const domain *domain) const
 			}
 
 			str += std::format("Enables {} law", law->get_name());
+		}
+	}
+
+	const std::vector<const institution *> enabled_institutions = this->get_enabled_institutions_for_domain(domain);
+	if (!enabled_institutions.empty()) {
+		for (const institution *institution : enabled_institutions) {
+			if (!str.empty()) {
+				str += "\n";
+			}
+
+			str += std::format("Enables {} institution", institution->get_name());
+		}
+	}
+
+	const std::vector<const institution *> disabled_institutions = this->get_disabled_institutions_for_domain(domain);
+	if (!disabled_institutions.empty()) {
+		for (const institution *institution : disabled_institutions) {
+			if (!str.empty()) {
+				str += "\n";
+			}
+
+			str += std::format("Obsoletes {} institution", institution->get_name());
 		}
 	}
 

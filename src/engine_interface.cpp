@@ -11,6 +11,7 @@
 #include "domain/domain_military.h"
 #include "domain/domain_tier.h"
 #include "domain/domain_tier_data.h"
+#include "domain/institution_type.h"
 #include "domain/law_group.h"
 #include "economy/commodity.h"
 #include "game/decision.h"
@@ -151,6 +152,16 @@ QVariantList engine_interface::get_top_level_scenarios() const
 QVariantList engine_interface::get_eras() const
 {
 	return container::to_qvariant_list(era::get_all());
+}
+
+const institution_type *engine_interface::get_institution_type(const QString &identifier) const
+{
+	return institution_type::get(identifier.toStdString());
+}
+
+QVariantList engine_interface::get_institution_types() const
+{
+	return container::to_qvariant_list(institution_type::get_all());
 }
 
 QVariantList engine_interface::get_law_groups() const

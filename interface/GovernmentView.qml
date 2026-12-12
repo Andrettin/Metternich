@@ -5,51 +5,63 @@ import "./dialogs"
 Item {
 	id: government_view
 	
-	SmallText {
-		id: government_type_label
-		text: "Government Type"
+	Row {
+		id: government_type_row
 		anchors.top: parent.top
 		anchors.topMargin: 16 * scale_factor
 		anchors.horizontalCenter: parent.horizontalCenter
-	}
-	
-	CustomIconImage {
-		id: government_type_icon
-		anchors.top: government_type_label.bottom
-		anchors.topMargin: 8 * scale_factor
-		anchors.horizontalCenter: parent.horizontalCenter
-		icon_identifier: domain_game_data.government_type.icon.identifier
-		name: domain_game_data.government_type.name
-		description: modifier_string
+		spacing: 16 * scale_factor
 		
-		readonly property string modifier_string: domain_game_data.government_type.get_modifier_string(domain)
-	}
-	
-	SmallText {
-		id: domain_tier_label
-		text: "Tier"
-		anchors.top: government_type_icon.bottom
-		anchors.topMargin: 16 * scale_factor
-		anchors.horizontalCenter: parent.horizontalCenter
-	}
-	
-	CustomIconImage {
-		id: domain_tier_icon
-		anchors.top: domain_tier_label.bottom
-		anchors.topMargin: 8 * scale_factor
-		anchors.horizontalCenter: parent.horizontalCenter
-		icon_identifier: domain_tier_data.icon.identifier
-		name: domain_tier_data.name
-		description: modifier_string
+		Column {
+			spacing: 8 * scale_factor
+			
+			SmallText {
+				id: government_type_label
+				text: "Government Type"
+				anchors.horizontalCenter: parent.horizontalCenter
+				width: 128 * scale_factor
+				horizontalAlignment: Text.AlignHCenter
+			}
+			
+			CustomIconImage {
+				id: government_type_icon
+				anchors.horizontalCenter: parent.horizontalCenter
+				icon_identifier: domain_game_data.government_type.icon.identifier
+				name: domain_game_data.government_type.name
+				description: modifier_string
+				
+				readonly property string modifier_string: domain_game_data.government_type.get_modifier_string(domain)
+			}
+		}
 		
-		readonly property var domain_tier_data: metternich.get_domain_tier_data(domain_game_data.tier)
-		readonly property string modifier_string: domain_tier_data.get_modifier_string(domain)
+		Column {
+			spacing: 8 * scale_factor
+			
+			SmallText {
+				id: domain_tier_label
+				text: "Tier"
+				anchors.horizontalCenter: parent.horizontalCenter
+				width: 128 * scale_factor
+				horizontalAlignment: Text.AlignHCenter
+			}
+			
+			CustomIconImage {
+				id: domain_tier_icon
+				anchors.horizontalCenter: parent.horizontalCenter
+				icon_identifier: domain_tier_data.icon.identifier
+				name: domain_tier_data.name
+				description: modifier_string
+				
+				readonly property var domain_tier_data: metternich.get_domain_tier_data(domain_game_data.tier)
+				readonly property string modifier_string: domain_tier_data.get_modifier_string(domain)
+			}
+		}
 	}
 	
 	SmallText {
 		id: domain_modifiers_label
 		text: "Modifiers"
-		anchors.top: domain_tier_icon.bottom
+		anchors.top: government_type_row.bottom
 		anchors.topMargin: 16 * scale_factor
 		anchors.horizontalCenter: parent.horizontalCenter
 		visible: scripted_modifier_row.visible
@@ -64,16 +76,42 @@ Item {
 		visible: domain && domain.game_data.scripted_modifiers.length > 0
 	}
 	
+	InstitutionPortraitGridItem {
+		id: ruling_party_portrait
+		anchors.top: scripted_modifier_row.visible ? scripted_modifier_row.bottom : government_type_row.bottom
+		anchors.topMargin: 16 * scale_factor
+		anchors.horizontalCenter: parent.horizontalCenter
+		institution_type: metternich.get_institution_type("party")
+	}
+	
+	Grid {
+		id: institution_portrait_grid
+		anchors.top: ruling_party_portrait.bottom
+		anchors.topMargin: 8 * scale_factor
+		anchors.horizontalCenter: parent.horizontalCenter
+		columns: 4
+		spacing: 8 * scale_factor
+		
+		Repeater {
+			model: metternich.get_institution_types()
+			
+			InstitutionPortraitGridItem {
+				institution_type: model.modelData
+				visible: institution_type !== ruling_party_portrait.institution_type
+			}
+		}
+	}
+	
 	Grid {
 		id: law_groups_grid
-		anchors.top: scripted_modifier_row.visible ? scripted_modifier_row.bottom : domain_tier_icon.bottom
+		anchors.top: institution_portrait_grid.bottom
 		anchors.topMargin: 16 * scale_factor
 		anchors.horizontalCenter: parent.horizontalCenter
 		spacing: 16 * scale_factor
 		columns: 3
 		
 		Repeater {
-			model: domain_game_data.government.laws
+			model: domain_government.laws
 			
 			Item {
 				id: law_group_item
@@ -102,14 +140,14 @@ Item {
 						CustomCheckBox {
 							text: law.name
 							checked: law === current_law
-							checkable: !checked && domain_game_data.government.laws.length > 0 && domain_game_data.government.can_enact_law(law)
-							visible: domain_game_data.government.laws.length > 0 && domain_game_data.government.can_have_law(law)
+							checkable: !checked && domain_government.laws.length > 0 && domain_government.can_enact_law(law)
+							visible: domain_government.laws.length > 0 && domain_government.can_have_law(law)
 							onCheckedChanged: {
 								if (law === current_law) {
 									return
 								}
 								
-								domain_game_data.government.enact_law(law)
+								domain_government.enact_law(law)
 							}
 							onHoveredChanged: {
 								if (hovered) {

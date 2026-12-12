@@ -93,6 +93,8 @@ set(domain_SRCS
 	src/domain/government_group.cpp
 	src/domain/government_type.cpp
 	src/domain/government_type_container.cpp
+	src/domain/institution.cpp
+	src/domain/institution_type.cpp
 	src/domain/journal_entry.cpp
 	src/domain/law.cpp
 	src/domain/law_group.cpp
@@ -466,6 +468,8 @@ set(domain_HDRS
 	src/domain/government_group.h
 	src/domain/government_type.h
 	src/domain/government_type_container.h
+	src/domain/institution.h
+	src/domain/institution_type.h
 	src/domain/journal_entry.h
 	src/domain/law.h
 	src/domain/law_group.h

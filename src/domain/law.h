@@ -28,7 +28,7 @@ class law final : public named_data_entry, public data_type<law>
 {
 	Q_OBJECT
 
-	Q_PROPERTY(metternich::law_group * group MEMBER group NOTIFY changed)
+	Q_PROPERTY(metternich::law_group* group MEMBER group NOTIFY changed)
 	Q_PROPERTY(const metternich::icon* icon MEMBER icon READ get_icon NOTIFY changed)
 	Q_PROPERTY(metternich::province_taxation_type province_taxation_type MEMBER province_taxation_type READ get_province_taxation_type NOTIFY changed)
 	Q_PROPERTY(metternich::succession_type succession_type MEMBER succession_type READ get_succession_type NOTIFY changed)

@@ -15,6 +15,7 @@ namespace metternich {
 class character;
 class domain;
 class domain_game_data;
+class institution;
 class law;
 class office;
 enum class succession_gender_type;
@@ -25,6 +26,7 @@ class domain_government final : public QObject
 	Q_OBJECT
 
 	Q_PROPERTY(QVariantList laws READ get_laws_qvariant_list NOTIFY laws_changed)
+	Q_PROPERTY(QVariantList institutions READ get_institutions_qvariant_list NOTIFY institutions_changed)
 	Q_PROPERTY(const metternich::character* ruler READ get_ruler NOTIFY ruler_changed)
 	Q_PROPERTY(const metternich::character* heir READ get_heir NOTIFY heir_changed)
 	Q_PROPERTY(QVariantList office_holders READ get_office_holders_qvariant_list NOTIFY office_holders_changed)
@@ -61,7 +63,6 @@ public:
 	}
 
 	QVariantList get_laws_qvariant_list() const;
-
 	Q_INVOKABLE const metternich::law *get_law(const metternich::law_group *law_group) const;
 	[[nodiscard]] QCoro::Task<void> set_law(const law_group *law_group, const law *law);
 	bool has_law(const law *law) const;
@@ -76,6 +77,26 @@ public:
 
 	Q_INVOKABLE int get_total_law_cost_modifier() const;
 	[[nodiscard]] QCoro::Task<void> check_laws();
+
+	const data_entry_map<institution_type, const institution *> &get_institutions() const
+	{
+		return this->institutions;
+	}
+
+	QVariantList get_institutions_qvariant_list() const;
+	Q_INVOKABLE const metternich::institution *get_institution(const metternich::institution_type *institution_type) const;
+	[[nodiscard]] QCoro::Task<void> set_institution(const institution_type *institution_type, const institution *institution);
+	bool has_institution(const institution *institution) const;
+	Q_INVOKABLE bool can_have_institution(const metternich::institution *institution) const;
+	Q_INVOKABLE bool can_appoint_institution(const metternich::institution *institution) const;
+	[[nodiscard]] QCoro::Task<void> appoint_institution_coro(const institution *institution);
+
+	Q_INVOKABLE QCoro::QmlTask appoint_institution(const metternich::institution *institution)
+	{
+		return this->appoint_institution_coro(institution);
+	}
+
+	[[nodiscard]] QCoro::Task<void> check_institutions();
 
 	succession_type get_succession_type() const
 	{
@@ -169,6 +190,7 @@ public:
 signals:
 	void office_title_names_changed();
 	void laws_changed();
+	void institutions_changed();
 	void ruler_changed();
 	void heir_changed();
 	void office_holders_changed();
@@ -178,6 +200,7 @@ signals:
 private:
 	const metternich::domain *domain = nullptr;
 	law_group_map<const law *> laws;
+	data_entry_map<institution_type, const institution *> institutions;
 	metternich::succession_type succession_type {};
 	metternich::succession_gender_type succession_gender_type {};
 	data_entry_map<office, const character *> office_holders;

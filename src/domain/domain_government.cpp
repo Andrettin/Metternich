@@ -11,6 +11,8 @@
 #include "domain/domain_game_data.h"
 #include "domain/domain_technology.h"
 #include "domain/government_type.h"
+#include "domain/institution.h"
+#include "domain/institution_type.h"
 #include "domain/law.h"
 #include "domain/law_group.h"
 #include "domain/office.h"
@@ -70,6 +72,8 @@ void domain_government::process_gsml_scope(const gsml_data &scope)
 
 	if (tag == "laws") {
 		scope.to_map(this->laws);
+	} else if (tag == "institutions") {
+		scope.to_map(this->institutions);
 	} else if (tag == "office_holders") {
 		scope.for_each_property([this](const gsml_property &property) {
 			this->office_holders[office::get(property.get_key())] = game::get()->get_character(property.get_value());
@@ -99,6 +103,10 @@ gsml_data domain_government::to_gsml_data() const
 
 	if (!this->laws.empty()) {
 		data.add_child(gsml_data::from_map(this->laws, "laws"));
+	}
+
+	if (!this->institutions.empty()) {
+		data.add_child(gsml_data::from_map(this->institutions, "institutions"));
 	}
 
 	if (!this->office_holders.empty()) {
@@ -257,6 +265,98 @@ QCoro::Task<void> domain_government::check_laws()
 			}
 			if (!potential_laws.empty()) {
 				co_await this->set_law(law_group, vector::get_random(potential_laws));
+			}
+		}
+	}
+}
+
+QVariantList domain_government::get_institutions_qvariant_list() const
+{
+	return archimedes::map::to_qvariant_list(this->get_institutions());
+}
+
+const institution *domain_government::get_institution(const institution_type *institution_type) const
+{
+	return archimedes::map::get_or_default(this->get_institutions(), institution_type);
+}
+
+QCoro::Task<void> domain_government::set_institution(const institution_type *institution_type, const institution *institution)
+{
+	assert_throw(institution_type != nullptr);
+
+	if (institution == this->get_institution(institution_type)) {
+		co_return;
+	}
+
+	const metternich::institution *old_institution = this->get_institution(institution_type);
+	if (old_institution != nullptr) {
+		if (old_institution->get_modifier() != nullptr) {
+			co_await old_institution->get_modifier()->remove(this->domain);
+		}
+	}
+
+	this->institutions[institution_type] = institution;
+
+	if (institution != nullptr) {
+		assert_throw(institution->get_type() == institution_type);
+		if (institution->get_modifier() != nullptr) {
+			co_await institution->get_modifier()->apply(this->domain);
+		}
+	}
+
+	if (game::get()->is_running()) {
+		emit institutions_changed();
+	}
+}
+
+bool domain_government::has_institution(const institution *institution) const
+{
+	return this->get_institution(institution->get_type()) == institution;
+}
+
+bool domain_government::can_have_institution(const institution *institution) const
+{
+	if (institution->get_required_technology() != nullptr && !this->domain->get_technology()->has_technology(institution->get_required_technology())) {
+		return false;
+	}
+
+	if (institution->get_conditions() != nullptr && !institution->get_conditions()->check(this->domain)) {
+		return false;
+	}
+
+	return true;
+}
+
+bool domain_government::can_appoint_institution(const institution *institution) const
+{
+	if (!this->can_have_institution(institution)) {
+		return false;
+	}
+
+	return true;
+}
+
+QCoro::Task<void> domain_government::appoint_institution_coro(const institution *institution)
+{
+	co_await this->set_institution(institution->get_type(), institution);
+}
+
+QCoro::Task<void> domain_government::check_institutions()
+{
+	for (const institution_type *institution_type : institution_type::get_all()) {
+		if (this->get_institution(institution_type) != nullptr && !this->can_have_institution(this->get_institution(institution_type))) {
+			co_await this->set_institution(institution_type, nullptr);
+		}
+
+		if (this->get_institution(institution_type) == nullptr) {
+			std::vector<const institution *> potential_institutions;
+			for (const metternich::institution *type_institution : institution_type->get_institutions()) {
+				if (this->can_have_institution(type_institution)) {
+					potential_institutions.push_back(type_institution);
+				}
+			}
+			if (!potential_institutions.empty()) {
+				co_await this->set_institution(institution_type, vector::get_random(potential_institutions));
 			}
 		}
 	}

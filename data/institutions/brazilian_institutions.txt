@@ -1,0 +1,50 @@
+#departamento_nacional_de_producao_mineral = {
+#	name = "Departamento Nacional de Producao Mineral" #"Departamento Nacional de Produção Mineral"
+#	portrait = coal_pit
+#	skill = 4
+#	required_technology = industrialization
+#	conditions = {
+#		domain = brazil
+#	}
+#	traits = {
+#		industrial_company
+#	}
+#}
+
+departamento_nacional_do_cafe = {
+	name = "Departamento Nacional do Cafe" #"Departamento Nacional do Café"
+	type = industrial_company
+	portrait = aristocratic_palace
+	required_technology = mechanical_reaper
+	conditions = {
+		domain = brazil
+	}
+	#traits = {
+	#	industrial_company
+	#}
+	modifier = {
+		technology_cost_modifier = {
+			category = industry
+			value = -11
+		}
+	}
+}
+
+partido_conservador = {
+	name = "Partido Conservador"
+	type = party
+	portrait = aristocratic_palace
+	#ideology = conservative
+	conditions = {
+		domain = brazil
+	}
+	#traits = {
+	#	interventionism
+	#	free_trade
+	#	pluralism
+	#	limited_citizenship
+	#	jingoism
+	#}
+	modifier = {
+	}
+}

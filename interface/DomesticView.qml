@@ -17,7 +17,8 @@ Item {
 	property var domain: null
 	readonly property var domain_game_data: domain ? domain.game_data : null
 	readonly property var domain_turn_data: domain ? domain.turn_data : null
-	readonly property var ruler: domain_game_data ? domain_game_data.government.ruler : null
+	readonly property var domain_government: domain_game_data ? domain_game_data.government : null
+	readonly property var ruler: domain_government ? domain_government.ruler : null
 	property string status_text: ""
 	property string middle_status_text: ""
 	property string right_status_text: ""

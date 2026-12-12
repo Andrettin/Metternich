@@ -29,6 +29,8 @@
 #include "domain/domain_turn_data.h"
 #include "domain/domain_type.h"
 #include "domain/government_type.h"
+#include "domain/institution.h"
+#include "domain/institution_type.h"
 #include "domain/journal_entry.h"
 #include "domain/law.h"
 #include "domain/law_group.h"
@@ -258,6 +260,8 @@ int main(int argc, char **argv)
 			qmlRegisterAnonymousType<game_rules>("", 1);
 			qmlRegisterAnonymousType<government_type>("", 1);
 			qmlRegisterAnonymousType<icon>("", 1);
+			qmlRegisterAnonymousType<institution>("", 1);
+			qmlRegisterAnonymousType<institution_type>("", 1);
 			qmlRegisterAnonymousType<item>("", 1);
 			qmlRegisterAnonymousType<const item>("", 1);
 			qmlRegisterAnonymousType<item_slot>("", 1);

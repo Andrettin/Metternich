@@ -6,6 +6,11 @@ Q_MOC_INCLUDE("infrastructure/building_slot.h")
 Q_MOC_INCLUDE("item/item.h")
 Q_MOC_INCLUDE("item/item_creation_type.h")
 
+namespace archimedes {
+	class gsml_data;
+	class gsml_property;
+}
+
 namespace metternich {
 
 class building_slot;

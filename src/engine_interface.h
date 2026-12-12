@@ -32,6 +32,7 @@ class defines;
 class domain_tier_data;
 class event_instance;
 class game;
+class institution_type;
 class item_slot;
 class map;
 class map_template;
@@ -104,6 +105,8 @@ public:
 	Q_INVOKABLE QVariantList get_scenarios() const;
 	Q_INVOKABLE QVariantList get_top_level_scenarios() const;
 	Q_INVOKABLE QVariantList get_eras() const;
+	Q_INVOKABLE const institution_type *get_institution_type(const QString &identifier) const;
+	Q_INVOKABLE QVariantList get_institution_types() const;
 	Q_INVOKABLE QVariantList get_law_groups() const;
 	Q_INVOKABLE QVariantList get_technologies() const;
 	Q_INVOKABLE QVariantList get_technology_categories() const;
