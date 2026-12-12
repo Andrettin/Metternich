@@ -531,7 +531,7 @@ QCoro::Task<void> province_game_data::set_owner(const domain *domain)
 			site_owner = domain;
 		}
 
-		if (site->get_game_data()->is_capital() && site_owner->get_game_data()->is_unlanded()) {
+		if (site->get_game_data()->is_capital() && site_owner != nullptr && site_owner->get_game_data()->is_unlanded()) {
 			co_await site_owner->get_diplomacy()->check_unlanded_vassalage();
 		}
 	}
