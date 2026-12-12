@@ -28,6 +28,6 @@ free_subjects = {
 	}
 	modifier = {
 		infantry_cost_modifier = 30
-		research_speed_modifier= 25
+		research_speed_modifier = 25
 	}
 }
