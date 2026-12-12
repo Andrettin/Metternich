@@ -387,7 +387,7 @@ std::optional<decimillesimal_int> scoped_event_base<scope_type>::calculate_mean_
 			}
 		} else if (province_event->get_spread_technology() != nullptr && scope->get_game_data()->get_technology_category_spread_modifier(province_event->get_spread_technology()->get_category()) != 0) {
 			mtth *= 100;
-			mtth /= 100 + scope->get_game_data()->get_technology_category_spread_modifier(province_event->get_spread_technology()->get_category());
+			mtth /= std::max(100 + scope->get_game_data()->get_technology_category_spread_modifier(province_event->get_spread_technology()->get_category()), 1);
 		}
 	}
 
