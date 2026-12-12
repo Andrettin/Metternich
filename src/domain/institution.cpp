@@ -44,6 +44,10 @@ void institution::initialize()
 		this->required_technology->add_enabled_institution(this);
 	}
 
+	if (this->obsolescence_technology != nullptr) {
+		this->obsolescence_technology->add_disabled_institution(this);
+	}
+
 	named_data_entry::initialize();
 }
 
