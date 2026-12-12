@@ -1,0 +1,26 @@
+guilds = {
+	name = "Guilds"
+	type = party
+	portrait = trading_post
+	#ideology = conservative
+	conditions = {
+		government_group = republic
+	}
+	modifier = {
+		industrial_output_modifier = 10
+	}
+}
+
+traders = {
+	name = "Traders"
+	type = party
+	portrait = trading_post
+	#ideology = conservative
+	conditions = {
+		government_group = republic
+	}
+	modifier = {
+		trade_power_modifier = 10
+		taxation_efficiency = -5
+	}
+}

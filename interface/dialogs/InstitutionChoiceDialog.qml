@@ -4,7 +4,7 @@ import ".."
 
 DialogBase {
 	id: dialog
-	title: "Appoint " + institution_type_name
+	title: "Appoint " + institution_slot_name
 	width: 256 * scale_factor
 	height: content_height
 	
@@ -12,6 +12,7 @@ DialogBase {
 	
 	property var institution_type: null
 	readonly property string institution_type_name: institution_type ? institution_type.name : ""
+	readonly property string institution_slot_name: institution_type ? institution_type.slot_name : ""
 	readonly property var institutions: institution_type ? metternich.game.player_domain.game_data.government.get_appointable_institutions_qvariant_list(institution_type) : []
 	
 	SmallText {
@@ -22,7 +23,7 @@ DialogBase {
 		anchors.leftMargin: 8 * scale_factor
 		anchors.right: parent.right
 		anchors.rightMargin: 8 * scale_factor
-		text: "Which institution shall we appoint as our " + institution_type_name.toLowerCase() + "?"
+		text: "Which " + (institution_type_name === institution_slot_name ? "institution" : institution_type_name.toLowerCase()) + " shall we appoint as our " + institution_slot_name.toLowerCase() + "?"
 		wrapMode: Text.WordWrap
 	}
 	

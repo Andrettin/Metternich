@@ -19,10 +19,10 @@ PortraitGridItem {
 	
 	onEntered: {
 		if (institution !== null) {
-			status_text = institution_type.name + ": " + institution.name
+			status_text = institution_type.slot_name + ": " + institution.name
 			right_status_text = institution.get_modifier_string(domain, true)
 		} else {
-			status_text = institution_type.name + " Slot"
+			status_text = institution_type.slot_name + " Slot"
 			right_status_text = ""
 		}
 	}

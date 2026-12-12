@@ -11,6 +11,7 @@ class institution_type final : public named_data_entry, public data_type<institu
 {
 	Q_OBJECT
 
+	Q_PROPERTY(QString slot_name READ get_slot_name_qstring NOTIFY changed)
 	Q_PROPERTY(QVariantList institutions READ get_institutions_qvariant_list NOTIFY changed)
 
 public:
@@ -22,7 +23,23 @@ public:
 	{
 	}
 
+	virtual void initialize() override;
 	virtual void check() const override;
+
+	const std::string &get_slot_name() const
+	{
+		return this->slot_name;
+	}
+
+	Q_INVOKABLE void set_slot_name(const std::string &slot_name)
+	{
+		this->slot_name = slot_name;
+	}
+
+	QString get_slot_name_qstring() const
+	{
+		return QString::fromStdString(this->get_slot_name());
+	}
 
 	const std::vector<const institution *> &get_institutions() const
 	{
@@ -40,6 +57,7 @@ signals:
 	void changed();
 
 private:
+	std::string slot_name;
 	std::vector<const institution *> institutions;
 };
 

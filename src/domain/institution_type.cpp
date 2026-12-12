@@ -7,6 +7,15 @@
 
 namespace metternich {
 
+void institution_type::initialize()
+{
+	if (this->get_slot_name().empty()) {
+		this->set_slot_name(this->get_name());
+	}
+
+	named_data_entry::initialize();
+}
+
 void institution_type::check() const
 {
 	if (this->get_institutions().empty()) {

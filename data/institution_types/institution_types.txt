@@ -1,5 +1,6 @@
 party = {
 	name = "Party"
+	slot_name = "Ruling Party"
 }
 
 industrial_company = {
