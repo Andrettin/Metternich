@@ -8,19 +8,19 @@
 
 namespace metternich {
 
-class technology_cost_modifier_effect final : public modifier_effect<const domain>
+class research_speed_modifier_effect final : public modifier_effect<const domain>
 {
 public:
-	technology_cost_modifier_effect() = default;
+	research_speed_modifier_effect() = default;
 
-	explicit technology_cost_modifier_effect(const std::string &value)
+	explicit research_speed_modifier_effect(const std::string &value)
 		: modifier_effect(value)
 	{
 	}
 
 	virtual const std::string &get_identifier() const override
 	{
-		static const std::string identifier = "technology_cost_modifier";
+		static const std::string identifier = "research_speed_modifier";
 		return identifier;
 	}
 
@@ -43,11 +43,11 @@ public:
 	virtual void apply(const domain *scope, const decimillesimal_int &multiplier) const override
 	{
 		if (this->subcategory != nullptr) {
-			scope->get_technology()->change_technology_subcategory_cost_modifier(this->subcategory, centesimal_int(this->value * multiplier));
+			scope->get_technology()->change_technology_subcategory_research_speed_modifier(this->subcategory, centesimal_int(this->value * multiplier));
 		} else if (this->category != nullptr) {
-			scope->get_technology()->change_technology_category_cost_modifier(this->category, centesimal_int(this->value * multiplier));
+			scope->get_technology()->change_technology_category_research_speed_modifier(this->category, centesimal_int(this->value * multiplier));
 		} else {
-			scope->get_technology()->change_technology_cost_modifier(centesimal_int(this->value * multiplier));
+			scope->get_technology()->change_research_speed_modifier(centesimal_int(this->value * multiplier));
 		}
 	}
 
@@ -56,22 +56,17 @@ public:
 		Q_UNUSED(scope);
 
 		if (this->category != nullptr) {
-			return std::format("{} Technology Cost", this->category->get_name());
+			return std::format("{} Research Speed", this->category->get_name());
 		} else if (this->subcategory != nullptr) {
-			return std::format("{} Technology Cost", this->subcategory->get_name());
+			return std::format("{} Research Speed", this->subcategory->get_name());
 		} else {
-			return "Technology Cost";
+			return "Research Speed";
 		}
 	}
 
 	virtual bool is_percent() const override
 	{
 		return true;
-	}
-
-	virtual bool is_negative(const decimillesimal_int &multiplier) const override
-	{
-		return (this->value * multiplier) > 0;
 	}
 
 	virtual bool are_decimals_relevant() const override

@@ -127,30 +127,30 @@ public:
 	[[nodiscard]] QCoro::Task<void> gain_free_technologies(const int count);
 	[[nodiscard]] QCoro::Task<void> gain_technologies_known_by_others();
 
-	const centesimal_int &get_technology_cost_modifier() const
+	const centesimal_int &get_research_speed_modifier() const
 	{
-		return this->technology_cost_modifier;
+		return this->research_speed_modifier;
 	}
 
-	void change_technology_cost_modifier(const centesimal_int &change)
+	void change_research_speed_modifier(const centesimal_int &change)
 	{
-		this->technology_cost_modifier += change;
+		this->research_speed_modifier += change;
 	}
 
-	const centesimal_int &get_technology_category_cost_modifier(const technology_category *category) const;
-	void set_technology_category_cost_modifier(const technology_category *category, const centesimal_int &value);
+	const centesimal_int &get_technology_category_research_speed_modifier(const technology_category *category) const;
+	void set_technology_category_research_speed_modifier(const technology_category *category, const centesimal_int &value);
 
-	void change_technology_category_cost_modifier(const technology_category *category, const centesimal_int &value)
+	void change_technology_category_research_speed_modifier(const technology_category *category, const centesimal_int &value)
 	{
-		this->set_technology_category_cost_modifier(category, this->get_technology_category_cost_modifier(category) + value);
+		this->set_technology_category_research_speed_modifier(category, this->get_technology_category_research_speed_modifier(category) + value);
 	}
 
-	const centesimal_int &get_technology_subcategory_cost_modifier(const technology_subcategory *subcategory) const;
-	void set_technology_subcategory_cost_modifier(const technology_subcategory *subcategory, const centesimal_int &value);
+	const centesimal_int &get_technology_subcategory_research_speed_modifier(const technology_subcategory *subcategory) const;
+	void set_technology_subcategory_research_speed_modifier(const technology_subcategory *subcategory, const centesimal_int &value);
 
-	void change_technology_subcategory_cost_modifier(const technology_subcategory *subcategory, const centesimal_int &value)
+	void change_technology_subcategory_research_speed_modifier(const technology_subcategory *subcategory, const centesimal_int &value)
 	{
-		this->set_technology_subcategory_cost_modifier(subcategory, this->get_technology_subcategory_cost_modifier(subcategory) + value);
+		this->set_technology_subcategory_research_speed_modifier(subcategory, this->get_technology_subcategory_research_speed_modifier(subcategory) + value);
 	}
 
 	int get_gain_technologies_known_by_others_count() const
@@ -187,9 +187,9 @@ private:
 	technology_map<decimillesimal_int> current_research_progresses;
 	int max_current_researches = domain_technology::base_max_current_researches;
 	int free_technology_count = 0;
-	centesimal_int technology_cost_modifier;
-	data_entry_map<technology_category, centesimal_int> technology_category_cost_modifiers;
-	data_entry_map<technology_subcategory, centesimal_int> technology_subcategory_cost_modifiers;
+	centesimal_int research_speed_modifier;
+	data_entry_map<technology_category, centesimal_int> technology_category_research_speed_modifiers;
+	data_entry_map<technology_subcategory, centesimal_int> technology_subcategory_research_speed_modifiers;
 	int gain_technologies_known_by_others_count = 0;
 	data_entry_map<technology_category, int64_t> technology_category_quarterly_researches;
 	std::unique_ptr<QPromise<void>> technology_chosen_promise;

@@ -11,7 +11,7 @@ serfdom = {
 	}
 	modifier = {
 		infantry_cost_modifier = -30
-		technology_cost_modifier = 20
+		research_speed_modifier = -17
 	}
 }
 
@@ -28,6 +28,6 @@ free_subjects = {
 	}
 	modifier = {
 		infantry_cost_modifier = 30
-		technology_cost_modifier = -20
+		research_speed_modifier= 25
 	}
 }

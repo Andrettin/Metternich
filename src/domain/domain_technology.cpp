@@ -58,8 +58,8 @@ void domain_technology::process_gsml_property(const gsml_property &property)
 		this->max_current_researches = std::stoi(value);
 	} else if (key == "free_technology_count") {
 		this->free_technology_count = std::stoi(value);
-	} else if (key == "technology_cost_modifier") {
-		this->technology_cost_modifier = centesimal_int(value);
+	} else if (key == "research_speed_modifier") {
+		this->research_speed_modifier = centesimal_int(value);
 	} else if (key == "gain_technologies_known_by_others_count") {
 		this->gain_technologies_known_by_others_count = std::stoi(value);
 	} else {
@@ -78,10 +78,10 @@ void domain_technology::process_gsml_scope(const gsml_data &scope)
 		}
 	} else if (tag == "current_research_progresses") {
 		scope.to_map(this->current_research_progresses);
-	} else if (tag == "technology_category_cost_modifiers") {
-		scope.to_map(this->technology_category_cost_modifiers);
-	} else if (tag == "technology_subcategory_cost_modifiers") {
-		scope.to_map(this->technology_subcategory_cost_modifiers);
+	} else if (tag == "technology_category_research_speed_modifiers") {
+		scope.to_map(this->technology_category_research_speed_modifiers);
+	} else if (tag == "technology_subcategory_research_speed_modifiers") {
+		scope.to_map(this->technology_subcategory_research_speed_modifiers);
 	} else if (tag == "technology_category_quarterly_researches") {
 		scope.to_map(this->technology_category_quarterly_researches);
 	} else {
@@ -101,8 +101,8 @@ gsml_data domain_technology::to_gsml_data() const
 		data.add_property("free_technology_count", std::to_string(this->free_technology_count));
 	}
 
-	if (this->technology_cost_modifier != 0) {
-		data.add_property("technology_cost_modifier", this->technology_cost_modifier.to_string());
+	if (this->research_speed_modifier != 0) {
+		data.add_property("research_speed_modifier", this->research_speed_modifier.to_string());
 	}
 
 	if (this->gain_technologies_known_by_others_count != 0) {
@@ -121,12 +121,12 @@ gsml_data domain_technology::to_gsml_data() const
 		data.add_child(gsml_data::from_map(this->current_research_progresses, "current_research_progresses"));
 	}
 
-	if (!this->technology_category_cost_modifiers.empty()) {
-		data.add_child(gsml_data::from_map(this->technology_category_cost_modifiers, "technology_category_cost_modifiers"));
+	if (!this->technology_category_research_speed_modifiers.empty()) {
+		data.add_child(gsml_data::from_map(this->technology_category_research_speed_modifiers, "technology_category_research_speed_modifiers"));
 	}
 
-	if (!this->technology_subcategory_cost_modifiers.empty()) {
-		data.add_child(gsml_data::from_map(this->technology_subcategory_cost_modifiers, "technology_subcategory_cost_modifiers"));
+	if (!this->technology_subcategory_research_speed_modifiers.empty()) {
+		data.add_child(gsml_data::from_map(this->technology_subcategory_research_speed_modifiers, "technology_subcategory_research_speed_modifiers"));
 	}
 
 	if (!this->technology_category_quarterly_researches.empty()) {
@@ -971,41 +971,41 @@ QCoro::Task<void> domain_technology::gain_technologies_known_by_others()
 	}
 }
 
-const centesimal_int &domain_technology::get_technology_category_cost_modifier(const technology_category *category) const
+const centesimal_int &domain_technology::get_technology_category_research_speed_modifier(const technology_category *category) const
 {
 	static const centesimal_int zero;
-	return archimedes::map::get_or_default(this->technology_category_cost_modifiers, category, zero);
+	return archimedes::map::get_or_default(this->technology_category_research_speed_modifiers, category, zero);
 }
 
-void domain_technology::set_technology_category_cost_modifier(const technology_category *category, const centesimal_int &value)
+void domain_technology::set_technology_category_research_speed_modifier(const technology_category *category, const centesimal_int &value)
 {
-	if (value == this->get_technology_category_cost_modifier(category)) {
+	if (value == this->get_technology_category_research_speed_modifier(category)) {
 		return;
 	}
 
 	if (value == 0) {
-		this->technology_category_cost_modifiers.erase(category);
+		this->technology_category_research_speed_modifiers.erase(category);
 	} else {
-		this->technology_category_cost_modifiers[category] = value;
+		this->technology_category_research_speed_modifiers[category] = value;
 	}
 }
 
-const centesimal_int &domain_technology::get_technology_subcategory_cost_modifier(const technology_subcategory *subcategory) const
+const centesimal_int &domain_technology::get_technology_subcategory_research_speed_modifier(const technology_subcategory *subcategory) const
 {
 	static const centesimal_int zero;
-	return archimedes::map::get_or_default(this->technology_subcategory_cost_modifiers, subcategory, zero);
+	return archimedes::map::get_or_default(this->technology_subcategory_research_speed_modifiers, subcategory, zero);
 }
 
-void domain_technology::set_technology_subcategory_cost_modifier(const technology_subcategory *subcategory, const centesimal_int &value)
+void domain_technology::set_technology_subcategory_research_speed_modifier(const technology_subcategory *subcategory, const centesimal_int &value)
 {
-	if (value == this->get_technology_subcategory_cost_modifier(subcategory)) {
+	if (value == this->get_technology_subcategory_research_speed_modifier(subcategory)) {
 		return;
 	}
 
 	if (value == 0) {
-		this->technology_subcategory_cost_modifiers.erase(subcategory);
+		this->technology_subcategory_research_speed_modifiers.erase(subcategory);
 	} else {
-		this->technology_subcategory_cost_modifiers[subcategory] = value;
+		this->technology_subcategory_research_speed_modifiers[subcategory] = value;
 	}
 }
 

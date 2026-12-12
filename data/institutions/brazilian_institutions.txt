@@ -23,9 +23,9 @@ departamento_nacional_do_cafe = {
 	#	industrial_company
 	#}
 	modifier = {
-		technology_cost_modifier = {
+		research_speed_modifier = {
 			category = industry
-			value = -11
+			value = 10
 		}
 	}
 }

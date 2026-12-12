@@ -939,6 +939,7 @@ set(script_modifier_effect_HDRS
 	src/script/modifier_effect/population_type_bonus_modifier_effect.h
 	src/script/modifier_effect/quarterly_technology_category_research_modifier_effect.h
 	src/script/modifier_effect/reputation_modifier_effect.h
+	src/script/modifier_effect/research_speed_modifier_effect.h
 	src/script/modifier_effect/resource_output_modifier_effect.h
 	src/script/modifier_effect/same_culture_opinion_modifier_effect.h
 	src/script/modifier_effect/save_modifier_effect.h
@@ -951,7 +952,6 @@ set(script_modifier_effect_HDRS
 	src/script/modifier_effect/spell_modifier_effect.h
 	src/script/modifier_effect/storage_capacity_modifier_effect.h
 	src/script/modifier_effect/taxation_efficiency_modifier_effect.h
-	src/script/modifier_effect/technology_cost_modifier_effect.h
 	src/script/modifier_effect/technology_spread_modifier_effect.h
 	src/script/modifier_effect/throughput_modifier_effect.h
 	src/script/modifier_effect/trade_efficiency_modifier_effect.h

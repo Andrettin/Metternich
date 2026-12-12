@@ -73,6 +73,7 @@
 #include "script/modifier_effect/population_type_bonus_modifier_effect.h"
 #include "script/modifier_effect/quarterly_technology_category_research_modifier_effect.h"
 #include "script/modifier_effect/reputation_modifier_effect.h"
+#include "script/modifier_effect/research_speed_modifier_effect.h"
 #include "script/modifier_effect/resource_output_modifier_effect.h"
 #include "script/modifier_effect/same_culture_opinion_modifier_effect.h"
 #include "script/modifier_effect/save_modifier_effect.h"
@@ -84,7 +85,6 @@
 #include "script/modifier_effect/spell_modifier_effect.h"
 #include "script/modifier_effect/storage_capacity_modifier_effect.h"
 #include "script/modifier_effect/taxation_efficiency_modifier_effect.h"
-#include "script/modifier_effect/technology_cost_modifier_effect.h"
 #include "script/modifier_effect/technology_spread_modifier_effect.h"
 #include "script/modifier_effect/throughput_modifier_effect.h"
 #include "script/modifier_effect/trade_efficiency_modifier_effect.h"
@@ -211,10 +211,10 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<max_current_researches_modifier_effect>(value);
 		} else if (key == "population_tax_rate") {
 			return std::make_unique<population_tax_rate_modifier_effect>(value);
+		} else if (key == "research_speed_modifier") {
+			return std::make_unique<research_speed_modifier_effect>(value);
 		} else if (key == "storage_capacity") {
 			return std::make_unique<storage_capacity_modifier_effect>(value);
-		} else if (key == "technology_cost_modifier") {
-			return std::make_unique<technology_cost_modifier_effect>(value);
 		} else if (key == "throughput_modifier") {
 			return std::make_unique<throughput_modifier_effect<scope_type>>(value);
 		} else if (key == "unit_upgrade_cost_modifier") {
@@ -398,8 +398,8 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			modifier_effect = std::make_unique<quarterly_technology_category_research_modifier_effect>();
 		} else if (tag == "storage_capacity") {
 			modifier_effect = std::make_unique<storage_capacity_modifier_effect>();
-		} else if (tag == "technology_cost_modifier") {
-			modifier_effect = std::make_unique<technology_cost_modifier_effect>();
+		} else if (tag == "research_speed_modifier") {
+			modifier_effect = std::make_unique<research_speed_modifier_effect>();
 		}
 	} else if constexpr (std::is_same_v<scope_type, const province>) {
 		if (tag == "technology_spread_modifier") {
