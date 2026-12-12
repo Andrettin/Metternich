@@ -63,7 +63,7 @@ public:
 		return this->modifier.get();
 	}
 
-	Q_INVOKABLE QString get_modifier_string(const metternich::domain *domain) const;
+	Q_INVOKABLE QString get_modifier_string(const metternich::domain *domain, const bool single_line) const;
 
 signals:
 	void changed();

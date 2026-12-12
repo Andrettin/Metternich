@@ -1763,6 +1763,7 @@ QCoro::Task<void> game::on_setup_finished()
 		co_await domain_government->check_laws();
 		co_await domain_game_data->check_culture();
 		co_await domain_game_data->check_religion();
+		co_await domain_government->check_institutions();
 
 		for (const office *office : office::get_all()) {
 			co_await domain_government->check_office_holder(office);

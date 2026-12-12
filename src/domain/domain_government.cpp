@@ -275,6 +275,26 @@ QVariantList domain_government::get_institutions_qvariant_list() const
 	return archimedes::map::to_qvariant_list(this->get_institutions());
 }
 
+std::vector<const institution *> domain_government::get_appointable_institutions(const institution_type *institution_type) const
+{
+	std::vector<const institution *> potential_institutions;
+
+	for (const institution *institution : institution_type->get_institutions()) {
+		if (!this->can_appoint_institution(institution)) {
+			continue;
+		}
+
+		potential_institutions.push_back(institution);
+	}
+
+	return potential_institutions;
+}
+
+QVariantList domain_government::get_appointable_institutions_qvariant_list(const metternich::institution_type *institution_type) const
+{
+	return container::to_qvariant_list(this->get_appointable_institutions(institution_type));
+}
+
 const institution *domain_government::get_institution(const institution_type *institution_type) const
 {
 	return archimedes::map::get_or_default(this->get_institutions(), institution_type);

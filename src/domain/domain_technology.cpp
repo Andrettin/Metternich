@@ -472,6 +472,10 @@ QCoro::Task<void> domain_technology::on_technology_added(const technology *techn
 			co_await this->domain->get_government()->check_laws();
 		}
 
+		if (!technology->get_enabled_institutions().empty() || !technology->get_disabled_institutions().empty()) {
+			co_await this->domain->get_government()->check_institutions();
+		}
+
 		emit technologies_changed();
 	}
 }
@@ -501,8 +505,14 @@ QCoro::Task<void> domain_technology::on_technology_lost(const technology *techno
 		}
 	}
 
-	if (!technology->get_enabled_laws().empty() && game::get()->is_running()) {
-		co_await this->domain->get_government()->check_laws();
+	if (game::get()->is_running()) {
+		if (!technology->get_enabled_laws().empty()) {
+			co_await this->domain->get_government()->check_laws();
+		}
+
+		if (!technology->get_enabled_institutions().empty() || !technology->get_disabled_institutions().empty()) {
+			co_await this->domain->get_government()->check_institutions();
+		}
 	}
 
 	if (game::get()->is_running()) {

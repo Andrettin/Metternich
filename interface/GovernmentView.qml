@@ -97,7 +97,7 @@ Item {
 			
 			InstitutionPortraitGridItem {
 				institution_type: model.modelData
-				visible: institution_type !== ruling_party_portrait.institution_type
+				visible: institution_type !== ruling_party_portrait.institution_type && domain_government.get_appointable_institutions_qvariant_list(institution_type).length > 0
 			}
 		}
 	}
@@ -169,5 +169,9 @@ Item {
 				}
 			}
 		}
+	}
+	
+	InstitutionChoiceDialog {
+		id: institution_choice_dialog
 	}
 }

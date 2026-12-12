@@ -66,12 +66,12 @@ void institution::check() const
 	}
 }
 
-QString institution::get_modifier_string(const metternich::domain *domain) const
+QString institution::get_modifier_string(const metternich::domain *domain, const bool single_line) const
 {
 	std::string str;
 
 	if (this->get_modifier() != nullptr) {
-		str += this->get_modifier()->get_single_line_string(domain);
+		str += single_line ? this->get_modifier()->get_single_line_string(domain) : this->get_modifier()->get_string(domain);
 	}
 
 	return QString::fromStdString(str);

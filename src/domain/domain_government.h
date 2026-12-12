@@ -84,6 +84,8 @@ public:
 	}
 
 	QVariantList get_institutions_qvariant_list() const;
+	std::vector<const institution *> get_appointable_institutions(const institution_type *institution_type) const;
+	Q_INVOKABLE QVariantList get_appointable_institutions_qvariant_list(const metternich::institution_type *institution_type) const;
 	Q_INVOKABLE const metternich::institution *get_institution(const metternich::institution_type *institution_type) const;
 	[[nodiscard]] QCoro::Task<void> set_institution(const institution_type *institution_type, const institution *institution);
 	bool has_institution(const institution *institution) const;
