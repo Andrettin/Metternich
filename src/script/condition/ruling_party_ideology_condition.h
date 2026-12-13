@@ -4,6 +4,7 @@
 #include "domain/domain_government.h"
 #include "domain/ideology.h"
 #include "script/condition/condition.h"
+#include "util/string_util.h"
 
 namespace metternich {
 

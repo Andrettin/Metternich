@@ -160,6 +160,10 @@ void defines::check() const
 		throw std::runtime_error("The wealth commodity does not have the domain income unit as a commodity unit for it.");
 	}
 
+	if (this->get_ruling_party_institution_type() == nullptr) {
+		throw std::runtime_error("No ruling party institution type has been defined.");
+	}
+
 	assert_throw(this->get_click_sound() != nullptr);
 	assert_throw(this->get_error_sound() != nullptr);
 }
