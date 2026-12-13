@@ -9,6 +9,18 @@ laissez_faire = {
 	}
 }
 
+interventionism = {
+	name = "Interventionism"
+	type = economic_policy
+	color = { 0 0 198 }
+}
+
+state_capitalism = {
+	name = "State Capitalism"
+	type = economic_policy
+	color = { 198 0 0 }
+}
+
 planned_economy = {
 	name = "Planned Economy"
 	type = economic_policy

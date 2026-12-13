@@ -38,13 +38,11 @@ partido_conservador = {
 	conditions = {
 		domain = brazil
 	}
-	#traits = {
-	#	interventionism
+	traits = {
+		interventionism
 	#	free_trade
 	#	pluralism
 	#	limited_citizenship
 	#	jingoism
-	#}
-	modifier = {
 	}
 }
