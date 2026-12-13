@@ -804,7 +804,7 @@ void domain_game_data::do_population_ideological_change()
 {
 	const std::vector<population_unit *> population_units = this->get_population_units();
 	for (population_unit *population_unit : population_units) {
-		population_unit->choose_ideology();
+		population_unit->check_ideologies();
 	}
 }
 

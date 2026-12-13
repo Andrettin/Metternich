@@ -134,9 +134,9 @@ public:
 	int64_t get_weighted_size() const;
 
 	const ideology *get_main_ideology() const;
-	const ideology_map<int64_t> get_ideology_sizes() const;
+	ideology_map<int64_t> get_ideology_sizes() const;
 	void set_ideology_percents(const ideology_map<decimillesimal_int> &ideology_percents);
-	void choose_ideology();
+	void check_ideologies();
 
 	int64_t get_literate_size() const;
 

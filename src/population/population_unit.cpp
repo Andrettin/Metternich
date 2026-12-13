@@ -486,7 +486,7 @@ const ideology *population_unit::get_main_ideology() const
 	return archimedes::map::get_highest_value_key(this->ideology_percents).value();
 }
 
-const ideology_map<int64_t> population_unit::get_ideology_sizes() const
+ideology_map<int64_t> population_unit::get_ideology_sizes() const
 {
 	if (this->ideology_percents.empty()) {
 		return {};
@@ -543,7 +543,7 @@ void population_unit::set_ideology_percents(const ideology_map<decimillesimal_in
 	}
 }
 
-void population_unit::choose_ideology()
+void population_unit::check_ideologies()
 {
 	ideology_map<decimillesimal_int> ideology_weights;
 	decimillesimal_int total_ideology_weight;
