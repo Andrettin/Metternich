@@ -81,7 +81,7 @@ Item {
 		anchors.top: scripted_modifier_row.visible ? scripted_modifier_row.bottom : government_type_row.bottom
 		anchors.topMargin: 16 * scale_factor
 		anchors.horizontalCenter: parent.horizontalCenter
-		institution_type: metternich.get_institution_type(metternich.defines.ruling_party_institution_type)
+		institution_type: metternich.defines.ruling_party_institution_type
 	}
 	
 	Grid {
