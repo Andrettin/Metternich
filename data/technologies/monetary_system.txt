@@ -70,7 +70,7 @@ market_determined_exchange_rates = {
 		modifier = {
 			factor = 1.25
 			domain = {
-			ruling_party_policy = laissez_faire
+				ruling_party_policy = laissez_faire
 			}
 		}
 		modifier = {

@@ -90,17 +90,6 @@ void institution::check() const
 		if (this->get_ideology() == nullptr) {
 			throw std::runtime_error(std::format("Institution \"{}\" belongs to the party institution type, but has no ideology.", this->get_identifier()));
 		}
-
-		std::map<const policy_type *, int> policy_type_counts;
-		for (const institution_trait *trait : this->get_traits()) {
-			if (trait->get_policy() != nullptr) {
-				const int &count = ++policy_type_counts[trait->get_policy()->get_type()];
-				if (count > 1) {
-					throw std::runtime_error(std::format("Institution \"{}\" has multiple policy traits of the same type.", this->get_identifier()));
-				}
-			}
-		}
-
 	} else {
 		if (this->get_ideology() != nullptr) {
 			throw std::runtime_error(std::format("Institution \"{}\" has an ideology, but does not belong to the party institution type.", this->get_identifier()));
@@ -115,6 +104,22 @@ void institution::check() const
 
 	if (this->get_modifier() == nullptr && this->get_traits().empty()) {
 		throw std::runtime_error(std::format("Institution \"{}\" has neither a modifier nor traits.", this->get_identifier()));
+	}
+
+	std::map<const institution_trait *, int> trait_counts;
+	std::map<const policy_type *, int> policy_type_counts;
+	for (const institution_trait *trait : this->get_traits()) {
+		const int &trait_count = ++trait_counts[trait];
+		if (trait_count > 1) {
+			throw std::runtime_error(std::format("Institution \"{}\" has the trait \"{}\" multiple times.", this->get_identifier(), trait->get_identifier()));
+		}
+
+		if (trait->get_policy() != nullptr) {
+			const int &policy_type_count = ++policy_type_counts[trait->get_policy()->get_type()];
+			if (policy_type_count > 1) {
+				throw std::runtime_error(std::format("Institution \"{}\" has multiple policy traits of the same type.", this->get_identifier()));
+			}
+		}
 	}
 
 	if (this->get_conditions() != nullptr) {

@@ -3,7 +3,6 @@
 #include "domain/domain.h"
 #include "domain/domain_government.h"
 #include "domain/institution.h"
-#include "domain/institution_trait.h"
 #include "domain/policy.h"
 #include "script/condition/condition.h"
 #include "util/string_util.h"
