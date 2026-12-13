@@ -138,17 +138,21 @@ QString institution::get_modifier_string(const metternich::domain *domain, const
 	}
 
 	for (const institution_trait *trait : this->get_traits()) {
+		if (!single_line) {
+			if (!str.empty()) {
+				str += "\n\n";
+			}
+
+			str += string::highlight(trait->get_name());
+		}
+
 		if (trait->get_modifier() != nullptr) {
 			if (single_line) {
 				if (!str.empty()) {
 					str += ", ";
 				}
 			} else {
-				if (!str.empty()) {
-					str += "\n\n";
-				}
-
-				str += string::highlight(trait->get_name()) + "\n";
+				str += "\n";
 			}
 
 			str += single_line ? trait->get_modifier()->get_single_line_string(domain) : trait->get_modifier()->get_string(domain, 1, 1);
