@@ -5,6 +5,6 @@ liberal = {
 		technology = rights_of_man
 	}
 	weight_factor = {
-		base_value = 110
+		base_value = 1.1
 	}
 }

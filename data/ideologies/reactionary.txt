@@ -2,6 +2,17 @@ reactionary = {
 	name = "Reactionary"
 	color = { 30 30 100 }
 	weight_factor = {
-		base_value = 100
+		base_value = 1
+		
+		modifier = {
+			factor = 1.2
+			domain = {
+				ruling_party_ideology = reactionary
+			}
+		}
+		modifier = {
+			factor = 1.2
+			literacy_rate < 30
+		}
 	}
 }

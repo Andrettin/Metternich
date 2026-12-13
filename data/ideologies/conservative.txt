@@ -2,6 +2,6 @@ conservative = {
 	name = "Conservative"
 	color = { 10 10 250 }
 	weight_factor = {
-		base_value = 100
+		base_value = 1
 	}
 }
