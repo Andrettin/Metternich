@@ -5,6 +5,7 @@
 #include "culture/culture.h"
 #include "database/gsml_data.h"
 #include "domain/ideology.h"
+#include "domain/policy.h"
 #include "game/game.h"
 #include "population/population_holder.h"
 #include "population/population_strata.h"
@@ -52,6 +53,8 @@ void population::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->phenotype_sizes);
 	} else if (tag == "ideology_sizes") {
 		scope.to_map(this->ideology_sizes);
+	} else if (tag == "issue_sizes") {
+		scope.to_map(this->issue_sizes);
 	} else {
 		throw std::runtime_error(std::format("Invalid population scope: \"{}\".", tag));
 	}
@@ -91,6 +94,10 @@ gsml_data population::to_gsml_data(const std::string_view tag) const
 
 	if (!this->ideology_sizes.empty()) {
 		data.add_child(gsml_data::from_map(this->ideology_sizes, "ideology_sizes"));
+	}
+
+	if (!this->issue_sizes.empty()) {
+		data.add_child(gsml_data::from_map(this->issue_sizes, "issue_sizes"));
 	}
 
 	return data;
@@ -365,6 +372,34 @@ void population::change_ideology_size(const ideology *ideology, const int64_t ch
 	}
 }
 
+QVariantList population::get_issue_sizes_qvariant_list() const
+{
+	return archimedes::map::to_qvariant_list(this->get_issue_sizes());
+}
+
+void population::change_issue_size(const policy *issue, const int64_t change)
+{
+	if (change == 0) {
+		return;
+	}
+
+	const int64_t size = (this->issue_sizes[issue] += change);
+
+	assert_throw(size >= 0);
+
+	if (size == 0) {
+		this->issue_sizes.erase(issue);
+	}
+
+	for (population *upper_population : this->upper_populations) {
+		upper_population->change_issue_size(issue, change);
+	}
+
+	if (game::get()->is_running()) {
+		emit issue_sizes_changed();
+	}
+}
+
 void population::change_literate_size(const int64_t change)
 {
 	if (change == 0) {
@@ -429,6 +464,10 @@ QCoro::Task<void> population::change_from(population *other_population, const in
 	for (const auto &[ideology, size] : other_population->get_ideology_sizes()) {
 		this->change_ideology_size(ideology, size * change);
 	}
+
+	for (const auto &[issue, size] : other_population->get_issue_sizes()) {
+		this->change_issue_size(issue, size * change);
+	}
 }
 
 QCoro::Task<void> population::on_population_unit_gained(const population_unit *population_unit, const int multiplier)
@@ -446,6 +485,10 @@ QCoro::Task<void> population::on_population_unit_gained(const population_unit *p
 
 	for (const auto &[ideology, ideology_size] : population_unit->get_ideology_sizes()) {
 		this->change_ideology_size(ideology, ideology_size * multiplier);
+	}
+
+	for (const auto &[issue, issue_size] : population_unit->get_issue_sizes()) {
+		this->change_issue_size(issue, issue_size * multiplier);
 	}
 
 	emit population_unit_gained(population_unit, multiplier);

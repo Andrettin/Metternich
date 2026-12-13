@@ -2,16 +2,25 @@ residency = {
 	name = "Residency"
 	type = citizenship_policy
 	color = { 0 195 99 }
+	weight_factor = {
+		base_value = 1.1
+	}
 }
 
 limited_citizenship = {
 	name = "Limited Citizenship"
 	type = citizenship_policy
 	color = { 0 195 0 }
+	weight_factor = {
+		base_value = 1.1
+	}
 }
 
 full_citizenship = {
 	name = "Full Citizenship"
 	type = citizenship_policy
 	color = { 0 130 0 }
+	weight_factor = {
+		base_value = 1.1
+	}
 }

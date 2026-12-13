@@ -1,5 +1,6 @@
 #pragma once
 
+#include "database/data_entry_container.h"
 #include "domain/ideology_container.h"
 #include "economy/commodity_container.h"
 #include "economy/luxury_demand_map.h"
@@ -28,6 +29,7 @@ class employment_type;
 class icon;
 class ideology;
 class phenotype;
+class policy;
 class population_type;
 class province;
 class religion;
@@ -137,6 +139,11 @@ public:
 	ideology_map<int64_t> get_ideology_sizes() const;
 	void set_ideology_percents(const ideology_map<decimillesimal_int> &ideology_percents);
 	void check_ideologies();
+
+	const policy *get_main_issue() const;
+	data_entry_map<policy, int64_t> get_issue_sizes() const;
+	void set_issue_percents(const data_entry_map<policy, decimillesimal_int> &issue_percents);
+	void check_issues();
 
 	int64_t get_literate_size() const;
 
@@ -269,6 +276,7 @@ private:
 	const metternich::site *site = nullptr;
 	int64_t size = 0; //number of individuals in this population unit
 	ideology_map<decimillesimal_int> ideology_percents;
+	data_entry_map<policy, decimillesimal_int> issue_percents;
 	decimillesimal_int literacy_rate; //in percent
 	decimillesimal_int wealth;
 	decimillesimal_int sick_percent;

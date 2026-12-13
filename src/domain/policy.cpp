@@ -5,6 +5,7 @@
 #include "database/gsml_data.h"
 #include "domain/institution_trait.h"
 #include "domain/policy_type.h"
+#include "script/factor.h"
 
 namespace metternich {
 
@@ -36,6 +37,10 @@ void policy::process_gsml_scope(const gsml_data &scope)
 
 	if (tag == "trait") {
 		this->trait->process_gsml_data(scope);
+	} else if (tag == "weight_factor") {
+		auto factor = std::make_unique<metternich::factor<population_unit>>();
+		factor->process_gsml_data(scope);
+		this->weight_factor = std::move(factor);
 	} else {
 		named_data_entry::process_gsml_scope(scope);
 	}
@@ -66,6 +71,10 @@ void policy::check() const
 
 	if (!this->color.isValid()) {
 		throw std::runtime_error(std::format("Policy \"{}\" has no color.", this->get_identifier()));
+	}
+
+	if (this->get_weight_factor() == nullptr) {
+		throw std::runtime_error(std::format("Policy \"{}\" does not have a weight factor.", this->get_identifier()));
 	}
 
 	named_data_entry::check();

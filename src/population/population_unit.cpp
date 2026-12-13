@@ -9,6 +9,7 @@
 #include "domain/domain_game_data.h"
 #include "domain/domain_technology.h"
 #include "domain/ideology.h"
+#include "domain/policy.h"
 #include "economy/commodity.h"
 #include "economy/employment_type.h"
 #include "game/game.h"
@@ -48,6 +49,7 @@ population_unit::population_unit(const population_type *type, const metternich::
 	this->employment_type = employment_type;
 	this->size = size;
 	this->ideology_percents = percentages.ideology_percents;
+	this->issue_percents = percentages.issue_percents;
 	this->literacy_rate = percentages.literacy_rate;
 	this->sick_percent = percentages.sick_percent;
 	this->starving_percent = percentages.starving_percent;
@@ -126,6 +128,8 @@ void population_unit::process_gsml_scope(const gsml_data &scope)
 
 	if (tag == "ideology_percents") {
 		scope.to_map(this->ideology_percents);
+	} else if (tag == "issue_percents") {
+		scope.to_map(this->issue_percents);
 	} else {
 		throw std::runtime_error(std::format("Invalid population unit scope: \"{}\".", tag));
 	}
@@ -151,6 +155,10 @@ gsml_data population_unit::to_gsml_data() const
 
 	if (!this->ideology_percents.empty()) {
 		data.add_child(gsml_data::from_map(this->ideology_percents, "ideology_percents"));
+	}
+
+	if (!this->issue_percents.empty()) {
+		data.add_child(gsml_data::from_map(this->issue_percents, "issue_percents"));
 	}
 
 	if (this->employment_type != nullptr) {
@@ -429,7 +437,7 @@ QCoro::Task<void> population_unit::change_size(const int64_t change, const popul
 
 		this->set_fulfilled_luxury_needs_percent(static_cast<int>(((percentages.fulfilled_luxury_needs_percent * change) + (this->get_fulfilled_luxury_needs_percent() * this->get_size())) / new_size));
 
-		//the ideology percentages don't need to be updated here, since ideology is updated at the end of the turn anyway
+		//the ideology and issue percentages don't need to be updated here, since they are updated at the end of the turn anyway
 	}
 
 	if (change > 0 && change_input_storage && this->get_employment_type() != nullptr && !this->get_employment_type()->get_input_commodities().empty()) {
@@ -549,7 +557,7 @@ void population_unit::check_ideologies()
 	ideology_map<decimillesimal_int> ideology_weights;
 	decimillesimal_int total_ideology_weight;
 
-	for (const metternich::ideology *ideology : ideology::get_all()) {
+	for (const ideology *ideology : ideology::get_all()) {
 		if (ideology->get_required_technology() != nullptr && !this->get_domain()->get_technology()->has_technology(ideology->get_required_technology())) {
 			continue;
 		}
@@ -574,6 +582,100 @@ void population_unit::check_ideologies()
 	}
 
 	this->set_ideology_percents(ideology_percents);
+}
+
+const policy *population_unit::get_main_issue() const
+{
+	if (this->issue_percents.empty()) {
+		return nullptr;
+	}
+
+	return archimedes::map::get_highest_value_key(this->issue_percents).value();
+}
+
+data_entry_map<policy, int64_t> population_unit::get_issue_sizes() const
+{
+	if (this->issue_percents.empty()) {
+		return {};
+	}
+
+	const policy *main_issue = this->get_main_issue();
+	assert_throw(main_issue != nullptr);
+
+	data_entry_map<policy, int64_t> issue_sizes;
+
+	int64_t total_issue_size = 0;
+	for (const auto &[issue, percent] : this->issue_percents) {
+		const int64_t issue_size = (this->get_size() * percent / 100).to_int64();
+
+		if (issue_size == 0) {
+			continue;
+		}
+
+		issue_sizes[issue] = issue_size;
+		total_issue_size += issue_size;
+	}
+
+	//assign the remaining unassigned size to the main issue
+	const int64_t unassigned_size = this->get_size() - total_issue_size;
+	assert_throw(unassigned_size >= 0);
+	if (unassigned_size > 0) {
+		issue_sizes[main_issue] += unassigned_size;
+		total_issue_size += unassigned_size;
+	}
+
+	assert_throw(total_issue_size == this->get_size());
+
+	return issue_sizes;
+}
+
+void population_unit::set_issue_percents(const data_entry_map<policy, decimillesimal_int> &issue_percents)
+{
+	if (issue_percents == this->issue_percents) {
+		return;
+	}
+
+	if (!this->issue_percents.empty()) {
+		for (const auto &[issue, issue_size] : this->get_issue_sizes()) {
+			this->get_site()->get_game_data()->get_population()->change_issue_size(issue, -issue_size);
+		}
+	}
+
+	this->issue_percents = issue_percents;
+
+	if (!this->issue_percents.empty()) {
+		for (const auto &[issue, issue_size] : this->get_issue_sizes()) {
+			this->get_site()->get_game_data()->get_population()->change_issue_size(issue, issue_size);
+		}
+	}
+}
+
+void population_unit::check_issues()
+{
+	data_entry_map<policy, decimillesimal_int> issue_weights;
+	decimillesimal_int total_issue_weight;
+
+	for (const policy *issue : policy::get_all()) {
+		if (issue->get_required_technology() != nullptr && !this->get_domain()->get_technology()->has_technology(issue->get_required_technology())) {
+			continue;
+		}
+
+		const decimillesimal_int weight = issue->get_weight_factor()->calculate(this);
+		if (weight <= 0) {
+			continue;
+		}
+
+		issue_weights[issue] = weight;
+		total_issue_weight += weight;
+	}
+
+	data_entry_map<policy, decimillesimal_int> issue_percents;
+
+	for (const auto &[issue, weight] : issue_weights) {
+		issue_percents[issue] = 100 * weight / total_issue_weight;
+	}
+
+	this->set_issue_percents(issue_percents);
 }
 
 int64_t population_unit::get_literate_size() const
@@ -1069,6 +1171,7 @@ population_unit_percentages population_unit::get_percentages() const
 	population_unit_percentages percentages;
 
 	percentages.ideology_percents = this->ideology_percents;
+	percentages.issue_percents = this->issue_percents;
 	percentages.literacy_rate = this->get_literacy_rate();
 	percentages.sick_percent = this->get_sick_percent();
 	percentages.starving_percent = this->get_starving_percent();

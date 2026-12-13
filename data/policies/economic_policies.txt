@@ -7,18 +7,27 @@ laissez_faire = {
 			industrial_output_modifier = 5
 		}
 	}
+	weight_factor = {
+		base_value = 1
+	}
 }
 
 interventionism = {
 	name = "Interventionism"
 	type = economic_policy
 	color = { 0 0 198 }
+	weight_factor = {
+		base_value = 1
+	}
 }
 
 state_capitalism = {
 	name = "State Capitalism"
 	type = economic_policy
 	color = { 198 0 0 }
+	weight_factor = {
+		base_value = 1
+	}
 }
 
 planned_economy = {
@@ -29,5 +38,8 @@ planned_economy = {
 		modifier = {
 			industrial_throughput_modifier = 5
 		}
+	}
+	weight_factor = {
+		base_value = 1
 	}
 }

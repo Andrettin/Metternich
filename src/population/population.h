@@ -1,6 +1,7 @@
 #pragma once
 
 #include "culture/culture_container.h"
+#include "database/data_entry_container.h"
 #include "domain/ideology_container.h"
 #include "population/population_type_container.h"
 #include "religion/religion_container.h"
@@ -29,6 +30,7 @@ class population final : public QObject
 	Q_PROPERTY(QVariantList religion_sizes READ get_religion_sizes_qvariant_list NOTIFY religion_sizes_changed)
 	Q_PROPERTY(QVariantList phenotype_sizes READ get_phenotype_sizes_qvariant_list NOTIFY phenotype_sizes_changed)
 	Q_PROPERTY(QVariantList ideology_sizes READ get_ideology_sizes_qvariant_list NOTIFY ideology_sizes_changed)
+	Q_PROPERTY(QVariantList issue_sizes READ get_issue_sizes_qvariant_list NOTIFY issue_sizes_changed)
 	Q_PROPERTY(QString literacy_rate READ get_literacy_rate_qstring NOTIFY literate_size_changed)
 	Q_PROPERTY(qint64 literate_size READ get_literate_size NOTIFY literate_size_changed)
 
@@ -118,6 +120,14 @@ public:
 	QVariantList get_ideology_sizes_qvariant_list() const;
 	void change_ideology_size(const ideology *ideology, const int64_t change);
 
+	const data_entry_map<policy, int64_t> &get_issue_sizes() const
+	{
+		return this->issue_sizes;
+	}
+
+	QVariantList get_issue_sizes_qvariant_list() const;
+	void change_issue_size(const policy *issue, const int64_t change);
+
 	int64_t get_literate_size() const
 	{
 		return this->literate_size;
@@ -155,6 +165,7 @@ signals:
 	void religion_sizes_changed();
 	void phenotype_sizes_changed();
 	void ideology_sizes_changed();
+	void issue_sizes_changed();
 	void literate_size_changed();
 	void population_unit_gained(const population_unit *population_unit, const int multiplier);
 
@@ -169,6 +180,7 @@ private:
 	const religion *main_religion = nullptr;
 	phenotype_map<int64_t> phenotype_sizes;
 	ideology_map<int64_t> ideology_sizes;
+	data_entry_map<policy, int64_t> issue_sizes;
 	int64_t literate_size = 0;
 	std::vector<population *> upper_populations;
 };

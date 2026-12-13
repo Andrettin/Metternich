@@ -18,6 +18,7 @@
 #include "domain/domain_attribute.h"
 #include "domain/institution_type.h"
 #include "domain/office.h"
+#include "domain/policy.h"
 #include "domain/subject_type.h"
 #include "economy/commodity_unit.h"
 #include "economy/employment_capacity_type.h"
@@ -79,6 +80,7 @@ template struct data_entry_compare<monster_type>;
 template struct data_entry_compare<named_data_entry>;
 template struct data_entry_compare<object_type>;
 template struct data_entry_compare<office>;
+template struct data_entry_compare<policy>;
 template struct data_entry_compare<province_feature>;
 template struct data_entry_compare<save_type>;
 template struct data_entry_compare<site_attribute>;

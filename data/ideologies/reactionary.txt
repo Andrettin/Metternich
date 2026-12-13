@@ -5,6 +5,10 @@ reactionary = {
 		base_value = 1
 		
 		modifier = {
+			factor = 1.05
+			population_type = farmers
+		}
+		modifier = {
 			factor = 1.2
 			domain = {
 				ruling_party_ideology = reactionary

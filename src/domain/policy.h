@@ -9,7 +9,11 @@ namespace metternich {
 
 class institution_trait;
 class policy_type;
+class population_unit;
 class technology;
+
+template <typename scope_type>
+class factor;
 
 class policy final : public named_data_entry, public data_type<policy>
 {
@@ -49,6 +53,11 @@ public:
 
 	const technology *get_required_technology() const;
 
+	const factor<population_unit> *get_weight_factor() const
+	{
+		return this->weight_factor.get();
+	}
+
 signals:
 	void changed();
 
@@ -56,6 +65,7 @@ private:
 	policy_type *type = nullptr;
 	institution_trait *trait = nullptr;
 	QColor color;
+	std::unique_ptr<const factor<population_unit>> weight_factor;
 };
 
 }

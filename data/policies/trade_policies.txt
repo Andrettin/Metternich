@@ -2,10 +2,16 @@ free_trade = {
 	name = "Free Trade"
 	type = trade_policy
 	color = { 99 101 255 }
+	weight_factor = {
+		base_value = 1
+	}
 }
 
 protectionism = {
 	name = "Protectionism"
 	type = trade_policy
 	color = { 255 101 99 }
+	weight_factor = {
+		base_value = 1
+	}
 }

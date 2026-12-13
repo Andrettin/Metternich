@@ -493,6 +493,7 @@ QCoro::Task<void> game::start_coro(const bool is_new_game)
 
 				for (population_unit *population_unit : domain_game_data->get_population_units()) {
 					population_unit->check_ideologies();
+					population_unit->check_issues();
 				}
 
 				for (const office *office : office::get_all()) {

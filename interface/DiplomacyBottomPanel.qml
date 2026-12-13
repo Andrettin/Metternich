@@ -417,6 +417,23 @@ Rectangle {
 	IdeologyChart {
 		id: ideology_chart
 		anchors.top: population_type_chart.top
+		anchors.right: issue_chart.left
+		anchors.rightMargin: 16 * scale_factor
+		data_source: selected_domain_population
+		visible: population_visible && data_source !== null
+	}
+	
+	SmallText {
+		id: issue_chart_label
+		anchors.top: ruler_label.top
+		anchors.horizontalCenter: issue_chart.horizontalCenter
+		text: "Issues"
+		visible: issue_chart.visible
+	}
+	
+	IssueChart {
+		id: issue_chart
+		anchors.top: population_type_chart.top
 		anchors.right: map_mode_button_grid.left
 		anchors.rightMargin: 16 * scale_factor
 		data_source: selected_domain_population

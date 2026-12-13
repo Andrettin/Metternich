@@ -2,22 +2,34 @@ pacifism = {
 	name = "Pacifism"
 	type = war_policy
 	color = { 66 0 132 }
+	weight_factor = {
+		base_value = 1
+	}
 }
 
 anti_military = {
 	name = "Anti-Military"
 	type = war_policy
 	color = { 132 0 198 }
+	weight_factor = {
+		base_value = 1
+	}
 }
 
 pro_military = {
 	name = "Pro-Military"
 	type = war_policy
 	color = { 198 0 132 }
+	weight_factor = {
+		base_value = 1
+	}
 }
 
 jingoism = {
 	name = "Jingoism"
 	type = war_policy
 	color = { 132 0 66 }
+	weight_factor = {
+		base_value = 1
+	}
 }
