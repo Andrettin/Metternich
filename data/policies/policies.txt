@@ -1,0 +1,19 @@
+laissez_faire = {
+	name = "Laissez Faire"
+	type = economic_policy
+	trait = {
+		modifier = {
+			industrial_output_modifier = 5
+		}
+	}
+}
+
+planned_economy = {
+	name = "Planned Economy"
+	type = economic_policy
+	trait = {
+		modifier = {
+			industrial_throughput_modifier = 5
+		}
+	}
+}

@@ -1,0 +1,3 @@
+economic_policy = {
+	name = "Economic Policy"
+}

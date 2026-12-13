@@ -103,6 +103,8 @@ set(domain_SRCS
 	src/domain/law_group.cpp
 	src/domain/law_group_container.cpp
 	src/domain/office.cpp
+	src/domain/policy.cpp
+	src/domain/policy_type.cpp
 	src/domain/subject_type.cpp
 	src/domain/work_of_art.cpp
 )
@@ -481,6 +483,8 @@ set(domain_HDRS
 	src/domain/law_group.h
 	src/domain/law_group_container.h
 	src/domain/office.h
+	src/domain/policy.h
+	src/domain/policy_type.h
 	src/domain/subject_type.h
 	src/domain/succession_gender_type.h
 	src/domain/succession_type.h

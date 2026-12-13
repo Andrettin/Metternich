@@ -5,6 +5,8 @@
 #include "database/defines.h"
 #include "domain/institution_trait.h"
 #include "domain/institution_type.h"
+#include "domain/policy.h"
+#include "domain/policy_type.h"
 #include "script/condition/and_condition.h"
 #include "script/modifier.h"
 #include "technology/technology.h"
@@ -56,6 +58,24 @@ void institution::initialize()
 		this->obsolescence_technology->add_disabled_institution(this);
 	}
 
+	std::sort(this->traits.begin(), this->traits.end(), [this](const institution_trait *lhs, const institution_trait *rhs) {
+		if (lhs->get_policy() != rhs->get_policy()) {
+			if (lhs->get_policy() == nullptr) {
+				return false;
+			} else if (rhs->get_policy() == nullptr) {
+				return true;
+			}
+
+			if (lhs->get_policy()->get_type() == rhs->get_policy()->get_type()) {
+				throw std::runtime_error(std::format("Institution \"{}\" has multiple policy traits of the same type.", this->get_identifier()));
+			}
+
+			return lhs->get_policy()->get_type()->get_identifier() < rhs->get_policy()->get_type()->get_identifier();
+		}
+
+		return lhs->get_identifier() < rhs->get_identifier();
+	});
+
 	named_data_entry::initialize();
 }
 
@@ -69,12 +89,20 @@ void institution::check() const
 		throw std::runtime_error(std::format("Institution \"{}\" has no portrait.", this->get_identifier()));
 	}
 
-	if (this->get_ideology() == nullptr && this->get_type() == defines::get()->get_ruling_party_institution_type()) {
-		throw std::runtime_error(std::format("Institution \"{}\" belongs to the ruling party institution type, but has no ideology.", this->get_identifier()));
-	}
+	if (this->get_type() == defines::get()->get_ruling_party_institution_type()) {
+		if (this->get_ideology() == nullptr) {
+			throw std::runtime_error(std::format("Institution \"{}\" belongs to the party institution type, but has no ideology.", this->get_identifier()));
+		}
+	} else {
+		if (this->get_ideology() != nullptr) {
+			throw std::runtime_error(std::format("Institution \"{}\" has an ideology, but does not belong to the party institution type.", this->get_identifier()));
+		}
 
-	if (this->get_ideology() != nullptr && this->get_type() != defines::get()->get_ruling_party_institution_type()) {
-		throw std::runtime_error(std::format("Institution \"{}\" has an ideology, but does not belong to the ruling party institution type.", this->get_identifier()));
+		for (const institution_trait *trait : this->get_traits()) {
+			if (trait->get_policy() != nullptr) {
+				throw std::runtime_error(std::format("Institution \"{}\" has a policy trait, but does not belong to the party institution type.", this->get_identifier()));
+			}
+		}
 	}
 
 	if (this->get_modifier() == nullptr && this->get_traits().empty()) {

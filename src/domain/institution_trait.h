@@ -6,6 +6,7 @@
 namespace metternich {
 
 class domain;
+class policy;
 
 template <typename scope_type>
 class modifier;
@@ -25,6 +26,16 @@ public:
 	virtual void process_gsml_scope(const gsml_data &scope) override;
 	virtual void check() const override;
 
+	const policy *get_policy() const
+	{
+		return this->policy;
+	}
+
+	void set_policy(const policy *policy)
+	{
+		this->policy = policy;
+	}
+
 	const modifier<const domain> *get_modifier() const
 	{
 		return this->modifier.get();
@@ -34,6 +45,7 @@ signals:
 	void changed();
 
 private:
+	const metternich::policy *policy = nullptr;
 	std::unique_ptr<const modifier<const domain>> modifier;
 };
 
