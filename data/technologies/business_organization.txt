@@ -155,13 +155,13 @@ old_style_family_business = {
 	monthly_chance = {
 		base_value = 2
 		
-		#modifier = {
-		#	additive = true
-		#	factor = 2
-		#	domain = {
-		#		ruling_party_policy = interventionism
-		#	}
-		#}
+		modifier = {
+			additive = true
+			factor = 2
+			domain = {
+				ruling_party_policy = interventionism
+			}
+		}
 		#modifier = {
 		#	additive = true
 		#	factor = 2
@@ -191,13 +191,13 @@ anonymous_investor_business = {
 		#	factor = 2
 		#	average_consciousness >= 3
 		#}
-		#modifier = {
-		#	additive = true
-		#	factor = 2
-		#	domain = {
-		#		ruling_party_policy = state_capitalism
-		#	}
-		#}
+		modifier = {
+			additive = true
+			factor = 2
+			domain = {
+				ruling_party_policy = state_capitalism
+			}
+		}
 	}
 }
 
@@ -217,13 +217,13 @@ marketized_smallholder_business = {
 	monthly_chance = {
 		base_value = 2
 		
-		#modifier = {
-		#	additive = true
-		#	factor = 2
-		#	domain = {
-		#		ruling_party_policy = free_trade
-		#	}
-		#}
+		modifier = {
+			additive = true
+			factor = 2
+			domain = {
+				ruling_party_policy = free_trade
+			}
+		}
 		modifier = {
 			additive = true
 			factor = 2
