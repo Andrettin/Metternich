@@ -1,6 +1,7 @@
 laissez_faire = {
 	name = "Laissez Faire"
 	type = economic_policy
+	color = { 0 0 132 }
 	trait = {
 		modifier = {
 			industrial_output_modifier = 5
@@ -11,6 +12,7 @@ laissez_faire = {
 planned_economy = {
 	name = "Planned Economy"
 	type = economic_policy
+	color = { 132 0 0 }
 	trait = {
 		modifier = {
 			industrial_throughput_modifier = 5

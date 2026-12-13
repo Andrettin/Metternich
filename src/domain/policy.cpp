@@ -64,6 +64,10 @@ void policy::check() const
 		throw std::runtime_error(std::format("Policy \"{}\" has no corresponding institution trait.", this->get_identifier()));
 	}
 
+	if (!this->color.isValid()) {
+		throw std::runtime_error(std::format("Policy \"{}\" has no color.", this->get_identifier()));
+	}
+
 	named_data_entry::check();
 }
 

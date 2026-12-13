@@ -15,6 +15,7 @@ class policy final : public named_data_entry, public data_type<policy>
 	Q_OBJECT
 
 	Q_PROPERTY(metternich::policy_type* type MEMBER type NOTIFY changed)
+	Q_PROPERTY(QColor color MEMBER color READ get_color NOTIFY changed)
 
 public:
 	static constexpr const char class_identifier[] = "policy";
@@ -40,12 +41,18 @@ public:
 		return this->trait;
 	}
 
+	const QColor &get_color() const
+	{
+		return this->color;
+	}
+
 signals:
 	void changed();
 
 private:
 	policy_type *type = nullptr;
 	institution_trait *trait = nullptr;
+	QColor color;
 };
 
 }
