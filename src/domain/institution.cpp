@@ -11,6 +11,7 @@
 #include "script/modifier.h"
 #include "technology/technology.h"
 #include "util/string_util.h"
+#include "util/vector_util.h"
 
 namespace metternich {
 
@@ -66,10 +67,6 @@ void institution::initialize()
 				return true;
 			}
 
-			if (lhs->get_policy()->get_type() == rhs->get_policy()->get_type()) {
-				throw std::runtime_error(std::format("Institution \"{}\" has multiple policy traits of the same type.", this->get_identifier()));
-			}
-
 			return lhs->get_policy()->get_type()->get_identifier() < rhs->get_policy()->get_type()->get_identifier();
 		}
 
@@ -93,6 +90,17 @@ void institution::check() const
 		if (this->get_ideology() == nullptr) {
 			throw std::runtime_error(std::format("Institution \"{}\" belongs to the party institution type, but has no ideology.", this->get_identifier()));
 		}
+
+		std::map<const policy_type *, int> policy_type_counts;
+		for (const institution_trait *trait : this->get_traits()) {
+			if (trait->get_policy() != nullptr) {
+				const int &count = ++policy_type_counts[trait->get_policy()->get_type()];
+				if (count > 1) {
+					throw std::runtime_error(std::format("Institution \"{}\" has multiple policy traits of the same type.", this->get_identifier()));
+				}
+			}
+		}
+
 	} else {
 		if (this->get_ideology() != nullptr) {
 			throw std::runtime_error(std::format("Institution \"{}\" has an ideology, but does not belong to the party institution type.", this->get_identifier()));
@@ -114,6 +122,11 @@ void institution::check() const
 	}
 
 	named_data_entry::check();
+}
+
+bool institution::has_trait(const institution_trait *trait) const
+{
+	return vector::contains(this->get_traits(), trait);
 }
 
 QString institution::get_modifier_string(const metternich::domain *domain, const bool single_line) const

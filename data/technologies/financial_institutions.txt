@@ -32,10 +32,12 @@ bank_inspection_board = {
 			factor = 1.5
 			rank >= secondary_power
 		}
-		#modifier = {
-		#	factor = 1.25
-		#	economic_policy = laissez_faire
-		#}
+		modifier = {
+			factor = 1.25
+			domain = {
+				ruling_party_policy = laissez_faire
+			}
+		}
 		#modifier = {
 		#	factor = 1.02
 		#	tech_school = commerce_tech_school
@@ -72,10 +74,12 @@ mutual_funds = {
 			factor = 1.5
 			rank >= secondary_power
 		}
-		#modifier = {
-		#	factor = 1.25
-		#	economic_policy = laissez_faire
-		#}
+		modifier = {
+			factor = 1.25
+			domain = {
+				ruling_party_policy = laissez_faire
+			}
+		}
 		#modifier = {
 		#	factor = 1.02
 		#	tech_school = commerce_tech_school

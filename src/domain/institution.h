@@ -75,6 +75,8 @@ public:
 		return this->conditions.get();
 	}
 
+	bool has_trait(const institution_trait *trait) const;
+
 private:
 	const std::vector<const institution_trait *> &get_traits() const
 	{
