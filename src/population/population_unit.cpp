@@ -7,6 +7,7 @@
 #include "domain/domain.h"
 #include "domain/domain_economy.h"
 #include "domain/domain_game_data.h"
+#include "domain/ideology.h"
 #include "economy/commodity.h"
 #include "economy/employment_type.h"
 #include "game/game.h"
@@ -27,6 +28,7 @@
 #include "species/species.h"
 #include "ui/icon.h"
 #include "util/assert_util.h"
+#include "util/vector_random_util.h"
 #include "util/vector_util.h"
 
 namespace metternich {
@@ -462,6 +464,44 @@ int64_t population_unit::get_weighted_size() const
 	const population_strata strata = this->get_type()->get_strata();
 	const int64_t weighted_size = this->get_size() * get_population_strata_income_weight(strata);
 	return weighted_size;
+}
+
+void population_unit::set_ideology(const metternich::ideology *ideology)
+{
+	if (ideology == this->get_ideology()) {
+		return;
+	}
+
+	if (this->get_ideology() != nullptr) {
+		this->get_site()->get_game_data()->get_population()->change_ideology_size(this->get_ideology(), -this->get_size());
+	}
+
+	this->ideology = ideology;
+
+	if (this->get_ideology() != nullptr) {
+		this->get_site()->get_game_data()->get_population()->change_ideology_size(this->get_ideology(), this->get_size());
+	}
+}
+
+void population_unit::choose_ideology()
+{
+	std::vector<const metternich::ideology *> potential_ideologies;
+
+	for (const metternich::ideology *ideology : ideology::get_all()) {
+		if (ideology->get_conditions() != nullptr && !ideology->get_conditions()->check(this)) {
+			continue;
+		}
+
+		const int weight = ideology->get_weight_factor()->calculate(this).to_int();
+
+		for (int i = 0; i < weight; ++i) {
+			potential_ideologies.push_back(ideology);
+		}
+	}
+
+	if (!potential_ideologies.empty()) {
+		this->set_ideology(vector::get_random(potential_ideologies));
+	}
 }
 
 int64_t population_unit::get_literate_size() const

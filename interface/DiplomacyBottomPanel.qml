@@ -400,6 +400,23 @@ Rectangle {
 	ReligionChart {
 		id: religion_chart
 		anchors.top: population_type_chart.top
+		anchors.right: ideology_chart.left
+		anchors.rightMargin: 16 * scale_factor
+		data_source: selected_domain_population
+		visible: population_visible && data_source !== null
+	}
+	
+	SmallText {
+		id: ideology_chart_label
+		anchors.top: ruler_label.top
+		anchors.horizontalCenter: ideology_chart.horizontalCenter
+		text: "Ideology"
+		visible: ideology_chart.visible
+	}
+	
+	IdeologyChart {
+		id: ideology_chart
+		anchors.top: population_type_chart.top
 		anchors.right: map_mode_button_grid.left
 		anchors.rightMargin: 16 * scale_factor
 		data_source: selected_domain_population

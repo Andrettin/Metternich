@@ -65,6 +65,7 @@
 #include "population/population.h"
 #include "population/population_defines.h"
 #include "population/population_type.h"
+#include "population/population_unit.h"
 #include "population/population_unit_percentages.h"
 #include "religion/religion.h"
 #include "script/condition/and_condition.h"
@@ -489,6 +490,10 @@ QCoro::Task<void> game::start_coro(const bool is_new_game)
 			for (const domain *domain : this->get_domains()) {
 				domain_game_data *domain_game_data = domain->get_game_data();
 				domain_government *domain_government = domain->get_government();
+
+				for (population_unit *population_unit : domain_game_data->get_population_units()) {
+					population_unit->choose_ideology();
+				}
 
 				for (const office *office : office::get_all()) {
 					co_await domain_government->check_office_holder(office);

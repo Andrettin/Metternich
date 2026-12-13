@@ -25,6 +25,7 @@ class culture;
 class domain;
 class employment_type;
 class icon;
+class ideology;
 class phenotype;
 class population_type;
 class province;
@@ -130,6 +131,15 @@ public:
 	[[nodiscard]] QCoro::Task<void> change_size(const int64_t change, const population_unit_percentages &percentages, const bool change_input_storage);
 
 	int64_t get_weighted_size() const;
+
+	const metternich::ideology *get_ideology() const
+	{
+		return this->ideology;
+	}
+
+	void set_ideology(const metternich::ideology *ideology);
+	void choose_ideology();
+
 	int64_t get_literate_size() const;
 
 	const decimillesimal_int &get_literacy_rate() const
@@ -260,6 +270,7 @@ private:
 	const metternich::domain *domain = nullptr;
 	const metternich::site *site = nullptr;
 	int64_t size = 0; //number of individuals in this population unit
+	const metternich::ideology *ideology = nullptr;
 	decimillesimal_int literacy_rate; //in percent
 	decimillesimal_int wealth;
 	decimillesimal_int sick_percent;

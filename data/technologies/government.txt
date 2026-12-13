@@ -169,3 +169,71 @@ maritime_law = {
 		trade_efficiency = 2
 	}
 }
+
+rights_of_man = {
+	name = "Rights of Man"
+	subcategory = government
+	portrait = city
+	icon = philosophy
+	period = revolutionary_age
+	prerequisites = {
+		enlightenment #to place this in the appropriate period
+	}
+	weight_factor = {
+		modifier = {
+			factor = 11
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = culture_tech_school
+		#}
+		modifier = {
+			factor = 6
+			domain = {
+				rank >= great_power
+			}
+			year >= 1850
+		}
+	}
+}
+
+collectivism = {
+	name = "Collectivism"
+	subcategory = government
+	portrait = city
+	icon = philosophy
+	period = napoleonic_age
+	spread_from_neighbor = false
+	prerequisites = {
+		rights_of_man
+	}
+	monthly_chance = {
+		base_value = 2
+		
+		#modifier = {
+		#	additive = true
+		#	factor = 2
+		#	national_value = equality
+		#}
+		#modifier = {
+		#	additive = true
+		#	factor = 1
+		#	domain = {
+		#		ruling_party_ideology = socialist
+		#	}
+		#}
+	}
+}
+
+communism = {
+	name = "Communism"
+	subcategory = government
+	portrait = city
+	icon = labor_hammer
+	period = steam_age
+	prerequisites = {
+		collectivism #seems reasonable
+		industrialization
+		philosophy
+	}
+}

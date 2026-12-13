@@ -4,6 +4,7 @@
 
 #include "culture/culture.h"
 #include "database/gsml_data.h"
+#include "domain/ideology.h"
 #include "game/game.h"
 #include "population/population_holder.h"
 #include "population/population_strata.h"
@@ -49,6 +50,8 @@ void population::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->religion_sizes);
 	} else if (tag == "phenotype_sizes") {
 		scope.to_map(this->phenotype_sizes);
+	} else if (tag == "ideology_sizes") {
+		scope.to_map(this->ideology_sizes);
 	} else {
 		throw std::runtime_error(std::format("Invalid population scope: \"{}\".", tag));
 	}
@@ -84,6 +87,10 @@ gsml_data population::to_gsml_data(const std::string_view tag) const
 
 	if (!this->phenotype_sizes.empty()) {
 		data.add_child(gsml_data::from_map(this->phenotype_sizes, "phenotype_sizes"));
+	}
+
+	if (!this->ideology_sizes.empty()) {
+		data.add_child(gsml_data::from_map(this->ideology_sizes, "ideology_sizes"));
 	}
 
 	return data;
@@ -330,6 +337,34 @@ phenotype_map<int64_t> population::get_phenotype_sizes_for_culture(const culture
 	return phenotype_sizes;
 }
 
+QVariantList population::get_ideology_sizes_qvariant_list() const
+{
+	return archimedes::map::to_qvariant_list(this->get_ideology_sizes());
+}
+
+void population::change_ideology_size(const ideology *ideology, const int64_t change)
+{
+	if (change == 0) {
+		return;
+	}
+
+	const int64_t size = (this->ideology_sizes[ideology] += change);
+
+	assert_throw(size >= 0);
+
+	if (size == 0) {
+		this->ideology_sizes.erase(ideology);
+	}
+
+	for (population *upper_population : this->upper_populations) {
+		upper_population->change_ideology_size(ideology, change);
+	}
+
+	if (game::get()->is_running()) {
+		emit ideology_sizes_changed();
+	}
+}
+
 void population::change_literate_size(const int64_t change)
 {
 	if (change == 0) {
@@ -390,6 +425,10 @@ QCoro::Task<void> population::change_from(population *other_population, const in
 	for (const auto &[phenotype, size] : other_population->get_phenotype_sizes()) {
 		this->change_phenotype_size(phenotype, size * change);
 	}
+
+	for (const auto &[ideology, size] : other_population->get_ideology_sizes()) {
+		this->change_ideology_size(ideology, size * change);
+	}
 }
 
 QCoro::Task<void> population::on_population_unit_gained(const population_unit *population_unit, const int multiplier)
@@ -403,6 +442,11 @@ QCoro::Task<void> population::on_population_unit_gained(const population_unit *p
 	this->change_culture_size(population_unit->get_culture(), size * multiplier);
 	co_await this->change_religion_size(population_unit->get_religion(), size * multiplier);
 	this->change_phenotype_size(population_unit->get_phenotype(), size * multiplier);
+
+	if (population_unit->get_ideology() != nullptr) {
+		this->change_ideology_size(population_unit->get_ideology(), size * multiplier);
+	}
+
 	this->change_literate_size(population_unit->get_literate_size() * multiplier);
 
 	emit population_unit_gained(population_unit, multiplier);

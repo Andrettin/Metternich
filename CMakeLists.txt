@@ -93,6 +93,8 @@ set(domain_SRCS
 	src/domain/government_group.cpp
 	src/domain/government_type.cpp
 	src/domain/government_type_container.cpp
+	src/domain/ideology.cpp
+	src/domain/ideology_container.cpp
 	src/domain/institution.cpp
 	src/domain/institution_type.cpp
 	src/domain/journal_entry.cpp
@@ -468,6 +470,8 @@ set(domain_HDRS
 	src/domain/government_group.h
 	src/domain/government_type.h
 	src/domain/government_type_container.h
+	src/domain/ideology.h
+	src/domain/ideology_container.h
 	src/domain/institution.h
 	src/domain/institution_type.h
 	src/domain/journal_entry.h
@@ -725,6 +729,7 @@ set(script_condition_HDRS
 	src/script/condition/has_character_condition.h
 	src/script/condition/has_flag_condition.h
 	src/script/condition/has_population_culture_condition.h
+	src/script/condition/has_population_ideology_condition.h
 	src/script/condition/has_population_religion_condition.h
 	src/script/condition/has_population_type_condition.h
 	src/script/condition/has_resource_condition.h
@@ -733,6 +738,7 @@ set(script_condition_HDRS
 	src/script/condition/holding_level_condition.h
 	src/script/condition/holding_type_condition.h
 	src/script/condition/home_site_scope_condition.h
+	src/script/condition/ideology_condition.h
 	src/script/condition/immortal_condition.h
 	src/script/condition/independent_condition.h
 	src/script/condition/infantry_condition.h
