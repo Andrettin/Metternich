@@ -247,7 +247,7 @@ bool building_slot::can_have_building(const building_type *building) const
 	}
 
 	if (building->get_conditions() != nullptr) {
-		if (!building->get_conditions()->check(this->get_holding(), read_only_context(this->get_holding()))) {
+		if (!building->get_conditions()->check(this->get_holding())) {
 			return false;
 		}
 	}
@@ -338,7 +338,7 @@ bool building_slot::can_build_building(const building_type *building) const
 	}
 
 	if (building->get_build_conditions() != nullptr) {
-		if (!building->get_build_conditions()->check(this->get_holding(), read_only_context(this->get_holding()))) {
+		if (!building->get_build_conditions()->check(this->get_holding())) {
 			return false;
 		}
 	}
@@ -400,7 +400,7 @@ bool building_slot::can_have_wonder(const metternich::wonder *wonder) const
 	const site_game_data *holding_game_data = this->get_holding()->get_game_data();
 
 	if (wonder->get_province_conditions() != nullptr) {
-		if (!wonder->get_province_conditions()->check(holding_game_data->get_province(), read_only_context(holding_game_data->get_province()))) {
+		if (!wonder->get_province_conditions()->check(holding_game_data->get_province())) {
 			return false;
 		}
 	}
@@ -410,7 +410,7 @@ bool building_slot::can_have_wonder(const metternich::wonder *wonder) const
 			return false;
 		}
 
-		if (!wonder->get_conditions()->check(this->get_domain(), read_only_context(this->get_domain()))) {
+		if (!wonder->get_conditions()->check(this->get_domain())) {
 			return false;
 		}
 	}

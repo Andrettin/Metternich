@@ -196,7 +196,7 @@ bool domain_government::can_have_law(const metternich::law *law) const
 		return false;
 	}
 
-	if (law->get_conditions() != nullptr && !law->get_conditions()->check(this->domain, read_only_context(this->domain))) {
+	if (law->get_conditions() != nullptr && !law->get_conditions()->check(this->domain)) {
 		return false;
 	}
 
@@ -908,7 +908,7 @@ bool domain_government::can_have_office_holder(const office *office, const chara
 		}
 	}
 
-	if (office->get_holder_conditions() != nullptr && !office->get_holder_conditions()->check(character, read_only_context(character))) {
+	if (office->get_holder_conditions() != nullptr && !office->get_holder_conditions()->check(character)) {
 		return false;
 	}
 
@@ -1001,7 +1001,7 @@ std::vector<const office *> domain_government::get_available_offices() const
 	std::vector<const office *> available_offices;
 
 	for (const office *office : office::get_all()) {
-		if (office->get_conditions() != nullptr && !office->get_conditions()->check(this->domain, read_only_context(this->domain))) {
+		if (office->get_conditions() != nullptr && !office->get_conditions()->check(this->domain)) {
 			continue;
 		}
 

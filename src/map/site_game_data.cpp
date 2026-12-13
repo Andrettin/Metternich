@@ -950,7 +950,7 @@ QCoro::Task<void> site_game_data::check_holding_type()
 		co_return;
 	}
 
-	if (this->get_holding_type()->get_conditions() == nullptr || this->get_holding_type()->get_conditions()->check(this->site, read_only_context(this->site))) {
+	if (this->get_holding_type()->get_conditions() == nullptr || this->get_holding_type()->get_conditions()->check(this->site)) {
 		co_return;
 	}
 
@@ -1295,7 +1295,7 @@ void site_game_data::update_holding_type_name()
 		for (const auto &[conditional_name, conditions] : holding_type->get_conditional_names()) {
 			assert_throw(conditions != nullptr);
 
-			if (conditions->check(this->site, read_only_context(this->site))) {
+			if (conditions->check(this->site)) {
 				name = conditional_name;
 				break;
 			}
@@ -2066,7 +2066,7 @@ bool site_game_data::can_gain_free_building(const building_type *building, const
 	}
 
 	if (building->get_build_conditions() != nullptr) {
-		if (!building->get_build_conditions()->check(this->site, read_only_context(this->site))) {
+		if (!building->get_build_conditions()->check(this->site)) {
 			return false;
 		}
 	}

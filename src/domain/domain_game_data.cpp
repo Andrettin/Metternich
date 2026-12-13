@@ -1061,7 +1061,7 @@ const std::string &domain_game_data::get_flag() const
 	for (const auto &[conditional_flag, conditions] : this->domain->get_conditional_flags()) {
 		assert_throw(conditions != nullptr);
 
-		if (conditions->check(this->domain, read_only_context(this->domain))) {
+		if (conditions->check(this->domain)) {
 			return conditional_flag;
 		}
 	}
@@ -1311,7 +1311,7 @@ bool domain_game_data::can_have_government_type(const metternich::government_typ
 		}
 	}
 
-	if (government_type->get_conditions() != nullptr && !government_type->get_conditions()->check(this->domain, read_only_context(this->domain))) {
+	if (government_type->get_conditions() != nullptr && !government_type->get_conditions()->check(this->domain)) {
 		return false;
 	}
 

@@ -1326,7 +1326,7 @@ bool character_game_data::is_current_portrait_valid() const
 
 	assert_throw(this->get_portrait()->get_character_conditions() != nullptr);
 
-	if (!this->get_portrait()->get_character_conditions()->check(this->character, read_only_context(this->character))) {
+	if (!this->get_portrait()->get_character_conditions()->check(this->character)) {
 		return false;
 	}
 
@@ -4235,7 +4235,7 @@ bool character_game_data::can_learn_recipe(const recipe *recipe, std::string *re
 		}
 	}
 
-	if (recipe->get_crafter_conditions() != nullptr && !recipe->get_crafter_conditions()->check(this->character, read_only_context(this->character))) {
+	if (recipe->get_crafter_conditions() != nullptr && !recipe->get_crafter_conditions()->check(this->character)) {
 		return false;
 	}
 

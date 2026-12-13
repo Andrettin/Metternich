@@ -506,7 +506,7 @@ std::vector<const wonder *> technology::get_enabled_wonders_for_domain(const dom
 	std::vector<const wonder *> wonders;
 
 	for (const wonder *wonder : this->get_enabled_wonders()) {
-		if (wonder->get_conditions() != nullptr && !wonder->get_conditions()->check(domain, read_only_context(domain))) {
+		if (wonder->get_conditions() != nullptr && !wonder->get_conditions()->check(domain)) {
 			continue;
 		}
 
@@ -521,7 +521,7 @@ std::vector<const wonder *> technology::get_disabled_wonders_for_domain(const do
 	std::vector<const wonder *> wonders;
 
 	for (const wonder *wonder : this->get_disabled_wonders()) {
-		if (wonder->get_conditions() != nullptr && !wonder->get_conditions()->check(domain, read_only_context(domain))) {
+		if (wonder->get_conditions() != nullptr && !wonder->get_conditions()->check(domain)) {
 			continue;
 		}
 
@@ -673,7 +673,7 @@ std::vector<const deity *> technology::get_enabled_deities_for_domain(const doma
 	std::vector<const deity *> deities;
 
 	for (const deity *deity : this->get_enabled_deities()) {
-		if (deity->get_domain_conditions() != nullptr && !deity->get_domain_conditions()->check(domain, read_only_context(domain))) {
+		if (deity->get_domain_conditions() != nullptr && !deity->get_domain_conditions()->check(domain)) {
 			continue;
 		}
 
@@ -688,7 +688,7 @@ std::vector<const deity *> technology::get_disabled_deities_for_domain(const dom
 	std::vector<const deity *> deities;
 
 	for (const deity *deity : this->get_disabled_deities()) {
-		if (deity->get_domain_conditions() != nullptr && !deity->get_domain_conditions()->check(domain, read_only_context(domain))) {
+		if (deity->get_domain_conditions() != nullptr && !deity->get_domain_conditions()->check(domain)) {
 			continue;
 		}
 

@@ -72,7 +72,7 @@ QString decision::get_effects_string(const domain *domain) const
 
 bool decision::can_be_enacted_by(const metternich::domain *domain) const
 {
-	if (this->get_conditions() != nullptr && !this->get_conditions()->check(domain, read_only_context(domain))) {
+	if (this->get_conditions() != nullptr && !this->get_conditions()->check(domain)) {
 		return false;
 	}
 

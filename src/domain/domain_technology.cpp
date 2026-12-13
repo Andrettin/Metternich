@@ -615,7 +615,7 @@ bool domain_technology::is_technology_researchable(const technology *technology)
 		return false;
 	}
 
-	if (technology->get_discovery_conditions() != nullptr && !technology->get_discovery_conditions()->check(capital_province, read_only_context(capital_province))) {
+	if (technology->get_discovery_conditions() != nullptr && !technology->get_discovery_conditions()->check(capital_province)) {
 		return false;
 	}
 

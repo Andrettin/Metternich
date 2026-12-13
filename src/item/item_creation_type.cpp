@@ -114,7 +114,7 @@ qunique_ptr<item> item_creation_type::create_item(const site *creation_site) con
 				return true;
 			}
 
-			if (item_type->get_creation_site_conditions() != nullptr && !item_type->get_creation_site_conditions()->check(creation_site, read_only_context(creation_site))) {
+			if (item_type->get_creation_site_conditions() != nullptr && !item_type->get_creation_site_conditions()->check(creation_site)) {
 				return true;
 			}
 
@@ -143,7 +143,7 @@ qunique_ptr<item> item_creation_type::create_item(const site *creation_site) con
 	if (!this->enchantments.empty()) {
 		std::vector<const enchantment *> enchantments = this->enchantments;
 		std::erase_if(enchantments, [this, creation_site, item_type](const enchantment *enchantment) {
-			if (enchantment->get_creation_site_conditions() != nullptr && !enchantment->get_creation_site_conditions()->check(creation_site, read_only_context(creation_site))) {
+			if (enchantment->get_creation_site_conditions() != nullptr && !enchantment->get_creation_site_conditions()->check(creation_site)) {
 				return true;
 			}
 

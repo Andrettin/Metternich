@@ -1282,7 +1282,7 @@ QCoro::Task<void> game::apply_free_on_start_buildings()
 					}
 				}
 
-				if (!is_free_on_start && building->get_free_on_start_conditions() != nullptr && building->get_free_on_start_conditions()->check(site, read_only_context(site))) {
+				if (!is_free_on_start && building->get_free_on_start_conditions() != nullptr && building->get_free_on_start_conditions()->check(site)) {
 					is_free_on_start = true;
 				}
 

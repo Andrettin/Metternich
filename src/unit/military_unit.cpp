@@ -694,7 +694,7 @@ QVariantList military_unit::get_promotions_qvariant_list() const
 
 bool military_unit::can_have_promotion(const promotion *promotion) const
 {
-	if (promotion->get_conditions() != nullptr && !promotion->get_conditions()->check(this, read_only_context(this))) {
+	if (promotion->get_conditions() != nullptr && !promotion->get_conditions()->check(this)) {
 		return false;
 	}
 
