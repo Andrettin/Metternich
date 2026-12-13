@@ -25,7 +25,7 @@ public:
 	{
 		Q_UNUSED(ctx);
 
-		return scope->get_ideology() == this->ideology;
+		return scope->get_main_ideology() == this->ideology;
 	}
 
 	virtual std::string get_assignment_string(const size_t indent) const override

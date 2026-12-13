@@ -442,12 +442,11 @@ QCoro::Task<void> population::on_population_unit_gained(const population_unit *p
 	this->change_culture_size(population_unit->get_culture(), size * multiplier);
 	co_await this->change_religion_size(population_unit->get_religion(), size * multiplier);
 	this->change_phenotype_size(population_unit->get_phenotype(), size * multiplier);
-
-	if (population_unit->get_ideology() != nullptr) {
-		this->change_ideology_size(population_unit->get_ideology(), size * multiplier);
-	}
-
 	this->change_literate_size(population_unit->get_literate_size() * multiplier);
+
+	for (const auto &[ideology, ideology_size] : population_unit->get_ideology_sizes()) {
+		this->change_ideology_size(ideology, ideology_size * multiplier);
+	}
 
 	emit population_unit_gained(population_unit, multiplier);
 }

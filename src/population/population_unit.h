@@ -1,5 +1,6 @@
 #pragma once
 
+#include "domain/ideology_container.h"
 #include "economy/commodity_container.h"
 #include "economy/luxury_demand_map.h"
 #include "util/decimillesimal_int.h"
@@ -132,12 +133,9 @@ public:
 
 	int64_t get_weighted_size() const;
 
-	const metternich::ideology *get_ideology() const
-	{
-		return this->ideology;
-	}
-
-	void set_ideology(const metternich::ideology *ideology);
+	const ideology *get_main_ideology() const;
+	const ideology_map<int64_t> get_ideology_sizes() const;
+	void set_ideology_percents(const ideology_map<decimillesimal_int> &ideology_percents);
 	void choose_ideology();
 
 	int64_t get_literate_size() const;
@@ -270,7 +268,7 @@ private:
 	const metternich::domain *domain = nullptr;
 	const metternich::site *site = nullptr;
 	int64_t size = 0; //number of individuals in this population unit
-	const metternich::ideology *ideology = nullptr;
+	ideology_map<decimillesimal_int> ideology_percents;
 	decimillesimal_int literacy_rate; //in percent
 	decimillesimal_int wealth;
 	decimillesimal_int sick_percent;

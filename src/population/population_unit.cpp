@@ -28,7 +28,7 @@
 #include "species/species.h"
 #include "ui/icon.h"
 #include "util/assert_util.h"
-#include "util/map_random_util.h"
+#include "util/map_util.h"
 #include "util/vector_util.h"
 
 namespace metternich {
@@ -46,7 +46,7 @@ population_unit::population_unit(const population_type *type, const metternich::
 	this->phenotype = phenotype;
 	this->employment_type = employment_type;
 	this->size = size;
-	this->ideology = percentages.ideology;
+	this->ideology_percents = percentages.ideology_percents;
 	this->literacy_rate = percentages.literacy_rate;
 	this->sick_percent = percentages.sick_percent;
 	this->starving_percent = percentages.starving_percent;
@@ -102,8 +102,6 @@ void population_unit::process_gsml_property(const gsml_property &property)
 		this->site = site::get(value);
 	} else if (key == "size") {
 		this->size = std::stoll(value);
-	} else if (key == "ideology") {
-		this->ideology = ideology::get(value);
 	} else if (key == "literacy_rate") {
 		this->literacy_rate = decimillesimal_int(value);
 	} else if (key == "wealth") {
@@ -125,7 +123,11 @@ void population_unit::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
 
-	throw std::runtime_error(std::format("Invalid population unit scope: \"{}\".", tag));
+	if (tag == "ideology_percents") {
+		scope.to_map(this->ideology_percents);
+	} else {
+		throw std::runtime_error(std::format("Invalid population unit scope: \"{}\".", tag));
+	}
 }
 
 gsml_data population_unit::to_gsml_data() const
@@ -146,8 +148,8 @@ gsml_data population_unit::to_gsml_data() const
 	data.add_property("fulfilled_everyday_needs_percent", std::to_string(this->fulfilled_everyday_needs_percent));
 	data.add_property("fulfilled_luxury_needs_percent", std::to_string(this->fulfilled_luxury_needs_percent));
 
-	if (this->ideology != nullptr) {
-		data.add_property("ideology", this->ideology->get_identifier());
+	if (!this->ideology_percents.empty()) {
+		data.add_child(gsml_data::from_map(this->ideology_percents, "ideology_percents"));
 	}
 
 	if (this->employment_type != nullptr) {
@@ -425,6 +427,8 @@ QCoro::Task<void> population_unit::change_size(const int64_t change, const popul
 		this->set_fulfilled_everyday_needs_percent(static_cast<int>(((percentages.fulfilled_everyday_needs_percent * change) + (this->get_fulfilled_everyday_needs_percent() * this->get_size())) / new_size));
 
 		this->set_fulfilled_luxury_needs_percent(static_cast<int>(((percentages.fulfilled_luxury_needs_percent * change) + (this->get_fulfilled_luxury_needs_percent() * this->get_size())) / new_size));
+
+		//the ideology percentages don't need to be updated here, since ideology is updated at the end of the turn anyway
 	}
 
 	if (change > 0 && change_input_storage && this->get_employment_type() != nullptr && !this->get_employment_type()->get_input_commodities().empty()) {
@@ -473,43 +477,98 @@ int64_t population_unit::get_weighted_size() const
 	return weighted_size;
 }
 
-void population_unit::set_ideology(const metternich::ideology *ideology)
+const ideology *population_unit::get_main_ideology() const
 {
-	if (ideology == this->get_ideology()) {
+	if (this->ideology_percents.empty()) {
+		return nullptr;
+	}
+
+	return archimedes::map::get_highest_value_key(this->ideology_percents).value();
+}
+
+const ideology_map<int64_t> population_unit::get_ideology_sizes() const
+{
+	if (this->ideology_percents.empty()) {
+		return {};
+	}
+
+	const ideology *main_ideology = this->get_main_ideology();
+	assert_throw(main_ideology != nullptr);
+
+	ideology_map<int64_t> ideology_sizes;
+
+	int64_t total_ideology_size = 0;
+	for (const auto &[ideology, percent] : this->ideology_percents) {
+		const int64_t ideology_size = (this->get_size() * percent / 100).to_int64();
+
+		if (ideology_size == 0) {
+			continue;
+		}
+
+		ideology_sizes[ideology] = ideology_size;
+		total_ideology_size += ideology_size;
+	}
+
+	//assign the remaining unassigned size to the main ideology
+	const int64_t unassigned_size = this->get_size() - total_ideology_size;
+	assert_throw(unassigned_size >= 0);
+	if (unassigned_size > 0) {
+		ideology_sizes[main_ideology] += unassigned_size;
+		total_ideology_size += unassigned_size;
+	}
+
+	assert_throw(total_ideology_size == this->get_size());
+
+	return ideology_sizes;
+}
+
+void population_unit::set_ideology_percents(const ideology_map<decimillesimal_int> &ideology_percents)
+{
+	if (ideology_percents == this->ideology_percents) {
 		return;
 	}
 
-	if (this->get_ideology() != nullptr) {
-		this->get_site()->get_game_data()->get_population()->change_ideology_size(this->get_ideology(), -this->get_size());
+	if (!this->ideology_percents.empty()) {
+		for (const auto &[ideology, ideology_size] : this->get_ideology_sizes()) {
+			this->get_site()->get_game_data()->get_population()->change_ideology_size(ideology, -ideology_size);
+		}
 	}
 
-	this->ideology = ideology;
+	this->ideology_percents = ideology_percents;
 
-	if (this->get_ideology() != nullptr) {
-		this->get_site()->get_game_data()->get_population()->change_ideology_size(this->get_ideology(), this->get_size());
+	if (!this->ideology_percents.empty()) {
+		for (const auto &[ideology, ideology_size] : this->get_ideology_sizes()) {
+			this->get_site()->get_game_data()->get_population()->change_ideology_size(ideology, ideology_size);
+		}
 	}
 }
 
 void population_unit::choose_ideology()
 {
-	ideology_map<int> ideology_weights;
+	ideology_map<decimillesimal_int> ideology_weights;
+	decimillesimal_int total_ideology_weight;
 
 	for (const metternich::ideology *ideology : ideology::get_all()) {
 		if (ideology->get_conditions() != nullptr && !ideology->get_conditions()->check(this)) {
 			continue;
 		}
 
-		const int weight = ideology->get_weight_factor()->calculate(this).to_int();
+		const decimillesimal_int weight = ideology->get_weight_factor()->calculate(this);
 		if (weight <= 0) {
 			continue;
 		}
 
 		ideology_weights[ideology] = weight;
+		total_ideology_weight += weight;
 	}
 
-	if (!ideology_weights.empty()) {
-		this->set_ideology(archimedes::map::get_random_weight_map_key(ideology_weights));
+	ideology_map<decimillesimal_int> ideology_percents;
+
+	for (const auto &[ideology, weight] : ideology_weights) {
+		ideology_percents[ideology] = 100 * weight / total_ideology_weight;
 	}
+
+	this->set_ideology_percents(ideology_percents);
 }
 
 int64_t population_unit::get_literate_size() const
@@ -1004,7 +1063,7 @@ population_unit_percentages population_unit::get_percentages() const
 {
 	population_unit_percentages percentages;
 
-	percentages.ideology = this->get_ideology();
+	percentages.ideology_percents = this->ideology_percents;
 	percentages.literacy_rate = this->get_literacy_rate();
 	percentages.sick_percent = this->get_sick_percent();
 	percentages.starving_percent = this->get_starving_percent();

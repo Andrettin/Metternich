@@ -1,14 +1,13 @@
 #pragma once
 
+#include "domain/ideology_container.h"
 #include "util/decimillesimal_int.h"
 
 namespace metternich {
 
-class ideology;
-
 struct population_unit_percentages final
 {
-	const metternich::ideology *ideology = nullptr; //not a percentage, but intended to be switched to one
+	ideology_map<decimillesimal_int> ideology_percents;
 	decimillesimal_int literacy_rate;
 	decimillesimal_int sick_percent;
 	decimillesimal_int starving_percent;
