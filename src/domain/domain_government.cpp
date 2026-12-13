@@ -13,6 +13,7 @@
 #include "domain/government_type.h"
 #include "domain/ideology.h"
 #include "domain/institution.h"
+#include "domain/institution_trait.h"
 #include "domain/institution_type.h"
 #include "domain/law.h"
 #include "domain/law_group.h"
@@ -348,6 +349,12 @@ bool domain_government::can_have_institution(const institution *institution) con
 
 	if (institution->get_conditions() != nullptr && !institution->get_conditions()->check(this->domain)) {
 		return false;
+	}
+
+	for (const institution_trait *trait : institution->get_traits()) {
+		if (trait->get_required_technology() != nullptr && !this->domain->get_technology()->has_technology(trait->get_required_technology())) {
+			return false;
+		}
 	}
 
 	return true;

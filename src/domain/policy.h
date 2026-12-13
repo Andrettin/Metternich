@@ -9,6 +9,7 @@ namespace metternich {
 
 class institution_trait;
 class policy_type;
+class technology;
 
 class policy final : public named_data_entry, public data_type<policy>
 {
@@ -45,6 +46,8 @@ public:
 	{
 		return this->color;
 	}
+
+	const technology *get_required_technology() const;
 
 signals:
 	void changed();

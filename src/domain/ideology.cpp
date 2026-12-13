@@ -56,6 +56,8 @@ void ideology::check() const
 	if (this->get_weight_factor() == nullptr) {
 		throw std::runtime_error(std::format("Ideology \"{}\" does not have a weight factor.", this->get_identifier()));
 	}
+
+	named_data_entry::check();
 }
 
 }

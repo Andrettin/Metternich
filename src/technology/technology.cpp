@@ -11,6 +11,7 @@
 #include "domain/government_type.h"
 #include "domain/ideology.h"
 #include "domain/institution.h"
+#include "domain/institution_trait.h"
 #include "domain/law.h"
 #include "economy/commodity.h"
 #include "economy/employment_type.h"
@@ -367,6 +368,7 @@ void technology::check() const
 		&& this->get_enabled_ideologies().empty()
 		&& this->get_enabled_item_types().empty()
 		&& this->get_enabled_institutions().empty()
+		&& this->get_enabled_institution_traits().empty()
 		&& this->get_enabled_laws().empty()
 		&& this->get_enabled_military_units().empty()
 		&& this->get_enabled_pathway_terrains().empty()
@@ -679,6 +681,15 @@ std::vector<const institution *> technology::get_disabled_institutions_for_domai
 	return institutions;
 }
 
+void technology::add_enabled_institution_trait(const institution_trait *trait)
+{
+	this->enabled_institution_traits.push_back(trait);
+
+	std::sort(this->enabled_institution_traits.begin(), this->enabled_institution_traits.end(), [](const institution_trait *lhs, const institution_trait *rhs) {
+		return lhs->get_identifier() < rhs->get_identifier();
+	});
+}
+
 std::vector<const deity *> technology::get_enabled_deities_for_domain(const domain *domain) const
 {
 	std::vector<const deity *> deities;
@@ -970,6 +981,17 @@ std::string technology::get_effects_string(const domain *domain) const
 			}
 
 			str += std::format("Obsoletes {} institution", institution->get_name());
+		}
+	}
+
+	const std::vector<const institution_trait *> &enabled_institution_traits = this->get_enabled_institution_traits();
+	if (!enabled_institution_traits.empty()) {
+		for (const institution_trait *trait : enabled_institution_traits) {
+			if (!str.empty()) {
+				str += "\n";
+			}
+
+			str += std::format("Enables {} {}", trait->get_name(), trait->get_policy() != nullptr ? "policy" : "institutions");
 		}
 	}
 

@@ -32,6 +32,7 @@ class government_type;
 class icon;
 class ideology;
 class institution;
+class institution_trait;
 class item_type;
 class law;
 class military_unit_type;
@@ -404,6 +405,13 @@ public:
 	std::vector<const institution *> get_disabled_institutions_for_domain(const domain *domain) const;
 	void add_disabled_institution(const institution *institution);
 
+	const std::vector<const institution_trait *> &get_enabled_institution_traits() const
+	{
+		return this->enabled_institution_traits;
+	}
+
+	void add_enabled_institution_trait(const institution_trait *trait);
+
 	const std::vector<const deity *> &get_enabled_deities() const
 	{
 		return this->enabled_deities;
@@ -589,6 +597,7 @@ private:
 	std::vector<const law *> enabled_laws;
 	std::vector<const institution *> enabled_institutions;
 	std::vector<const institution *> disabled_institutions;
+	std::vector<const institution_trait *> enabled_institution_traits;
 	std::vector<const deity *> enabled_deities; //FIXME: either remove this, or add a required technology field for deities
 	std::vector<const deity *> disabled_deities; //FIXME: either remove this, or add an obsolescence technology field for deities
 	std::vector<const employment_type *> enabled_employment_types;

@@ -71,6 +71,11 @@ void policy::check() const
 	named_data_entry::check();
 }
 
+const technology *policy::get_required_technology() const
+{
+	return this->get_trait()->get_required_technology();
+}
+
 }
 
 #include "moc_policy.cpp"

@@ -472,7 +472,7 @@ QCoro::Task<void> domain_technology::on_technology_added(const technology *techn
 			co_await this->domain->get_government()->check_laws();
 		}
 
-		if (!technology->get_enabled_institutions().empty() || !technology->get_disabled_institutions().empty()) {
+		if (!technology->get_enabled_institutions().empty() || !technology->get_disabled_institutions().empty() || !technology->get_enabled_institution_traits().empty()) {
 			co_await this->domain->get_government()->check_institutions();
 		}
 
@@ -510,7 +510,7 @@ QCoro::Task<void> domain_technology::on_technology_lost(const technology *techno
 			co_await this->domain->get_government()->check_laws();
 		}
 
-		if (!technology->get_enabled_institutions().empty() || !technology->get_disabled_institutions().empty()) {
+		if (!technology->get_enabled_institutions().empty() || !technology->get_disabled_institutions().empty() || !technology->get_enabled_institution_traits().empty()) {
 			co_await this->domain->get_government()->check_institutions();
 		}
 	}

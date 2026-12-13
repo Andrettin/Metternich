@@ -77,12 +77,12 @@ public:
 
 	bool has_trait(const institution_trait *trait) const;
 
-private:
 	const std::vector<const institution_trait *> &get_traits() const
 	{
 		return this->traits;
 	}
 
+private:
 	const modifier<const domain> *get_modifier() const
 	{
 		return this->modifier.get();

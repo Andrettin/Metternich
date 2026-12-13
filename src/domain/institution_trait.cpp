@@ -4,6 +4,7 @@
 
 #include "database/gsml_data.h"
 #include "script/modifier.h"
+#include "technology/technology.h"
 
 namespace metternich {
 
@@ -26,6 +27,15 @@ void institution_trait::process_gsml_scope(const gsml_data &scope)
 	} else {
 		named_data_entry::process_gsml_scope(scope);
 	}
+}
+
+void institution_trait::initialize()
+{
+	if (this->required_technology != nullptr) {
+		this->required_technology->add_enabled_institution_trait(this);
+	}
+
+	named_data_entry::initialize();
 }
 
 void institution_trait::check() const
