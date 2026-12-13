@@ -34,14 +34,19 @@ void ideology::process_gsml_scope(const gsml_data &scope)
 	}
 }
 
+void ideology::initialize()
+{
+	if (this->required_technology != nullptr) {
+		this->required_technology->add_enabled_ideology(this);
+	}
+
+	named_data_entry::initialize();
+}
+
 void ideology::check() const
 {
 	if (!this->color.isValid()) {
 		throw std::runtime_error(std::format("Ideology \"{}\" has no color.", this->get_identifier()));
-	}
-
-	if (this->required_technology != nullptr) {
-		this->required_technology->add_enabled_ideology(this);
 	}
 
 	if (this->get_conditions() != nullptr) {
