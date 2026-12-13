@@ -30,8 +30,8 @@ void institution_trait::process_gsml_scope(const gsml_data &scope)
 
 void institution_trait::check() const
 {
-	if (this->get_modifier() == nullptr) {
-		throw std::runtime_error(std::format("Institution trait \"{}\" has no modifier.", this->get_identifier()));
+	if (this->get_modifier() == nullptr && this->get_policy() == nullptr) {
+		throw std::runtime_error(std::format("Non-policy institution trait \"{}\" has no modifier.", this->get_identifier()));
 	}
 
 	named_data_entry::check();
