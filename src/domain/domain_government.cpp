@@ -11,6 +11,7 @@
 #include "domain/domain_game_data.h"
 #include "domain/domain_technology.h"
 #include "domain/government_type.h"
+#include "domain/ideology.h"
 #include "domain/institution.h"
 #include "domain/institution_type.h"
 #include "domain/law.h"
@@ -341,6 +342,10 @@ bool domain_government::can_have_institution(const institution *institution) con
 	}
 
 	if (institution->get_obsolescence_technology() != nullptr && this->domain->get_technology()->has_technology(institution->get_obsolescence_technology())) {
+		return false;
+	}
+
+	if (institution->get_ideology() != nullptr && institution->get_ideology()->get_required_technology() != nullptr && !this->domain->get_technology()->has_technology(institution->get_ideology()->get_required_technology())) {
 		return false;
 	}
 

@@ -6,6 +6,7 @@
 namespace metternich {
 
 class population_unit;
+class technology;
 
 template <typename scope_type>
 class and_condition;
@@ -18,6 +19,7 @@ class ideology final : public named_data_entry, public data_type<ideology>
 	Q_OBJECT
 
 	Q_PROPERTY(QColor color MEMBER color READ get_color NOTIFY changed)
+	Q_PROPERTY(metternich::technology* required_technology MEMBER required_technology NOTIFY changed)
 
 public:
 	static constexpr const char class_identifier[] = "ideology";
@@ -35,6 +37,11 @@ public:
 		return this->color;
 	}
 
+	const technology *get_required_technology() const
+	{
+		return this->required_technology;
+	}
+
 	const and_condition<population_unit> *get_conditions() const
 	{
 		return this->conditions.get();
@@ -50,6 +57,7 @@ signals:
 
 private:
 	QColor color;
+	technology *required_technology = nullptr;
 	std::unique_ptr<const and_condition<population_unit>> conditions;
 	std::unique_ptr<const factor<population_unit>> weight_factor;
 };

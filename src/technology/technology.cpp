@@ -9,6 +9,7 @@
 #include "domain/domain_game_data.h"
 #include "domain/domain_technology.h"
 #include "domain/government_type.h"
+#include "domain/ideology.h"
 #include "domain/institution.h"
 #include "domain/law.h"
 #include "economy/commodity.h"
@@ -363,6 +364,7 @@ void technology::check() const
 		&& this->get_enabled_deities().empty()
 		&& this->get_enabled_employment_types().empty()
 		&& this->get_enabled_government_types().empty()
+		&& this->get_enabled_ideologies().empty()
 		&& this->get_enabled_item_types().empty()
 		&& this->get_enabled_institutions().empty()
 		&& this->get_enabled_laws().empty()
@@ -607,6 +609,15 @@ void technology::add_enabled_government_type(const government_type *government_t
 	this->enabled_government_types.push_back(government_type);
 
 	std::sort(this->enabled_government_types.begin(), this->enabled_government_types.end(), [](const metternich::government_type *lhs, const metternich::government_type *rhs) {
+		return lhs->get_identifier() < rhs->get_identifier();
+	});
+}
+
+void technology::add_enabled_ideology(const ideology *ideology)
+{
+	this->enabled_ideologies.push_back(ideology);
+
+	std::sort(this->enabled_ideologies.begin(), this->enabled_ideologies.end(), [](const metternich::ideology *lhs, const metternich::ideology *rhs) {
 		return lhs->get_identifier() < rhs->get_identifier();
 	});
 }
@@ -913,6 +924,16 @@ std::string technology::get_effects_string(const domain *domain) const
 			}
 
 			str += std::format("Enables {} government type", government_type->get_name());
+		}
+	}
+
+	if (!this->get_enabled_ideologies().empty()) {
+		for (const ideology *ideology : this->get_enabled_ideologies()) {
+			if (!str.empty()) {
+				str += "\n";
+			}
+
+			str += std::format("Enables {} ideology", ideology->get_name());
 		}
 	}
 

@@ -7,6 +7,7 @@
 #include "domain/domain.h"
 #include "domain/domain_economy.h"
 #include "domain/domain_game_data.h"
+#include "domain/domain_technology.h"
 #include "domain/ideology.h"
 #include "economy/commodity.h"
 #include "economy/employment_type.h"
@@ -549,6 +550,10 @@ void population_unit::check_ideologies()
 	decimillesimal_int total_ideology_weight;
 
 	for (const metternich::ideology *ideology : ideology::get_all()) {
+		if (ideology->get_required_technology() != nullptr && !this->get_domain()->get_technology()->has_technology(ideology->get_required_technology())) {
+			continue;
+		}
+
 		if (ideology->get_conditions() != nullptr && !ideology->get_conditions()->check(this)) {
 			continue;
 		}

@@ -1,9 +1,7 @@
 socialist = {
 	name = "Socialist"
 	color = { 255 0 0 }
-	conditions = {
-		technology = collectivism
-	}
+	required_technology = collectivism
 	weight_factor = {
 		base_value = 1
 	}

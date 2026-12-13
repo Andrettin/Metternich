@@ -5,6 +5,7 @@
 #include "database/gsml_data.h"
 #include "script/condition/and_condition.h"
 #include "script/factor.h"
+#include "technology/technology.h"
 
 namespace metternich {
 
@@ -37,6 +38,10 @@ void ideology::check() const
 {
 	if (!this->color.isValid()) {
 		throw std::runtime_error(std::format("Ideology \"{}\" has no color.", this->get_identifier()));
+	}
+
+	if (this->required_technology != nullptr) {
+		this->required_technology->add_enabled_ideology(this);
 	}
 
 	if (this->get_conditions() != nullptr) {

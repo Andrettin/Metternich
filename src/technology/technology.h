@@ -30,6 +30,7 @@ class domain;
 class employment_type;
 class government_type;
 class icon;
+class ideology;
 class institution;
 class item_type;
 class law;
@@ -373,6 +374,13 @@ public:
 
 	void add_enabled_government_type(const government_type *government_type);
 
+	const std::vector<const ideology *> &get_enabled_ideologies() const
+	{
+		return this->enabled_ideologies;
+	}
+
+	void add_enabled_ideology(const ideology *ideology);
+
 	const std::vector<const law *> &get_enabled_laws() const
 	{
 		return this->enabled_laws;
@@ -577,6 +585,7 @@ private:
 	std::vector<const civilian_unit_type *> enabled_civilian_units;
 	std::vector<const military_unit_type *> enabled_military_units;
 	std::vector<const government_type *> enabled_government_types;
+	std::vector<const ideology *> enabled_ideologies;
 	std::vector<const law *> enabled_laws;
 	std::vector<const institution *> enabled_institutions;
 	std::vector<const institution *> disabled_institutions;
