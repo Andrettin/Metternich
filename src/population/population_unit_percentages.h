@@ -4,8 +4,11 @@
 
 namespace metternich {
 
+class ideology;
+
 struct population_unit_percentages final
 {
+	const metternich::ideology *ideology = nullptr; //not a percentage, but intended to be switched to one
 	decimillesimal_int literacy_rate;
 	decimillesimal_int sick_percent;
 	decimillesimal_int starving_percent;

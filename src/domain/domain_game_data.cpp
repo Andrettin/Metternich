@@ -589,6 +589,7 @@ QCoro::Task<void> domain_game_data::do_turn()
 		co_await this->do_population_cultural_change();
 		co_await this->do_population_promotion();
 		co_await this->do_population_employment();
+		this->do_population_ideological_change();
 
 		for (const province *province : this->get_provinces()) {
 			co_await province->get_game_data()->check_technologies();
@@ -796,6 +797,14 @@ QCoro::Task<void> domain_game_data::do_population_employment()
 		if (site->is_holding() && site->get_game_data()->is_built()) {
 			co_await site->get_game_data()->check_employment();
 		}
+	}
+}
+
+void domain_game_data::do_population_ideological_change()
+{
+	const std::vector<population_unit *> population_units = this->get_population_units();
+	for (population_unit *population_unit : population_units) {
+		population_unit->choose_ideology();
 	}
 }
 

@@ -28,7 +28,7 @@
 #include "species/species.h"
 #include "ui/icon.h"
 #include "util/assert_util.h"
-#include "util/vector_random_util.h"
+#include "util/map_random_util.h"
 #include "util/vector_util.h"
 
 namespace metternich {
@@ -46,6 +46,7 @@ population_unit::population_unit(const population_type *type, const metternich::
 	this->phenotype = phenotype;
 	this->employment_type = employment_type;
 	this->size = size;
+	this->ideology = percentages.ideology;
 	this->literacy_rate = percentages.literacy_rate;
 	this->sick_percent = percentages.sick_percent;
 	this->starving_percent = percentages.starving_percent;
@@ -101,6 +102,8 @@ void population_unit::process_gsml_property(const gsml_property &property)
 		this->site = site::get(value);
 	} else if (key == "size") {
 		this->size = std::stoll(value);
+	} else if (key == "ideology") {
+		this->ideology = ideology::get(value);
 	} else if (key == "literacy_rate") {
 		this->literacy_rate = decimillesimal_int(value);
 	} else if (key == "wealth") {
@@ -142,6 +145,10 @@ gsml_data population_unit::to_gsml_data() const
 	data.add_property("starving_percent", this->starving_percent.to_string());
 	data.add_property("fulfilled_everyday_needs_percent", std::to_string(this->fulfilled_everyday_needs_percent));
 	data.add_property("fulfilled_luxury_needs_percent", std::to_string(this->fulfilled_luxury_needs_percent));
+
+	if (this->ideology != nullptr) {
+		data.add_property("ideology", this->ideology->get_identifier());
+	}
 
 	if (this->employment_type != nullptr) {
 		data.add_property("employment_type", this->employment_type->get_identifier());
@@ -485,7 +492,7 @@ void population_unit::set_ideology(const metternich::ideology *ideology)
 
 void population_unit::choose_ideology()
 {
-	std::vector<const metternich::ideology *> potential_ideologies;
+	ideology_map<int> ideology_weights;
 
 	for (const metternich::ideology *ideology : ideology::get_all()) {
 		if (ideology->get_conditions() != nullptr && !ideology->get_conditions()->check(this)) {
@@ -493,14 +500,15 @@ void population_unit::choose_ideology()
 		}
 
 		const int weight = ideology->get_weight_factor()->calculate(this).to_int();
-
-		for (int i = 0; i < weight; ++i) {
-			potential_ideologies.push_back(ideology);
+		if (weight <= 0) {
+			continue;
 		}
+
+		ideology_weights[ideology] = weight;
 	}
 
-	if (!potential_ideologies.empty()) {
-		this->set_ideology(vector::get_random(potential_ideologies));
+	if (!ideology_weights.empty()) {
+		this->set_ideology(archimedes::map::get_random_weight_map_key(ideology_weights));
 	}
 }
 
@@ -996,6 +1004,7 @@ population_unit_percentages population_unit::get_percentages() const
 {
 	population_unit_percentages percentages;
 
+	percentages.ideology = this->get_ideology();
 	percentages.literacy_rate = this->get_literacy_rate();
 	percentages.sick_percent = this->get_sick_percent();
 	percentages.starving_percent = this->get_starving_percent();
