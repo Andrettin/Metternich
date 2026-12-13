@@ -1,0 +1,23 @@
+pacifism = {
+	name = "Pacifism"
+	type = war_policy
+	color = { 66 0 132 }
+}
+
+anti_military = {
+	name = "Anti-Military"
+	type = war_policy
+	color = { 132 0 198 }
+}
+
+pro_military = {
+	name = "Pro-Military"
+	type = war_policy
+	color = { 198 0 132 }
+}
+
+jingoism = {
+	name = "Jingoism"
+	type = war_policy
+	color = { 132 0 66 }
+}

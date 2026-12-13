@@ -1,3 +1,23 @@
+citizenship_policy = {
+	name = "Citizenship Policy"
+}
+
 economic_policy = {
 	name = "Economic Policy"
+}
+
+labor_policy = {
+	name = "Labor Policy"
+}
+
+religious_policy = {
+	name = "Religious Policy"
+}
+
+trade_policy = {
+	name = "Trade Policy"
+}
+
+war_policy = {
+	name = "War Policy"
 }

@@ -1,0 +1,23 @@
+atheism = {
+	name = "Atheism"
+	type = religious_policy
+	color = { 66 65 66 }
+}
+
+secularized = {
+	name = "Secularized"
+	type = religious_policy
+	color = { 132 130 132 }
+}
+
+pluralism = {
+	name = "Pluralism"
+	type = religious_policy
+	color = { 198 195 198 }
+}
+
+moralism = {
+	name = "Moralism"
+	type = religious_policy
+	color = { 255 255 255 }
+}

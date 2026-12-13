@@ -1,0 +1,17 @@
+residency = {
+	name = "Residency"
+	type = citizenship_policy
+	color = { 0 195 99 }
+}
+
+limited_citizenship = {
+	name = "Limited Citizenship"
+	type = citizenship_policy
+	color = { 0 195 0 }
+}
+
+full_citizenship = {
+	name = "Full Citizenship"
+	type = citizenship_policy
+	color = { 0 130 0 }
+}

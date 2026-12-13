@@ -1,0 +1,5 @@
+slavery = {
+	name = "Slavery"
+	type = labor_policy
+	color = { 0 101 198 }
+}

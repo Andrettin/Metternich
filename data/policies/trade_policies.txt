@@ -1,0 +1,11 @@
+free_trade = {
+	name = "Free Trade"
+	type = trade_policy
+	color = { 99 101 255 }
+}
+
+protectionism = {
+	name = "Protectionism"
+	type = trade_policy
+	color = { 255 101 99 }
+}

@@ -40,9 +40,9 @@ partido_conservador = {
 	}
 	traits = {
 		interventionism
-	#	free_trade
-	#	pluralism
-	#	limited_citizenship
-	#	jingoism
+		free_trade
+		pluralism
+		limited_citizenship
+		jingoism
 	}
 }
