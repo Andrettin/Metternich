@@ -15,6 +15,7 @@ namespace archimedes {
 
 namespace metternich {
 
+class policy;
 class population_holder;
 class population_unit;
 

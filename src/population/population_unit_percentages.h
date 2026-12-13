@@ -6,6 +6,8 @@
 
 namespace metternich {
 
+class policy;
+
 struct population_unit_percentages final
 {
 	ideology_map<decimillesimal_int> ideology_percents;
