@@ -15,9 +15,9 @@ departamento_nacional_do_cafe = {
 	name = "Departamento Nacional do Cafe" #"Departamento Nacional do Café"
 	type = industrial_company
 	portrait = aristocratic_palace
-	#required_technology = mechanical_reaper
+	required_technology = mechanical_reaper
 	conditions = {
-		#domain = brazil
+		domain = brazil
 	}
 	traits = {
 		industrial_company
