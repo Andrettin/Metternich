@@ -2,7 +2,7 @@
 
 #include "domain/institution_trait.h"
 
-#include "database/defines.h"
+#include "database/gsml_data.h"
 #include "script/modifier.h"
 
 namespace metternich {
