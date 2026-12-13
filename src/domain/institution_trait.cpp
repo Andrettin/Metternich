@@ -1,0 +1,42 @@
+#include "metternich.h"
+
+#include "domain/institution_trait.h"
+
+#include "database/defines.h"
+#include "script/modifier.h"
+
+namespace metternich {
+
+institution_trait::institution_trait(const std::string &identifier) : named_data_entry(identifier)
+{
+}
+
+institution_trait::~institution_trait()
+{
+}
+
+void institution_trait::process_gsml_scope(const gsml_data &scope)
+{
+	const std::string &tag = scope.get_tag();
+
+	if (tag == "modifier") {
+		auto modifier = std::make_unique<metternich::modifier<const domain>>();
+		modifier->process_gsml_data(scope);
+		this->modifier = std::move(modifier);
+	} else {
+		named_data_entry::process_gsml_scope(scope);
+	}
+}
+
+void institution_trait::check() const
+{
+	if (this->get_modifier() == nullptr) {
+		throw std::runtime_error(std::format("Institution trait \"{}\" has no modifier.", this->get_identifier()));
+	}
+
+	named_data_entry::check();
+}
+
+}
+
+#include "moc_institution_trait.cpp"

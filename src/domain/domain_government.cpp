@@ -311,18 +311,15 @@ QCoro::Task<void> domain_government::set_institution(const institution_type *ins
 
 	const metternich::institution *old_institution = this->get_institution(institution_type);
 	if (old_institution != nullptr) {
-		if (old_institution->get_modifier() != nullptr) {
-			co_await old_institution->get_modifier()->remove(this->domain);
-		}
+		co_await old_institution->apply_modifier(this->domain, -1);
 	}
 
 	this->institutions[institution_type] = institution;
 
 	if (institution != nullptr) {
 		assert_throw(institution->get_type() == institution_type);
-		if (institution->get_modifier() != nullptr) {
-			co_await institution->get_modifier()->apply(this->domain);
-		}
+
+		co_await institution->apply_modifier(this->domain, 1);
 	}
 
 	if (game::get()->is_running()) {

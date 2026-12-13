@@ -1,0 +1,6 @@
+industrial_company = {
+	name = "Industrial Company"
+	modifier = {
+		coal_output_modifier = 5
+	}
+}

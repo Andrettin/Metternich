@@ -96,6 +96,7 @@ set(domain_SRCS
 	src/domain/ideology.cpp
 	src/domain/ideology_container.cpp
 	src/domain/institution.cpp
+	src/domain/institution_trait.cpp
 	src/domain/institution_type.cpp
 	src/domain/journal_entry.cpp
 	src/domain/law.cpp
@@ -473,6 +474,7 @@ set(domain_HDRS
 	src/domain/ideology.h
 	src/domain/ideology_container.h
 	src/domain/institution.h
+	src/domain/institution_trait.h
 	src/domain/institution_type.h
 	src/domain/journal_entry.h
 	src/domain/law.h
