@@ -214,11 +214,13 @@ marketized_smallholder_business = {
 		#	factor = 2
 		#	trade_policy = free_trade
 		#}
-		#modifier = {
-		#	additive = true
-		#	factor = 2
-		#	ruling_party_ideology = liberal
-		#}
+		modifier = {
+			additive = true
+			factor = 2
+			domain = {
+				ruling_party_ideology = liberal
+			}
+		}
 	}
 }
 

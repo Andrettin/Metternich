@@ -215,13 +215,13 @@ collectivism = {
 		#	factor = 2
 		#	national_value = equality
 		#}
-		#modifier = {
-		#	additive = true
-		#	factor = 1
-		#	domain = {
-		#		ruling_party_ideology = socialist
-		#	}
-		#}
+		modifier = {
+			additive = true
+			factor = 1
+			domain = {
+				ruling_party_ideology = socialist
+			}
+		}
 	}
 }
 

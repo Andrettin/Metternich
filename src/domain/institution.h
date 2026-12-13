@@ -3,6 +3,7 @@
 #include "database/data_type.h"
 #include "database/named_data_entry.h"
 
+Q_MOC_INCLUDE("domain/ideology.h")
 Q_MOC_INCLUDE("domain/institution_type.h")
 Q_MOC_INCLUDE("technology/technology.h")
 Q_MOC_INCLUDE("ui/portrait.h")
@@ -10,6 +11,7 @@ Q_MOC_INCLUDE("ui/portrait.h")
 namespace metternich {
 
 class domain;
+class ideology;
 class institution_type;
 class portrait;
 class technology;
@@ -26,6 +28,7 @@ class institution final : public named_data_entry, public data_type<institution>
 
 	Q_PROPERTY(metternich::institution_type* type MEMBER type NOTIFY changed)
 	Q_PROPERTY(const metternich::portrait* portrait MEMBER portrait READ get_portrait NOTIFY changed)
+	Q_PROPERTY(const metternich::ideology* ideology MEMBER ideology READ get_ideology NOTIFY changed)
 	Q_PROPERTY(metternich::technology* required_technology MEMBER required_technology NOTIFY changed)
 	Q_PROPERTY(metternich::technology* obsolescence_technology MEMBER obsolescence_technology NOTIFY changed)
 
@@ -49,6 +52,11 @@ public:
 	const portrait *get_portrait() const
 	{
 		return this->portrait;
+	}
+
+	const ideology *get_ideology() const
+	{
+		return this->ideology;
 	}
 
 	const technology *get_required_technology() const
@@ -79,6 +87,7 @@ signals:
 private:
 	institution_type *type = nullptr;
 	const metternich::portrait *portrait = nullptr;
+	const metternich::ideology *ideology = nullptr;
 	technology *required_technology = nullptr;
 	technology *obsolescence_technology = nullptr;
 	std::unique_ptr<const and_condition<domain>> conditions;

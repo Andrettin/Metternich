@@ -7,6 +7,7 @@
 #include "util/singleton.h"
 
 Q_MOC_INCLUDE("character/domain_skill.h")
+Q_MOC_INCLUDE("domain/institution_type.h")
 Q_MOC_INCLUDE("domain/office.h")
 Q_MOC_INCLUDE("domain/subject_type.h")
 Q_MOC_INCLUDE("economy/commodity.h")
@@ -29,6 +30,7 @@ class commodity;
 class commodity_unit;
 class domain_skill;
 class icon;
+class institution_type;
 class music;
 class office;
 class portrait;
@@ -72,6 +74,7 @@ class defines final : public defines_base, public singleton<defines>
 	Q_PROPERTY(const metternich::portrait* interior_minister_portrait MEMBER interior_minister_portrait READ get_interior_minister_portrait NOTIFY changed)
 	Q_PROPERTY(const metternich::portrait* war_minister_portrait MEMBER war_minister_portrait READ get_war_minister_portrait NOTIFY changed)
 	Q_PROPERTY(const metternich::subject_type* default_unlanded_subject_type MEMBER default_unlanded_subject_type READ get_default_unlanded_subject_type NOTIFY changed)
+	Q_PROPERTY(const metternich::institution_type* ruling_party_institution_type MEMBER ruling_party_institution_type READ get_ruling_party_institution_type NOTIFY changed)
 	Q_PROPERTY(QColor map_blank_color MEMBER map_blank_color READ get_map_blank_color NOTIFY changed)
 	Q_PROPERTY(QColor country_border_color MEMBER country_border_color READ get_country_border_color NOTIFY changed)
 	Q_PROPERTY(QColor selected_domain_color MEMBER selected_domain_color READ get_selected_domain_color NOTIFY changed)
@@ -300,6 +303,11 @@ public:
 		return this->default_unlanded_subject_type;
 	}
 
+	const institution_type *get_ruling_party_institution_type() const
+	{
+		return this->ruling_party_institution_type;
+	}
+
 	const QColor &get_map_blank_color() const
 	{
 		return this->map_blank_color;
@@ -444,6 +452,7 @@ private:
 	const portrait *interior_minister_portrait = nullptr;
 	const portrait *war_minister_portrait = nullptr;
 	const subject_type *default_unlanded_subject_type = nullptr;
+	const institution_type *ruling_party_institution_type = nullptr;
 	QColor map_blank_color;
 	QColor country_border_color;
 	QColor selected_domain_color;

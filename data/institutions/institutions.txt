@@ -2,7 +2,7 @@ guilds = {
 	name = "Guilds"
 	type = party
 	portrait = trading_post
-	#ideology = conservative
+	ideology = conservative
 	conditions = {
 		government_group = republic
 	}
@@ -15,7 +15,7 @@ traders = {
 	name = "Traders"
 	type = party
 	portrait = trading_post
-	#ideology = conservative
+	ideology = conservative
 	conditions = {
 		government_group = republic
 	}

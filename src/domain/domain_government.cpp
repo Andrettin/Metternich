@@ -386,6 +386,21 @@ QCoro::Task<void> domain_government::check_institutions()
 	}
 }
 
+const institution *domain_government::get_ruling_party() const
+{
+	return this->get_institution(defines::get()->get_ruling_party_institution_type());
+}
+
+const ideology *domain_government::get_ruling_party_ideology() const
+{
+	const institution *ruling_party = this->get_ruling_party();
+	if (ruling_party == nullptr) {
+		return nullptr;
+	}
+
+	return ruling_party->get_ideology();
+}
+
 QCoro::Task<void> domain_government::set_succession_type(const metternich::succession_type succession_type)
 {
 	if (succession_type == this->get_succession_type()) {

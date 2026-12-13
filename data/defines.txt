@@ -63,6 +63,7 @@ interior_minister_portrait = jp_morgan
 war_minister_portrait = otto_von_bismarck
 
 default_unlanded_subject_type = vassal
+ruling_party_institution_type = party
 
 map_blank_color = { 221 216 181 }
 country_border_color = { 0 0 0 }

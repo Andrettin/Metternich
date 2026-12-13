@@ -81,7 +81,7 @@ Item {
 		anchors.top: scripted_modifier_row.visible ? scripted_modifier_row.bottom : government_type_row.bottom
 		anchors.topMargin: 16 * scale_factor
 		anchors.horizontalCenter: parent.horizontalCenter
-		institution_type: metternich.get_institution_type("party")
+		institution_type: metternich.get_institution_type(metternich.defines.ruling_party_institution_type)
 	}
 	
 	Grid {
@@ -97,7 +97,7 @@ Item {
 			
 			InstitutionPortraitGridItem {
 				institution_type: model.modelData
-				visible: institution_type !== ruling_party_portrait.institution_type && domain_government.get_appointable_institutions_qvariant_list(institution_type).length > 0
+				visible: institution_type !== metternich.defines.ruling_party_institution_type && domain_government.get_appointable_institutions_qvariant_list(institution_type).length > 0
 			}
 		}
 	}

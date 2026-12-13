@@ -22,11 +22,13 @@ joint_stock_company = {
 			factor = 2
 			technology = limited_partnership_company
 		}
-		#modifier = {
-		#	additive = true
-		#	factor = 2
-		#	ruling_party_ideology = liberal
-		#}
+		modifier = {
+			additive = true
+			factor = 2
+			domain = {
+				ruling_party_ideology = liberal
+			}
+		}
 	}
 }
 

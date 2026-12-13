@@ -116,6 +116,7 @@
 #include "script/condition/root_character_condition.h"
 #include "script/condition/ruler_condition.h"
 #include "script/condition/ruler_scope_condition.h"
+#include "script/condition/ruling_party_ideology_condition.h"
 #include "script/condition/saved_building_condition.h"
 #include "script/condition/saved_scope_condition.h"
 #include "script/condition/scripted_condition_condition.h"
@@ -218,6 +219,8 @@ std::unique_ptr<const condition_base<scope_type, read_only_context>> condition<s
 			return std::make_unique<rank_condition>(value, condition_operator);
 		} else if (key == "ruler") {
 			return std::make_unique<ruler_condition>(value, condition_operator);
+		} else if (key == "ruling_party_ideology") {
+			return std::make_unique<ruling_party_ideology_condition>(value, condition_operator);
 		} else if (key == "subject_type") {
 			return std::make_unique<subject_type_condition>(value, condition_operator);
 		} else if (key == "tier") {

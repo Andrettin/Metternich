@@ -15,6 +15,7 @@ namespace metternich {
 class character;
 class domain;
 class domain_game_data;
+class ideology;
 class institution;
 class law;
 class office;
@@ -99,6 +100,9 @@ public:
 	}
 
 	[[nodiscard]] QCoro::Task<void> check_institutions();
+
+	const institution *get_ruling_party() const;
+	const ideology *get_ruling_party_ideology() const;
 
 	succession_type get_succession_type() const
 	{

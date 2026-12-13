@@ -34,7 +34,7 @@ partido_conservador = {
 	name = "Partido Conservador"
 	type = party
 	portrait = aristocratic_palace
-	#ideology = conservative
+	ideology = conservative
 	conditions = {
 		domain = brazil
 	}

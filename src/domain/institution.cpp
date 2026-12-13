@@ -2,6 +2,7 @@
 
 #include "domain/institution.h"
 
+#include "database/defines.h"
 #include "domain/institution_type.h"
 #include "script/condition/and_condition.h"
 #include "script/modifier.h"
@@ -59,6 +60,14 @@ void institution::check() const
 
 	if (this->get_portrait() == nullptr) {
 		throw std::runtime_error(std::format("Institution \"{}\" has no portrait.", this->get_identifier()));
+	}
+
+	if (this->get_ideology() == nullptr && this->get_type() == defines::get()->get_ruling_party_institution_type()) {
+		throw std::runtime_error(std::format("Institution \"{}\" belongs to the ruling party institution type, but has no ideology.", this->get_identifier()));
+	}
+
+	if (this->get_ideology() != nullptr && this->get_type() != defines::get()->get_ruling_party_institution_type()) {
+		throw std::runtime_error(std::format("Institution \"{}\" has an ideology, but does not belong to the ruling party institution type.", this->get_identifier()));
 	}
 
 	if (this->get_modifier() == nullptr) {
