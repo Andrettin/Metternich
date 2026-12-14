@@ -224,7 +224,7 @@ void site_game_data::process_gsml_scope(const gsml_data &scope)
 		for (const std::string &value : values) {
 			this->homed_characters.push_back(game::get()->get_character(value));
 		}
-	} else {
+	} else if (!population_holder::process_gsml_scope(scope)) {
 		throw std::runtime_error(std::format("Invalid site game data scope: \"{}\".", tag));
 	}
 }
@@ -407,6 +407,8 @@ gsml_data site_game_data::to_gsml_data() const
 		}
 		data.add_child(std::move(homed_characters_data));
 	}
+
+	population_holder::to_gsml_data(data);
 
 	return data;
 }

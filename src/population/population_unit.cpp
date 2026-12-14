@@ -282,13 +282,16 @@ QCoro::Task<void> population_unit::do_promotion(const bool is_demotion)
 
 void population_unit::do_consciousness_and_militancy_change()
 {
-	if (this->get_domain() != nullptr) {
-		const domain_game_data *country_game_data = this->get_domain()->get_game_data();
+	assert_throw(this->get_domain() != nullptr);
 
-		const decimillesimal_int &militancy_modifier = country_game_data->get_population_type_militancy_modifier(this->get_type());
-		if (militancy_modifier != 0) {
-			this->change_militancy(militancy_modifier);
-		}
+	const domain_game_data *domain_game_data = this->get_domain()->get_game_data();
+
+	decimillesimal_int militancy_modifier = domain_game_data->get_population_type_militancy_modifier(this->get_type());
+	militancy_modifier += this->get_province()->get_game_data()->get_population_type_militancy_modifier(this->get_type());
+	militancy_modifier += this->get_site()->get_game_data()->get_population_type_militancy_modifier(this->get_type());
+
+	if (militancy_modifier != 0) {
+		this->change_militancy(militancy_modifier);
 	}
 }
 

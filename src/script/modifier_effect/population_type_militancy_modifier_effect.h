@@ -2,16 +2,24 @@
 
 #include "domain/domain.h"
 #include "domain/domain_game_data.h"
+#include "map/province_game_data.h"
+#include "map/site_game_data.h"
 #include "population/population_type.h"
 #include "script/modifier_effect/modifier_effect.h"
 
 namespace metternich {
 
-class population_type_militancy_modifier_effect final : public modifier_effect<const domain>
+template <typename scope_type>
+class population_type_militancy_modifier_effect final : public modifier_effect<scope_type>
 {
 public:
+	explicit population_type_militancy_modifier_effect(const metternich::population_type *population_type, const decimillesimal_int &value)
+		: modifier_effect<scope_type>(value), population_type(population_type)
+	{
+	}
+
 	explicit population_type_militancy_modifier_effect(const metternich::population_type *population_type, const std::string &value)
-		: modifier_effect(value), population_type(population_type)
+		: population_type_militancy_modifier_effect(population_type, decimillesimal_int(value))
 	{
 	}
 
@@ -21,7 +29,7 @@ public:
 		return identifier;
 	}
 
-	virtual void apply(const domain *scope, const decimillesimal_int &multiplier) const override
+	virtual void apply(scope_type *scope, const decimillesimal_int &multiplier) const override
 	{
 		if (!this->population_type->is_enabled()) {
 			return;
@@ -30,7 +38,7 @@ public:
 		scope->get_game_data()->change_population_type_militancy_modifier(this->population_type, this->value * multiplier);
 	}
 
-	virtual std::string get_base_string(const domain *scope) const override
+	virtual std::string get_base_string(const scope_type *scope) const override
 	{
 		Q_UNUSED(scope);
 
@@ -47,7 +55,7 @@ public:
 		return true;
 	}
 
-	virtual bool is_hidden(const domain *scope) const override
+	virtual bool is_hidden(const scope_type *scope) const override
 	{
 		Q_UNUSED(scope);
 

@@ -218,8 +218,6 @@ void domain_game_data::process_gsml_scope(const gsml_data &scope)
 		});
 	} else if (tag == "population_type_modifier_multipliers") {
 		scope.to_map(this->population_type_modifier_multipliers);
-	} else if (tag == "population_type_militancy_modifiers") {
-		scope.to_map(this->population_type_militancy_modifiers);
 	} else if (tag == "building_class_cost_efficiency_modifiers") {
 		scope.to_map(this->building_class_cost_efficiency_modifiers);
 	} else if (tag == "naval_ranges_by_province") {
@@ -262,7 +260,7 @@ void domain_game_data::process_gsml_scope(const gsml_data &scope)
 		scope.process(this->get_military());
 	} else if (tag == "technology") {
 		scope.process(this->get_technology());
-	} else {
+	} else if (!population_holder::process_gsml_scope(scope)) {
 		throw std::runtime_error(std::format("Invalid domain game data scope: \"{}\".", tag));
 	}
 }
@@ -404,10 +402,6 @@ gsml_data domain_game_data::to_gsml_data() const
 		data.add_child(gsml_data::from_map(this->population_type_modifier_multipliers, "population_type_modifier_multipliers"));
 	}
 
-	if (!this->population_type_militancy_modifiers.empty()) {
-		data.add_child(gsml_data::from_map(this->population_type_militancy_modifiers, "population_type_militancy_modifiers"));
-	}
-
 	if (!this->building_class_cost_efficiency_modifiers.empty()) {
 		data.add_child(gsml_data::from_map(this->building_class_cost_efficiency_modifiers, "building_class_cost_efficiency_modifiers"));
 	}
@@ -434,6 +428,8 @@ gsml_data domain_game_data::to_gsml_data() const
 	data.add_child(this->get_government()->to_gsml_data());
 	data.add_child(this->get_military()->to_gsml_data());
 	data.add_child(this->get_technology()->to_gsml_data());
+
+	population_holder::to_gsml_data(data);
 
 	return data;
 }
@@ -3372,21 +3368,6 @@ QCoro::Task<void> domain_game_data::set_population_type_modifier_multiplier(cons
 
 	//type->get_domain_modifier()->apply(this->domain, -centesimal_int::min(population_type_count * old_value, max_modifier_multiplier));
 	//type->get_domain_modifier()->apply(this->domain, centesimal_int::min(population_type_count * value, max_modifier_multiplier));
-}
-
-void domain_game_data::set_population_type_militancy_modifier(const population_type *type, const decimillesimal_int &value)
-{
-	const decimillesimal_int old_value = this->get_population_type_militancy_modifier(type);
-
-	if (value == old_value) {
-		return;
-	}
-
-	if (value == 0) {
-		this->population_type_militancy_modifiers.erase(type);
-	} else {
-		this->population_type_militancy_modifiers[type] = value;
-	}
 }
 
 int domain_game_data::get_building_class_cost_efficiency_modifier(const building_class *building_class) const

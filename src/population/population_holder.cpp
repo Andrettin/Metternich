@@ -2,6 +2,7 @@
 
 #include "population/population_holder.h"
 
+#include "database/gsml_data.h"
 #include "population/population.h"
 
 namespace metternich {
@@ -15,9 +16,55 @@ population_holder::~population_holder()
 {
 }
 
+bool population_holder::process_gsml_scope(const gsml_data &scope)
+{
+	const std::string &tag = scope.get_tag();
+
+	if (tag == "population_type_militancy_modifiers") {
+		scope.to_map(this->population_type_militancy_modifiers);
+	} else {
+		return false;
+	}
+
+	return true;
+}
+
+void population_holder::to_gsml_data(gsml_data &data) const
+{
+	if (!this->population_type_militancy_modifiers.empty()) {
+		data.add_child(gsml_data::from_map(this->population_type_militancy_modifiers, "population_type_militancy_modifiers"));
+	}
+}
+
 void population_holder::reset_population()
 {
 	this->population = make_qunique<metternich::population>(this);
+}
+
+const decimillesimal_int &population_holder::get_population_type_militancy_modifier(const population_type *type) const
+{
+	const auto find_iterator = this->population_type_militancy_modifiers.find(type);
+
+	if (find_iterator != this->population_type_militancy_modifiers.end()) {
+		return find_iterator->second;
+	}
+
+	static constexpr decimillesimal_int zero;
+	return zero;
+}
+
+void population_holder::set_population_type_militancy_modifier(const population_type *type, const decimillesimal_int &value)
+{
+	const decimillesimal_int &old_value = this->get_population_type_militancy_modifier(type);
+	if (value == old_value) {
+		return;
+	}
+
+	if (value == 0) {
+		this->population_type_militancy_modifiers.erase(type);
+	} else {
+		this->population_type_militancy_modifiers[type] = value;
+	}
 }
 
 }

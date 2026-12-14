@@ -184,7 +184,7 @@ void province_game_data::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->taxes_by_holding);
 	} else if (tag == "technology_category_spread_modifiers") {
 		scope.to_map(this->technology_category_spread_modifiers);
-	} else {
+	} else if (!population_holder::process_gsml_scope(scope)) {
 		throw std::runtime_error(std::format("Invalid province game data scope: \"{}\".", tag));
 	}
 }
@@ -342,6 +342,8 @@ gsml_data province_game_data::to_gsml_data() const
 	if (!this->technology_category_spread_modifiers.empty()) {
 		data.add_child(gsml_data::from_map(this->technology_category_spread_modifiers, "technology_category_spread_modifiers"));
 	}
+
+	population_holder::to_gsml_data(data);
 
 	return data;
 }

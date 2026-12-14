@@ -701,25 +701,6 @@ public:
 		co_await this->set_population_type_modifier_multiplier(type, this->get_population_type_modifier_multiplier(type) + change);
 	}
 
-	const decimillesimal_int &get_population_type_militancy_modifier(const population_type *type) const
-	{
-		const auto find_iterator = this->population_type_militancy_modifiers.find(type);
-
-		if (find_iterator != this->population_type_militancy_modifiers.end()) {
-			return find_iterator->second;
-		}
-
-		static constexpr decimillesimal_int zero;
-		return zero;
-	}
-
-	void set_population_type_militancy_modifier(const population_type *type, const decimillesimal_int &value);
-
-	void change_population_type_militancy_modifier(const population_type *type, const decimillesimal_int &change)
-	{
-		this->set_population_type_militancy_modifier(type, this->get_population_type_militancy_modifier(type) + change);
-	}
-
 	int get_building_cost_efficiency_modifier() const
 	{
 		return this->building_cost_efficiency_modifier;
@@ -926,7 +907,6 @@ private:
 	std::vector<qunique_ptr<civilian_unit>> civilian_units;
 	std::map<std::string, int> unit_name_counts;
 	population_type_map<centesimal_int> population_type_modifier_multipliers;
-	population_type_map<decimillesimal_int> population_type_militancy_modifiers;
 	int building_cost_efficiency_modifier = 0;
 	building_class_map<int> building_class_cost_efficiency_modifiers;
 	province_set explored_provinces;

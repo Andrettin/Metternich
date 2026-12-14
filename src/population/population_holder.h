@@ -1,6 +1,12 @@
 #pragma once
 
+#include "population/population_type_container.h"
+#include "util/decimillesimal_int.h"
 #include "util/qunique_ptr.h"
+
+namespace archimedes {
+	class gsml_data;
+}
 
 namespace metternich {
 
@@ -14,6 +20,9 @@ class population_holder
 public:
 	population_holder();
 	virtual ~population_holder();
+
+	bool process_gsml_scope(const gsml_data &scope);
+	void to_gsml_data(gsml_data &data) const;
 
 	metternich::population *get_population()
 	{
@@ -45,8 +54,17 @@ public:
 		co_return;
 	}
 
+	const decimillesimal_int &get_population_type_militancy_modifier(const population_type *type) const;
+	void set_population_type_militancy_modifier(const population_type *type, const decimillesimal_int &value);
+
+	void change_population_type_militancy_modifier(const population_type *type, const decimillesimal_int &change)
+	{
+		this->set_population_type_militancy_modifier(type, this->get_population_type_militancy_modifier(type) + change);
+	}
+
 private:
 	qunique_ptr<metternich::population> population;
+	population_type_map<decimillesimal_int> population_type_militancy_modifiers;
 };
 
 }
