@@ -7,6 +7,7 @@
 #include "domain/domain_economy.h"
 #include "domain/domain_game_data.h"
 #include "domain/domain_technology.h"
+#include "economy/commodity.h"
 #include "game/game.h"
 #include "infrastructure/building_item_slot.h"
 #include "infrastructure/building_slot_type.h"
@@ -22,6 +23,7 @@
 #include "unit/civilian_unit.h"
 #include "util/assert_util.h"
 #include "util/container_util.h"
+#include "util/string_util.h"
 #include "util/vector_util.h"
 
 namespace metternich {
@@ -316,7 +318,7 @@ bool building_slot::can_gain_building(const building_type *building) const
 	return true;
 }
 
-bool building_slot::can_build_building(const building_type *building) const
+bool building_slot::can_build_building(const building_type *building, const bool check_commodity_storage, const bool check_available_builder, std::string *unbuildable_reason) const
 {
 	if (building->is_ruin()) {
 		//ruins cannot be built
@@ -345,18 +347,40 @@ bool building_slot::can_build_building(const building_type *building) const
 
 	const domain_economy *domain_economy = this->get_domain()->get_economy();
 
-	for (const auto &[commodity, cost] : building->get_commodity_costs_for_site(this->get_holding())) {
-		if (cost > domain_economy->get_stored_commodity(commodity)) {
+	if (check_commodity_storage) {
+		for (const auto &[commodity, cost] : building->get_commodity_costs_for_site(this->get_holding())) {
+			if (cost > domain_economy->get_stored_commodity(commodity)) {
+				if (unbuildable_reason != nullptr) {
+					*unbuildable_reason = std::format("{} needed to build {} {}.", commodity->value_to_string(cost, false, true), string::get_indefinite_article(building->get_name()), building->get_name());
+				}
+				return false;
+			}
+		}
+	}
+
+	if (check_available_builder) {
+		const character *builder_character = this->get_domain()->get_game_data()->get_best_civilian_unit_character(building->get_builder_civilian_unit_types(), building->get_construction_skill());
+		if (builder_character == nullptr) {
+			if (unbuildable_reason != nullptr) {
+				*unbuildable_reason = std::format("No suitable courtier available to build {} {}.", string::get_indefinite_article(building->get_name()), building->get_name());
+			}
 			return false;
 		}
 	}
 
-	const character *builder_character = this->get_domain()->get_game_data()->get_best_civilian_unit_character(building->get_builder_civilian_unit_types(), building->get_construction_skill());
-	if (builder_character == nullptr) {
-		return false;
+	return this->can_gain_building(building);
+}
+
+QString building_slot::can_build_building_qstring(const metternich::building_type *building, const bool check_commodity_storage, const bool check_available_builder) const
+{
+	std::string unbuildable_reason;
+	const bool can_build = this->can_build_building(building, check_commodity_storage, check_available_builder, &unbuildable_reason);
+
+	if (!can_build) {
+		return QString::fromStdString(unbuildable_reason);
 	}
 
-	return this->can_gain_building(building);
+	return QString();
 }
 
 QCoro::Task<void> building_slot::on_building_gained(const building_type *building, const int multiplier)
@@ -491,7 +515,7 @@ QCoro::Task<void> building_slot::cancel_construction_coro()
 	}
 }
 
-const building_type *building_slot::get_buildable_building() const
+const building_type *building_slot::get_buildable_building(const bool check_commodity_storage, const bool check_available_builder) const
 {
 	for (const building_type *building : this->get_type()->get_building_types_for_holding_type(this->get_holding()->get_game_data()->get_holding_type())) {
 		if (building->get_required_technology() != nullptr) {
@@ -500,34 +524,11 @@ const building_type *building_slot::get_buildable_building() const
 			}
 		}
 
-		if (!this->can_build_building(building)) {
+		if (!this->can_build_building(building, check_commodity_storage, check_available_builder)) {
 			continue;
 		}
 
 		return building;
-	}
-
-	return nullptr;
-}
-
-const wonder *building_slot::get_buildable_wonder() const
-{
-	for (const metternich::wonder *wonder : this->get_type()->get_wonders()) {
-		if (wonder->get_required_technology() != nullptr) {
-			if (this->get_domain() == nullptr) {
-				continue;
-			}
-
-			if (!this->get_domain()->get_technology()->has_technology(wonder->get_required_technology())) {
-				continue;
-			}
-		}
-
-		if (!this->can_build_wonder(wonder)) {
-			continue;
-		}
-
-		return wonder;
 	}
 
 	return nullptr;

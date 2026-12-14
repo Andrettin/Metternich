@@ -45,6 +45,7 @@
 #include "util/date_util.h"
 #include "util/exception_util.h"
 #include "util/qunique_ptr.h"
+#include "util/string_util.h"
 #include "util/vector_util.h"
 
 namespace metternich {
@@ -377,6 +378,11 @@ bool engine_interface::is_military_unit_category_selectable(const metternich::mi
 QString engine_interface::date_to_string(const QDate &date) const
 {
 	return QString::fromStdString(date::to_string(date));
+}
+
+QString engine_interface::get_indefinite_article(const QString &str) const
+{
+	return QString::fromStdString(string::get_indefinite_article(str.toStdString()));
 }
 
 }

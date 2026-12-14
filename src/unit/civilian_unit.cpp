@@ -466,7 +466,7 @@ std::vector<const building_type *> civilian_unit::get_buildable_buildings_for_si
 			continue;
 		}
 
-		const building_type *buildable_building = building_slot->get_buildable_building();
+		const building_type *buildable_building = building_slot->get_buildable_building(true, false);
 		if (buildable_building == nullptr) {
 			continue;
 		}
@@ -495,7 +495,7 @@ bool civilian_unit::has_buildable_buildings_for_site(const site *site) const
 			continue;
 		}
 
-		const building_type *buildable_building = building_slot->get_buildable_building();
+		const building_type *buildable_building = building_slot->get_buildable_building(true, false);
 		if (buildable_building == nullptr) {
 			continue;
 		}

@@ -176,7 +176,7 @@ QCoro::Task<void> domain_ai::do_construction()
 					continue;
 				}
 
-				const building_type *buildable_building = building_slot->get_buildable_building();
+				const building_type *buildable_building = building_slot->get_buildable_building(true, true);
 				if (buildable_building == nullptr) {
 					continue;
 				}
@@ -189,7 +189,7 @@ QCoro::Task<void> domain_ai::do_construction()
 	while (!buildable_slots.empty()) {
 		const auto [building_slot, buildable_building] = vector::take_random(buildable_slots);
 
-		if (!building_slot->can_build_building(buildable_building)) {
+		if (!building_slot->can_build_building(buildable_building, true, true)) {
 			//the building could no longer be buildable due to previous constructions having exhausted required resources
 			continue;
 		}

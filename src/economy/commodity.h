@@ -216,7 +216,7 @@ public:
 	std::pair<std::variant<decimillesimal_int, dice>, const commodity_unit *> string_to_value_variant_with_unit(const std::string &str) const;
 
 	std::string value_to_string(const int64_t value, const bool joined) const;
-	std::string value_to_string(const decimillesimal_int &value, const bool joined) const;
+	std::string value_to_string(const decimillesimal_int &value, const bool joined, const bool named = false) const;
 	QString value_to_qstring(const decimillesimal_int &value) const;
 	Q_INVOKABLE QString value_to_qstring(const qint64 value) const;
 

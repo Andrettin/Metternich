@@ -303,7 +303,7 @@ std::string commodity::value_to_string(const int64_t value, const bool joined) c
 	return number::to_formatted_string(value);
 }
 
-std::string commodity::value_to_string(const decimillesimal_int &value, const bool joined) const
+std::string commodity::value_to_string(const decimillesimal_int &value, const bool joined, const bool named) const
 {
 	decimillesimal_int display_value = value;
 
@@ -314,15 +314,23 @@ std::string commodity::value_to_string(const decimillesimal_int &value, const bo
 
 	const std::string value_str = display_value.to_formatted_string(true);
 
+	std::string str;
+
 	if (unit != nullptr) {
 		if (joined) {
-			return std::format("{}{}", value_str, unit->get_suffix());
+			str = std::format("{}{}", value_str, unit->get_suffix());
 		} else {
-			return std::format("{} {}", value_str, unit->get_suffix());
+			str = std::format("{} {}", value_str, unit->get_suffix());
 		}
+	} else {
+		str = value_str;
 	}
 
-	return value_str;
+	if (named && !this->is_wealth()) {
+		str += std::format(" {}", this->get_name());
+	}
+
+	return str;
 }
 
 QString commodity::value_to_qstring(const decimillesimal_int &value) const

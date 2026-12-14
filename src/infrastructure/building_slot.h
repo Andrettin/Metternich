@@ -73,7 +73,8 @@ public:
 	bool can_have_building(const building_type *building) const;
 	bool can_maintain_building(const building_type *building) const;
 	bool can_gain_building(const building_type *building) const;
-	bool can_build_building(const building_type *building) const;
+	bool can_build_building(const building_type *building, const bool check_commodity_storage, const bool check_available_builder, std::string *unbuildable_reason = nullptr) const;
+	Q_INVOKABLE QString can_build_building_qstring(const metternich::building_type *building, const bool check_commodity_storage, const bool check_available_builder) const;
 
 	[[nodiscard]] QCoro::Task<void> on_building_gained(const building_type *building, const int multiplier);
 
@@ -102,8 +103,7 @@ public:
 		return this->cancel_construction_coro();
 	}
 
-	Q_INVOKABLE const metternich::building_type *get_buildable_building() const;
-	Q_INVOKABLE const metternich::wonder *get_buildable_wonder() const;
+	Q_INVOKABLE const metternich::building_type *get_buildable_building(const bool check_commodity_storage, const bool check_available_builder) const;
 
 	const decimillesimal_int &get_construction_progress() const;
 	Q_INVOKABLE QString get_construction_progress_qstring() const;
