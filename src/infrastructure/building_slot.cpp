@@ -351,8 +351,8 @@ bool building_slot::can_build_building(const building_type *building) const
 		}
 	}
 
-	const civilian_unit *builder = this->get_domain()->get_game_data()->create_civilian_unit(building->get_builder_civilian_unit_types(), this->get_holding()->get_game_data()->get_province(), building->get_construction_skill());
-	if (builder == nullptr) {
+	const character *builder_character = this->get_domain()->get_game_data()->get_best_civilian_unit_character(building->get_builder_civilian_unit_types(), building->get_construction_skill());
+	if (builder_character == nullptr) {
 		return false;
 	}
 
