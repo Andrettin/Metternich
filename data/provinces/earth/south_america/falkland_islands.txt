@@ -9,16 +9,20 @@ falkland_islands = {
 	history = {
 		1763 = {
 			owner = france #became a French possession in 1763; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
-			culture = mapuche
-			religion = animist
+			culture = french
+			religion = catholic
 		}
 		
 		1765 = {
 			owner = great_britain #became a British possession in 1763; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
+			culture = english
+			religion = protestant
 		}
 		
 		1770 = {
 			owner = la_plata #became a Spanish possession in 1770; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
+			culture = castillian
+			religion = catholic
 		}
 		
 		1820 = {
@@ -27,6 +31,8 @@ falkland_islands = {
 		
 		1833 = {
 			owner = great_britain #became a British possession in 1833; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
+			culture = english
+			religion = protestant
 		}
 	}
 }
