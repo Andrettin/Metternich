@@ -4,5 +4,16 @@ anarcho_liberal = {
 	required_technology = rights_of_man
 	weight_factor = {
 		base_value = 1
+		
+		modifier = {
+			factor = 2
+			domain = {
+				ruling_party_ideology = anarcho_liberal
+			}
+		}
+		modifier = {
+			factor = 0.1
+			militancy < 6
+		}
 	}
 }

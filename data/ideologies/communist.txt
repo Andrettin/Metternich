@@ -4,5 +4,16 @@ communist = {
 	required_technology = communism
 	weight_factor = {
 		base_value = 1
+		
+		modifier = {
+			factor = 0.1
+			militancy < 6
+		}
+		modifier = {
+			factor = 2
+			domain = {
+				ruling_party_ideology = communist
+			}
+		}
 	}
 }
