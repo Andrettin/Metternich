@@ -218,6 +218,8 @@ void domain_game_data::process_gsml_scope(const gsml_data &scope)
 		});
 	} else if (tag == "population_type_modifier_multipliers") {
 		scope.to_map(this->population_type_modifier_multipliers);
+	} else if (tag == "population_type_militancy_modifiers") {
+		scope.to_map(this->population_type_militancy_modifiers);
 	} else if (tag == "building_class_cost_efficiency_modifiers") {
 		scope.to_map(this->building_class_cost_efficiency_modifiers);
 	} else if (tag == "naval_ranges_by_province") {
@@ -400,6 +402,10 @@ gsml_data domain_game_data::to_gsml_data() const
 
 	if (!this->population_type_modifier_multipliers.empty()) {
 		data.add_child(gsml_data::from_map(this->population_type_modifier_multipliers, "population_type_modifier_multipliers"));
+	}
+
+	if (!this->population_type_militancy_modifiers.empty()) {
+		data.add_child(gsml_data::from_map(this->population_type_militancy_modifiers, "population_type_militancy_modifiers"));
 	}
 
 	if (!this->building_class_cost_efficiency_modifiers.empty()) {
@@ -804,6 +810,7 @@ void domain_game_data::do_population_ideological_change()
 {
 	const std::vector<population_unit *> population_units = this->get_population_units();
 	for (population_unit *population_unit : population_units) {
+		population_unit->do_consciousness_and_militancy_change();
 		population_unit->check_ideologies();
 		population_unit->check_issues();
 	}

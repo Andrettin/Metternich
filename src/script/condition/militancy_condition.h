@@ -1,5 +1,6 @@
 #pragma once
 
+#include "population/population_unit.h"
 #include "script/condition/numerical_condition.h"
 
 namespace metternich {
