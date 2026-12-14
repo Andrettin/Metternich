@@ -40,7 +40,7 @@ taxation = {
 
 trade = {
 	name = "Trade"
-	default_law = no_trade_policy
+	default_law = no_trade_law
 }
 
 press_rights = {
