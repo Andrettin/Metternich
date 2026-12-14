@@ -11,10 +11,13 @@
 #include "domain/domain_military.h"
 #include "domain/journal_entry.h"
 #include "domain/office.h"
+#include "infrastructure/building_slot.h"
 #include "infrastructure/building_type.h"
 #include "infrastructure/building_type_container.h"
 #include "map/province.h"
 #include "map/province_game_data.h"
+#include "map/site.h"
+#include "map/site_game_data.h"
 #include "technology/technology.h"
 #include "unit/military_unit.h"
 #include "util/assert_util.h"
@@ -72,7 +75,7 @@ domain_game_data *domain_ai::get_game_data() const
 	return this->domain->get_game_data();
 }
 
-void domain_ai::do_turn()
+QCoro::Task<void> domain_ai::do_turn()
 {
 	assert_throw(this->get_game_data()->is_ai());
 
@@ -88,6 +91,7 @@ void domain_ai::do_turn()
 		military_unit->do_ai_turn();
 	}
 
+	co_await this->do_construction();
 	this->assign_trade_orders();
 }
 
@@ -144,6 +148,55 @@ void domain_ai::appoint_office_holders()
 		if (character != nullptr) {
 			this->domain->get_government()->set_appointed_office_holder(office, character);
 		}
+	}
+}
+
+QCoro::Task<void> domain_ai::do_construction()
+{
+	for (const province *province : this->get_game_data()->get_provinces()) {
+		if (province->get_game_data()->get_under_construction_pathway() != nullptr) {
+			continue;
+		}
+
+		const pathway *buildable_pathway = province->get_game_data()->get_buildable_pathway();
+		if (buildable_pathway == nullptr) {
+			continue;
+		}
+
+		province->get_game_data()->build_pathway(buildable_pathway);
+	}
+
+	std::vector<std::pair<building_slot *, const building_type *>> buildable_slots;
+	for (const site *site : this->get_game_data()->get_sites()) {
+		if (site->is_holding() && site->get_game_data()->is_built()) {
+			for (const auto &building_slot : site->get_game_data()->get_building_slots()) {
+				if (!building_slot->is_available()) {
+					continue;
+				}
+
+				if (building_slot->get_under_construction_building() != nullptr) {
+					continue;
+				}
+
+				const building_type *buildable_building = building_slot->get_buildable_building();
+				if (buildable_building == nullptr) {
+					continue;
+				}
+
+				buildable_slots.emplace_back(building_slot.get(), buildable_building);
+			}
+		}
+	}
+
+	while (!buildable_slots.empty()) {
+		const auto [building_slot, buildable_building] = vector::take_random(buildable_slots);
+
+		if (!building_slot->can_build_building(buildable_building)) {
+			//the building could no longer be buildable due to previous constructions having exhausted required resources
+			continue;
+		}
+
+		co_await building_slot->build_building_coro(buildable_building);
 	}
 }
 

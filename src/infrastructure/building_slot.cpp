@@ -351,6 +351,11 @@ bool building_slot::can_build_building(const building_type *building) const
 		}
 	}
 
+	const civilian_unit *builder = this->get_domain()->get_game_data()->create_civilian_unit(building->get_builder_civilian_unit_types(), this->get_holding()->get_game_data()->get_province(), building->get_construction_skill());
+	if (builder == nullptr) {
+		return false;
+	}
+
 	return this->can_gain_building(building);
 }
 
