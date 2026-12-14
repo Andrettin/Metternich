@@ -7,6 +7,9 @@ relics = {
 	prerequisites = {
 		monotheism #seems reasonable
 	}
+	modifier = {
+		monthly_clergymen_militancy = -0.01
+	}
 	discovery_mean_time_to_happen = {
 		months = 50
 	}
@@ -24,6 +27,9 @@ music_notation_system = {
 	prerequisites = {
 		relics
 	}
+	modifier = {
+		monthly_clergymen_militancy = -0.01
+	}
 	discovery_mean_time_to_happen = {
 		months = 125
 	}
@@ -40,6 +46,9 @@ choir_songs = {
 	period = feudal_age
 	prerequisites = {
 		music_notation_system
+	}
+	modifier = {
+		monthly_clergymen_militancy = -0.01
 	}
 	discovery_mean_time_to_happen = {
 		months = 450
@@ -59,6 +68,7 @@ tapestries = {
 		choir_songs
 	}
 	modifier = {
+		monthly_clergymen_militancy = -0.01
 		piety_output_modifier = 5
 	}
 	discovery_mean_time_to_happen = {
@@ -79,6 +89,7 @@ extravagant_decoration = {
 		tapestries
 	}
 	modifier = {
+		monthly_clergymen_militancy = -0.01
 		piety_output_modifier = 5
 	}
 	discovery_mean_time_to_happen = {

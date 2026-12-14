@@ -8,6 +8,9 @@ divine_right = {
 		long_sword #seems reasonable
 		monarchy #to place it in the appropriate period
 	}
+	modifier = {
+		monthly_aristocrats_militancy = -0.01
+	}
 	discovery_mean_time_to_happen = {
 		months = 75
 	}
@@ -25,6 +28,9 @@ chronicle_writing = {
 	prerequisites = {
 		divine_right
 		writing #seems reasonable
+	}
+	modifier = {
+		monthly_aristocrats_militancy = -0.01
 	}
 	discovery_mean_time_to_happen = {
 		months = 250
@@ -281,6 +287,9 @@ romantic_poetry = {
 		chronicle_writing
 		literature #seems reasonable
 	}
+	modifier = {
+		monthly_aristocrats_militancy = -0.01
+	}
 	discovery_mean_time_to_happen = {
 		months = 500
 	}
@@ -300,6 +309,7 @@ heraldry = {
 		feudalism #seems reasonable
 	}
 	modifier = {
+		monthly_aristocrats_militancy = -0.01
 		regency_output_modifier = 5
 	}
 	discovery_mean_time_to_happen = {
@@ -320,6 +330,7 @@ noblesse_oblige = {
 		heraldry
 	}
 	modifier = {
+		monthly_aristocrats_militancy = -0.01
 		regency_output_modifier = 5
 	}
 	discovery_mean_time_to_happen = {

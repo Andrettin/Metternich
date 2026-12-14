@@ -18,6 +18,11 @@ sculptures = {
 	prerequisites = {
 		road_building #to place it in the appropriate period
 	}
+	modifier = {
+		monthly_bureaucrats_militancy = -0.01
+		monthly_capitalists_militancy = -0.01
+		monthly_craftsmen_militancy = -0.01
+	}
 	discovery_mean_time_to_happen = {
 		months = 50
 	}
@@ -35,6 +40,11 @@ musical_instruments = {
 	prerequisites = {
 		sculptures
 	}
+	modifier = {
+		monthly_bureaucrats_militancy = -0.01
+		monthly_capitalists_militancy = -0.01
+		monthly_craftsmen_militancy = -0.01
+	}
 	discovery_mean_time_to_happen = {
 		months = 120
 	}
@@ -51,6 +61,11 @@ ballads = {
 	period = feudal_age
 	prerequisites = {
 		musical_instruments
+	}
+	modifier = {
+		monthly_bureaucrats_militancy = -0.01
+		monthly_capitalists_militancy = -0.01
+		monthly_craftsmen_militancy = -0.01
 	}
 	discovery_mean_time_to_happen = {
 		months = 250
@@ -234,6 +249,11 @@ fashionable_clothes = {
 	prerequisites = {
 		ballads
 	}
+	modifier = {
+		monthly_bureaucrats_militancy = -0.01
+		monthly_capitalists_militancy = -0.01
+		monthly_craftsmen_militancy = -0.01
+	}
 	discovery_mean_time_to_happen = {
 		months = 750
 	}
@@ -252,6 +272,11 @@ vernacular_literature = {
 		literature #earlier literature-related technology
 		fashionable_clothes
 		romantic_poetry #earlier literature-related technology
+	}
+	modifier = {
+		monthly_bureaucrats_militancy = -0.01
+		monthly_capitalists_militancy = -0.01
+		monthly_craftsmen_militancy = -0.01
 	}
 	discovery_mean_time_to_happen = {
 		months = 2500

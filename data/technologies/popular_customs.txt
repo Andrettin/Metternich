@@ -8,6 +8,10 @@ divine_duty = {
 		wood_plow #seems reasonable
 		monarchy #to place it in the appropriate period
 	}
+	modifier = {
+		monthly_farmers_militancy = -0.01
+		monthly_laborers_militancy = -0.01
+	}
 	discovery_mean_time_to_happen = {
 		months = 75
 	}
@@ -24,6 +28,10 @@ jongleurs = {
 	period = dark_age
 	prerequisites = {
 		divine_duty
+	}
+	modifier = {
+		monthly_farmers_militancy = -0.01
+		monthly_laborers_militancy = -0.01
 	}
 	discovery_mean_time_to_happen = {
 		months = 250
@@ -42,6 +50,10 @@ troubadours = {
 	prerequisites = {
 		jongleurs
 	}
+	modifier = {
+		monthly_farmers_militancy = -0.01
+		monthly_laborers_militancy = -0.01
+	}
 	discovery_mean_time_to_happen = {
 		months = 500
 	}
@@ -59,6 +71,10 @@ miracle_plays = {
 	prerequisites = {
 		troubadours
 	}
+	modifier = {
+		monthly_farmers_militancy = -0.02
+		monthly_laborers_militancy = -0.02
+	}
 	discovery_mean_time_to_happen = {
 		months = 1000
 	}
@@ -75,6 +91,10 @@ carnivals = {
 	period = renaissance_age
 	prerequisites = {
 		miracle_plays
+	}
+	modifier = {
+		monthly_farmers_militancy = -0.02
+		monthly_laborers_militancy = -0.02
 	}
 	discovery_mean_time_to_happen = {
 		months = 2000
