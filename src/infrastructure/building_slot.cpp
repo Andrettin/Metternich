@@ -475,6 +475,9 @@ QCoro::Task<void> building_slot::cancel_construction_coro()
 			break;
 		}
 	}
+
+	//emit again to cause property bindings to update properly while taking into consideration the civilian unit disbanding already
+	emit under_construction_building_changed();
 }
 
 const building_type *building_slot::get_buildable_building(const bool check_commodity_storage, const bool check_available_builder) const
