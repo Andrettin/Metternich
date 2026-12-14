@@ -3367,6 +3367,21 @@ QCoro::Task<void> domain_game_data::set_population_type_modifier_multiplier(cons
 	//type->get_domain_modifier()->apply(this->domain, centesimal_int::min(population_type_count * value, max_modifier_multiplier));
 }
 
+void domain_game_data::set_population_type_militancy_modifier(const population_type *type, const decimillesimal_int &value)
+{
+	const decimillesimal_int old_value = this->get_population_type_militancy_modifier(type);
+
+	if (value == old_value) {
+		return;
+	}
+
+	if (value == 0) {
+		this->population_type_militancy_modifiers.erase(type);
+	} else {
+		this->population_type_militancy_modifiers[type] = value;
+	}
+}
+
 int domain_game_data::get_building_class_cost_efficiency_modifier(const building_class *building_class) const
 {
 	return archimedes::map::get_or_default(this->building_class_cost_efficiency_modifiers, building_class);

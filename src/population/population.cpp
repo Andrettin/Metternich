@@ -34,6 +34,10 @@ void population::process_gsml_property(const gsml_property &property)
 		this->main_religion = religion::get(value);
 	} else if (key == "literate_size") {
 		this->literate_size = std::stoll(value);
+	} else if (key == "total_consciousness") {
+		this->total_consciousness = decimillesimal_int(value);
+	} else if (key == "total_militancy") {
+		this->total_militancy = decimillesimal_int(value);
 	} else {
 		throw std::runtime_error(std::format("Invalid population property: \"{}\".", key));
 	}
@@ -67,6 +71,8 @@ gsml_data population::to_gsml_data(const std::string_view tag) const
 	data.add_property("population_unit_count", std::to_string(this->population_unit_count));
 	data.add_property("size", std::to_string(this->size));
 	data.add_property("literate_size", std::to_string(this->literate_size));
+	data.add_property("total_consciousness", this->total_consciousness.to_string());
+	data.add_property("total_militancy", this->total_militancy.to_string());
 
 	if (this->main_culture != nullptr) {
 		data.add_property("main_culture", this->main_culture->get_identifier());
@@ -419,6 +425,58 @@ void population::change_literate_size(const int64_t change)
 	}
 }
 
+decimillesimal_int population::get_average_consciousness() const
+{
+	if (this->get_size() == 0) {
+		return decimillesimal_int(0);
+	}
+
+	return this->get_total_consciousness() / this->get_size();
+}
+
+void population::change_total_consciousness(const decimillesimal_int &change)
+{
+	if (change == 0) {
+		return;
+	}
+
+	this->total_consciousness += change;
+
+	for (population *upper_population : this->upper_populations) {
+		upper_population->change_total_consciousness(change);
+	}
+
+	if (game::get()->is_running()) {
+		emit consciousness_changed();
+	}
+}
+
+decimillesimal_int population::get_average_militancy() const
+{
+	if (this->get_size() == 0) {
+		return decimillesimal_int(0);
+	}
+
+	return this->get_total_militancy() / this->get_size();
+}
+
+void population::change_total_militancy(const decimillesimal_int &change)
+{
+	if (change == 0) {
+		return;
+	}
+
+	this->total_militancy += change;
+
+	for (population *upper_population : this->upper_populations) {
+		upper_population->change_total_militancy(change);
+	}
+
+	if (game::get()->is_running()) {
+		emit militancy_changed();
+	}
+}
+
 QCoro::Task<void> population::add_upper_population(population *upper_population)
 {
 	assert_throw(upper_population != nullptr);
@@ -444,6 +502,8 @@ QCoro::Task<void> population::change_from(population *other_population, const in
 	this->change_population_unit_count(other_population->get_population_unit_count() * change);
 	this->change_size(other_population->get_size() * change);
 	this->change_literate_size(other_population->get_literate_size() * change);
+	this->change_total_consciousness(other_population->get_total_consciousness() * change);
+	this->change_total_militancy(other_population->get_total_militancy() * change);
 
 	for (const auto &[type, size] : other_population->get_type_sizes()) {
 		co_await this->change_type_size(type, size * change);
@@ -482,6 +542,8 @@ QCoro::Task<void> population::on_population_unit_gained(const population_unit *p
 	co_await this->change_religion_size(population_unit->get_religion(), size * multiplier);
 	this->change_phenotype_size(population_unit->get_phenotype(), size * multiplier);
 	this->change_literate_size(population_unit->get_literate_size() * multiplier);
+	this->change_total_consciousness(population_unit->get_consciousness() * population_unit->get_size() * multiplier);
+	this->change_total_militancy(population_unit->get_militancy() * population_unit->get_size() * multiplier);
 
 	for (const auto &[ideology, ideology_size] : population_unit->get_ideology_sizes()) {
 		this->change_ideology_size(ideology, ideology_size * multiplier);

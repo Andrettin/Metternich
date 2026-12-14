@@ -712,6 +712,7 @@ set(script_condition_HDRS
 	src/script/condition/condition.h
 	src/script/condition/construction_level_condition.h
 	src/script/condition/core_condition.h
+	src/script/condition/consciousness_condition.h
 	src/script/condition/cultural_group_condition.h
 	src/script/condition/culture_condition.h
 	src/script/condition/discovered_province_condition.h
@@ -753,6 +754,7 @@ set(script_condition_HDRS
 	src/script/condition/law_condition.h
 	src/script/condition/level_condition.h
 	src/script/condition/literacy_rate_condition.h
+	src/script/condition/militancy_condition.h
 	src/script/condition/military_unit_category_condition.h
 	src/script/condition/military_unit_domain_condition.h
 	src/script/condition/military_unit_type_condition.h
@@ -829,6 +831,7 @@ set(script_effect_HDRS
 	src/script/effect/combat_effect.h
 	src/script/effect/commodity_effect.h
 	src/script/effect/commodity_percent_effect.h
+	src/script/effect/consciousness_effect.h
 	src/script/effect/create_character_effect.h
 	src/script/effect/create_enemy_effect.h
 	src/script/effect/create_military_unit_effect.h
@@ -854,6 +857,7 @@ set(script_effect_HDRS
 	src/script/effect/if_effect.h
 	src/script/effect/location_effect.h
 	src/script/effect/lose_item_effect.h
+	src/script/effect/militancy_effect.h
 	src/script/effect/office_holder_effect.h
 	src/script/effect/opinion_modifiers_effect.h
 	src/script/effect/population_scaled_commodity_effect.h
@@ -952,6 +956,7 @@ set(script_modifier_effect_HDRS
 	src/script/modifier_effect/population_strata_tax_rate_modifier_effect.h
 	src/script/modifier_effect/population_tax_rate_modifier_effect.h
 	src/script/modifier_effect/population_type_bonus_modifier_effect.h
+	src/script/modifier_effect/population_type_militancy_modifier_effect.h
 	src/script/modifier_effect/quarterly_technology_category_research_modifier_effect.h
 	src/script/modifier_effect/reputation_modifier_effect.h
 	src/script/modifier_effect/research_speed_modifier_effect.h

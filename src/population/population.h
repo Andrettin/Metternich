@@ -34,6 +34,8 @@ class population final : public QObject
 	Q_PROPERTY(QVariantList issue_sizes READ get_issue_sizes_qvariant_list NOTIFY issue_sizes_changed)
 	Q_PROPERTY(QString literacy_rate READ get_literacy_rate_qstring NOTIFY literate_size_changed)
 	Q_PROPERTY(qint64 literate_size READ get_literate_size NOTIFY literate_size_changed)
+	Q_PROPERTY(int average_consciousness READ get_average_consciousness_int NOTIFY consciousness_changed)
+	Q_PROPERTY(int average_militancy READ get_average_militancy_int NOTIFY militancy_changed)
 
 public:
 	explicit population(population_holder *population_holder) : population_holder(population_holder)
@@ -150,6 +152,34 @@ public:
 		return QString::fromStdString(this->get_literacy_rate().to_string());
 	}
 
+	decimillesimal_int get_average_consciousness() const;
+
+	int get_average_consciousness_int() const
+	{
+		return this->get_average_consciousness().to_int();
+	}
+
+	const decimillesimal_int &get_total_consciousness() const
+	{
+		return this->total_consciousness;
+	}
+
+	void change_total_consciousness(const decimillesimal_int &change);
+
+	decimillesimal_int get_average_militancy() const;
+
+	int get_average_militancy_int() const
+	{
+		return this->get_average_militancy().to_int();
+	}
+
+	const decimillesimal_int &get_total_militancy() const
+	{
+		return this->total_militancy;
+	}
+
+	void change_total_militancy(const decimillesimal_int &change);
+
 	[[nodiscard]] QCoro::Task<void> add_upper_population(population *upper_population);
 	[[nodiscard]] QCoro::Task<void> remove_upper_population(population *upper_population);
 
@@ -168,6 +198,8 @@ signals:
 	void ideology_sizes_changed();
 	void issue_sizes_changed();
 	void literate_size_changed();
+	void consciousness_changed();
+	void militancy_changed();
 	void population_unit_gained(const population_unit *population_unit, const int multiplier);
 
 private:
@@ -183,6 +215,8 @@ private:
 	ideology_map<int64_t> ideology_sizes;
 	data_entry_map<policy, int64_t> issue_sizes;
 	int64_t literate_size = 0;
+	decimillesimal_int total_consciousness;
+	decimillesimal_int total_militancy;
 	std::vector<population *> upper_populations;
 };
 

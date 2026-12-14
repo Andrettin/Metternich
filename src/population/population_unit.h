@@ -59,6 +59,9 @@ class population_unit final : public QObject
 	Q_PROPERTY(int fulfilled_luxury_needs_percent READ get_fulfilled_luxury_needs_percent NOTIFY fulfilled_luxury_needs_percent_changed)
 
 public:
+	static constexpr int max_consciousness = 10;
+	static constexpr int max_militancy = 10;
+
 	population_unit();
 	explicit population_unit(const population_type *type, const metternich::culture *culture, const metternich::religion *religion, const metternich::phenotype *phenotype, const metternich::employment_type *employment_type, const int64_t size, const population_unit_percentages &percentages, const site *site);
 	explicit population_unit(const gsml_data &scope);
@@ -71,6 +74,7 @@ public:
 	[[nodiscard]] QCoro::Task<void> do_cultural_change();
 	[[nodiscard]] QCoro::Task<void> do_promotion();
 	[[nodiscard]] QCoro::Task<void> do_promotion(const bool is_demotion);
+	void do_consciousness_and_militancy_change();
 
 	std::string get_scope_name() const;
 
@@ -234,6 +238,30 @@ public:
 		emit fulfilled_luxury_needs_percent_changed();
 	}
 
+	const decimillesimal_int &get_consciousness() const
+	{
+		return this->consciousness;
+	}
+
+	void set_consciousness(const decimillesimal_int &consciousness);
+
+	void change_consciousness(const decimillesimal_int &change)
+	{
+		this->set_consciousness(this->get_consciousness() + change);
+	}
+
+	const decimillesimal_int &get_militancy() const
+	{
+		return this->militancy;
+	}
+
+	void set_militancy(const decimillesimal_int &militancy);
+
+	void change_militancy(const decimillesimal_int &change)
+	{
+		this->set_militancy(this->get_militancy() + change);
+	}
+
 	bool is_food_producer() const;
 
 	std::map<food_type, decimillesimal_int> get_food_consumption(decimillesimal_int &total_food_consumption) const;
@@ -283,6 +311,8 @@ private:
 	decimillesimal_int starving_percent;
 	int fulfilled_everyday_needs_percent = 100;
 	int fulfilled_luxury_needs_percent = 100;
+	decimillesimal_int consciousness;
+	decimillesimal_int militancy;
 };
 
 }

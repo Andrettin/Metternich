@@ -409,7 +409,8 @@ Rectangle {
 			 + (selected_site !== null ? ("\nPopulation Capacity: " + number_string(selected_site_game_data.population_capacity)) : "")
 			 + (selected_site !== null && population.size > 0 ? ("\nPopulation Growth: " + selected_site_game_data.population_growth_rate + "%") : "")
 			 + "\nLiteracy: " + population.literacy_rate + "%"
-
+			 + "\nConsciousness: " + population.average_consciousness
+			 + "\nMilitancy: " + population.average_militancy
 		) : ""
 		visible: !selected_garrison && viewing_population && ((selected_site !== null && selected_site.game_data.can_have_population() && selected_site.game_data.is_built()) || selected_province !== null)
 		

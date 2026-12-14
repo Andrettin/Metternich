@@ -38,6 +38,7 @@
 #include "script/condition/coastal_condition.h"
 #include "script/condition/commodity_condition.h"
 #include "script/condition/condition_base.ipp"
+#include "script/condition/consciousness_condition.h"
 #include "script/condition/construction_level_condition.h"
 #include "script/condition/core_condition.h"
 #include "script/condition/cultural_group_condition.h"
@@ -81,6 +82,7 @@
 #include "script/condition/law_condition.h"
 #include "script/condition/level_condition.h"
 #include "script/condition/literacy_rate_condition.h"
+#include "script/condition/militancy_condition.h"
 #include "script/condition/military_unit_category_condition.h"
 #include "script/condition/military_unit_domain_condition.h"
 #include "script/condition/military_unit_type_condition.h"
@@ -249,8 +251,12 @@ std::unique_ptr<const condition_base<scope_type, read_only_context>> condition<s
 			return std::make_unique<promotion_condition>(value, condition_operator);
 		}
 	} else if constexpr (std::is_same_v<scope_type, population_unit>) {
-		if (key == "ideology") {
+		if (key == "consciousness") {
+			return std::make_unique<consciousness_condition<scope_type>>(value, condition_operator);
+		} else if (key == "ideology") {
 			return std::make_unique<ideology_condition>(value, condition_operator);
+		} else if (key == "militancy") {
+			return std::make_unique<militancy_condition<scope_type>>(value, condition_operator);
 		} else if (key == "population_type") {
 			return std::make_unique<population_type_condition>(value, condition_operator);
 		}
@@ -327,7 +333,11 @@ std::unique_ptr<const condition_base<scope_type, read_only_context>> condition<s
 	}
 
 	if constexpr (std::is_same_v<scope_type, domain> || std::is_same_v<scope_type, province> || std::is_same_v<scope_type, site>) {
-		if (key == "capital") {
+		if (key == "average_consciousness") {
+			return std::make_unique<consciousness_condition<scope_type>>(value, condition_operator);
+		} else if (key == "average_militancy") {
+			return std::make_unique<militancy_condition<scope_type>>(value, condition_operator);
+		} else if (key == "capital") {
 			return std::make_unique<capital_condition<scope_type>>(value, condition_operator);
 		} else if (key == "coastal") {
 			return std::make_unique<coastal_condition<scope_type>>(value, condition_operator);

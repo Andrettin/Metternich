@@ -55,6 +55,8 @@ population_unit::population_unit(const population_type *type, const metternich::
 	this->starving_percent = percentages.starving_percent;
 	this->fulfilled_everyday_needs_percent = percentages.fulfilled_everyday_needs_percent;
 	this->fulfilled_luxury_needs_percent = percentages.fulfilled_luxury_needs_percent;
+	this->consciousness = percentages.consciousness;
+	this->militancy = percentages.militancy;
 	this->site = site;
 
 	assert_throw(this->get_type() != nullptr);
@@ -117,6 +119,10 @@ void population_unit::process_gsml_property(const gsml_property &property)
 		this->fulfilled_everyday_needs_percent = std::stoi(value);
 	} else if (key == "fulfilled_luxury_needs_percent") {
 		this->fulfilled_luxury_needs_percent = std::stoi(value);
+	} else if (key == "consciousness") {
+		this->consciousness = decimillesimal_int(value);
+	} else if (key == "militancy") {
+		this->militancy = decimillesimal_int(value);
 	} else {
 		throw std::runtime_error(std::format("Invalid population unit property: \"{}\".", key));
 	}
@@ -152,6 +158,8 @@ gsml_data population_unit::to_gsml_data() const
 	data.add_property("starving_percent", this->starving_percent.to_string());
 	data.add_property("fulfilled_everyday_needs_percent", std::to_string(this->fulfilled_everyday_needs_percent));
 	data.add_property("fulfilled_luxury_needs_percent", std::to_string(this->fulfilled_luxury_needs_percent));
+	data.add_property("consciousness", this->consciousness.to_string());
+	data.add_property("militancy", this->militancy.to_string());
 
 	if (!this->ideology_percents.empty()) {
 		data.add_child(gsml_data::from_map(this->ideology_percents, "ideology_percents"));
@@ -270,6 +278,18 @@ QCoro::Task<void> population_unit::do_promotion(const bool is_demotion)
 	co_await this->get_site()->get_game_data()->change_population(best_promotion_type, this->get_culture(), this->get_religion(), this->get_phenotype(), nullptr, promoted_size, this->get_percentages(), lost_wealth, true);
 
 	co_await this->get_site()->get_game_data()->change_population(this->get_type(), this->get_culture(), this->get_religion(), this->get_phenotype(), this->get_employment_type(), -promoted_size, this->get_percentages(), -lost_wealth, true);
+}
+
+void population_unit::do_consciousness_and_militancy_change()
+{
+	if (this->get_domain() != nullptr) {
+		const domain_game_data *country_game_data = this->get_domain()->get_game_data();
+
+		const decimillesimal_int &militancy_modifier = country_game_data->get_population_type_militancy_modifier(this->get_type());
+		if (militancy_modifier != 0) {
+			this->change_militancy(militancy_modifier);
+		}
+	}
 }
 
 std::string population_unit::get_scope_name() const
@@ -436,6 +456,9 @@ QCoro::Task<void> population_unit::change_size(const int64_t change, const popul
 		this->set_fulfilled_everyday_needs_percent(static_cast<int>(((percentages.fulfilled_everyday_needs_percent * change) + (this->get_fulfilled_everyday_needs_percent() * this->get_size())) / new_size));
 
 		this->set_fulfilled_luxury_needs_percent(static_cast<int>(((percentages.fulfilled_luxury_needs_percent * change) + (this->get_fulfilled_luxury_needs_percent() * this->get_size())) / new_size));
+
+		this->set_consciousness(((percentages.consciousness * change) + (this->get_consciousness() * this->get_size())) / new_size);
+		this->set_militancy(((percentages.militancy * change) + (this->get_militancy() * this->get_size())) / new_size);
 
 		//the ideology and issue percentages don't need to be updated here, since they are updated at the end of the turn anyway
 	}
@@ -796,6 +819,46 @@ QCoro::Task<void> population_unit::set_sick_and_starving_percent(const decimille
 	if (this->get_site() != nullptr) {
 		emit this->get_site()->get_game_data()->population_growth_rate_changed();
 	}
+}
+
+void population_unit::set_consciousness(const decimillesimal_int &consciousness)
+{
+	if (consciousness == this->get_consciousness()) {
+		return;
+	} else if (consciousness < 0) {
+		this->set_consciousness(decimillesimal_int(0));
+		return;
+	} else if (consciousness > population_unit::max_consciousness) {
+		this->set_consciousness(decimillesimal_int(population_unit::max_consciousness));
+		return;
+	}
+
+	const decimillesimal_int old_consciousness = this->get_consciousness();
+
+	this->consciousness = consciousness;
+
+	const decimillesimal_int change = consciousness - old_consciousness;
+	this->get_site()->get_game_data()->get_population()->change_total_consciousness(change * this->get_size());
+}
+
+void population_unit::set_militancy(const decimillesimal_int &militancy)
+{
+	if (militancy == this->get_militancy()) {
+		return;
+	} else if (militancy < 0) {
+		this->set_militancy(decimillesimal_int(0));
+		return;
+	} else if (militancy > population_unit::max_militancy) {
+		this->set_militancy(decimillesimal_int(population_unit::max_militancy));
+		return;
+	}
+
+	const decimillesimal_int old_militancy = this->get_militancy();
+
+	this->militancy = militancy;
+
+	const decimillesimal_int change = militancy - old_militancy;
+	this->get_site()->get_game_data()->get_population()->change_total_militancy(change * this->get_size());
 }
 
 bool population_unit::is_food_producer() const
@@ -1177,6 +1240,8 @@ population_unit_percentages population_unit::get_percentages() const
 	percentages.starving_percent = this->get_starving_percent();
 	percentages.fulfilled_everyday_needs_percent = this->get_fulfilled_everyday_needs_percent();
 	percentages.fulfilled_luxury_needs_percent = this->get_fulfilled_luxury_needs_percent();
+	percentages.consciousness = this->get_consciousness();
+	percentages.militancy = this->get_militancy();
 
 	return percentages;
 }

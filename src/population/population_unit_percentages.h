@@ -17,6 +17,8 @@ struct population_unit_percentages final
 	decimillesimal_int starving_percent;
 	int fulfilled_everyday_needs_percent = 100;
 	int fulfilled_luxury_needs_percent = 100;
+	decimillesimal_int consciousness;
+	decimillesimal_int militancy;
 };
 
 }
