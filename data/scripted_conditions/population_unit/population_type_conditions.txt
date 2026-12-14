@@ -1,30 +1,3 @@
-is_lower_strata = {
-	tooltip = {
-		text = "~<Lower Strata~>"
-		or = {
-			population_type = slaves
-			population_type = tribesmen
-		}
-	}
-}
-
-is_middle_strata = {
-	tooltip = {
-		text = "~<Middle Strata~>"
-		or = {
-		}
-	}
-}
-
-is_upper_strata = {
-	tooltip = {
-		text = "~<Upper Strata~>"
-		or = {
-			population_type = aristocrats
-		}
-	}
-}
-
 is_craftsmen = {
 	or = {
 		population_type = craftsmen
