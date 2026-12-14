@@ -47,7 +47,6 @@ atlantic = {
 	ignored_provinces = {
 		kyushu
 		mindanao
-		mombasa
 		qeqqata
 	}
 }
