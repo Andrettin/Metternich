@@ -348,6 +348,10 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 		} else if (key.ends_with(throughput_modifier_suffix) && commodity::try_get(key.substr(0, key.size() - throughput_modifier_suffix.size())) != nullptr) {
 			const commodity *commodity = commodity::get(key.substr(0, key.size() - throughput_modifier_suffix.size()));
 			return std::make_unique<commodity_throughput_modifier_effect<scope_type>>(commodity, value);
+		} else if (key.ends_with(militancy_modifier_suffix) && key.starts_with(monthly_prefix) && population_type::try_get(key.substr(monthly_prefix.size(), key.size() - monthly_prefix.size() - militancy_modifier_suffix.size())) != nullptr) {
+			const population_type *population_type = population_type::get(key.substr(monthly_prefix.size(), key.size() - monthly_prefix.size() - militancy_modifier_suffix.size()));
+
+			return std::make_unique<population_type_militancy_modifier_effect<scope_type>>(population_type, decimillesimal_int(value) * defines::get()->get_default_months_per_turn());
 		} else if (key.ends_with(militancy_modifier_suffix) && population_type::try_get(key.substr(0, key.size() - militancy_modifier_suffix.size())) != nullptr) {
 			const population_type *population_type = population_type::get(key.substr(0, key.size() - militancy_modifier_suffix.size()));
 
