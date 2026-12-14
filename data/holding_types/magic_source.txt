@@ -7,9 +7,6 @@ magic_source = {
 	resource = true
 	population_classes = {
 		slaves
-		untrained_workers
-		trained_workers
-		expert_workers
 		farmers
 		laborers
 	}

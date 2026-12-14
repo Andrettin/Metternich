@@ -7,7 +7,6 @@ laborers = {
 	strata = lower
 	equivalent_population_types = {
 		farmers
-		untrained_workers
 	}
 	everyday_needs = {
 		alcohol = 0.12 #liquor

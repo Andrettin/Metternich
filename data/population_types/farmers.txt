@@ -7,7 +7,6 @@ farmers = {
 	strata = lower
 	equivalent_population_types = {
 		laborers
-		untrained_workers
 	}
 	phenotype_icons = {
 		afro_european = slaves_medium

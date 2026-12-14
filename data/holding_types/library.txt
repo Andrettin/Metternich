@@ -15,9 +15,6 @@ library = {
 	}
 	population_classes = {
 		slaves
-		untrained_workers
-		trained_workers
-		expert_workers
 		laborers
 		academics
 	}
