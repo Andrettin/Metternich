@@ -8,8 +8,8 @@ IconButton {
 	enabled: building_slot && (building_slot.under_construction_building || can_build_building)
 	tooltip: enabled ? "" : small_text(unbuildable_reason)
 	
-	readonly property var buildable_building: building_slot ? building_slot.get_buildable_building(false, false) : null
-	readonly property string unbuildable_reason: building_slot && buildable_building ? building_slot.can_build_building_qstring(buildable_building, true, true) : ""
+	readonly property var buildable_building: building_slot && building_slot.under_construction_building === null ? building_slot.get_buildable_building(false, false) : null
+	readonly property string unbuildable_reason: building_slot && buildable_building && building_slot.under_construction_building === null ? building_slot.can_build_building_qstring(buildable_building, true, true) : ""
 	readonly property bool can_build_building: unbuildable_reason.length === 0
 	
 	onReleased: {
