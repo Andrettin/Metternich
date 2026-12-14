@@ -14,7 +14,7 @@ falkland_islands = {
 		}
 		
 		1765 = {
-			owner = great_britain #became a British possession in 1763; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
+			owner = great_britain #became a British possession in 1765; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
 			culture = english
 			religion = protestant
 		}
