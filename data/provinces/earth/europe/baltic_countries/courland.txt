@@ -14,13 +14,9 @@ courland = {
 			#Ventastega lived in Latvia in the Devonian; Source: https://paleobiodb.org/classic/basicTaxonInfo?taxon_no=txn:226306
 		}
 		
-		-4000 = {
-			culture = latvian
-			religion = romuva
-		}
-		
 		1360 = {
 			owner = teutonic_order #territory of the Teutonic Order in 1360; Source: William R. Shepherd, "Historical Atlas", 1911, p. 77.
+			culture = latvian
 			religion = catholic
 		}
 		

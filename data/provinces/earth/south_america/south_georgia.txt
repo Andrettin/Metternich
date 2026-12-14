@@ -5,12 +5,4 @@ south_georgia = {
 	regions = {
 		south_america
 	}
-	
-	history = {
-		-4000 = {
-			owner = mapuche
-			culture = mapuche
-			religion = animist
-		}
-	}
 }

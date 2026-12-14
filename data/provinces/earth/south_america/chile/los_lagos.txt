@@ -5,12 +5,4 @@ los_lagos = {
 	regions = {
 		chile
 	}
-	
-	history = {
-		-4000 = {
-			owner = mapuche
-			culture = mapuche
-			religion = animist
-		}
-	}
 }

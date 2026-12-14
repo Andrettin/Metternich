@@ -5,12 +5,4 @@ araucania = {
 	regions = {
 		chile
 	}
-	
-	history = {
-		-4000 = {
-			owner = inca_empire
-			culture = inca
-			religion = inti
-		}
-	}
 }

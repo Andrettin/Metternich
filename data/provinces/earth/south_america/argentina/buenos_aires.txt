@@ -7,12 +7,6 @@ buenos_aires = {
 	}
 	
 	history = {
-		-4000 = {
-			owner = charrua
-			culture = charruan
-			religion = animist
-		}
-		
 		1535 = {
 			owner = spain #Buenos Aires founded by the Spanish in 1535/1580; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 107-110.
 			culture = castillian

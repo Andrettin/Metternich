@@ -11,11 +11,6 @@ vitebsk = {
 	}
 	
 	history = {
-		-4000 = {
-			culture = slavic
-			religion = slovianskan
-		}
-		
 		1190 = {
 			owner = ruthenia #part of Ruthenia c. 1190; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 70-71.
 			culture = byelorussian

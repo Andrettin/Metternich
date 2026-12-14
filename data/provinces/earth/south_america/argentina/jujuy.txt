@@ -7,12 +7,6 @@ jujuy = {
 	}
 	
 	history = {
-		-4000 = {
-			owner = inca_empire
-			culture = inca
-			religion = inti
-		}
-		
 		1600 = {
 			owner = la_plata #part of La Plata in the 1600-1700 period; Source: William R. Shepherd, "Historical Atlas", 1911, p. 128.
 			culture = castillian

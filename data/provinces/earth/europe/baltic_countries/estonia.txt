@@ -7,13 +7,9 @@ estonia = {
 	}
 	
 	history = {
-		-4000 = {
-			culture = estonian
-			religion = suomenusko
-		}
-		
 		1360 = {
 			owner = teutonic_order #territory of the Teutonic Order in 1360; Source: William R. Shepherd, "Historical Atlas", 1911, p. 77.
+			culture = estonian
 			religion = catholic
 		}
 		

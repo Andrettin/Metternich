@@ -7,12 +7,6 @@ tierra_del_fuego = {
 	}
 	
 	history = {
-		-4000 = {
-			owner = mapuche
-			culture = mapuche
-			religion = animist
-		}
-		
 		1911 = {
 			owner = argentina #part of the Argentine Republic in 1911; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
 			culture = castillian
