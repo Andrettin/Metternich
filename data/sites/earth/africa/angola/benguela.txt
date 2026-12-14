@@ -4,7 +4,7 @@ benguela = {
 	geocoordinate = { 13.407233 -12.578265 } #from Natural Earth
 	type = holding
 	holding_type = guild #trading post
-	province = luanda
+	province = benguela
 	
 	history = {
 		1500 = {
