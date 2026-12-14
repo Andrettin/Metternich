@@ -984,6 +984,10 @@ QCoro::Task<void> game::apply_sites()
 			continue;
 		}
 
+		if (province->get_game_data()->get_owner() == nullptr) {
+			continue;
+		}
+
 		province->get_game_data()->choose_provincial_capital();
 
 		bool is_provincial_capital_disallowed = false;
@@ -1005,7 +1009,9 @@ QCoro::Task<void> game::apply_sites()
 		const site *provincial_capital_slot = province->get_game_data()->get_best_provincial_capital_slot(allowed_only);
 
 		if (provincial_capital_slot == nullptr) {
-			log::log_error(std::format("Province \"{}\" has no suitable provincial capital slot.", province->get_identifier()));
+			if (province->get_game_data()->get_provincial_capital() == nullptr) {
+				log::log_error(std::format("Province \"{}\" has no suitable provincial capital slot.", province->get_identifier()));
+			}
 			continue;
 		}
 
