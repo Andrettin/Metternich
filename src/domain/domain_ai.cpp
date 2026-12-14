@@ -79,8 +79,6 @@ QCoro::Task<void> domain_ai::do_turn()
 {
 	assert_throw(this->get_game_data()->is_ai());
 
-	//FIXME: add AI for constructing buildings in the domain's holdings
-
 	this->appoint_office_holders();
 
 	for (const province *province : this->get_game_data()->get_provinces()) {
