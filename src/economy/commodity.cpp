@@ -288,22 +288,31 @@ std::pair<std::variant<decimillesimal_int, dice>, const commodity_unit *> commod
 	}
 }
 
-std::string commodity::value_to_string(const int64_t value, const bool joined) const
+std::string commodity::value_to_string(const int64_t value, const bool named) const
 {
+	std::string str;
+
 	const commodity_unit *unit = this->get_unit(value);
 	if (unit != nullptr) {
 		const std::string value_for_unit_str = (decimillesimal_int(value) / this->get_unit_value(unit)).to_formatted_string();
+		const bool joined = named && !this->is_wealth();
 		if (joined) {
-			return std::format("{}{}", value_for_unit_str, unit->get_suffix());
+			str = std::format("{}{}", value_for_unit_str, unit->get_suffix());
 		} else {
-			return std::format("{} {}", value_for_unit_str, unit->get_suffix());
+			str = std::format("{} {}", value_for_unit_str, unit->get_suffix());
 		}
+	} else {
+		str = number::to_formatted_string(value);
 	}
 
-	return number::to_formatted_string(value);
+	if (named && !this->is_wealth()) {
+		str += std::format(" {}", this->get_name());
+	}
+
+	return str;
 }
 
-std::string commodity::value_to_string(const decimillesimal_int &value, const bool joined, const bool named) const
+std::string commodity::value_to_string(const decimillesimal_int &value, const bool named) const
 {
 	decimillesimal_int display_value = value;
 
@@ -317,6 +326,7 @@ std::string commodity::value_to_string(const decimillesimal_int &value, const bo
 	std::string str;
 
 	if (unit != nullptr) {
+		const bool joined = named && !this->is_wealth();
 		if (joined) {
 			str = std::format("{}{}", value_str, unit->get_suffix());
 		} else {

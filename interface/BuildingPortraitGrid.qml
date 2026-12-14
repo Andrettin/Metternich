@@ -45,8 +45,9 @@ Flickable {
 							cancel_construction_dialog.building_slot = building_slot
 							cancel_construction_dialog.open()
 						} else {
-							var buildable_building = building_slot.get_buildable_building(true, true)
-							if (buildable_building !== null) {
+							var buildable_building = building_slot.get_buildable_building(false, false)
+							var unbuildable_reason = (buildable_building !== null ? building_slot.can_build_building_qstring(buildable_building, true, true) : "")
+							if (buildable_building !== null && unbuildable_reason.length === 0) {
 								build_building_dialog.building_slot = building_slot
 								build_building_dialog.building = buildable_building
 								build_building_dialog.open()
@@ -73,7 +74,7 @@ Flickable {
 					} else if (building === null && building_slot.domain === metternich.game.player_domain) { //FIXME: also allow building in vassal holdings, or in friendly/neutral holdings in owned provinces
 						var buildable_building = building_slot.get_buildable_building(false, false)
 						if (buildable_building !== null) {
-							var unbuildable_reason = (buildable_building !== null ? building_slot.can_build_building_qstring(buildable_building, true, true) : "")
+							var unbuildable_reason = building_slot.can_build_building_qstring(buildable_building, true, true)
 							if (unbuildable_reason.length > 0) {
 								middle_status_text = unbuildable_reason
 							} else {

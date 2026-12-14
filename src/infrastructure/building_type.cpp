@@ -459,7 +459,7 @@ QString building_type::get_commodity_costs_string_for_site(const metternich::sit
 			}
 		}
 
-		str += commodity->value_to_string(cost, commodity != defines::get()->get_wealth_commodity(), true);
+		str += commodity->value_to_string(cost, true);
 	}
 
 	return QString::fromStdString(str);

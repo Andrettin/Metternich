@@ -351,7 +351,7 @@ bool building_slot::can_build_building(const building_type *building, const bool
 		for (const auto &[commodity, cost] : building->get_commodity_costs_for_site(this->get_holding())) {
 			if (cost > domain_economy->get_stored_commodity(commodity)) {
 				if (unbuildable_reason != nullptr) {
-					*unbuildable_reason = std::format("{} needed to build {} {}.", commodity->value_to_string(cost, false, true), string::get_indefinite_article(building->get_name()), building->get_name());
+					*unbuildable_reason = std::format("{} needed to build {} {}.", commodity->value_to_string(cost, true), string::get_indefinite_article(building->get_name()), building->get_name());
 				}
 				return false;
 			}
@@ -445,44 +445,6 @@ bool building_slot::can_have_wonder(const metternich::wonder *wonder) const
 	}
 
 	return this->can_have_building(wonder->get_building());
-}
-
-bool building_slot::can_gain_wonder(const metternich::wonder *wonder) const
-{
-	if (this->get_wonder() != nullptr) {
-		return false;
-	}
-
-	if (!this->can_have_wonder(wonder)) {
-		return false;
-	}
-
-	if (wonder->get_obsolescence_technology() != nullptr && this->get_domain() != nullptr && this->get_domain()->get_technology()->has_technology(wonder->get_obsolescence_technology())) {
-		return false;
-	}
-
-	return true;
-}
-
-bool building_slot::can_build_wonder(const metternich::wonder *wonder) const
-{
-	if (wonder->get_building()->get_base_building() != nullptr && this->get_building() != wonder->get_building()->get_base_building() && !this->get_building()->is_any_base_building(wonder->get_building())) {
-		return false;
-	}
-
-	const domain_economy *domain_economy = this->get_domain()->get_economy();
-	const decimillesimal_int wealth_cost = wonder->get_wealth_cost_for_domain(this->get_domain());
-	if (wealth_cost > 0 && wealth_cost > domain_economy->get_wealth()) {
-		return false;
-	}
-
-	for (const auto &[commodity, cost] : wonder->get_commodity_costs_for_domain(this->get_domain())) {
-		if (cost > domain_economy->get_stored_commodity(commodity)) {
-			return false;
-		}
-	}
-
-	return this->can_gain_wonder(wonder);
 }
 
 QCoro::Task<void> building_slot::build_building_coro(const building_type *building)

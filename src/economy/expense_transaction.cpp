@@ -54,7 +54,7 @@ QString expense_transaction::get_description() const
 		{
 			if (std::holds_alternative<const metternich::commodity *>(this->get_object())) {
 				const commodity *commodity = std::get<const metternich::commodity *>(this->get_object());
-				str = std::format("Spent {} {} in military maintenance", commodity->value_to_string(this->get_object_quantity(), true), commodity->get_name());
+				str = std::format("Spent {} in military maintenance", commodity->value_to_string(this->get_object_quantity(), true));
 			} else {
 				str = std::format("Paid {} in military maintenance", amount_str);
 			}

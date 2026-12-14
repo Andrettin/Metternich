@@ -86,8 +86,6 @@ public:
 	[[nodiscard]] QCoro::Task<void> set_wonder(const wonder *wonder);
 
 	bool can_have_wonder(const wonder *wonder) const;
-	bool can_gain_wonder(const wonder *wonder) const;
-	bool can_build_wonder(const wonder *wonder) const;
 
 	[[nodiscard]] QCoro::Task<void> build_building_coro(const metternich::building_type *building);
 
