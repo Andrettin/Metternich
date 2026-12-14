@@ -4,6 +4,23 @@ atheism = {
 	color = { 66 65 66 }
 	weight_factor = {
 		base_value = 1
+		
+		modifier = {
+			factor = 0.5
+			consciousness < 6
+		}
+		modifier = {
+			factor = 0.5
+			consciousness < 7
+		}
+		modifier = {
+			factor = 0.5
+			consciousness < 8
+		}
+		modifier = {
+			factor = 0.5
+			consciousness < 9
+		}
 	}
 }
 
@@ -13,6 +30,23 @@ secularized = {
 	color = { 132 130 132 }
 	weight_factor = {
 		base_value = 1
+		
+		modifier = {
+			factor = 1.1
+			consciousness >= 6
+		}
+		modifier = {
+			factor = 1.1
+			consciousness >= 7
+		}
+		modifier = {
+			factor = 1.1
+			consciousness >= 8
+		}
+		modifier = {
+			factor = 1.1
+			consciousness >= 9
+		}
 	}
 }
 
@@ -22,6 +56,23 @@ pluralism = {
 	color = { 198 195 198 }
 	weight_factor = {
 		base_value = 1
+		
+		modifier = {
+			factor = 0.9
+			consciousness >= 6
+		}
+		modifier = {
+			factor = 0.9
+			consciousness >= 7
+		}
+		modifier = {
+			factor = 0.9
+			consciousness >= 8
+		}
+		modifier = {
+			factor = 0.9
+			consciousness >= 9
+		}
 	}
 }
 
@@ -31,5 +82,38 @@ moralism = {
 	color = { 255 255 255 }
 	weight_factor = {
 		base_value = 1
+		
+		modifier = {
+			factor = 1.1
+			consciousness < 4
+		}
+		modifier = {
+			factor = 1.1
+			consciousness < 3
+		}
+		modifier = {
+			factor = 1.1
+			consciousness < 2
+		}
+		modifier = {
+			factor = 1.1
+			consciousness < 1
+		}
+		modifier = {
+			factor = 0.9
+			consciousness >= 6
+		}
+		modifier = {
+			factor = 0.9
+			consciousness >= 7
+		}
+		modifier = {
+			factor = 0.9
+			consciousness >= 8
+		}
+		modifier = {
+			factor = 0.9
+			consciousness >= 9
+		}
 	}
 }

@@ -4,6 +4,19 @@ residency = {
 	color = { 0 195 99 }
 	weight_factor = {
 		base_value = 1.1
+		
+		modifier = {
+			factor = 0
+			consciousness < 5
+		}
+		modifier = {
+			factor = 1.1
+			consciousness >= 8
+		}
+		modifier = {
+			factor = 1.1
+			consciousness >= 9
+		}
 	}
 }
 
@@ -13,6 +26,19 @@ limited_citizenship = {
 	color = { 0 195 0 }
 	weight_factor = {
 		base_value = 1.1
+		
+		modifier = {
+			factor = 0
+			consciousness < 5
+		}
+		modifier = {
+			factor = 1.1
+			consciousness >= 8
+		}
+		modifier = {
+			factor = 1.1
+			consciousness >= 9
+		}
 	}
 }
 
@@ -22,5 +48,18 @@ full_citizenship = {
 	color = { 0 130 0 }
 	weight_factor = {
 		base_value = 1.1
+		
+		modifier = {
+			factor = 0
+			consciousness < 5
+		}
+		modifier = {
+			factor = 1.1
+			consciousness >= 8
+		}
+		modifier = {
+			factor = 1.1
+			consciousness >= 9
+		}
 	}
 }
