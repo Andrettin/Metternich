@@ -79,14 +79,10 @@ public:
 		return this->wealth_cost;
 	}
 
-	decimillesimal_int get_wealth_cost_for_domain(const domain *domain) const;
-
 	const commodity_map<decimillesimal_int> &get_commodity_costs() const
 	{
 		return this->commodity_costs;
 	}
-
-	commodity_map<decimillesimal_int> get_commodity_costs_for_domain(const domain *domain) const;
 
 	const factor<domain> *get_cost_factor() const
 	{

@@ -94,35 +94,6 @@ void wonder::check() const
 	}
 }
 
-decimillesimal_int wonder::get_wealth_cost_for_domain(const domain *domain) const
-{
-	decimillesimal_int cost = this->get_wealth_cost();
-
-	if (cost > 0 && this->get_cost_factor() != nullptr) {
-		cost = this->get_cost_factor()->calculate(domain, cost);
-		cost = decimillesimal_int::max(decimillesimal_int(1), cost);
-	}
-
-	return cost;
-}
-
-commodity_map<decimillesimal_int> wonder::get_commodity_costs_for_domain(const domain *domain) const
-{
-	commodity_map<decimillesimal_int> costs = this->get_commodity_costs();
-
-	for (auto &[commodity, cost] : costs) {
-		if (cost > 0) {
-			if (this->get_cost_factor() != nullptr) {
-				cost = this->get_cost_factor()->calculate(domain, cost);
-			}
-
-			cost = decimillesimal_int::max(decimillesimal_int::from_value(1), cost);
-		}
-	}
-
-	return costs;
-}
-
 bool wonder::is_enabled() const
 {
 	if (game::get()->get_rules() != nullptr) {
