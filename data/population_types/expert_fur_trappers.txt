@@ -3,4 +3,6 @@ expert_fur_trappers = {
 	population_class = expert_fur_trappers
 	icon = forester
 	small_icon = forester_small
+	strata = middle
+	estate = commoners
 }

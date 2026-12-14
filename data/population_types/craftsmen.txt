@@ -5,6 +5,7 @@ craftsmen = {
 	icon = craftsmen_light
 	small_icon = craftsmen_light_small
 	strata = lower
+	estate = burghers
 	phenotype_icons = {
 		afro_european = craftsmen_medium
 		amerindian = craftsmen_medium

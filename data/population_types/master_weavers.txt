@@ -5,6 +5,7 @@ master_weavers = {
 	icon = expert_workers
 	small_icon = expert_workers_small
 	strata = middle
+	estate = burghers
 	commodity_throughput_modifiers = {
 		fabric = 700
 		clothing = 700

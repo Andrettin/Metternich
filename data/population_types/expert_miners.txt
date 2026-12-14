@@ -3,4 +3,6 @@ expert_miners = {
 	population_class = expert_miners
 	icon = miners
 	small_icon = miners_small
+	strata = middle
+	estate = commoners
 }

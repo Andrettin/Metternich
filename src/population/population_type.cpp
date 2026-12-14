@@ -11,6 +11,7 @@
 #include "economy/luxury_type.h"
 #include "game/game.h"
 #include "game/game_rules.h"
+#include "population/estate.h"
 #include "population/population_class.h"
 #include "script/factor.h"
 #include "script/modifier.h"
@@ -139,6 +140,10 @@ void population_type::initialize()
 		this->population_class->set_default_population_type(this);
 	}
 
+	if (this->get_estate() != nullptr) {
+		this->estate->add_population_type(this);
+	}
+
 	named_data_entry::initialize();
 }
 
@@ -147,6 +152,10 @@ void population_type::check() const
 	assert_throw(this->get_color().isValid());
 	assert_throw(this->get_icon() != nullptr);
 	assert_throw(this->get_small_icon() != nullptr);
+
+	if (this->get_estate() == nullptr) {
+		throw std::runtime_error(std::format("Population type \"{}\" has no estate.", this->get_identifier()));
+	}
 
 	if (this->get_output_commodity() != nullptr && this->get_output_value() == 0) {
 		throw std::runtime_error(std::format("Population type \"{}\" has an output commodity, but has no output value.", this->get_identifier()));

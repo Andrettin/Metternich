@@ -5,6 +5,7 @@ farmers = {
 	icon = slaves_light
 	small_icon = slaves_light_small
 	strata = lower
+	estate = commoners
 	equivalent_population_types = {
 		laborers
 	}

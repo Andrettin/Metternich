@@ -3,4 +3,6 @@ expert_fishermen = {
 	population_class = expert_fishermen
 	icon = fishermen
 	small_icon = fishermen_small
+	strata = middle
+	estate = commoners
 }

@@ -3,4 +3,6 @@ master_ranchers = {
 	population_class = master_ranchers
 	icon = rancher
 	small_icon = rancher_small
+	strata = middle
+	estate = commoners
 }

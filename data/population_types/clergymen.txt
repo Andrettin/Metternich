@@ -5,6 +5,7 @@ clergymen = {
 	icon = clergymen_byzantine
 	small_icon = clergymen_byzantine_small
 	strata = middle
+	estate = clergy
 	educator = true
 	everyday_needs = {
 		alcohol = 0.2 #liquor

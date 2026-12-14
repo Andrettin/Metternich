@@ -5,6 +5,7 @@ tribesmen = {
 	icon = slaves_light
 	small_icon = slaves_light_small
 	strata = lower
+	estate = tribes
 	phenotype_icons = {
 		afro_european = slaves_medium
 		amerindian = slaves_medium

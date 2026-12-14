@@ -13,6 +13,7 @@ Q_MOC_INCLUDE("culture/cultural_group.h")
 Q_MOC_INCLUDE("culture/culture.h")
 Q_MOC_INCLUDE("economy/commodity.h")
 Q_MOC_INCLUDE("game/game_rule.h")
+Q_MOC_INCLUDE("population/estate.h")
 Q_MOC_INCLUDE("population/population_class.h")
 Q_MOC_INCLUDE("ui/icon.h")
 
@@ -24,6 +25,7 @@ namespace metternich {
 
 class cultural_group;
 class culture;
+class estate;
 class icon;
 class phenotype;
 class population_class;
@@ -45,11 +47,12 @@ class population_type final : public named_data_entry, public data_type<populati
 	Q_PROPERTY(metternich::culture* culture MEMBER culture NOTIFY changed)
 	Q_PROPERTY(metternich::cultural_group* cultural_group MEMBER cultural_group NOTIFY changed)
 	Q_PROPERTY(QColor color MEMBER color READ get_color NOTIFY changed)
-	Q_PROPERTY(metternich::icon* icon MEMBER icon NOTIFY changed)
-	Q_PROPERTY(metternich::icon* small_icon MEMBER small_icon NOTIFY changed)
+	Q_PROPERTY(const metternich::icon* icon MEMBER icon READ get_icon NOTIFY changed)
+	Q_PROPERTY(const metternich::icon* small_icon MEMBER small_icon READ get_small_icon NOTIFY changed)
 	Q_PROPERTY(metternich::population_strata strata MEMBER strata READ get_strata NOTIFY changed)
+	Q_PROPERTY(metternich::estate* estate MEMBER estate NOTIFY changed)
 	Q_PROPERTY(bool educator MEMBER educator READ is_educator NOTIFY changed)
-	Q_PROPERTY(metternich::commodity* output_commodity MEMBER output_commodity NOTIFY changed)
+	Q_PROPERTY(const metternich::commodity* output_commodity MEMBER output_commodity READ get_output_commodity NOTIFY changed)
 	Q_PROPERTY(archimedes::decimillesimal_int output_value MEMBER output_value READ get_output_value NOTIFY changed)
 	Q_PROPERTY(archimedes::decimillesimal_int industrial_throughput_modifier MEMBER industrial_throughput_modifier READ get_industrial_throughput_modifier NOTIFY changed)
 	Q_PROPERTY(int output_modifier MEMBER output_modifier READ get_output_modifier NOTIFY changed)
@@ -111,6 +114,11 @@ public:
 	population_strata get_strata() const
 	{
 		return this->strata;
+	}
+
+	const estate *get_estate() const
+	{
+		return this->estate;
 	}
 
 	bool is_educator() const
@@ -193,17 +201,18 @@ signals:
 	void changed();
 
 private:
-	population_class *population_class = nullptr;
+	metternich::population_class *population_class = nullptr;
 	metternich::culture *culture = nullptr;
 	metternich::cultural_group *cultural_group = nullptr;
 	QColor color;
-	metternich::icon *icon = nullptr;
-	metternich::icon *small_icon = nullptr;
+	const metternich::icon *icon = nullptr;
+	const metternich::icon *small_icon = nullptr;
 	population_strata strata{};
+	metternich::estate *estate = nullptr;
 	bool educator = false;
 	phenotype_map<const metternich::icon *> phenotype_icons;
 	phenotype_map<const metternich::icon *> phenotype_small_icons;
-	commodity *output_commodity = nullptr;
+	const commodity *output_commodity = nullptr;
 	decimillesimal_int output_value;
 	decimillesimal_int industrial_throughput_modifier;
 	int output_modifier = 0;

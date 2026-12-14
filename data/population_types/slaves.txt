@@ -5,6 +5,7 @@ slaves = {
 	icon = slaves_light
 	small_icon = slaves_light_small
 	strata = lower
+	estate = commoners
 	phenotype_icons = {
 		afro_european = slaves_medium
 		amerindian = slaves_medium

@@ -4,4 +4,6 @@ master_cotton_planters = {
 	color = { 227 227 227 }
 	icon = master_cotton_planters
 	small_icon = master_cotton_planters_small
+	strata = middle
+	estate = commoners
 }

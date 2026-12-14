@@ -222,6 +222,7 @@ set(map_SRCS
 source_group(map FILES ${map_SRCS})
 
 set(population_SRCS
+	src/population/estate.cpp
 	src/population/population.cpp
 	src/population/population_class.cpp
 	src/population/population_class_container.cpp
@@ -630,6 +631,7 @@ set(map_HDRS
 source_group(map FILES ${map_HDRS})
 
 set(population_HDRS
+	src/population/estate.h
 	src/population/population.h
 	src/population/population_class.h
 	src/population/population_class_container.h

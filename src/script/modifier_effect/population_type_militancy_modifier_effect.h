@@ -4,6 +4,7 @@
 #include "domain/domain_game_data.h"
 #include "map/province_game_data.h"
 #include "map/site_game_data.h"
+#include "population/estate.h"
 #include "population/population_type.h"
 #include "script/modifier_effect/modifier_effect.h"
 
@@ -23,6 +24,16 @@ public:
 	{
 	}
 
+	explicit population_type_militancy_modifier_effect(const metternich::estate *estate, const decimillesimal_int &value)
+		: modifier_effect<scope_type>(value), estate(estate)
+	{
+	}
+
+	explicit population_type_militancy_modifier_effect(const metternich::estate *estate, const std::string &value)
+		: population_type_militancy_modifier_effect(estate, decimillesimal_int(value))
+	{
+	}
+
 	virtual const std::string &get_identifier() const override
 	{
 		static const std::string identifier = "population_type_militancy_modifier";
@@ -31,18 +42,28 @@ public:
 
 	virtual void apply(scope_type *scope, const decimillesimal_int &multiplier) const override
 	{
-		if (!this->population_type->is_enabled()) {
-			return;
-		}
+		if (this->estate != nullptr) {
+			for (const metternich::population_type *population_type : this->estate->get_population_types()) {
+				if (!population_type->is_enabled()) {
+					continue;
+				}
 
-		scope->get_game_data()->change_population_type_militancy_modifier(this->population_type, this->value * multiplier);
+				scope->get_game_data()->change_population_type_militancy_modifier(population_type, this->value * multiplier);
+			}
+		} else {
+			if (!this->population_type->is_enabled()) {
+				return;
+			}
+
+			scope->get_game_data()->change_population_type_militancy_modifier(this->population_type, this->value * multiplier);
+		}
 	}
 
 	virtual std::string get_base_string(const scope_type *scope) const override
 	{
 		Q_UNUSED(scope);
 
-		return std::format("{} Militancy Modifier", this->population_type->get_name());
+		return std::format("{} Militancy Modifier", this->population_type != nullptr ? this->population_type->get_name() : this->estate->get_name());
 	}
 
 	virtual bool is_negative(const decimillesimal_int &multiplier) const override
@@ -59,11 +80,16 @@ public:
 	{
 		Q_UNUSED(scope);
 
-		return !this->population_type->is_enabled();
+		if (this->population_type != nullptr) {
+			return !this->population_type->is_enabled();
+		}
+
+		return false;
 	}
 
 private:
 	const metternich::population_type *population_type = nullptr;
+	const metternich::estate *estate = nullptr;
 };
 
 }

@@ -1,0 +1,19 @@
+burghers = {
+	name = "Burghers"
+}
+
+clergy = {
+	name = "Clergy"
+}
+
+commoners = {
+	name = "Commoners"
+}
+
+nobility = {
+	name = "Nobility"
+}
+
+tribes = {
+	name = "Tribes"
+}

@@ -352,10 +352,18 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			const population_type *population_type = population_type::get(key.substr(monthly_prefix.size(), key.size() - monthly_prefix.size() - militancy_modifier_suffix.size()));
 
 			return std::make_unique<population_type_militancy_modifier_effect<scope_type>>(population_type, decimillesimal_int(value) * defines::get()->get_default_months_per_turn());
+		} else if (key.ends_with(militancy_modifier_suffix) && key.starts_with(monthly_prefix) && estate::try_get(key.substr(monthly_prefix.size(), key.size() - monthly_prefix.size() - militancy_modifier_suffix.size())) != nullptr) {
+			const estate *estate = estate::get(key.substr(monthly_prefix.size(), key.size() - monthly_prefix.size() - militancy_modifier_suffix.size()));
+
+			return std::make_unique<population_type_militancy_modifier_effect<scope_type>>(estate, decimillesimal_int(value) * defines::get()->get_default_months_per_turn());
 		} else if (key.ends_with(militancy_modifier_suffix) && population_type::try_get(key.substr(0, key.size() - militancy_modifier_suffix.size())) != nullptr) {
 			const population_type *population_type = population_type::get(key.substr(0, key.size() - militancy_modifier_suffix.size()));
 
 			return std::make_unique<population_type_militancy_modifier_effect<scope_type>>(population_type, value);
+		} else if (key.ends_with(militancy_modifier_suffix) && estate::try_get(key.substr(0, key.size() - militancy_modifier_suffix.size())) != nullptr) {
+			const estate *estate = estate::get(key.substr(0, key.size() - militancy_modifier_suffix.size()));
+
+			return std::make_unique<population_type_militancy_modifier_effect<scope_type>>(estate, value);
 		}
 	}
 

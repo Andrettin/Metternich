@@ -4,4 +4,6 @@ master_tobacco_planters = {
 	color = { 52 130 32 }
 	icon = master_tobacco_planters
 	small_icon = master_tobacco_planters_small
+	strata = middle
+	estate = commoners
 }

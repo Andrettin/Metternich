@@ -9,8 +9,7 @@ divine_duty = {
 		monarchy #to place it in the appropriate period
 	}
 	modifier = {
-		monthly_farmers_militancy = -0.01
-		monthly_laborers_militancy = -0.01
+		monthly_commoners_militancy = -0.01
 	}
 	discovery_mean_time_to_happen = {
 		months = 75
@@ -30,8 +29,7 @@ jongleurs = {
 		divine_duty
 	}
 	modifier = {
-		monthly_farmers_militancy = -0.01
-		monthly_laborers_militancy = -0.01
+		monthly_commoners_militancy = -0.01
 	}
 	discovery_mean_time_to_happen = {
 		months = 250
@@ -51,8 +49,7 @@ troubadours = {
 		jongleurs
 	}
 	modifier = {
-		monthly_farmers_militancy = -0.01
-		monthly_laborers_militancy = -0.01
+		monthly_commoners_militancy = -0.01
 	}
 	discovery_mean_time_to_happen = {
 		months = 500
@@ -72,8 +69,7 @@ miracle_plays = {
 		troubadours
 	}
 	modifier = {
-		monthly_farmers_militancy = -0.02
-		monthly_laborers_militancy = -0.02
+		monthly_commoners_militancy = -0.02
 	}
 	discovery_mean_time_to_happen = {
 		months = 1000
@@ -93,8 +89,7 @@ carnivals = {
 		miracle_plays
 	}
 	modifier = {
-		monthly_farmers_militancy = -0.02
-		monthly_laborers_militancy = -0.02
+		monthly_commoners_militancy = -0.02
 	}
 	discovery_mean_time_to_happen = {
 		months = 2000

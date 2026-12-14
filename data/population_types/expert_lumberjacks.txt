@@ -4,4 +4,6 @@ expert_lumberjacks = {
 	color = { 178 0 0 }
 	icon = forester
 	small_icon = forester_small
+	strata = middle
+	estate = commoners
 }

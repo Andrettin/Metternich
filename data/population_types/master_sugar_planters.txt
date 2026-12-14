@@ -4,4 +4,6 @@ master_sugar_planters = {
 	color = { 93 121 186 }
 	icon = master_sugar_planters
 	small_icon = master_sugar_planters_small
+	strata = middle
+	estate = commoners
 }

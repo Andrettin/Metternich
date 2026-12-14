@@ -19,9 +19,7 @@ sculptures = {
 		road_building #to place it in the appropriate period
 	}
 	modifier = {
-		monthly_bureaucrats_militancy = -0.01
-		monthly_capitalists_militancy = -0.01
-		monthly_craftsmen_militancy = -0.01
+		monthly_burghers_militancy = -0.01
 	}
 	discovery_mean_time_to_happen = {
 		months = 50
@@ -41,9 +39,7 @@ musical_instruments = {
 		sculptures
 	}
 	modifier = {
-		monthly_bureaucrats_militancy = -0.01
-		monthly_capitalists_militancy = -0.01
-		monthly_craftsmen_militancy = -0.01
+		monthly_burghers_militancy = -0.01
 	}
 	discovery_mean_time_to_happen = {
 		months = 120
@@ -63,9 +59,7 @@ ballads = {
 		musical_instruments
 	}
 	modifier = {
-		monthly_bureaucrats_militancy = -0.01
-		monthly_capitalists_militancy = -0.01
-		monthly_craftsmen_militancy = -0.01
+		monthly_burghers_militancy = -0.01
 	}
 	discovery_mean_time_to_happen = {
 		months = 250
@@ -250,9 +244,7 @@ fashionable_clothes = {
 		ballads
 	}
 	modifier = {
-		monthly_bureaucrats_militancy = -0.01
-		monthly_capitalists_militancy = -0.01
-		monthly_craftsmen_militancy = -0.01
+		monthly_burghers_militancy = -0.01
 	}
 	discovery_mean_time_to_happen = {
 		months = 750
@@ -274,9 +266,7 @@ vernacular_literature = {
 		romantic_poetry #earlier literature-related technology
 	}
 	modifier = {
-		monthly_bureaucrats_militancy = -0.01
-		monthly_capitalists_militancy = -0.01
-		monthly_craftsmen_militancy = -0.01
+		monthly_burghers_militancy = -0.01
 	}
 	discovery_mean_time_to_happen = {
 		months = 2500

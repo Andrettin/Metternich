@@ -4,5 +4,7 @@ firebrand_preachers = {
 	color = { 162 105 40 }
 	icon = clergymen_byzantine
 	small_icon = clergymen_byzantine_small
+	strata = middle
+	estate = clergy
 	required_game_rule = additional_population_types
 }
