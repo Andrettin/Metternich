@@ -1001,6 +1001,11 @@ void domain_economy::update_attribute_taxation()
 		this->attribute_taxation += average_result;
 	}
 
+	if (this->get_taxation_efficiency_modifier() != 0) {
+		this->attribute_taxation *= 100 + this->get_taxation_efficiency_modifier();
+		this->attribute_taxation /= 100;
+	}
+
 	this->change_commodity_output(defines::get()->get_wealth_commodity(), this->attribute_taxation);
 }
 
