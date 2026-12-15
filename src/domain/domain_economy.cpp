@@ -994,16 +994,16 @@ void domain_economy::update_attribute_taxation()
 		average_result *= this->get_game_data()->get_attribute_check_chance(attribute, 0);
 		average_result /= 100;
 
+		if (this->get_taxation_efficiency_modifier() != 0) {
+			average_result *= 100 + this->get_taxation_efficiency_modifier();
+			average_result /= 100;
+		}
+
 		if (average_result < 0) {
 			continue;
 		}
 
 		this->attribute_taxation += average_result;
-	}
-
-	if (this->get_taxation_efficiency_modifier() != 0) {
-		this->attribute_taxation *= 100 + this->get_taxation_efficiency_modifier();
-		this->attribute_taxation /= 100;
 	}
 
 	this->change_commodity_output(defines::get()->get_wealth_commodity(), this->attribute_taxation);
@@ -1527,6 +1527,8 @@ void domain_economy::change_taxation_efficiency_modifier(const int change)
 	for (const province *province : this->get_game_data()->get_provinces()) {
 		province->get_game_data()->change_taxation_efficiency_modifier(change);
 	}
+
+	this->update_attribute_taxation();
 }
 
 void domain_economy::set_trade_efficiency_modifier(const int value)

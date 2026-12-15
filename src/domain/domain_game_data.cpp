@@ -2701,8 +2701,6 @@ QCoro::Task<void> domain_game_data::check_rebellions()
 		//restore loyalty to the maximum after rebellion
 		for (const province *province : rebellion_domain_provinces[rebellion_domain]) {
 			province_game_data *province_game_data = province->get_game_data();
-			const decimillesimal_int average_militancy = province_game_data->get_population()->get_average_militancy();
-
 			province_game_data->change_province_loyalty(static_cast<int>(province_loyalty_level::loyal) - province_game_data->get_base_province_loyalty());
 		}
 	}
