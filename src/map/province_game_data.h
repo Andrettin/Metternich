@@ -375,6 +375,7 @@ public:
 	void clear_population_units();
 
 	[[nodiscard]] virtual QCoro::Task<void> on_population_type_size_changed(const population_type *population_type, const int64_t change) override;
+	virtual void on_average_militancy_changed(const decimillesimal_int &old_average_militancy, const decimillesimal_int &new_average_militancy) override;
 
 	const centesimal_int &get_population_type_modifier_multiplier(const population_type *population_type) const;
 	[[nodiscard]] QCoro::Task<void> set_population_type_modifier_multiplier(const population_type *population_type, const centesimal_int &value);

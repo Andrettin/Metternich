@@ -466,10 +466,17 @@ void population::change_total_militancy(const decimillesimal_int &change)
 		return;
 	}
 
+	const decimillesimal_int old_average_militancy = this->get_average_militancy();
+
 	this->total_militancy += change;
 
 	for (population *upper_population : this->upper_populations) {
 		upper_population->change_total_militancy(change);
+	}
+
+	const decimillesimal_int new_average_militancy = this->get_average_militancy();
+	if (new_average_militancy != old_average_militancy && this->population_holder != nullptr) {
+		this->population_holder->on_average_militancy_changed(old_average_militancy, new_average_militancy);
 	}
 
 	if (game::get()->is_running()) {

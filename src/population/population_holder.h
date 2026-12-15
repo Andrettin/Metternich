@@ -54,6 +54,12 @@ public:
 		co_return;
 	}
 
+	virtual void on_average_militancy_changed(const decimillesimal_int &old_average_militancy, const decimillesimal_int &new_average_militancy)
+	{
+		Q_UNUSED(old_average_militancy);
+		Q_UNUSED(new_average_militancy);
+	}
+
 	const decimillesimal_int &get_population_type_militancy_modifier(const population_type *type) const;
 	void set_population_type_militancy_modifier(const population_type *type, const decimillesimal_int &value);
 
