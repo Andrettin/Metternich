@@ -1,6 +1,8 @@
 #pragma once
 
 #include "database/defines.h"
+#include "domain/domain.h"
+#include "domain/domain_economy.h"
 #include "economy/commodity.h"
 #include "economy/commodity_unit.h"
 #include "script/effect/effect.h"

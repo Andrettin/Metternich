@@ -200,7 +200,7 @@ Flickable {
 			Rectangle {
 				id: balance_border
 				color: "gray"
-				anchors.top: total_expense_value_label.bottom
+				anchors.top: total_inflation_change_label.bottom
 				anchors.topMargin: 4 * scale_factor
 				anchors.left: parent.left
 				anchors.right: parent.right

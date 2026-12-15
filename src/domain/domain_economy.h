@@ -128,9 +128,14 @@ public:
 		return value * (decimillesimal_int(100) + this->get_inflation()) / 100;
 	}
 
-	Q_INVOKABLE int get_inflated_value(const int value) const
+	Q_INVOKABLE int get_inflated_value_int(const int value) const
 	{
 		return this->get_inflated_value(decimillesimal_int(value)).to_int();
+	}
+
+	decimillesimal_int get_deinflated_value(const decimillesimal_int &value) const
+	{
+		return value * 100 / decimillesimal_int::max((decimillesimal_int(100) + this->get_inflation()), 1);
 	}
 
 	void apply_inflation_to_costs(commodity_map<decimillesimal_int> &costs) const;

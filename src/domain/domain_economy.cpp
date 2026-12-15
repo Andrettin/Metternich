@@ -1258,8 +1258,11 @@ void domain_economy::do_sale(const metternich::domain *other_domain, const commo
 	domain_economy *other_domain_economy = other_domain->get_economy();
 
 	if (state_purchase) {
-		other_domain_economy->change_stored_commodity(commodity, decimillesimal_int(sold_quantity));
+		other_domain_economy->change_stored_commodity(commodity, sold_quantity);
+
+		//inflation affects the expense, but not the gained wealth by the seller, because it represents monetary inflation causing economic costs
 		const decimillesimal_int purchase_expense = other_domain_economy->get_inflated_value(price) * sold_quantity;
+
 		other_domain_economy->change_wealth(-purchase_expense);
 		other_domain->get_turn_data()->add_expense_transaction(expense_transaction_type::purchase, purchase_expense, commodity, sold_quantity, this->domain);
 

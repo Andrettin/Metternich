@@ -705,7 +705,7 @@ QCoro::Task<void> domain_game_data::pay_maintenance()
 		//increase unrest by decreasing province loyalty
 		this->change_province_loyalty(-2);
 
-		decimillesimal_int remaining_unpaid_consumption_cost = (consumption_cost - paid_consumption_cost) / defines::get()->get_domain_income_unit_value();
+		decimillesimal_int remaining_unpaid_consumption_cost = this->get_economy()->get_deinflated_value(consumption_cost - paid_consumption_cost) / defines::get()->get_domain_income_unit_value();
 
 		for (auto iterator = this->get_military()->get_military_units().rbegin(); iterator != this->get_military()->get_military_units().rend(); ++iterator) {
 			const qunique_ptr<military_unit> &military_unit = *iterator;
@@ -726,7 +726,7 @@ QCoro::Task<void> domain_game_data::pay_maintenance()
 		}
 
 		for (const auto &[commodity, base_maintenance_cost] : military_unit->get_type()->get_maintenance_commodity_costs()) {
-			const decimillesimal_int maintenance_cost = this->get_economy()->get_inflated_value(base_maintenance_cost);
+			const decimillesimal_int maintenance_cost = commodity->is_wealth() ? this->get_economy()->get_inflated_value(base_maintenance_cost) : base_maintenance_cost;
 			if (this->get_economy()->get_stored_commodity(commodity) >= maintenance_cost) {
 				this->get_economy()->change_stored_commodity(commodity, -maintenance_cost);
 
