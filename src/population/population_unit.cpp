@@ -949,15 +949,17 @@ void population_unit::consume_food_commodity(const commodity *food_commodity, de
 
 void population_unit::consume_imported_food_commodity(const commodity *food_commodity, decimillesimal_int &consumption, const std::vector<const metternich::domain *> &trade_domains, commodity_map<decimillesimal_int> &remaining_demands)
 {
-	if (!this->domain->get_economy()->can_trade_commodity(food_commodity)) {
+	domain_economy *domain_economy = this->domain->get_economy();
+
+	if (!domain_economy->can_trade_commodity(food_commodity)) {
 		return;
 	}
 
 	//ensure that we have enough storage for the purchase
-	decimillesimal_int purchasable_quantity = decimillesimal_int::min(consumption, this->get_domain()->get_economy()->get_storage_capacity_for_commodity(food_commodity));
+	decimillesimal_int purchasable_quantity = decimillesimal_int::min(consumption, domain_economy->get_storage_capacity_for_commodity(food_commodity));
 
 	//ensure that we can afford to purchase the food commodity
-	purchasable_quantity = decimillesimal_int::min(purchasable_quantity, this->get_domain()->get_economy()->get_wealth() / game::get()->get_price(food_commodity));
+	purchasable_quantity = decimillesimal_int::min(purchasable_quantity, domain_economy->get_wealth() / domain_economy->get_inflated_value(game::get()->get_price(food_commodity)));
 
 	if (purchasable_quantity <= 0) {
 		return;
@@ -982,7 +984,7 @@ void population_unit::consume_imported_food_commodity(const commodity *food_comm
 
 		trade_domain->get_economy()->do_sale(this->get_domain(), food_commodity, bought_quantity, true, false);
 
-		this->get_domain()->get_economy()->change_stored_commodity(food_commodity, -bought_quantity);
+		domain_economy->change_stored_commodity(food_commodity, -bought_quantity);
 		consumption -= bought_quantity;
 		purchasable_quantity -= bought_quantity;
 
