@@ -95,12 +95,20 @@ Item {
 		show_buttons: domestic_view.show_buttons
 	}
 	
+	BalanceBookInfoPanel {
+		id: balance_book_infopanel
+		anchors.top: parent.top
+		anchors.bottom: parent.bottom
+		anchors.left: parent.left
+		visible: balance_book_view.visible
+	}
+	
 	CourtInfoPanel {
 		id: court_infopanel
 		anchors.top: parent.top
 		anchors.bottom: parent.bottom
 		anchors.left: parent.left
-		visible: !production_view.visible
+		visible: !balance_book_view.visible && !production_view.visible
 	}
 	
 	ProductionInfoPanel {

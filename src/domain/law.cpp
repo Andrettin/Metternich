@@ -3,6 +3,7 @@
 #include "domain/law.h"
 
 #include "domain/domain.h"
+#include "domain/domain_economy.h"
 #include "domain/domain_government.h"
 #include "domain/law_group.h"
 #include "domain/succession_gender_type.h"
@@ -89,6 +90,8 @@ commodity_map<decimillesimal_int> law::get_commodity_costs_for_domain(const doma
 		cost *= domain->get_government()->get_total_law_cost_modifier();
 		cost /= 100;
 	}
+
+	domain->get_economy()->apply_inflation_to_costs(costs);
 
 	return costs;
 }

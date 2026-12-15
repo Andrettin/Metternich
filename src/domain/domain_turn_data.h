@@ -20,11 +20,14 @@ class domain_turn_data final : public QObject
 {
 	Q_OBJECT
 
+	Q_PROPERTY(QString total_inflation_change READ get_total_inflation_change_qstring CONSTANT)
 	Q_PROPERTY(QVariantList income_transactions READ get_income_transactions_qvariant_list CONSTANT)
 	Q_PROPERTY(QVariantList expense_transactions READ get_expense_transactions_qvariant_list CONSTANT)
 
 public:
 	using transaction_object_variant = std::variant<std::nullptr_t, const commodity *, const population_type *>;
+
+	static inline const decimillesimal_int base_inflation_change = decimillesimal_int("0.5");
 
 	explicit domain_turn_data(const metternich::domain *domain);
 	~domain_turn_data();
@@ -44,11 +47,23 @@ public:
 	Q_INVOKABLE QString get_total_expense_qstring() const;
 	Q_INVOKABLE QString get_total_balance_qstring() const;
 
+	const decimillesimal_int &get_total_inflation_change() const
+	{
+		return this->total_inflation_change;
+	}
+
+	QString get_total_inflation_change_qstring() const
+	{
+		return QString::fromStdString(this->get_total_inflation_change().to_string());
+	}
+
 	QVariantList get_income_transactions_qvariant_list() const;
 	QVariantList get_expense_transactions_qvariant_list() const;
 
 	void add_income_transaction(const income_transaction_type transaction_type, const decimillesimal_int &amount, const transaction_object_variant &object = nullptr, const decimillesimal_int &object_quantity = decimillesimal_int(0), const metternich::domain *other_domain = nullptr);
 	void add_expense_transaction(const expense_transaction_type transaction_type, const decimillesimal_int &amount, const transaction_object_variant &object = nullptr, const decimillesimal_int &object_quantity = decimillesimal_int(0), const metternich::domain *other_domain = nullptr);
+
+	void calculate_inflation();
 
 	const military_unit_type_map<int> &get_disbanded_military_units() const
 	{
@@ -114,6 +129,7 @@ private:
 	const metternich::domain *domain = nullptr;
 	decimillesimal_int total_income;
 	decimillesimal_int total_expense;
+	decimillesimal_int total_inflation_change;
 	std::vector<qunique_ptr<income_transaction>> income_transactions;
 	std::vector<qunique_ptr<expense_transaction>> expense_transactions;
 	military_unit_type_map<int> disbanded_military_units;

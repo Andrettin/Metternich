@@ -42,6 +42,7 @@
 #include "script/effect/healing_effect.h"
 #include "script/effect/hidden_effect.h"
 #include "script/effect/if_effect.h"
+#include "script/effect/inflation_effect.h"
 #include "script/effect/location_effect.h"
 #include "script/effect/lose_item_effect.h"
 #include "script/effect/militancy_effect.h"
@@ -65,6 +66,7 @@
 #include "script/effect/technologies_effect.h"
 #include "script/effect/tooltip_effect.h"
 #include "script/effect/traits_effect.h"
+#include "script/effect/wealth_inflated_effect.h"
 #include "script/scope_traits.h"
 #include "unit/military_unit.h"
 #include "util/assert_util.h"
@@ -100,6 +102,10 @@ std::unique_ptr<effect<scope_type>> effect<scope_type>::from_gsml_property(const
 			return std::make_unique<explore_dungeon_effect>(value, effect_operator);
 		} else if (key == "free_technologies") {
 			return std::make_unique<free_technologies_effect>(value, effect_operator);
+		} else if (key == "inflation") {
+			return std::make_unique<inflation_effect>(value, effect_operator);
+		} else if (key == "wealth_inflated") {
+			return std::make_unique<wealth_inflated_effect>(value, effect_operator);
 		} else if (commodity::try_get(key) != nullptr) {
 			return std::make_unique<commodity_effect>(commodity::get(key), value, effect_operator);
 		} else if (key.starts_with(population_scaled_commodity_prefix) && commodity::try_get(key.substr(population_scaled_commodity_prefix.size(), key.size() - population_scaled_commodity_prefix.size())) != nullptr) {

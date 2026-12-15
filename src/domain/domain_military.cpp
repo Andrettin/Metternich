@@ -397,6 +397,8 @@ commodity_map<decimillesimal_int> domain_military::get_military_unit_type_commod
 		}
 	}
 
+	this->domain->get_economy()->apply_inflation_to_costs(commodity_costs);
+
 	return commodity_costs;
 }
 

@@ -31,6 +31,7 @@ class domain_economy final : public QObject
 
 	Q_PROPERTY(QVariantList resource_counts READ get_resource_counts_qvariant_list NOTIFY resource_counts_changed)
 	Q_PROPERTY(QVariantList vassal_resource_counts READ get_vassal_resource_counts_qvariant_list NOTIFY vassal_resource_counts_changed)
+	Q_PROPERTY(QString inflation READ get_inflation_qstring NOTIFY inflation_changed)
 	Q_PROPERTY(QVariantList available_commodities READ get_available_commodities_qvariant_list NOTIFY available_commodities_changed)
 	Q_PROPERTY(QVariantList tradeable_commodities READ get_tradeable_commodities_qvariant_list NOTIFY tradeable_commodities_changed)
 	Q_PROPERTY(QVariantList stored_commodities READ get_stored_commodities_qvariant_list NOTIFY stored_commodities_changed)
@@ -58,6 +59,7 @@ public:
 	[[nodiscard]] QCoro::Task<void> do_production();
 	void do_trade();
 	[[nodiscard]] QCoro::Task<void> do_population_needs_purchasing(commodity_map<decimillesimal_int> &remaining_demands, const std::map<food_type, std::vector<const commodity *>> &food_type_commodities, const std::vector<const commodity *> &food_commodities, const std::map<luxury_type, std::vector<const commodity *>> &luxury_type_commodities);
+	void do_inflation();
 
 	const resource_map<int> &get_resource_counts() const
 	{
@@ -97,6 +99,52 @@ public:
 	void change_wealth(const decimillesimal_int &change)
 	{
 		this->set_wealth(this->get_wealth() + change);
+	}
+
+	void change_wealth_inflated(const decimillesimal_int &change)
+	{
+		this->change_wealth(this->get_inflated_value(change));
+	}
+
+	const decimillesimal_int &get_inflation() const
+	{
+		return this->inflation;
+	}
+
+	QString get_inflation_qstring() const
+	{
+		return QString::fromStdString(this->get_inflation().to_string());
+	}
+
+	void set_inflation(const decimillesimal_int &inflation);
+
+	void change_inflation(const decimillesimal_int &change)
+	{
+		this->set_inflation(this->get_inflation() + change);
+	}
+
+	decimillesimal_int get_inflated_value(const decimillesimal_int &value) const
+	{
+		return value * (decimillesimal_int(100) + this->get_inflation()) / 100;
+	}
+
+	Q_INVOKABLE int get_inflated_value(const int value) const
+	{
+		return this->get_inflated_value(decimillesimal_int(value)).to_int();
+	}
+
+	void apply_inflation_to_costs(commodity_map<decimillesimal_int> &costs) const;
+
+	const decimillesimal_int &get_inflation_change() const
+	{
+		return this->inflation_change;
+	}
+
+	void set_inflation_change(const decimillesimal_int &inflation_change);
+
+	void change_inflation_change(const decimillesimal_int &change)
+	{
+		this->set_inflation_change(this->get_inflation_change() + change);
 	}
 
 	const commodity_set &get_available_commodities() const
@@ -546,6 +594,7 @@ public:
 signals:
 	void resource_counts_changed();
 	void vassal_resource_counts_changed();
+	void inflation_changed();
 	void available_commodities_changed();
 	void tradeable_commodities_changed();
 	void stored_commodities_changed();
@@ -563,6 +612,8 @@ private:
 	const metternich::domain *domain = nullptr;
 	resource_map<int> resource_counts;
 	resource_map<int> vassal_resource_counts;
+	decimillesimal_int inflation;
+	decimillesimal_int inflation_change;
 	commodity_set available_commodities;
 	commodity_set tradeable_commodities;
 	commodity_map<decimillesimal_int> stored_commodities;

@@ -4,6 +4,8 @@
 
 #include "database/database.h"
 #include "database/defines.h"
+#include "domain/domain.h"
+#include "domain/domain_economy.h"
 #include "economy/commodity.h"
 #include "map/province.h"
 #include "map/province_game_data.h"
@@ -127,6 +129,10 @@ commodity_map<decimillesimal_int> pathway::get_commodity_costs_for_province(cons
 	//multiply the costs by the province's terrain type movement cost
 	for (auto &[commodity, cost] : costs) {
 		cost *= province->get_game_data()->get_terrain()->get_movement_cost();
+	}
+
+	if (province->get_game_data()->get_owner() != nullptr) {
+		province->get_game_data()->get_owner()->get_economy()->apply_inflation_to_costs(costs);
 	}
 
 	return costs;

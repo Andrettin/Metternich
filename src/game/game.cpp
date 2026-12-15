@@ -1870,6 +1870,11 @@ QCoro::Task<void> game::do_turn_coro()
 		co_await this->do_trade();
 
 		for (const domain *domain : this->get_domains()) {
+			//do inflation after processing the normal turn for all domains, since subjects can send treasure fleets to their overlords, causing inflation in the latter
+			domain->get_economy()->do_inflation();
+		}
+
+		for (const domain *domain : this->get_domains()) {
 			//do domain events after processing the turn for each domain, so that e.g. events won't refer to a scope which no longer exists by the time the player gets to choose an option
 			co_await domain->get_game_data()->do_events();
 

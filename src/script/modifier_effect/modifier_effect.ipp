@@ -53,6 +53,7 @@
 #include "script/modifier_effect/industrial_output_modifier_effect.h"
 #include "script/modifier_effect/industrial_throughput_modifier_effect.h"
 #include "script/modifier_effect/infantry_cost_modifier_effect.h"
+#include "script/modifier_effect/inflation_change_modifier_effect.h"
 #include "script/modifier_effect/law_cost_modifier_effect.h"
 #include "script/modifier_effect/leader_cost_modifier_effect.h"
 #include "script/modifier_effect/level_adjustment_modifier_effect.h"
@@ -205,12 +206,16 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<gain_technologies_known_by_others_modifier_effect>(value);
 		} else if (key == "infantry_cost_modifier") {
 			return std::make_unique<infantry_cost_modifier_effect>(value);
+		} else if (key == "inflation_change") {
+			return std::make_unique<inflation_change_modifier_effect>(value);
 		} else if (key == "law_cost_modifier") {
 			return std::make_unique<law_cost_modifier_effect>(value);
 		} else if (key == "leader_cost_modifier") {
 			return std::make_unique<leader_cost_modifier_effect>(value);
 		} else if (key == "max_current_researches") {
 			return std::make_unique<max_current_researches_modifier_effect>(value);
+		} else if (key == "monthly_inflation_change") {
+			return std::make_unique<inflation_change_modifier_effect>(decimillesimal_int(value) / defines::get()->get_default_months_per_turn());
 		} else if (key == "population_tax_rate") {
 			return std::make_unique<population_tax_rate_modifier_effect>(value);
 		} else if (key == "research_speed_modifier") {
@@ -225,6 +230,8 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<unrest_modifier_effect>(value);
 		} else if (key == "warship_cost_modifier") {
 			return std::make_unique<warship_cost_modifier_effect>(value);
+		} else if (key == "yearly_inflation_change") {
+			return std::make_unique<inflation_change_modifier_effect>(decimillesimal_int(value) * 12 / defines::get()->get_default_months_per_turn());
 		} else if (domain_attribute::try_get(key) != nullptr) {
 			return std::make_unique<domain_attribute_modifier_effect>(domain_attribute::get(key), value);
 		} else if (key.starts_with(capital_commodity_bonus_prefix) && key.ends_with(bonus_suffix) && commodity::try_get(key.substr(capital_commodity_bonus_prefix.size(), key.size() - capital_commodity_bonus_prefix.size() - bonus_suffix.size())) != nullptr) {

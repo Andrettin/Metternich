@@ -77,6 +77,7 @@
 #include "script/condition/immortal_condition.h"
 #include "script/condition/independent_condition.h"
 #include "script/condition/infantry_condition.h"
+#include "script/condition/inflation_condition.h"
 #include "script/condition/is_military_unit_category_available_condition.h"
 #include "script/condition/item_condition.h"
 #include "script/condition/law_condition.h"
@@ -142,6 +143,7 @@
 #include "script/condition/tier_condition.h"
 #include "script/condition/trait_condition.h"
 #include "script/condition/war_condition.h"
+#include "script/condition/wealth_inflated_condition.h"
 #include "script/condition/year_condition.h"
 #include "script/scope_traits.h"
 #include "unit/military_unit.h"
@@ -210,6 +212,8 @@ std::unique_ptr<const condition_base<scope_type, read_only_context>> condition<s
 			return std::make_unique<has_character_condition>(value, condition_operator);
 		} else if (key == "independent") {
 			return std::make_unique<independent_condition>(value, condition_operator);
+		} else if (key == "inflation") {
+			return std::make_unique<inflation_condition>(value, condition_operator);
 		} else if (key == "is_military_unit_category_available") {
 			return std::make_unique<is_military_unit_category_available_condition>(value, condition_operator);
 		} else if (key == "owns_province") {
@@ -230,6 +234,8 @@ std::unique_ptr<const condition_base<scope_type, read_only_context>> condition<s
 			return std::make_unique<subject_type_condition>(value, condition_operator);
 		} else if (key == "tier") {
 			return std::make_unique<tier_condition>(value, condition_operator);
+		} else if (key == "wealth_inflated") {
+			return std::make_unique<wealth_inflated_condition>(value, condition_operator);
 		} else if (domain_attribute::try_get(key) != nullptr) {
 			return std::make_unique<domain_attribute_condition>(domain_attribute::get(key), value, condition_operator);
 		} else if (key.starts_with(population_scaled_commodity_prefix) && commodity::try_get(key.substr(population_scaled_commodity_prefix.size(), key.size() - population_scaled_commodity_prefix.size())) != nullptr) {

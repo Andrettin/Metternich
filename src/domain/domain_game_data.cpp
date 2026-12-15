@@ -689,10 +689,11 @@ void domain_game_data::collect_regency()
 QCoro::Task<void> domain_game_data::pay_maintenance()
 {
 	const int effective_consumption = std::max(this->get_consumption_int(), 0);
-	const decimillesimal_int consumption_cost = decimillesimal_int(effective_consumption) * defines::get()->get_domain_income_unit_value();
+	const decimillesimal_int base_consumption_cost = decimillesimal_int(effective_consumption) * defines::get()->get_domain_income_unit_value();
+	const decimillesimal_int consumption_cost = this->get_economy()->get_inflated_value(base_consumption_cost);
 	const decimillesimal_int paid_consumption_cost = decimillesimal_int::min(consumption_cost, this->get_economy()->get_stored_commodity(defines::get()->get_wealth_commodity()));
 	if (paid_consumption_cost != 0) {
-		this->get_economy()->change_stored_commodity(defines::get()->get_wealth_commodity(), decimillesimal_int(-paid_consumption_cost));
+		this->get_economy()->change_stored_commodity(defines::get()->get_wealth_commodity(), -paid_consumption_cost);
 
 		this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::consumption, paid_consumption_cost, nullptr, decimillesimal_int(0), this->domain);
 	}
@@ -724,14 +725,15 @@ QCoro::Task<void> domain_game_data::pay_maintenance()
 			continue;
 		}
 
-		for (const auto &[commodity, maintenance_cost] : military_unit->get_type()->get_maintenance_commodity_costs()) {
+		for (const auto &[commodity, base_maintenance_cost] : military_unit->get_type()->get_maintenance_commodity_costs()) {
+			const decimillesimal_int maintenance_cost = this->get_economy()->get_inflated_value(base_maintenance_cost);
 			if (this->get_economy()->get_stored_commodity(commodity) >= maintenance_cost) {
-				this->get_economy()->change_stored_commodity(commodity, decimillesimal_int(-maintenance_cost));
+				this->get_economy()->change_stored_commodity(commodity, -maintenance_cost);
 
 				if (commodity == defines::get()->get_wealth_commodity()) {
-					this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::military_maintenance, decimillesimal_int(maintenance_cost), nullptr, decimillesimal_int(0), this->domain);
+					this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::military_maintenance, maintenance_cost, nullptr, decimillesimal_int(0), this->domain);
 				} else {
-					this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::military_maintenance, decimillesimal_int(0), commodity, decimillesimal_int(maintenance_cost), this->domain);
+					this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::military_maintenance, decimillesimal_int(0), commodity, maintenance_cost, this->domain);
 				}
 			} else {
 				military_units_to_disband.push_back(military_unit.get());

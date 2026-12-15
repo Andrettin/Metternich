@@ -430,6 +430,8 @@ commodity_map<decimillesimal_int> building_type::get_commodity_costs_for_site(co
 		cost = decimillesimal_int::max(cost, decimillesimal_int::from_value(1));
 	}
 
+	domain->get_economy()->apply_inflation_to_costs(costs);
+
 	return costs;
 }
 

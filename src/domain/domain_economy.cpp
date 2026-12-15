@@ -78,7 +78,11 @@ void domain_economy::process_gsml_property(const gsml_property &property)
 	const std::string &key = property.get_key();
 	const std::string &value = property.get_value();
 
-	if (key == "storage_capacity") {
+	if (key == "inflation") {
+		this->inflation = decimillesimal_int(value);
+	} else if (key == "inflation_change") {
+		this->inflation_change = decimillesimal_int(value);
+	} else if (key == "storage_capacity") {
 		this->storage_capacity = std::stoll(value);
 	} else if (key == "province_taxation_type") {
 		this->province_taxation_type = string::to_enum<metternich::province_taxation_type>(value);
@@ -153,6 +157,8 @@ gsml_data domain_economy::to_gsml_data() const
 {
 	gsml_data data("economy");
 
+	data.add_property("inflation", this->inflation.to_string());
+	data.add_property("inflation_change", this->inflation_change.to_string());
 	data.add_property("storage_capacity", std::to_string(this->get_storage_capacity()));
 	data.add_property("province_taxation_type", std::string(magic_enum::enum_name(this->get_province_taxation_type())));
 	data.add_property("attribute_taxation", this->attribute_taxation.to_string());
@@ -396,6 +402,22 @@ QCoro::Task<void> domain_economy::do_population_needs_purchasing(commodity_map<d
 	}
 }
 
+void domain_economy::do_inflation()
+{
+	try {
+		if (this->get_game_data()->is_under_anarchy()) {
+			return;
+		}
+
+		this->domain->get_turn_data()->calculate_inflation();
+		this->change_inflation(this->domain->get_turn_data()->get_total_inflation_change());
+
+		this->change_inflation(this->get_inflation_change());
+	} catch (...) {
+		std::throw_with_nested(std::runtime_error(std::format("Error doing inflation for domain \"{}\".", this->domain->get_identifier())));
+	}
+}
+
 QVariantList domain_economy::get_resource_counts_qvariant_list() const
 {
 	return archimedes::map::to_value_sorted_qvariant_list(this->get_resource_counts());
@@ -414,6 +436,39 @@ const decimillesimal_int &domain_economy::get_wealth() const
 void domain_economy::set_wealth(const decimillesimal_int &wealth)
 {
 	this->set_stored_commodity(defines::get()->get_wealth_commodity(), wealth);
+}
+
+void domain_economy::set_inflation(const decimillesimal_int &inflation)
+{
+	if (inflation == this->get_inflation()) {
+		return;
+	}
+
+	if (inflation < 0) {
+		this->set_inflation(decimillesimal_int(0));
+		return;
+	}
+
+	this->inflation = inflation;
+
+	emit inflation_changed();
+}
+
+void domain_economy::apply_inflation_to_costs(commodity_map<decimillesimal_int> &costs) const
+{
+	auto find_iterator = costs.find(defines::get()->get_wealth_commodity());
+	if (find_iterator != costs.end()) {
+		find_iterator->second = this->get_inflated_value(find_iterator->second);
+	}
+}
+
+void domain_economy::set_inflation_change(const decimillesimal_int &inflation_change)
+{
+	if (inflation_change == this->get_inflation_change()) {
+		return;
+	}
+
+	this->inflation_change = inflation_change;
 }
 
 QVariantList domain_economy::get_available_commodities_qvariant_list() const
@@ -1204,8 +1259,8 @@ void domain_economy::do_sale(const metternich::domain *other_domain, const commo
 
 	if (state_purchase) {
 		other_domain_economy->change_stored_commodity(commodity, decimillesimal_int(sold_quantity));
-		const decimillesimal_int purchase_expense = price * sold_quantity;
-		other_domain_economy->change_wealth(decimillesimal_int(-purchase_expense));
+		const decimillesimal_int purchase_expense = other_domain_economy->get_inflated_value(price) * sold_quantity;
+		other_domain_economy->change_wealth(-purchase_expense);
 		other_domain->get_turn_data()->add_expense_transaction(expense_transaction_type::purchase, purchase_expense, commodity, sold_quantity, this->domain);
 
 		if (is_bid) {

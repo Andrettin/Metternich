@@ -1,6 +1,7 @@
 #pragma once
 
 #include "economy/transaction.h"
+#include "util/decimillesimal_int.h"
 
 namespace metternich {
 
@@ -21,12 +22,18 @@ public:
 		return this->type;
 	}
 
+	void set_inflation_change(const decimillesimal_int &inflation_change)
+	{
+		this->inflation_change = inflation_change;
+	}
+
 	virtual QString get_name() const override;
 	virtual const icon *get_icon() const override;
 	virtual QString get_description() const override;
 
 private:
 	income_transaction_type type{};
+	decimillesimal_int inflation_change;
 };
 
 }

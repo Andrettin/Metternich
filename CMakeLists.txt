@@ -751,6 +751,7 @@ set(script_condition_HDRS
 	src/script/condition/immortal_condition.h
 	src/script/condition/independent_condition.h
 	src/script/condition/infantry_condition.h
+	src/script/condition/inflation_condition.h
 	src/script/condition/is_military_unit_category_available_condition.h
 	src/script/condition/item_condition.h
 	src/script/condition/law_condition.h
@@ -816,6 +817,7 @@ set(script_condition_HDRS
 	src/script/condition/tier_condition.h
 	src/script/condition/trait_condition.h
 	src/script/condition/war_condition.h
+	src/script/condition/wealth_inflated_condition.h
 	src/script/condition/year_condition.h
 )
 source_group(script\\condition FILES ${script_condition_HDRS})
@@ -857,6 +859,7 @@ set(script_effect_HDRS
 	src/script/effect/healing_effect.h
 	src/script/effect/hidden_effect.h
 	src/script/effect/if_effect.h
+	src/script/effect/inflation_effect.h
 	src/script/effect/location_effect.h
 	src/script/effect/lose_item_effect.h
 	src/script/effect/militancy_effect.h
@@ -883,6 +886,7 @@ set(script_effect_HDRS
 	src/script/effect/technologies_effect.h
 	src/script/effect/tooltip_effect.h
 	src/script/effect/traits_effect.h
+	src/script/effect/wealth_inflated_effect.h
 )
 source_group(script\\effect FILES ${script_effect_HDRS})
 
@@ -937,6 +941,7 @@ set(script_modifier_effect_HDRS
 	src/script/modifier_effect/industrial_output_modifier_effect.h
 	src/script/modifier_effect/industrial_throughput_modifier_effect.h
 	src/script/modifier_effect/infantry_cost_modifier_effect.h
+	src/script/modifier_effect/inflation_change_modifier_effect.h
 	src/script/modifier_effect/law_cost_modifier_effect.h
 	src/script/modifier_effect/leader_cost_modifier_effect.h
 	src/script/modifier_effect/level_adjustment_modifier_effect.h

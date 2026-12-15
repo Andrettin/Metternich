@@ -6,6 +6,7 @@
 #include "culture/culture.h"
 #include "database/defines.h"
 #include "domain/domain.h"
+#include "domain/domain_economy.h"
 #include "domain/domain_game_data.h"
 #include "domain/domain_technology.h"
 #include "domain/government_type.h"
@@ -465,6 +466,8 @@ commodity_map<decimillesimal_int> technology::get_commodity_costs_for_domain(con
 
 		costs[commodity] = decimillesimal_int::max(decimillesimal_int::from_value(1), cost);
 	}
+
+	domain->get_economy()->apply_inflation_to_costs(costs);
 
 	return costs;
 }
