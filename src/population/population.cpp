@@ -134,8 +134,6 @@ void population::change_size(const int64_t change)
 
 	const decimillesimal_int old_average_militancy = this->get_average_militancy();
 
-	this->total_militancy += change;
-
 	this->size += change;
 
 	assert_throw(this->size >= 0);
