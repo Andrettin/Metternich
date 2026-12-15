@@ -628,7 +628,7 @@ QCoro::Task<void> civilian_unit::cancel_work(const bool disbanding)
 		domain_economy *domain_economy = this->get_owner()->get_economy();
 
 		for (const auto &[commodity, cost] : this->get_under_construction_building()->get_commodity_costs_for_site(this->get_under_construction_building_site())) {
-			domain_economy->change_stored_commodity(commodity, cost);
+			domain_economy->change_stored_commodity(commodity, cost * (decimillesimal_int(100) - this->work_progress.value()) / 100);
 		}
 
 		this->get_under_construction_building_slot()->set_under_construction_building(nullptr);
@@ -638,7 +638,7 @@ QCoro::Task<void> civilian_unit::cancel_work(const bool disbanding)
 		domain_economy *domain_economy = this->get_owner()->get_economy();
 
 		for (const auto &[commodity, cost] : this->under_construction_pathway->get_commodity_costs_for_province(this->get_province())) {
-			domain_economy->change_stored_commodity(commodity, cost);
+			domain_economy->change_stored_commodity(commodity, cost * (decimillesimal_int(100) - this->work_progress.value()) / 100);
 		}
 	}
 
@@ -857,7 +857,7 @@ void civilian_unit::increment_work_progress()
 		static constexpr dice progress_dice(1, 6);
 		const decimillesimal_int wealth_cost_progress = random::get()->roll_dice(progress_dice) * defines::get()->get_domain_income_unit_value();
 
-		progress_change = decimillesimal_int::min(progress_change, wealth_cost_progress * 100 / decimillesimal_int::max(wealth_cost, decimillesimal_int::from_value(1)));
+		progress_change = decimillesimal_int::min(progress_change, wealth_cost_progress * 100 / decimillesimal_int::max(this->get_owner()->get_economy()->get_deinflated_value(wealth_cost), decimillesimal_int::from_value(1)));
 	}
 
 	if (this->under_construction_pathway != nullptr) {
@@ -870,7 +870,7 @@ void civilian_unit::increment_work_progress()
 		static constexpr dice progress_dice(1, 6);
 		const decimillesimal_int wealth_cost_progress = random::get()->roll_dice(progress_dice) * defines::get()->get_domain_income_unit_value();
 
-		progress_change = decimillesimal_int::min(progress_change, wealth_cost_progress * 100 / decimillesimal_int::max(wealth_cost, decimillesimal_int::from_value(1)));
+		progress_change = decimillesimal_int::min(progress_change, wealth_cost_progress * 100 / decimillesimal_int::max(this->get_owner()->get_economy()->get_deinflated_value(wealth_cost), decimillesimal_int::from_value(1)));
 	}
 
 	this->set_work_progress(current_progress + progress_change);

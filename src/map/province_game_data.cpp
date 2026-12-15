@@ -1474,7 +1474,7 @@ void province_game_data::cancel_pathway_construction()
 		domain_economy *domain_economy = this->get_owner()->get_economy();
 
 		for (const auto &[commodity, cost] : this->get_under_construction_pathway()->get_commodity_costs_for_province(this->province)) {
-			domain_economy->change_stored_commodity(commodity, cost);
+			domain_economy->change_stored_commodity(commodity, cost * (decimillesimal_int(100) - this->get_pathway_construction_progress()) / 100);
 		}
 	}
 

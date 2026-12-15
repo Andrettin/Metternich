@@ -727,7 +727,7 @@ void domain_technology::remove_current_research(const technology *technology, co
 				continue;
 			}
 
-			this->domain->get_economy()->change_stored_commodity(commodity, cost);
+			this->domain->get_economy()->change_stored_commodity(commodity, cost * (decimillesimal_int(100) - this->get_current_research_progress(technology)) / 100);
 		}
 	}
 
