@@ -5,6 +5,8 @@
 #include "character/character.h"
 #include "character/character_game_data.h"
 #include "database/gsml_data.h"
+#include "domain/domain.h"
+#include "domain/domain_economy.h"
 #include "infrastructure/building_slot.h"
 #include "item/item.h"
 #include "item/item_creation_type.h"
@@ -123,14 +125,20 @@ bool building_item_slot::can_buy_item(const metternich::character *buyer)
 		return false;
 	}
 	
-	const decimillesimal_int item_price = this->get_item()->get_price();
+	decimillesimal_int item_price = this->get_item()->get_price();
+	if (buyer->get_game_data()->is_ruler()) {
+		item_price = buyer->get_game_data()->get_domain()->get_economy()->get_inflated_value(item_price);
+	}
 
 	return buyer->get_game_data()->get_wealth() >= item_price;
 }
 
 QCoro::Task<void> building_item_slot::buy_item_coro(const metternich::character *buyer)
 {
-	const decimillesimal_int item_price = this->get_item()->get_price();
+	decimillesimal_int item_price = this->get_item()->get_price();
+	if (buyer->get_game_data()->is_ruler()) {
+		item_price = buyer->get_game_data()->get_domain()->get_economy()->get_inflated_value(item_price);
+	}
 
 	buyer->get_game_data()->change_wealth(-item_price);
 	co_await buyer->get_game_data()->add_item(this->take_item());

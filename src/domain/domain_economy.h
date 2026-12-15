@@ -123,21 +123,8 @@ public:
 		this->set_inflation(this->get_inflation() + change);
 	}
 
-	decimillesimal_int get_inflated_value(const decimillesimal_int &value) const
-	{
-		return value * (decimillesimal_int(100) + this->get_inflation()) / 100;
-	}
-
-	Q_INVOKABLE int get_inflated_value_int(const int value) const
-	{
-		return this->get_inflated_value(decimillesimal_int(value)).to_int();
-	}
-
-	decimillesimal_int get_deinflated_value(const decimillesimal_int &value) const
-	{
-		return value * 100 / decimillesimal_int::max((decimillesimal_int(100) + this->get_inflation()), 1);
-	}
-
+	decimillesimal_int get_inflated_value(const decimillesimal_int &value) const;
+	decimillesimal_int get_deinflated_value(const decimillesimal_int &value) const;
 	void apply_inflation_to_costs(commodity_map<decimillesimal_int> &costs) const;
 
 	const decimillesimal_int &get_inflation_change() const

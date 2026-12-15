@@ -134,7 +134,7 @@ kobold_guards = {
 	option = {
 		name = "Bribe them to leave"
 		effects = {
-			wealth -= 1gb
+			wealth_inflated -= 1gb
 			source_site = {
 				buildings -= ruined_keep
 			}

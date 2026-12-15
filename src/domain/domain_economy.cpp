@@ -346,7 +346,7 @@ void domain_economy::do_trade()
 				const decimillesimal_int bid = other_domain_economy->get_bid(commodity);
 				if (bid != 0) {
 					decimillesimal_int sold_quantity = decimillesimal_int::min(offer, bid);
-					sold_quantity = decimillesimal_int::min(sold_quantity, (other_domain_economy->get_wealth() / price));
+					sold_quantity = decimillesimal_int::min(sold_quantity, (other_domain_economy->get_wealth() / other_domain_economy->get_inflated_value(price)));
 
 					if (sold_quantity > 0) {
 						this->do_sale(other_domain, commodity, sold_quantity, true, true);
@@ -452,6 +452,16 @@ void domain_economy::set_inflation(const decimillesimal_int &inflation)
 	this->inflation = inflation;
 
 	emit inflation_changed();
+}
+
+decimillesimal_int domain_economy::get_inflated_value(const decimillesimal_int &value) const
+{
+	return value * (decimillesimal_int(100) + this->get_inflation()) / 100;
+}
+
+decimillesimal_int domain_economy::get_deinflated_value(const decimillesimal_int &value) const
+{
+	return value * 100 / decimillesimal_int::max((decimillesimal_int(100) + this->get_inflation()), 1);
 }
 
 void domain_economy::apply_inflation_to_costs(commodity_map<decimillesimal_int> &costs) const
