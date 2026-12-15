@@ -189,7 +189,7 @@ QCoro::Task<void> domain_technology::do_research()
 				}
 
 				const decimillesimal_int research_cost = commodity_costs.find(defines::get()->get_default_research_commodity())->second;
-				decimillesimal_int remaining_research = research_cost * (100 - this->get_current_research_progress(current_research) / 100);
+				decimillesimal_int remaining_research = research_cost * (100 - this->get_current_research_progress(current_research)) / 100;
 
 				const technology_category *category = current_research->get_category();
 				decimillesimal_int category_research_for_progress(0);
