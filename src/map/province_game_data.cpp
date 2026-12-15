@@ -1319,9 +1319,6 @@ void province_game_data::set_province_loyalty(const int province_loyalty)
 		return;
 	}
 
-	assert_throw(province_loyalty >= static_cast<int>(province_loyalty_level::rebellious));
-	assert_throw(province_loyalty <= static_cast<int>(province_loyalty_level::loyal));
-
 	const int change = province_loyalty - this->get_province_loyalty();
 
 	this->province_loyalty = province_loyalty;
@@ -1336,14 +1333,26 @@ void province_game_data::set_province_loyalty(const int province_loyalty)
 	}
 }
 
+province_loyalty_level province_game_data::get_province_loyalty_level() const
+{
+	const int province_loyalty = std::clamp(this->get_province_loyalty(), static_cast<int>(province_loyalty_level::rebellious), static_cast<int>(province_loyalty_level::loyal));
+	return static_cast<province_loyalty_level>(province_loyalty);
+}
+
 QString province_game_data::get_province_loyalty_name() const
 {
 	try {
-		return QString::fromStdString(std::string(get_province_loyalty_level_name(static_cast<province_loyalty_level>(this->get_province_loyalty()))));
+		return QString::fromStdString(std::string(get_province_loyalty_level_name(this->get_province_loyalty_level())));
 	} catch (...) {
 		exception::report(std::current_exception());
 		return QString();
 	}
+}
+
+void province_game_data::apply_average_militancy_to_province_loyalty(const decimillesimal_int &average_militancy, const int multiplier)
+{
+	const int militancy_loyalty_modifier = (average_militancy / 2).to_int() * -1;
+	this->change_province_loyalty(militancy_loyalty_modifier * multiplier);
 }
 
 QCoro::Task<void> province_game_data::set_pathway(const metternich::pathway *pathway)
@@ -2267,10 +2276,8 @@ QCoro::Task<void> province_game_data::on_population_type_size_changed(const popu
 
 void province_game_data::on_average_militancy_changed(const decimillesimal_int &old_average_militancy, const decimillesimal_int &new_average_militancy)
 {
-	const int old_militancy_loyalty_modifier = (old_average_militancy / 2).to_int() * -1;
-	const int new_militancy_loyalty_modifier = (new_average_militancy / 2).to_int() * -1;
-
-	this->change_province_loyalty(new_militancy_loyalty_modifier - old_militancy_loyalty_modifier);
+	this->apply_average_militancy_to_province_loyalty(old_average_militancy, -1);
+	this->apply_average_militancy_to_province_loyalty(new_average_militancy, 1);
 }
 
 const centesimal_int &province_game_data::get_population_type_modifier_multiplier(const population_type *population_type) const

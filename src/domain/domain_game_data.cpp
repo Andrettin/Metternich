@@ -2600,11 +2600,11 @@ void domain_game_data::change_province_loyalty(const int change)
 	std::vector<const province *> provinces = this->get_provinces();
 	if (change >= 1) {
 		std::erase_if(provinces, [this](const province *province) {
-			return province->get_game_data()->get_province_loyalty() >= static_cast<int>(province_loyalty_level::loyal);
+			return province->get_game_data()->get_province_loyalty_level() >= province_loyalty_level::loyal;
 		});
 	} else if (change <= -1) {
 		std::erase_if(provinces, [this](const province *province) {
-			return province->get_game_data()->get_province_loyalty() <= static_cast<int>(province_loyalty_level::rebellious);
+			return province->get_game_data()->get_province_loyalty_level() <= province_loyalty_level::rebellious;
 		});
 	}
 
@@ -2628,7 +2628,7 @@ QCoro::Task<void> domain_game_data::check_rebellions()
 	//check if any rebellions can trigger
 	std::vector<const province *> rebellious_provinces = this->get_provinces();
 	std::erase_if(rebellious_provinces, [this](const province *province) {
-		return province->get_game_data()->get_province_loyalty() != static_cast<int>(province_loyalty_level::rebellious);
+		return province->get_game_data()->get_province_loyalty_level() != province_loyalty_level::rebellious;
 	});
 
 	//domains which can rebel against us
@@ -2684,7 +2684,12 @@ QCoro::Task<void> domain_game_data::check_rebellions()
 
 		//restore loyalty to the maximum after rebellion
 		for (const province *province : rebellion_domain_provinces[rebellion_domain]) {
-			province->get_game_data()->set_province_loyalty(static_cast<int>(province_loyalty_level::loyal));
+			province_game_data *province_game_data = province->get_game_data();
+			const decimillesimal_int average_militancy = province_game_data->get_population()->get_average_militancy();
+
+			province_game_data->apply_average_militancy_to_province_loyalty(average_militancy, -1);
+			province_game_data->set_province_loyalty(static_cast<int>(province_loyalty_level::loyal));
+			province_game_data->apply_average_militancy_to_province_loyalty(average_militancy, 1);
 		}
 	}
 }
@@ -3989,7 +3994,7 @@ bool domain_game_data::can_release_domain(const metternich::domain *other, const
 		}
 
 		for (const province *province : this->get_provinces()) {
-			if (count_only_rebellious_provinces && province->get_game_data()->get_province_loyalty() != static_cast<int>(province_loyalty_level::rebellious)) {
+			if (count_only_rebellious_provinces && province->get_game_data()->get_province_loyalty_level() != province_loyalty_level::rebellious) {
 				continue;
 			}
 
@@ -4057,7 +4062,7 @@ QCoro::Task<void> domain_game_data::release_domain(const metternich::domain *rel
 			continue;
 		}
 
-		if (include_only_rebellious_provinces && province->get_game_data()->get_province_loyalty() != static_cast<int>(province_loyalty_level::rebellious)) {
+		if (include_only_rebellious_provinces && province->get_game_data()->get_province_loyalty_level() != province_loyalty_level::rebellious) {
 			continue;
 		}
 
@@ -4072,7 +4077,7 @@ QCoro::Task<void> domain_game_data::release_domain(const metternich::domain *rel
 	if (!releasable_domain->get_cultures().empty() && !include_only_disallowed_holdings) {
 		const std::vector<const province *> provinces = this->get_provinces();
 		for (const province *province : provinces) {
-			if (include_only_rebellious_provinces && province->get_game_data()->get_province_loyalty() != static_cast<int>(province_loyalty_level::rebellious)) {
+			if (include_only_rebellious_provinces && province->get_game_data()->get_province_loyalty_level() != province_loyalty_level::rebellious) {
 				continue;
 			}
 
@@ -4117,7 +4122,7 @@ bool domain_game_data::has_domain_cores(const metternich::domain *other, const b
 				return false;
 			}
 
-			if (count_only_rebellious_provinces && province->get_game_data()->get_province_loyalty() != static_cast<int>(province_loyalty_level::rebellious)) {
+			if (count_only_rebellious_provinces && province->get_game_data()->get_province_loyalty_level() != province_loyalty_level::rebellious) {
 				return false;
 			}
 		}

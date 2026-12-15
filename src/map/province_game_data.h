@@ -52,6 +52,7 @@ class tile;
 class wonder;
 enum class domain_tier;
 enum class military_unit_category;
+enum class province_loyalty_level;
 
 template <typename scope_type>
 class modifier;
@@ -79,7 +80,6 @@ class province_game_data final :
 	Q_PROPERTY(QRect territory_rect READ get_territory_rect CONSTANT)
 	Q_PROPERTY(const metternich::site* provincial_capital READ get_provincial_capital NOTIFY provincial_capital_changed)
 	Q_PROPERTY(QPoint center_tile_pos READ get_center_tile_pos CONSTANT)
-	Q_PROPERTY(int province_loyalty READ get_province_loyalty NOTIFY province_loyalty_changed)
 	Q_PROPERTY(QString province_loyalty_name READ get_province_loyalty_name NOTIFY province_loyalty_changed)
 	Q_PROPERTY(const metternich::pathway* pathway READ get_pathway NOTIFY pathway_changed)
 	Q_PROPERTY(const metternich::pathway* under_construction_pathway READ get_under_construction_pathway WRITE set_under_construction_pathway NOTIFY under_construction_pathway_changed)
@@ -221,7 +221,9 @@ public:
 		this->set_province_loyalty(this->get_province_loyalty() + change);
 	}
 
+	province_loyalty_level get_province_loyalty_level() const;
 	QString get_province_loyalty_name() const;
+	void apply_average_militancy_to_province_loyalty(const decimillesimal_int &average_militancy, const int multiplier);
 
 	const metternich::pathway *get_pathway() const
 	{
