@@ -557,6 +557,7 @@ QCoro::Task<void> domain_game_data::do_turn()
 			this->collect_regency();
 			co_await this->get_economy()->do_production();
 			co_await this->pay_maintenance();
+			this->decrease_unrest();
 		}
 
 		for (const character *character : this->get_characters()) {
@@ -741,6 +742,21 @@ QCoro::Task<void> domain_game_data::pay_maintenance()
 	for (military_unit *military_unit : military_units_to_disband) {
 		this->domain->get_turn_data()->add_disbanded_military_unit(military_unit->get_type());
 		co_await military_unit->disband(false);
+	}
+}
+
+void domain_game_data::decrease_unrest()
+{
+	for (const auto &[attribute, attribute_value] : this->get_attribute_values()) {
+		if (!attribute->can_decrease_unrest()) {
+			continue;
+		}
+
+		const bool success = this->do_attribute_check(attribute, 0);
+		if (success) {
+			//decrease unrest by increasing province loyalty
+			this->change_province_loyalty(1);
+		}
 	}
 }
 
@@ -2600,11 +2616,11 @@ void domain_game_data::change_province_loyalty(const int change)
 	std::vector<const province *> provinces = this->get_provinces();
 	if (change >= 1) {
 		std::erase_if(provinces, [this](const province *province) {
-			return province->get_game_data()->get_province_loyalty_level() >= province_loyalty_level::loyal;
+			return province->get_game_data()->get_base_province_loyalty() >= static_cast<int>(province_loyalty_level::loyal);
 		});
 	} else if (change <= -1) {
 		std::erase_if(provinces, [this](const province *province) {
-			return province->get_game_data()->get_province_loyalty_level() <= province_loyalty_level::rebellious;
+			return province->get_game_data()->get_base_province_loyalty() <= static_cast<int>(province_loyalty_level::rebellious);
 		});
 	}
 
@@ -2687,9 +2703,7 @@ QCoro::Task<void> domain_game_data::check_rebellions()
 			province_game_data *province_game_data = province->get_game_data();
 			const decimillesimal_int average_militancy = province_game_data->get_population()->get_average_militancy();
 
-			province_game_data->apply_average_militancy_to_province_loyalty(average_militancy, -1);
-			province_game_data->set_province_loyalty(static_cast<int>(province_loyalty_level::loyal));
-			province_game_data->apply_average_militancy_to_province_loyalty(average_militancy, 1);
+			province_game_data->change_province_loyalty(static_cast<int>(province_loyalty_level::loyal) - province_game_data->get_base_province_loyalty());
 		}
 	}
 }

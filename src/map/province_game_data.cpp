@@ -1349,10 +1349,14 @@ QString province_game_data::get_province_loyalty_name() const
 	}
 }
 
-void province_game_data::apply_average_militancy_to_province_loyalty(const decimillesimal_int &average_militancy, const int multiplier)
+int province_game_data::get_average_militancy_province_loyalty_modifier(const decimillesimal_int &average_militancy)
 {
-	const int militancy_loyalty_modifier = (average_militancy / 2).to_int() * -1;
-	this->change_province_loyalty(militancy_loyalty_modifier * multiplier);
+	return (average_militancy / 2).to_int() * -1;
+}
+
+int province_game_data::get_base_province_loyalty() const
+{
+	return this->get_province_loyalty() - province_game_data::get_average_militancy_province_loyalty_modifier(this->get_population()->get_average_militancy());
 }
 
 QCoro::Task<void> province_game_data::set_pathway(const metternich::pathway *pathway)
@@ -2276,8 +2280,9 @@ QCoro::Task<void> province_game_data::on_population_type_size_changed(const popu
 
 void province_game_data::on_average_militancy_changed(const decimillesimal_int &old_average_militancy, const decimillesimal_int &new_average_militancy)
 {
-	this->apply_average_militancy_to_province_loyalty(old_average_militancy, -1);
-	this->apply_average_militancy_to_province_loyalty(new_average_militancy, 1);
+	const int old_loyalty_modifier = province_game_data::get_average_militancy_province_loyalty_modifier(old_average_militancy);
+	const int new_loyalty_modifier = province_game_data::get_average_militancy_province_loyalty_modifier(new_average_militancy);
+	this->change_province_loyalty(new_loyalty_modifier - old_loyalty_modifier);
 }
 
 const centesimal_int &province_game_data::get_population_type_modifier_multiplier(const population_type *population_type) const

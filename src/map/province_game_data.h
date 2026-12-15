@@ -223,7 +223,8 @@ public:
 
 	province_loyalty_level get_province_loyalty_level() const;
 	QString get_province_loyalty_name() const;
-	void apply_average_militancy_to_province_loyalty(const decimillesimal_int &average_militancy, const int multiplier);
+	static int get_average_militancy_province_loyalty_modifier(const decimillesimal_int &average_militancy);
+	int get_base_province_loyalty() const;
 
 	const metternich::pathway *get_pathway() const
 	{
