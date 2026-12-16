@@ -36,7 +36,7 @@ public:
 
 	[[nodiscard]] virtual QCoro::Task<void> do_assignment_effect_coro(upper_scope_type *upper_scope, context &ctx) const override
 	{
-		//create a local civilian units vector, to avoid issues if the effects lead to the population unit disappearing
+		//create a local population units vector, to avoid issues if the effects lead to the population unit disappearing
 		std::vector<population_unit *> population_units;
 		if constexpr (std::is_same_v<upper_scope_type, const site>) {
 			population_units.reserve(upper_scope->get_game_data()->get_population_units().size());
