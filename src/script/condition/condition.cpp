@@ -98,6 +98,7 @@
 #include "script/condition/owns_site_condition.h"
 #include "script/condition/pathway_condition.h"
 #include "script/condition/playable_condition.h"
+#include "script/condition/population_condition.h"
 #include "script/condition/population_scaled_commodity_condition.h"
 #include "script/condition/population_type_condition.h"
 #include "script/condition/population_type_percent_condition.h"

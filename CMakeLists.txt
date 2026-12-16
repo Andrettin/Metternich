@@ -772,6 +772,7 @@ set(script_condition_HDRS
 	src/script/condition/owns_site_condition.h
 	src/script/condition/pathway_condition.h
 	src/script/condition/playable_condition.h
+	src/script/condition/population_condition.h
 	src/script/condition/population_scaled_commodity_condition.h
 	src/script/condition/population_type_condition.h
 	src/script/condition/population_type_percent_condition.h
