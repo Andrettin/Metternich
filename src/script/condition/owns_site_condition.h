@@ -33,7 +33,7 @@ public:
 	{
 		Q_UNUSED(indent);
 
-		return "Owns the " + this->site->get_game_data()->get_current_cultural_name() + " site";
+		return this->site->get_game_data()->get_current_cultural_name() + " site";
 	}
 
 private:

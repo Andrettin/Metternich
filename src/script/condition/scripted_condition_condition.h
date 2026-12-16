@@ -27,9 +27,9 @@ public:
 		return this->scripted_condition->get_conditions()->check(scope, ctx);
 	}
 
-	virtual std::string get_assignment_string(const size_t indent) const override
+	virtual std::string get_assignment_string(const size_t indent, const bool single_line) const override
 	{
-		return this->scripted_condition->get_conditions()->get_string(indent);
+		return this->scripted_condition->get_conditions()->get_string(indent, single_line);
 	}
 
 private:

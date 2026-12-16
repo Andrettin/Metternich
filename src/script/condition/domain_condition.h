@@ -36,12 +36,7 @@ public:
 
 		if (std::holds_alternative<const domain *>(this->domain_target)) {
 			const std::string domain_name = std::get<const metternich::domain *>(this->domain_target)->get_name();
-
-			if constexpr (std::is_same_v<scope_type, metternich::domain>) {
-				return "Is " + domain_name;
-			} else {
-				return domain_name + " domain";
-			}
+			return domain_name + " domain";
 		} else if (std::holds_alternative<special_target_type>(this->domain_target)) {
 			const special_target_type target_type = std::get<special_target_type>(this->domain_target);
 			return string::capitalized(std::string(magic_enum::enum_name(target_type))) + " scope domain";

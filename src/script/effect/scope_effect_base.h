@@ -32,8 +32,7 @@ public:
 		this->effects.check();
 	}
 
-	[[nodiscard]]
-	QCoro::Task<void> do_scope_effect(scope_type *scope, upper_scope_type *upper_scope, context &ctx) const
+	[[nodiscard]] QCoro::Task<void> do_scope_effect(scope_type *scope, upper_scope_type *upper_scope, context &ctx) const
 	{
 		if (scope == nullptr) {
 			co_return;
@@ -57,9 +56,10 @@ public:
 		return this->get_scope_name();
 	}
 
-	virtual std::string get_conditions_string(const size_t indent) const
+	virtual std::string get_conditions_string(const size_t indent, const bool single_line) const
 	{
 		Q_UNUSED(indent);
+		Q_UNUSED(single_line);
 
 		return std::string();
 	}
@@ -91,7 +91,7 @@ public:
 			}
 		}
 
-		const std::string conditions_str = this->get_conditions_string(scope_indent + 1);
+		const std::string conditions_str = this->get_conditions_string(scope_indent + 1, false);
 		if (!conditions_str.empty()) {
 			if (!str.empty()) {
 				str += "\n";

@@ -47,9 +47,9 @@ public:
 		Q_UNUSED(indent);
 
 		if (this->value) {
-			return "Has route";
+			return "Route";
 		} else {
-			return "Has no route";
+			return "No route";
 		}
 	}
 

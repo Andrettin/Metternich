@@ -83,9 +83,9 @@ public:
 		return "Random holding";
 	}
 
-	virtual std::string get_conditions_string(const size_t indent) const override
+	virtual std::string get_conditions_string(const size_t indent, const bool single_line) const override
 	{
-		return this->conditions.get_conditions_string(indent);
+		return this->conditions.get_conditions_string(indent, single_line);
 	}
 
 private:

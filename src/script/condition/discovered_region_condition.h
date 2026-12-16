@@ -33,7 +33,7 @@ public:
 	{
 		Q_UNUSED(indent);
 
-		return "Discovered the " + this->region->get_name() + " region";
+		return this->region->get_name() + " region discovered";
 	}
 
 private:

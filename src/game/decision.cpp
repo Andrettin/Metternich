@@ -57,7 +57,7 @@ QString decision::get_conditions_string(const domain *domain) const
 
 	std::string str;
 	if (this->get_conditions() != nullptr) {
-		str += "Requirements: " + this->get_conditions()->get_string(0);
+		str += "Requirements: " + this->get_conditions()->get_string();
 	}
 
 	return QString::fromStdString(str);

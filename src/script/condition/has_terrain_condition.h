@@ -40,7 +40,7 @@ public:
 	{
 		Q_UNUSED(indent);
 
-		return "Has " + this->terrain->get_name() + " terrain";
+		return string::highlight(this->terrain->get_name()) + " terrain";
 	}
 
 private:
