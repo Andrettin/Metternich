@@ -169,7 +169,7 @@ void domain_game_data::process_gsml_property(const gsml_property &property)
 		this->domain_power = std::stoi(value);
 	} else if (key == "building_cost_efficiency_modifier") {
 		this->building_cost_efficiency_modifier = std::stoi(value);
-	} else {
+	} else if (!population_holder::process_gsml_property(property)) {
 		throw std::runtime_error(std::format("Invalid domain game data property: \"{}\".", key));
 	}
 }

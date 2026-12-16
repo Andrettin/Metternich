@@ -138,7 +138,7 @@ void province_game_data::process_gsml_property(const gsml_property &property)
 		this->trade_power_modifier = std::stoi(value);
 	} else if (key == "movement_speed_modifier") {
 		this->movement_speed_modifier = std::stoi(value);
-	} else {
+	} else if (!population_holder::process_gsml_property(property)) {
 		throw std::runtime_error(std::format("Invalid province game data property: \"{}\".", key));
 	}
 }

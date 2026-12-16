@@ -143,7 +143,7 @@ void site_game_data::process_gsml_property(const gsml_property &property)
 		this->trade_power_modifier = std::stoi(value);
 	} else if (key == "naval_range") {
 		this->naval_range = std::stoi(value);
-	} else {
+	} else if (!population_holder::process_gsml_property(property)) {
 		throw std::runtime_error(std::format("Invalid site game data property: \"{}\".", key));
 	}
 }
