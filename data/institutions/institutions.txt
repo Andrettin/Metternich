@@ -33,7 +33,6 @@ national_bank = {
 		not = {
 			#domain = corsica
 			domain = genoa
-			domain = navarre
 			and = {
 				or = {
 					#domain = holland
