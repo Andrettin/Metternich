@@ -58,6 +58,7 @@
 #include "script/effect/save_scope_as_effect.h"
 #include "script/effect/save_string_as_effect.h"
 #include "script/effect/saved_scope_effect.h"
+#include "script/effect/scaled_militancy_effect.h"
 #include "script/effect/scripted_effect_effect.h"
 #include "script/effect/scripted_modifiers_effect.h"
 #include "script/effect/set_flag_effect.h"
@@ -216,6 +217,10 @@ std::unique_ptr<effect<scope_type>> effect<scope_type>::from_gsml_scope(const gs
 			effect = std::make_unique<random_neighbor_country_effect>(effect_operator);
 		} else if (office::try_get(effect_identifier) != nullptr) {
 			effect = std::make_unique<office_holder_effect>(office::get(effect_identifier), effect_operator);
+		}
+	} else if constexpr (std::is_same_v<scope_type, population_unit>) {
+		if (effect_identifier == "scaled_militancy") {
+			effect = std::make_unique<scaled_militancy_effect>(effect_operator);
 		}
 	} else if constexpr (std::is_same_v<scope_type, const site>) {
 		if (effect_identifier == "location") {

@@ -877,6 +877,7 @@ set(script_effect_HDRS
 	src/script/effect/save_scope_as_effect.h
 	src/script/effect/save_string_as_effect.h
 	src/script/effect/saved_scope_effect.h
+	src/script/effect/scaled_militancy_effect.h
 	src/script/effect/scope_effect.h
 	src/script/effect/scope_effect_base.h
 	src/script/effect/scripted_effect.h

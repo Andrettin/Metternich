@@ -559,6 +559,17 @@ ideology_map<int64_t> population_unit::get_ideology_sizes() const
 	return ideology_sizes;
 }
 
+const decimillesimal_int &population_unit::get_ideology_percent(const ideology *ideology) const
+{
+	const auto find_iterator = this->ideology_percents.find(ideology);
+	if (find_iterator != this->ideology_percents.end()) {
+		return find_iterator->second;
+	}
+
+	static constexpr decimillesimal_int zero;
+	return zero;
+}
+
 void population_unit::set_ideology_percents(const ideology_map<decimillesimal_int> &ideology_percents)
 {
 	if (ideology_percents == this->ideology_percents) {

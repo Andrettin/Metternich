@@ -136,11 +136,11 @@ public:
 	}
 
 	[[nodiscard]] QCoro::Task<void> change_size(const int64_t change, const population_unit_percentages &percentages, const bool change_input_storage);
-
 	int64_t get_weighted_size() const;
 
 	const ideology *get_main_ideology() const;
 	ideology_map<int64_t> get_ideology_sizes() const;
+	const decimillesimal_int &get_ideology_percent(const ideology *ideology) const;
 	void set_ideology_percents(const ideology_map<decimillesimal_int> &ideology_percents);
 	void check_ideologies();
 
