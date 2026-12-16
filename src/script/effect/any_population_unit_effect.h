@@ -36,19 +36,23 @@ public:
 
 	[[nodiscard]] virtual QCoro::Task<void> do_assignment_effect_coro(upper_scope_type *upper_scope, context &ctx) const override
 	{
-		for (const auto &population_unit : upper_scope->get_game_data()->get_population_units()) {
-			metternich::population_unit *population_unit_ptr = nullptr;
-			if constexpr (std::is_same_v<upper_scope_type, const site>) {
-				population_unit_ptr = population_unit.get();
-			} else {
-				population_unit_ptr = population_unit;
+		//create a local civilian units vector, to avoid issues if the effects lead to the population unit disappearing
+		std::vector<population_unit *> population_units;
+		if constexpr (std::is_same_v<upper_scope_type, const site>) {
+			population_units.reserve(upper_scope->get_game_data()->get_population_units().size());
+			for (const qunique_ptr<population_unit> &population_unit : upper_scope->get_game_data()->get_population_units()) {
+				population_units.push_back(population_unit.get());
 			}
+		} else {
+			population_units = upper_scope->get_game_data()->get_population_units();
+		}
 
-			if (!this->conditions.check(population_unit_ptr, ctx)) {
+		for (population_unit *population_unit : population_units) {
+			if (!this->conditions.check(population_unit, ctx)) {
 				continue;
 			}
 
-			co_await this->do_scope_effect(population_unit_ptr, upper_scope, ctx);
+			co_await this->do_scope_effect(population_unit, upper_scope, ctx);
 		}
 	}
 
