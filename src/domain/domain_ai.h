@@ -38,6 +38,8 @@ public:
 	void appoint_office_holders();
 	[[nodiscard]] QCoro::Task<void> do_construction();
 	void assign_trade_orders();
+	[[nodiscard]] QCoro::Task<void> enact_laws();
+	[[nodiscard]] QCoro::Task<void> do_decisions();
 
 	int get_building_desire_modifier(const building_type *building) const;
 

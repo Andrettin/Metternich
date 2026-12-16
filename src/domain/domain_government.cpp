@@ -213,13 +213,26 @@ bool domain_government::can_have_law(const metternich::law *law) const
 	return true;
 }
 
-bool domain_government::can_enact_law(const metternich::law *law) const
+bool domain_government::can_gain_law(const law *law) const
 {
 	if (!this->can_have_law(law)) {
 		return false;
 	}
 
 	if (vector::contains(this->get_game_data()->get_government_type()->get_forbidden_laws(), law)) {
+		return false;
+	}
+
+	return true;
+}
+
+bool domain_government::can_enact_law(const metternich::law *law) const
+{
+	if (!this->can_gain_law(law)) {
+		return false;
+	}
+
+	if (law == this->get_law(law->get_group())) {
 		return false;
 	}
 

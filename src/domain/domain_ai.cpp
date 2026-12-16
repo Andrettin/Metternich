@@ -10,7 +10,9 @@
 #include "domain/domain_government.h"
 #include "domain/domain_military.h"
 #include "domain/journal_entry.h"
+#include "domain/law.h"
 #include "domain/office.h"
+#include "game/decision.h"
 #include "infrastructure/building_slot.h"
 #include "infrastructure/building_type.h"
 #include "infrastructure/building_type_container.h"
@@ -18,6 +20,7 @@
 #include "map/province_game_data.h"
 #include "map/site.h"
 #include "map/site_game_data.h"
+#include "script/factor.h"
 #include "technology/technology.h"
 #include "unit/military_unit.h"
 #include "util/assert_util.h"
@@ -91,6 +94,9 @@ QCoro::Task<void> domain_ai::do_turn()
 
 	co_await this->do_construction();
 	this->assign_trade_orders();
+
+	co_await this->enact_laws();
+	co_await this->do_decisions();
 }
 
 const technology *domain_ai::get_research_choice(const data_entry_map<technology_category, const technology *> &research_choice_map) const
@@ -224,6 +230,64 @@ void domain_ai::assign_trade_orders()
 	for (const commodity *commodity : domain_economy->get_tradeable_commodities()) {
 		domain_economy->set_default_min_commodity_storage(commodity);
 		domain_economy->set_default_max_commodity_storage(commodity);
+	}
+}
+
+QCoro::Task<void> domain_ai::enact_laws()
+{
+	for (const law *law : law::get_all()) {
+		if (!this->domain->get_government()->can_enact_law(law)) {
+			continue;
+		}
+
+		decimillesimal_int ai_chance;
+		if (law->get_ai_chance() != nullptr) {
+			ai_chance = law->get_ai_chance()->calculate(this->domain);
+		}
+
+		if (ai_chance <= 0) {
+			continue;
+		}
+
+		const metternich::law *current_law = this->domain->get_government()->get_law(law->get_group());
+		if (current_law != nullptr && current_law->get_ai_chance() != nullptr && this->domain->get_government()->can_gain_law(current_law)) {
+			const decimillesimal_int current_law_ai_chance = current_law->get_ai_chance()->calculate(this->domain);
+			if (ai_chance <= current_law_ai_chance) {
+				//do not enact a law if the AI chance for it is not greater than the AI chance for the current law, if the current law would still be a selectable option for the domain even if it were not already enacted
+				continue;
+			}
+		}
+
+		if (random::get()->generate(100ll * decimillesimal_int::divisor) >= ai_chance.get_value()) {
+			continue;
+		}
+
+		co_await this->domain->get_government()->enact_law_coro(law);
+	}
+}
+
+QCoro::Task<void> domain_ai::do_decisions()
+{
+	for (const decision *decision : decision::get_all()) {
+		if (!decision->can_be_enacted_by(this->domain)) {
+			continue;
+		}
+
+		decimillesimal_int ai_chance;
+
+		if (decision->get_ai_chance() != nullptr) {
+			ai_chance = decision->get_ai_chance()->calculate(this->domain);
+		}
+
+		if (ai_chance <= 0) {
+			continue;
+		}
+
+		if (random::get()->generate(100ll * decimillesimal_int::divisor) >= ai_chance.get_value()) {
+			continue;
+		}
+
+		co_await decision->enact_for_coro(this->domain);
 	}
 }
 

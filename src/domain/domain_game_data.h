@@ -170,7 +170,6 @@ public:
 	[[nodiscard]] QCoro::Task<void> do_population_promotion();
 	[[nodiscard]] QCoro::Task<void> do_population_employment();
 	void do_population_ideological_change();
-	[[nodiscard]] QCoro::Task<void> do_decisions();
 	[[nodiscard]] QCoro::Task<void> do_events();
 
 	domain_diplomacy *get_diplomacy() const

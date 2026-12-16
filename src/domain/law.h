@@ -25,6 +25,9 @@ template <typename scope_type>
 class effect_list;
 
 template <typename scope_type>
+class factor;
+
+template <typename scope_type>
 class modifier;
 
 class law final : public named_data_entry, public data_type<law>
@@ -107,6 +110,11 @@ public:
 
 	Q_INVOKABLE QString get_modifier_string(const metternich::domain *domain) const;
 
+	const factor<domain> *get_ai_chance() const
+	{
+		return this->ai_chance.get();
+	}
+
 signals:
 	void changed();
 
@@ -121,6 +129,7 @@ private:
 	std::unique_ptr<const and_condition<domain>> conditions;
 	std::unique_ptr<const effect_list<const domain>> effects;
 	std::unique_ptr<const modifier<const domain>> modifier;
+	std::unique_ptr<const factor<domain>> ai_chance;
 };
 
 }

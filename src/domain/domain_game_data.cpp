@@ -598,8 +598,6 @@ QCoro::Task<void> domain_game_data::do_turn()
 			co_await province->get_game_data()->check_technologies();
 		}
 
-		co_await this->do_decisions();
-
 		std::vector<civilian_unit *> civilian_units;
 		for (const qunique_ptr<civilian_unit> &civilian_unit : this->get_civilian_units()) {
 			//create a local civilian units vector, since their turn processing can result in the civilian unit's disbandment
@@ -827,35 +825,6 @@ void domain_game_data::do_population_ideological_change()
 		population_unit->do_consciousness_and_militancy_change();
 		population_unit->check_ideologies();
 		population_unit->check_issues();
-	}
-}
-
-QCoro::Task<void> domain_game_data::do_decisions()
-{
-	if (!this->is_ai()) {
-		co_return;
-	}
-
-	for (const decision *decision : decision::get_all()) {
-		if (!decision->can_be_enacted_by(this->domain)) {
-			continue;
-		}
-
-		decimillesimal_int ai_chance;
-
-		if (decision->get_ai_chance() != nullptr) {
-			ai_chance = decision->get_ai_chance()->calculate(this->domain);
-		}
-
-		if (ai_chance <= 0) {
-			continue;
-		}
-
-		if (random::get()->generate(100ll * decimillesimal_int::divisor) >= ai_chance.get_value()) {
-			continue;
-		}
-
-		co_await decision->enact_for_coro(this->domain);
 	}
 }
 

@@ -68,6 +68,7 @@ public:
 	[[nodiscard]] QCoro::Task<void> set_law(const law_group *law_group, const law *law);
 	bool has_law(const law *law) const;
 	Q_INVOKABLE bool can_have_law(const metternich::law *law) const;
+	bool can_gain_law(const law *law) const;
 	Q_INVOKABLE bool can_enact_law(const metternich::law *law) const;
 	[[nodiscard]] QCoro::Task<void> enact_law_coro(const law *law);
 

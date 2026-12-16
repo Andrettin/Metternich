@@ -8,6 +8,9 @@ no_financial_reform = {
 	modifier = {
 		monthly_militancy = -0.005
 	}
+	ai_chance = {
+		factor = 0
+	}
 }
 
 financial_reform = {

@@ -12,6 +12,7 @@
 #include "economy/province_taxation_type.h"
 #include "script/condition/and_condition.h"
 #include "script/effect/effect_list.h"
+#include "script/factor.h"
 #include "script/modifier.h"
 #include "technology/technology.h"
 #include "util/map_util.h"
@@ -45,6 +46,10 @@ void law::process_gsml_scope(const gsml_data &scope)
 		auto modifier = std::make_unique<metternich::modifier<const domain>>();
 		modifier->process_gsml_data(scope);
 		this->modifier = std::move(modifier);
+	} else if (tag == "ai_chance") {
+		auto factor = std::make_unique<metternich::factor<domain>>(100);
+		factor->process_gsml_data(scope);
+		this->ai_chance = std::move(factor);
 	} else {
 		data_entry::process_gsml_scope(scope);
 	}
