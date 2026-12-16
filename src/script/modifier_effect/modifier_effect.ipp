@@ -216,7 +216,7 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 		} else if (key == "max_current_researches") {
 			return std::make_unique<max_current_researches_modifier_effect>(value);
 		} else if (key == "monthly_inflation_change") {
-			return std::make_unique<inflation_change_modifier_effect>(decimillesimal_int(value) / defines::get()->get_default_months_per_turn());
+			return std::make_unique<inflation_change_modifier_effect>(decimillesimal_int(value) * defines::get()->get_default_months_per_turn());
 		} else if (key == "population_tax_rate") {
 			return std::make_unique<population_tax_rate_modifier_effect>(value);
 		} else if (key == "research_speed_modifier") {
@@ -232,7 +232,7 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 		} else if (key == "warship_cost_modifier") {
 			return std::make_unique<warship_cost_modifier_effect>(value);
 		} else if (key == "yearly_inflation_change") {
-			return std::make_unique<inflation_change_modifier_effect>(decimillesimal_int(value) * 12 / defines::get()->get_default_months_per_turn());
+			return std::make_unique<inflation_change_modifier_effect>(decimillesimal_int(value) * defines::get()->get_default_months_per_turn() / 12);
 		} else if (domain_attribute::try_get(key) != nullptr) {
 			return std::make_unique<domain_attribute_modifier_effect>(domain_attribute::get(key), value);
 		} else if (key.starts_with(capital_commodity_bonus_prefix) && key.ends_with(bonus_suffix) && commodity::try_get(key.substr(capital_commodity_bonus_prefix.size(), key.size() - capital_commodity_bonus_prefix.size() - bonus_suffix.size())) != nullptr) {
