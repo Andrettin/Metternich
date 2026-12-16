@@ -1,0 +1,50 @@
+no_land_reform = {
+	name = "No Reform"
+	group = land
+	icon = mountains
+	commodity_costs = {
+		wealth = 1gb
+	}
+	modifier = {
+		agricultural_employment_capacity_modifier = 25
+		mining_employment_capacity_modifier = 25
+		monthly_militancy = -0.005
+	}
+	ai_chance = {
+		base_value = 0
+	}
+}
+
+land_reform = {
+	name = "Land Reform"
+	group = land
+	icon = mountains
+	required_technology = land_enclosure #should be a later (e.g. 19th century) technology related to land structure
+	commodity_costs = {
+		wealth = 1gb
+	}
+	modifier = {
+		agricultural_output_modifier = 25
+		mineral_output_modifier = 25
+	}
+	effects = {
+		tooltip = {
+			text = "Gain Reactionary/Conservative/Liberal Militancy"
+			
+			any_population_unit = {
+				scaled_militancy = {
+					ideology = liberal
+					value = 0.5
+				}
+				scaled_militancy = {
+					ideology = conservative
+					value = 1
+				}
+				scaled_militancy = {
+					ideology = reactionary
+					value = 3
+				}
+			}
+		}
+	}
+}

@@ -43,6 +43,11 @@ finance = {
 	default_law = no_financial_reform
 }
 
+land = {
+	name = "Land"
+	default_law = no_land_reform
+}
+
 trade = {
 	name = "Trade"
 	default_law = no_trade_law
