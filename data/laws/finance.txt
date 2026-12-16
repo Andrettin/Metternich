@@ -21,6 +21,11 @@ financial_reform = {
 	commodity_costs = {
 		wealth = 1gb
 	}
+	gain_conditions = {
+		not = {
+			ruling_party_ideology = reactionary
+		}
+	}
 	modifier = {
 		taxation_efficiency = 10
 	}

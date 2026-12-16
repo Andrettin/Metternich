@@ -23,6 +23,11 @@ land_reform = {
 	commodity_costs = {
 		wealth = 1gb
 	}
+	gain_conditions = {
+		not = {
+			ruling_party_ideology = reactionary
+		}
+	}
 	modifier = {
 		agricultural_output_modifier = 25
 		mineral_output_modifier = 25
