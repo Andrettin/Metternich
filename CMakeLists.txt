@@ -692,6 +692,7 @@ set(script_condition_HDRS
 	src/script/condition/any_nearby_province_condition.h
 	src/script/condition/any_neighbor_country_condition.h
 	src/script/condition/any_neighbor_province_condition.h
+	src/script/condition/any_population_unit_condition.h
 	src/script/condition/any_site_condition.h
 	src/script/condition/any_subject_domain_condition.h
 	src/script/condition/artillery_condition.h
@@ -826,6 +827,7 @@ set(script_effect_HDRS
 	src/script/effect/add_building_class_effect.h
 	src/script/effect/any_known_domain_effect.h
 	src/script/effect/any_neighbor_country_effect.h
+	src/script/effect/any_population_unit_effect.h
 	src/script/effect/attribute_check_effect.h
 	src/script/effect/battle_effect.h
 	src/script/effect/buildings_effect.h

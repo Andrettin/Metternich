@@ -17,6 +17,7 @@
 #include "script/condition/any_nearby_province_condition.h"
 #include "script/condition/any_neighbor_country_condition.h"
 #include "script/condition/any_neighbor_province_condition.h"
+#include "script/condition/any_population_unit_condition.h"
 #include "script/condition/any_site_condition.h"
 #include "script/condition/any_subject_domain_condition.h"
 #include "script/condition/artillery_condition.h"
@@ -509,6 +510,12 @@ std::unique_ptr<const condition_base<scope_type, read_only_context>> condition<s
 			condition = std::make_unique<any_site_condition<scope_type>>(condition_operator);
 		} else if (tag == "ruler") {
 			condition = std::make_unique<ruler_scope_condition<scope_type>>(condition_operator);
+		}
+	}
+
+	if constexpr (std::is_same_v<scope_type, domain> || std::is_same_v<scope_type, province> || std::is_same_v<scope_type, site>) {
+		if (tag == "any_population_unit") {
+			condition = std::make_unique<any_population_unit_condition<scope_type>>(condition_operator);
 		}
 	}
 

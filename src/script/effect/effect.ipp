@@ -14,6 +14,7 @@
 #include "script/effect/add_building_class_effect.h"
 #include "script/effect/any_known_domain_effect.h"
 #include "script/effect/any_neighbor_country_effect.h"
+#include "script/effect/any_population_unit_effect.h"
 #include "script/effect/attribute_check_effect.h"
 #include "script/effect/battle_effect.h"
 #include "script/effect/buildings_effect.h"
@@ -233,6 +234,12 @@ std::unique_ptr<effect<scope_type>> effect<scope_type>::from_gsml_scope(const gs
 			effect = std::make_unique<lose_item_effect<scope_type>>(effect_operator);
 		} else if (effect_identifier == "skill_check") {
 			effect = std::make_unique<skill_check_effect<scope_type>>(effect_operator);
+		}
+	}
+
+	if constexpr (std::is_same_v<scope_type, const domain> || std::is_same_v<scope_type, const province> || std::is_same_v<scope_type, const site>) {
+		if (effect_identifier == "any_population_unit") {
+			effect = std::make_unique<any_population_unit_effect<scope_type>>(effect_operator);
 		}
 	}
 
