@@ -9,7 +9,7 @@ no_financial_reform = {
 		monthly_militancy = -0.005
 	}
 	ai_chance = {
-		factor = 0
+		base_value = 0
 	}
 }
 
@@ -23,5 +23,21 @@ financial_reform = {
 	}
 	modifier = {
 		taxation_efficiency = 10
+	}
+	effects = {
+		any_population_unit = {
+			scaled_militancy = {
+				ideology = liberal
+				value = 0.5
+			}
+			scaled_militancy = {
+				ideology = conservative
+				value = 1
+			}
+			scaled_militancy = {
+				ideology = reactionary
+				value = 3
+			}
+		}
 	}
 }
