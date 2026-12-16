@@ -355,6 +355,10 @@ bool domain_government::can_have_institution(const institution *institution) con
 		if (trait->get_required_technology() != nullptr && !this->domain->get_technology()->has_technology(trait->get_required_technology())) {
 			return false;
 		}
+
+		if (trait->get_conditions() != nullptr && !trait->get_conditions()->check(this->domain)) {
+			return false;
+		}
 	}
 
 	return true;

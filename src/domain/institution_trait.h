@@ -10,6 +10,9 @@ class policy;
 class technology;
 
 template <typename scope_type>
+class and_condition;
+
+template <typename scope_type>
 class modifier;
 
 class institution_trait final : public named_data_entry, public data_type<institution_trait>
@@ -45,6 +48,11 @@ public:
 		return this->required_technology;
 	}
 
+	const and_condition<domain> *get_conditions() const
+	{
+		return this->conditions.get();
+	}
+
 	const modifier<const domain> *get_modifier() const
 	{
 		return this->modifier.get();
@@ -56,6 +64,7 @@ signals:
 private:
 	const metternich::policy *policy = nullptr;
 	technology *required_technology = nullptr;
+	std::unique_ptr<const and_condition<domain>> conditions;
 	std::unique_ptr<const modifier<const domain>> modifier;
 };
 
