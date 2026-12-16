@@ -16,6 +16,20 @@ population_holder::~population_holder()
 {
 }
 
+bool population_holder::process_gsml_property(const gsml_property &property)
+{
+	const std::string &key = property.get_key();
+	const std::string &value = property.get_value();
+
+	if (key == "militancy_modifier") {
+		this->militancy_modifier = decimillesimal_int(value);
+	} else {
+		return false;
+	}
+
+	return true;
+}
+
 bool population_holder::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
@@ -31,6 +45,8 @@ bool population_holder::process_gsml_scope(const gsml_data &scope)
 
 void population_holder::to_gsml_data(gsml_data &data) const
 {
+	data.add_property("militancy_modifier", this->militancy_modifier.to_string());
+
 	if (!this->population_type_militancy_modifiers.empty()) {
 		data.add_child(gsml_data::from_map(this->population_type_militancy_modifiers, "population_type_militancy_modifiers"));
 	}
@@ -39,6 +55,20 @@ void population_holder::to_gsml_data(gsml_data &data) const
 void population_holder::reset_population()
 {
 	this->population = make_qunique<metternich::population>(this);
+}
+
+const decimillesimal_int &population_holder::get_militancy_modifier() const
+{
+	return this->militancy_modifier;
+}
+
+void population_holder::change_militancy_modifier(const decimillesimal_int &change)
+{
+	if (change == 0) {
+		return;
+	}
+
+	this->militancy_modifier += change;
 }
 
 const decimillesimal_int &population_holder::get_population_type_militancy_modifier(const population_type *type) const

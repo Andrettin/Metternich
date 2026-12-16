@@ -948,6 +948,7 @@ set(script_modifier_effect_HDRS
 	src/script/modifier_effect/max_current_researches_modifier_effect.h
 	src/script/modifier_effect/max_level_modifier_effect.h
 	src/script/modifier_effect/merchant_ship_stat_modifier_effect.h
+	src/script/modifier_effect/militancy_modifier_effect.h
 	src/script/modifier_effect/military_unit_stat_modifier_effect.h
 	src/script/modifier_effect/mineral_output_modifier_effect.h
 	src/script/modifier_effect/modifier_effect.h

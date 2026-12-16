@@ -285,10 +285,12 @@ void population_unit::do_consciousness_and_militancy_change()
 	assert_throw(this->get_domain() != nullptr);
 
 	const domain_game_data *domain_game_data = this->get_domain()->get_game_data();
+	const province_game_data *province_game_data = this->get_province()->get_game_data();
+	const site_game_data *site_game_data = this->get_site()->get_game_data();
 
-	decimillesimal_int militancy_modifier = domain_game_data->get_population_type_militancy_modifier(this->get_type());
-	militancy_modifier += this->get_province()->get_game_data()->get_population_type_militancy_modifier(this->get_type());
-	militancy_modifier += this->get_site()->get_game_data()->get_population_type_militancy_modifier(this->get_type());
+	decimillesimal_int militancy_modifier = domain_game_data->get_militancy_modifier() + domain_game_data->get_population_type_militancy_modifier(this->get_type());
+	militancy_modifier += province_game_data->get_militancy_modifier() + province_game_data->get_population_type_militancy_modifier(this->get_type());
+	militancy_modifier += site_game_data->get_militancy_modifier() + site_game_data->get_population_type_militancy_modifier(this->get_type());
 
 	if (militancy_modifier != 0) {
 		this->change_militancy(militancy_modifier);

@@ -6,6 +6,7 @@
 
 namespace archimedes {
 	class gsml_data;
+	class gsml_property;
 }
 
 namespace metternich {
@@ -21,6 +22,7 @@ public:
 	population_holder();
 	virtual ~population_holder();
 
+	bool process_gsml_property(const gsml_property &property);
 	bool process_gsml_scope(const gsml_data &scope);
 	void to_gsml_data(gsml_data &data) const;
 
@@ -60,6 +62,9 @@ public:
 		Q_UNUSED(new_average_militancy);
 	}
 
+	const decimillesimal_int &get_militancy_modifier() const;
+	void change_militancy_modifier(const decimillesimal_int &change);
+
 	const decimillesimal_int &get_population_type_militancy_modifier(const population_type *type) const;
 	void set_population_type_militancy_modifier(const population_type *type, const decimillesimal_int &value);
 
@@ -70,6 +75,7 @@ public:
 
 private:
 	qunique_ptr<metternich::population> population;
+	decimillesimal_int militancy_modifier;
 	population_type_map<decimillesimal_int> population_type_militancy_modifiers;
 };
 

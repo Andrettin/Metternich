@@ -60,6 +60,7 @@
 #include "script/modifier_effect/max_current_researches_modifier_effect.h"
 #include "script/modifier_effect/max_level_modifier_effect.h"
 #include "script/modifier_effect/merchant_ship_stat_modifier_effect.h"
+#include "script/modifier_effect/militancy_modifier_effect.h"
 #include "script/modifier_effect/military_unit_stat_modifier_effect.h"
 #include "script/modifier_effect/mineral_output_modifier_effect.h"
 #include "script/modifier_effect/monthly_commodity_bonus_modifier_effect.h"
@@ -341,8 +342,12 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<industrial_output_modifier_effect<scope_type>>(value);
 		} else if (key == "industrial_throughput_modifier") {
 			return std::make_unique<industrial_throughput_modifier_effect<scope_type>>(value);
+		} else if (key == "militancy") {
+			return std::make_unique<militancy_modifier_effect<scope_type>>(value);
 		} else if (key == "mineral_output_modifier") {
 			return std::make_unique<mineral_output_modifier_effect<scope_type>>(value);
+		} else if (key == "monthly_militancy") {
+			return std::make_unique<militancy_modifier_effect<scope_type>>(decimillesimal_int(value) * defines::get()->get_default_months_per_turn());
 		} else if (key == "resource_output_modifier") {
 			return std::make_unique<resource_output_modifier_effect<scope_type>>(value);
 		} else if (key == "trade_efficiency") {
