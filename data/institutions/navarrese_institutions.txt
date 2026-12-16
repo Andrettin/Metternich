@@ -1,0 +1,12 @@
+camara_de_comptos = {
+	name = "Camara de Comptos" #"Cámara de Comptos"
+	type = industrial_company
+	portrait = trading_post
+	required_technology = double_entry_bookkeeping #seems reasonable
+	conditions = {
+		domain = navarre
+	}
+	modifier = {
+		yearly_inflation_change = -0.1
+	}
+}

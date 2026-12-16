@@ -29,6 +29,23 @@ national_bank = {
 	name = "National Bank"
 	type = industrial_company
 	portrait = trading_post
+	conditions = {
+		not = {
+			#domain = corsica
+			domain = genoa
+			domain = navarre
+			and = {
+				or = {
+					#domain = holland
+					domain = netherlands
+				}
+				or = {
+					owns_province = holland
+					owns_site = amsterdam
+				}
+			}
+		}
+	}
 	traits = {
 		national_bank
 	}

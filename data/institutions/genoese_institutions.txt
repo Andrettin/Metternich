@@ -1,0 +1,14 @@
+bank_of_saint_george = {
+	name = "Bank of Saint George"
+	type = industrial_company
+	portrait = trading_post
+	conditions = {
+		or = {
+			domain = genoa
+			#domain = corsica
+		}
+	}
+	traits = {
+		national_bank
+	}
+}

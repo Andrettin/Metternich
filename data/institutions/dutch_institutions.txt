@@ -1,0 +1,18 @@
+amsterdam_wisselbank = {
+	name = "Amsterdam Wisselbank"
+	type = industrial_company
+	portrait = trading_post
+	conditions = {
+		or = {
+			#domain = holland
+			domain = netherlands
+		}
+		or = {
+			owns_province = holland
+			owns_site = amsterdam
+		}
+	}
+	traits = {
+		national_bank
+	}
+}
