@@ -1,6 +1,7 @@
 #pragma once
 
 #include "economy/commodity_container.h"
+#include "economy/production_location.h"
 #include "economy/resource_container.h"
 #include "infrastructure/building_type_container.h"
 #include "util/centesimal_int.h"
@@ -25,7 +26,9 @@ enum class luxury_type;
 enum class population_strata;
 enum class province_taxation_type;
 
-class domain_economy final : public QObject
+class domain_economy final :
+	public QObject,
+	public production_location
 {
 	Q_OBJECT
 
@@ -43,7 +46,6 @@ class domain_economy final : public QObject
 	Q_PROPERTY(QVariantList max_commodity_storages READ get_max_commodity_storages_qvariant_list NOTIFY max_commodity_storages_changed)
 	Q_PROPERTY(QVariantList bids READ get_bids_qvariant_list NOTIFY bids_changed)
 	Q_PROPERTY(QVariantList offers READ get_offers_qvariant_list NOTIFY offers_changed)
-	Q_PROPERTY(int throughput_modifier READ get_throughput_modifier NOTIFY throughput_modifier_changed)
 
 public:
 	explicit domain_economy(const metternich::domain *domain, const domain_game_data *game_data);
@@ -433,6 +435,8 @@ public:
 		this->set_population_strata_tax_rate(strata, this->get_population_strata_tax_rate(strata) + change);
 	}
 
+	virtual void on_employment_capacity_modifier_changed(const employment_capacity_type *capacity_type) override;
+
 	const commodity_map<centesimal_int> &get_commodity_output_modifiers() const
 	{
 		return this->commodity_output_modifiers;
@@ -466,37 +470,8 @@ public:
 		this->set_capital_commodity_output_modifier(commodity, this->get_capital_commodity_output_modifier(commodity) + change);
 	}
 
-	int get_throughput_modifier() const
-	{
-		return this->throughput_modifier;
-	}
-
-	void set_throughput_modifier(const int value);
-
-	void change_throughput_modifier(const int value)
-	{
-		this->set_throughput_modifier(this->get_throughput_modifier() + value);
-	}
-
-	const commodity_map<int> &get_commodity_throughput_modifiers() const
-	{
-		return this->commodity_throughput_modifiers;
-	}
-
-	int get_commodity_throughput_modifier(const commodity *commodity) const;
-
-	Q_INVOKABLE int get_commodity_throughput_modifier(metternich::commodity *commodity) const
-	{
-		const metternich::commodity *const_commodity = commodity;
-		return this->get_commodity_throughput_modifier(const_commodity);
-	}
-
-	void set_commodity_throughput_modifier(const commodity *commodity, const int value);
-
-	void change_commodity_throughput_modifier(const commodity *commodity, const int value)
-	{
-		this->set_commodity_throughput_modifier(commodity, this->get_commodity_throughput_modifier(commodity) + value);
-	}
+	virtual void on_throughput_modifier_changed() override;
+	virtual void on_commodity_throughput_modifier_changed(const commodity *commodity) override;
 
 	const building_type_map<commodity_map<int>> &get_building_commodity_bonuses() const
 	{
@@ -598,7 +573,6 @@ signals:
 	void max_commodity_storages_changed();
 	void bids_changed();
 	void offers_changed();
-	void throughput_modifier_changed();
 
 private:
 	const metternich::domain *domain = nullptr;
@@ -623,8 +597,6 @@ private:
 	std::map<population_strata, int> population_strata_tax_rates;
 	commodity_map<centesimal_int> commodity_output_modifiers;
 	commodity_map<centesimal_int> capital_commodity_output_modifiers;
-	int throughput_modifier = 0;
-	commodity_map<int> commodity_throughput_modifiers;
 	building_type_map<commodity_map<int>> building_commodity_bonuses;
 	commodity_map<std::map<int, int>> commodity_bonuses_for_tile_thresholds;
 	commodity_map<centesimal_int> commodity_bonuses_per_population;

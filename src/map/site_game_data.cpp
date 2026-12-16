@@ -143,7 +143,10 @@ void site_game_data::process_gsml_property(const gsml_property &property)
 		this->trade_power_modifier = std::stoi(value);
 	} else if (key == "naval_range") {
 		this->naval_range = std::stoi(value);
-	} else if (!population_holder::process_gsml_property(property)) {
+	} else if (
+		!population_holder::process_gsml_property(property)
+		&& !production_location::process_gsml_property(property)
+	) {
 		throw std::runtime_error(std::format("Invalid site game data property: \"{}\".", key));
 	}
 }
@@ -206,8 +209,6 @@ void site_game_data::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->effective_employment_sizes);
 	} else if (tag == "base_employment_capacities") {
 		scope.to_map(this->base_employment_capacities);
-	} else if (tag == "employment_capacity_modifiers") {
-		scope.to_map(this->employment_capacity_modifiers);
 	} else if (tag == "employment_capacities") {
 		scope.to_map(this->employment_capacities);
 	} else if (tag == "base_commodity_outputs") {
@@ -216,15 +217,16 @@ void site_game_data::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->commodity_outputs);
 	} else if (tag == "commodity_output_modifiers") {
 		scope.to_map(this->commodity_output_modifiers);
-	} else if (tag == "commodity_throughput_modifiers") {
-		scope.to_map(this->commodity_throughput_modifiers);
 	} else if (tag == "taxes_by_holding") {
 		scope.to_map(this->taxes_by_holding);
 	} else if (tag == "homed_characters") {
 		for (const std::string &value : values) {
 			this->homed_characters.push_back(game::get()->get_character(value));
 		}
-	} else if (!population_holder::process_gsml_scope(scope)) {
+	} else if (
+		!population_holder::process_gsml_scope(scope)
+		&& !production_location::process_gsml_scope(scope)
+	) {
 		throw std::runtime_error(std::format("Invalid site game data scope: \"{}\".", tag));
 	}
 }
@@ -360,10 +362,6 @@ gsml_data site_game_data::to_gsml_data() const
 		data.add_child(gsml_data::from_map(this->base_employment_capacities, "base_employment_capacities"));
 	}
 
-	if (!this->employment_capacity_modifiers.empty()) {
-		data.add_child(gsml_data::from_map(this->employment_capacity_modifiers, "employment_capacity_modifiers"));
-	}
-
 	if (!this->employment_capacities.empty()) {
 		data.add_child(gsml_data::from_map(this->employment_capacities, "employment_capacities"));
 	}
@@ -378,10 +376,6 @@ gsml_data site_game_data::to_gsml_data() const
 
 	if (!this->commodity_output_modifiers.empty()) {
 		data.add_child(gsml_data::from_map(this->commodity_output_modifiers, "commodity_output_modifiers"));
-	}
-
-	if (!this->commodity_throughput_modifiers.empty()) {
-		data.add_child(gsml_data::from_map(this->commodity_throughput_modifiers, "commodity_throughput_modifiers"));
 	}
 
 	if (!this->taxes_by_holding.empty()) {
@@ -409,6 +403,7 @@ gsml_data site_game_data::to_gsml_data() const
 	}
 
 	population_holder::to_gsml_data(data);
+	production_location::to_gsml_data(data);
 
 	return data;
 }
@@ -2659,25 +2654,8 @@ void site_game_data::set_base_employment_capacity(const employment_capacity_type
 	this->calculate_employment_capacity(capacity_type);
 }
 
-int64_t site_game_data::get_employment_capacity_modifier(const employment_capacity_type *capacity_type) const
+void site_game_data::on_employment_capacity_modifier_changed(const employment_capacity_type *capacity_type)
 {
-	return archimedes::map::get_or_default(this->employment_capacity_modifiers, capacity_type);
-}
-
-void site_game_data::set_employment_capacity_modifier(const employment_capacity_type *capacity_type, const int64_t modifier)
-{
-	assert_throw(capacity_type != nullptr);
-
-	if (modifier == this->get_employment_capacity_modifier(capacity_type)) {
-		return;
-	}
-
-	if (modifier == 0) {
-		this->employment_capacity_modifiers.erase(capacity_type);
-	} else {
-		this->employment_capacity_modifiers[capacity_type] = modifier;
-	}
-
 	this->calculate_employment_capacity(capacity_type);
 }
 
@@ -2995,6 +2973,7 @@ void site_game_data::calculate_commodity_outputs()
 
 	commodity_map<centesimal_int> commodity_output_modifiers = this->get_commodity_output_modifiers();
 	commodity_map<int> commodity_throughput_modifiers = this->get_commodity_throughput_modifiers();
+	int throughput_modifier = this->get_throughput_modifier();
 
 	if (this->get_owner() != nullptr) {
 		for (const auto &[commodity, value] : this->get_owner()->get_economy()->get_commodity_bonuses_per_population()) {
@@ -3033,6 +3012,8 @@ void site_game_data::calculate_commodity_outputs()
 		for (const auto &[commodity, modifier] : province->get_game_data()->get_commodity_throughput_modifiers()) {
 			commodity_throughput_modifiers[commodity] += modifier;
 		}
+
+		throughput_modifier += province->get_game_data()->get_throughput_modifier();
 	}
 
 	if (this->get_owner() != nullptr) {
@@ -3043,6 +3024,8 @@ void site_game_data::calculate_commodity_outputs()
 		for (const auto &[commodity, modifier] : this->get_owner()->get_economy()->get_commodity_throughput_modifiers()) {
 			commodity_throughput_modifiers[commodity] += modifier;
 		}
+
+		throughput_modifier += this->get_owner()->get_economy()->get_throughput_modifier();
 	}
 
 	for (const auto &[employment_type, employment_size] : this->get_effective_employment_sizes()) {
@@ -3055,7 +3038,7 @@ void site_game_data::calculate_commodity_outputs()
 		decimillesimal_int output = employment_type->get_quarterly_output_value() * game::get()->get_current_quarters_per_turn();
 		output *= employment_size;
 		output /= employment_type->get_base_employment_size();
-		output *= 100 + commodity_throughput_modifiers[employment_type->get_output_commodity()];
+		output *= 100 + commodity_throughput_modifiers[employment_type->get_output_commodity()] + throughput_modifier;
 		output /= 100;
 		outputs[employment_type->get_output_commodity()] += output;
 	}
@@ -3078,22 +3061,14 @@ const centesimal_int &site_game_data::get_commodity_output_modifier(const commod
 	return archimedes::map::get_or_default(this->commodity_output_modifiers, commodity, zero);
 }
 
-int site_game_data::get_commodity_throughput_modifier(const commodity *commodity) const
+void site_game_data::on_throughput_modifier_changed()
 {
-	return archimedes::map::get_or_default(this->commodity_throughput_modifiers, commodity);
+	this->calculate_commodity_outputs();
 }
 
-void site_game_data::set_commodity_throughput_modifier(const commodity *commodity, const int value)
+void site_game_data::on_commodity_throughput_modifier_changed(const commodity *commodity)
 {
-	if (value == this->get_commodity_throughput_modifier(commodity)) {
-		return;
-	}
-
-	if (value == 0) {
-		this->commodity_throughput_modifiers.erase(commodity);
-	} else {
-		this->commodity_throughput_modifiers[commodity] = value;
-	}
+	Q_UNUSED(commodity);
 
 	this->calculate_commodity_outputs();
 }
@@ -3102,8 +3077,11 @@ int site_game_data::get_total_commodity_throughput_modifier(const commodity *com
 {
 	int throughput_modifier = this->get_commodity_throughput_modifier(commodity) + this->get_province()->get_game_data()->get_commodity_throughput_modifier(commodity);
 
+	throughput_modifier += this->get_throughput_modifier() + this->get_province()->get_game_data()->get_throughput_modifier();
+
 	if (this->get_owner() != nullptr) {
 		throughput_modifier += this->get_owner()->get_economy()->get_commodity_throughput_modifier(commodity);
+		throughput_modifier += this->get_owner()->get_economy()->get_throughput_modifier();
 	}
 
 	return throughput_modifier;

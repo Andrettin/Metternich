@@ -223,8 +223,6 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<research_speed_modifier_effect>(value);
 		} else if (key == "storage_capacity") {
 			return std::make_unique<storage_capacity_modifier_effect>(value);
-		} else if (key == "throughput_modifier") {
-			return std::make_unique<throughput_modifier_effect<scope_type>>(value);
 		} else if (key == "unit_upgrade_cost_modifier") {
 			return std::make_unique<unit_upgrade_cost_modifier_effect>(value);
 		} else if (key == "unrest") {
@@ -350,6 +348,8 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<militancy_modifier_effect<scope_type>>(decimillesimal_int(value) * defines::get()->get_default_months_per_turn());
 		} else if (key == "resource_output_modifier") {
 			return std::make_unique<resource_output_modifier_effect<scope_type>>(value);
+		} else if (key == "throughput_modifier") {
+			return std::make_unique<throughput_modifier_effect<scope_type>>(value);
 		} else if (key == "trade_efficiency") {
 			return std::make_unique<trade_efficiency_modifier_effect<scope_type>>(value);
 		} else if (key == "trade_power_modifier") {
@@ -450,7 +450,7 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 		}
 	}
 
-	if constexpr (std::is_same_v<scope_type, const province> || std::is_same_v<scope_type, const site>) {
+	if constexpr (std::is_same_v<scope_type, const domain> || std::is_same_v<scope_type, const province> || std::is_same_v<scope_type, const site>) {
 		if (tag == "employment_capacity_modifier") {
 			modifier_effect = std::make_unique<employment_capacity_modifier_modifier_effect<scope_type>>();
 		}

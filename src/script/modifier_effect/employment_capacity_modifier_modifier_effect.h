@@ -38,7 +38,11 @@ public:
 	{
 		assert_throw(this->capacity_type != nullptr);
 
-		scope->get_game_data()->change_employment_capacity_modifier(this->capacity_type, (this->value * multiplier).to_int());
+		if constexpr (std::is_same_v<scope_type, const domain>) {
+			scope->get_economy()->change_employment_capacity_modifier(this->capacity_type, (this->value * multiplier).to_int());
+		} else {
+			scope->get_game_data()->change_employment_capacity_modifier(this->capacity_type, (this->value * multiplier).to_int());
+		}
 	}
 
 	virtual std::string get_base_string(const scope_type *scope) const override

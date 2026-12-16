@@ -2,6 +2,7 @@
 
 #include "database/data_entry_container.h"
 #include "economy/commodity_container.h"
+#include "economy/production_location.h"
 #include "infrastructure/building_slot_type_container.h"
 #include "map/site_container.h"
 #include "population/population_holder.h"
@@ -67,7 +68,8 @@ class modifier;
 class site_game_data final :
 	public QObject,
 	public scripted_modifier_scope<site_game_data, const metternich::site>,
-	public population_holder
+	public population_holder,
+	public production_location
 {
 	Q_OBJECT
 
@@ -485,13 +487,7 @@ public:
 		this->set_base_employment_capacity(capacity_type, this->get_base_employment_capacity(capacity_type) + change);
 	}
 
-	int64_t get_employment_capacity_modifier(const employment_capacity_type *capacity_type) const;
-	void set_employment_capacity_modifier(const employment_capacity_type *capacity_type, const int64_t modifier);
-
-	void change_employment_capacity_modifier(const employment_capacity_type *capacity_type, const int64_t change)
-	{
-		this->set_employment_capacity_modifier(capacity_type, this->get_employment_capacity_modifier(capacity_type) + change);
-	}
+	virtual void on_employment_capacity_modifier_changed(const employment_capacity_type *capacity_type) override;
 
 	const data_entry_map<employment_capacity_type, int64_t> &get_employment_capacities() const
 	{
@@ -553,20 +549,10 @@ public:
 		this->set_commodity_output_modifier(commodity, this->get_commodity_output_modifier(commodity) + change);
 	}
 
-	const commodity_map<int> &get_commodity_throughput_modifiers() const
-	{
-		return this->commodity_throughput_modifiers;
-	}
-
-	int get_commodity_throughput_modifier(const commodity *commodity) const;
-	void set_commodity_throughput_modifier(const commodity *commodity, const int value);
-
-	void change_commodity_throughput_modifier(const commodity *commodity, const int value)
-	{
-		this->set_commodity_throughput_modifier(commodity, this->get_commodity_throughput_modifier(commodity) + value);
-	}
-
 	int get_total_commodity_throughput_modifier(const commodity *commodity) const;
+
+	virtual void on_throughput_modifier_changed() override;
+	virtual void on_commodity_throughput_modifier_changed(const commodity *commodity) override;
 
 	bool produces_commodity(const commodity *commodity) const
 	{
@@ -700,12 +686,10 @@ private:
 	data_entry_map<employment_type, int64_t> employment_sizes;
 	data_entry_map<employment_type, int64_t> effective_employment_sizes;
 	data_entry_map<employment_capacity_type, int64_t> base_employment_capacities;
-	data_entry_map<employment_capacity_type, int64_t> employment_capacity_modifiers;
 	data_entry_map<employment_capacity_type, int64_t> employment_capacities;
 	commodity_map<decimillesimal_int> base_commodity_outputs;
 	commodity_map<decimillesimal_int> commodity_outputs;
 	commodity_map<centesimal_int> commodity_output_modifiers;
-	commodity_map<int> commodity_throughput_modifiers;
 	decimillesimal_int holding_level_income; //income from the holding's level
 	site_map<decimillesimal_int> taxes_by_holding; //taxes paid to different holdings in the same province
 	int trade_efficiency_modifier = 0;

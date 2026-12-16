@@ -120,6 +120,7 @@ set(economy_SRCS
 	src/economy/expense_transaction.cpp
 	src/economy/income_transaction.cpp
 	src/economy/luxury_demand_map.cpp
+	src/economy/production_location.cpp
 	src/economy/resource.cpp
 	src/economy/resource_container.cpp
 	src/economy/transaction.cpp
@@ -508,6 +509,7 @@ set(economy_HDRS
 	src/economy/income_transaction_type.h
 	src/economy/luxury_demand_map.h
 	src/economy/luxury_type.h
+	src/economy/production_location.h
 	src/economy/province_taxation_type.h
 	src/economy/resource.h
 	src/economy/resource_container.h

@@ -2,6 +2,7 @@
 
 #include "database/data_entry_container.h"
 #include "economy/commodity_container.h"
+#include "economy/production_location.h"
 #include "economy/resource_container.h"
 #include "map/site_container.h"
 #include "population/population_holder.h"
@@ -60,7 +61,8 @@ class modifier;
 class province_game_data final :
 	public QObject,
 	public scripted_modifier_scope<province_game_data, const metternich::province>,
-	public population_holder
+	public population_holder,
+	public production_location
 {
 	Q_OBJECT
 
@@ -388,13 +390,7 @@ public:
 		co_await this->set_population_type_modifier_multiplier(population_type, this->get_population_type_modifier_multiplier(population_type) + change);
 	}
 
-	int64_t get_employment_capacity_modifier(const employment_capacity_type *capacity_type) const;
-	void set_employment_capacity_modifier(const employment_capacity_type *capacity_type, const int64_t modifier);
-
-	void change_employment_capacity_modifier(const employment_capacity_type *capacity_type, const int64_t change)
-	{
-		this->set_employment_capacity_modifier(capacity_type, this->get_employment_capacity_modifier(capacity_type) + change);
-	}
+	virtual void on_employment_capacity_modifier_changed(const employment_capacity_type *capacity_type) override;
 
 	const std::vector<military_unit *> &get_military_units() const
 	{
@@ -493,18 +489,8 @@ public:
 		this->set_commodity_output_modifier(commodity, this->get_commodity_output_modifier(commodity) + change);
 	}
 
-	const commodity_map<int> &get_commodity_throughput_modifiers() const
-	{
-		return this->commodity_throughput_modifiers;
-	}
-
-	int get_commodity_throughput_modifier(const commodity *commodity) const;
-	void set_commodity_throughput_modifier(const commodity *commodity, const int value);
-
-	void change_commodity_throughput_modifier(const commodity *commodity, const int value)
-	{
-		this->set_commodity_throughput_modifier(commodity, this->get_commodity_throughput_modifier(commodity) + value);
-	}
+	virtual void on_throughput_modifier_changed() override;
+	virtual void on_commodity_throughput_modifier_changed(const commodity *commodity) override;
 
 	const commodity_map<std::map<int, int>> &get_commodity_bonuses_for_tile_thresholds() const
 	{
@@ -651,7 +637,6 @@ private:
 	technology_set technologies;
 	std::vector<population_unit *> population_units;
 	population_type_map<centesimal_int> population_type_modifier_multipliers;
-	data_entry_map<employment_capacity_type, int64_t> employment_capacity_modifiers;
 	std::vector<military_unit *> military_units;
 	std::map<military_unit_category, int> military_unit_category_counts;
 	std::vector<army *> entering_armies; //armies entering this province
@@ -659,7 +644,6 @@ private:
 	std::vector<civilian_unit *> civilian_units;
 	commodity_map<decimillesimal_int> local_commodity_outputs;
 	commodity_map<centesimal_int> commodity_output_modifiers;
-	commodity_map<int> commodity_throughput_modifiers;
 	commodity_map<std::map<int, int>> commodity_bonuses_for_tile_thresholds;
 	decimillesimal_int province_level_taxation; //taxation from the province level
 	site_map<decimillesimal_int> taxes_by_holding; //taxes paid to different holdings in the province

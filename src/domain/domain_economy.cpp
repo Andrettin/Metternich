@@ -88,15 +88,13 @@ void domain_economy::process_gsml_property(const gsml_property &property)
 		this->province_taxation_type = string::to_enum<metternich::province_taxation_type>(value);
 	} else if (key == "attribute_taxation") {
 		this->attribute_taxation = decimillesimal_int(value);
-	} else if (key == "throughput_modifier") {
-		this->throughput_modifier = std::stoi(value);
 	} else if (key == "taxation_efficiency_modifier") {
 		this->taxation_efficiency_modifier = std::stoi(value);
 	} else if (key == "trade_efficiency_modifier") {
 		this->trade_efficiency_modifier = std::stoi(value);
 	} else if (key == "trade_power_modifier") {
 		this->trade_power_modifier = std::stoi(value);
-	} else {
+	} else if (!production_location::process_gsml_property(property)) {
 		throw std::runtime_error(std::format("Invalid domain economy property: \"{}\".", key));
 	}
 }
@@ -134,8 +132,6 @@ void domain_economy::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->commodity_output_modifiers);
 	} else if (tag == "capital_commodity_output_modifiers") {
 		scope.to_map(this->capital_commodity_output_modifiers);
-	} else if (tag == "commodity_throughput_modifiers") {
-		scope.to_map(this->commodity_throughput_modifiers);
 	} else if (tag == "building_commodity_bonuses") {
 		scope.to_map(this->building_commodity_bonuses);
 	} else if (tag == "commodity_bonuses_for_tile_thresholds") {
@@ -148,7 +144,7 @@ void domain_economy::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->capital_commodity_bonuses);
 	} else if (tag == "capital_commodity_bonuses_per_population") {
 		scope.to_map(this->capital_commodity_bonuses_per_population);
-	} else {
+	} else if (!production_location::process_gsml_scope(scope)) {
 		throw std::runtime_error(std::format("Invalid domain economy scope: \"{}\".", tag));
 	}
 }
@@ -162,7 +158,6 @@ gsml_data domain_economy::to_gsml_data() const
 	data.add_property("storage_capacity", std::to_string(this->get_storage_capacity()));
 	data.add_property("province_taxation_type", std::string(magic_enum::enum_name(this->get_province_taxation_type())));
 	data.add_property("attribute_taxation", this->attribute_taxation.to_string());
-	data.add_property("throughput_modifier", std::to_string(this->throughput_modifier));
 
 	if (!this->available_commodities.empty()) {
 		gsml_data available_commodities_data("available_commodities");
@@ -216,10 +211,6 @@ gsml_data domain_economy::to_gsml_data() const
 		data.add_child(gsml_data::from_map(this->capital_commodity_output_modifiers, "capital_commodity_output_modifiers"));
 	}
 
-	if (!this->commodity_throughput_modifiers.empty()) {
-		data.add_child(gsml_data::from_map(this->commodity_throughput_modifiers, "commodity_throughput_modifiers"));
-	}
-
 	if (!this->building_commodity_bonuses.empty()) {
 		data.add_child(gsml_data::from_map(this->building_commodity_bonuses, "building_commodity_bonuses"));
 	}
@@ -255,6 +246,8 @@ gsml_data domain_economy::to_gsml_data() const
 	if (this->get_trade_power_modifier() != 0) {
 		data.add_property("trade_power_modifier", std::to_string(this->get_trade_power_modifier()));
 	}
+
+	production_location::to_gsml_data(data);
 
 	return data;
 }
@@ -1319,6 +1312,18 @@ void domain_economy::set_population_strata_tax_rate(const population_strata stra
 	}
 }
 
+void domain_economy::on_employment_capacity_modifier_changed(const employment_capacity_type *capacity_type)
+{
+	//recalculate the affected employment capacity for holdings in this domain
+	for (const site *site : this->get_game_data()->get_sites()) {
+		if (!site->is_holding() || !site->get_game_data()->is_built()) {
+			continue;
+		}
+
+		site->get_game_data()->calculate_employment_capacity(capacity_type);
+	}
+}
+
 const centesimal_int &domain_economy::get_commodity_output_modifier(const commodity *commodity) const
 {
 	static constexpr centesimal_int zero;
@@ -1363,36 +1368,13 @@ void domain_economy::set_capital_commodity_output_modifier(const commodity *comm
 	}
 }
 
-void domain_economy::set_throughput_modifier(const int value)
+void domain_economy::on_throughput_modifier_changed()
 {
-	if (value == this->get_throughput_modifier()) {
-		return;
-	}
-
-	this->throughput_modifier = value;
-
-	if (game::get()->is_running()) {
-		emit throughput_modifier_changed();
-	}
+	this->calculate_site_commodity_outputs();
 }
 
-int domain_economy::get_commodity_throughput_modifier(const commodity *commodity) const
+void domain_economy::on_commodity_throughput_modifier_changed(const commodity *commodity)
 {
-	return archimedes::map::get_or_default(this->commodity_throughput_modifiers, commodity);
-}
-
-void domain_economy::set_commodity_throughput_modifier(const commodity *commodity, const int value)
-{
-	if (value == this->get_commodity_throughput_modifier(commodity)) {
-		return;
-	}
-
-	if (value == 0) {
-		this->commodity_throughput_modifiers.erase(commodity);
-	} else {
-		this->commodity_throughput_modifiers[commodity] = value;
-	}
-
 	this->calculate_site_commodity_output(commodity);
 }
 
