@@ -768,6 +768,8 @@ QCoro::Task<void> site_game_data::set_owner(const domain *owner)
 		owner->get_game_data()->on_coastal_province_naval_range_changed(this->get_province(), new_owner_new_province_naval_range - new_owner_old_province_naval_range);
 	}
 
+	this->calculate_commodity_outputs();
+
 	if (game::get()->is_running()) {
 		emit owner_changed();
 	}
