@@ -8,6 +8,259 @@ banking = {
 		letters_of_credit #seems reasonable
 		university
 	}
+	modifier = {
+		taxation_efficiency = 3
+	}
+	weight_factor = {
+		modifier = {
+			factor = 1.1
+		}
+		modifier = {
+			factor = 3.5
+			rank >= secondary_power
+		}
+		modifier = {
+			factor = 1.5
+			domain = {
+				ruling_party_policy = laissez_faire
+			}
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
+		modifier = {
+			factor = 1.1
+			literacy_rate >= 30
+		}
+		modifier = {
+			factor = 1.1
+			literacy_rate >= 60
+		}
+	}
+}
+
+stock_exchange = {
+	name = "Stock Exchange"
+	subcategory = financial_institutions
+	portrait = trading_post
+	icon = wealth
+	period = napoleonic_age
+	prerequisites = {
+		banking #earlier banking technology
+		early_classical_theory_and_critique #to place it in the appropriate period
+	}
+	modifier = {
+		taxation_efficiency = 5
+	}
+	weight_factor = {
+		modifier = {
+			factor = 1.1
+		}
+		modifier = {
+			factor = 3.5
+			rank >= secondary_power
+		}
+		modifier = {
+			factor = 1.25
+			domain = {
+				ruling_party_policy = laissez_faire
+			}
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
+		modifier = {
+			factor = 1.15
+			literacy_rate >= 30
+		}
+		modifier = {
+			factor = 1.15
+			literacy_rate >= 60
+		}
+	}
+}
+
+insurance_companies = {
+	name = "Insurance Companies"
+	subcategory = financial_institutions
+	portrait = trading_post
+	icon = wealth
+	period = steam_age
+	spread_from_neighbor = false
+	prerequisites = {
+		stock_exchange
+	}
+	modifier = {
+		taxation_efficiency = 1
+	}
+	monthly_chance = {
+		base_value = 2
+		
+		modifier = {
+			additive = true
+			factor = 2
+			domain = {
+				ruling_party_policy = laissez_faire
+			}
+		}
+		#modifier = {
+		#	additive = true
+		#	factor = 2
+		#	domain = {
+		#		law = no_slavery
+		#	}
+		#}
+	}
+}
+
+multitude_of_financial_instruments = {
+	name = "Multitude of Financial Instruments"
+	subcategory = financial_institutions
+	portrait = coinage
+	icon = wealth
+	period = steam_age
+	spread_from_neighbor = false
+	prerequisites = {
+		stock_exchange
+	}
+	modifier = {
+		taxation_efficiency = 1
+	}
+	monthly_chance = {
+		base_value = 2
+		
+		#modifier = {
+		#	additive = true
+		#	factor = 2
+		#	domain = {
+		#		national_value = liberty
+		#	}
+		#}
+		modifier = {
+			additive = true
+			factor = 2
+			domain = {
+				ruling_party_policy = free_trade
+			}
+		}
+	}
+}
+
+regulated_buying_and_selling_of_stocks = {
+	name = "Regulated Buying and Selling of Stocks"
+	subcategory = financial_institutions
+	portrait = coinage
+	icon = wealth
+	period = steam_age
+	spread_from_neighbor = false
+	prerequisites = {
+		stock_exchange
+	}
+	modifier = {
+		taxation_efficiency = 1
+	}
+	monthly_chance = {
+		base_value = 2
+		
+		modifier = {
+			additive = true
+			factor = 2
+			domain = {
+				ruling_party_policy = interventionism
+			}
+		}
+		modifier = {
+			additive = true
+			factor = 1
+			domain = {
+				ruling_party_policy = state_capitalism
+			}
+		}
+	}
+}
+
+business_banks = {
+	name = "Business Banks"
+	subcategory = financial_institutions
+	portrait = trading_post
+	icon = wealth
+	period = steam_age
+	prerequisites = {
+		stock_exchange
+	}
+	modifier = {
+		taxation_efficiency = 5
+	}
+	weight_factor = {
+		modifier = {
+			factor = 1.1
+		}
+		modifier = {
+			factor = 3.5
+			rank >= secondary_power
+		}
+		modifier = {
+			factor = 1.25
+			domain = {
+				ruling_party_policy = laissez_faire
+			}
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
+		modifier = {
+			factor = 1.15
+			literacy_rate >= 30
+		}
+		modifier = {
+			factor = 1.15
+			literacy_rate >= 60
+		}
+	}
+}
+
+investment_banks = {
+	name = "Investment Banks"
+	subcategory = financial_institutions
+	portrait = trading_post
+	icon = wealth
+	period = industrial_age
+	prerequisites = {
+		business_banks
+	}
+	modifier = {
+		taxation_efficiency = 5
+	}
+	weight_factor = {
+		modifier = {
+			factor = 1.1
+		}
+		modifier = {
+			factor = 3.5
+			rank >= secondary_power
+		}
+		modifier = {
+			factor = 1.25
+			domain = {
+				ruling_party_policy = laissez_faire
+			}
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
+		modifier = {
+			factor = 1.15
+			literacy_rate >= 30
+		}
+		modifier = {
+			factor = 1.15
+			literacy_rate >= 60
+		}
+	}
 }
 
 bank_inspection_board = {
@@ -17,8 +270,7 @@ bank_inspection_board = {
 	icon = wealth
 	period = imperial_age
 	prerequisites = {
-		banking #earlier banking technology
-		historical_theory #to place it in the appropriate period
+		investment_banks
 	}
 	modifier = {
 		capitalist_bonus = 5
@@ -50,6 +302,79 @@ bank_inspection_board = {
 			factor = 1.05
 			literacy_rate >= 60
 		}
+	}
+}
+
+market_behavior_monitoring = {
+	name = "Market Behavior Monitoring"
+	subcategory = financial_institutions
+	portrait = coinage
+	icon = wealth
+	period = modern_age
+	spread_from_neighbor = false
+	prerequisites = {
+		bank_inspection_board
+	}
+	modifier = {
+		taxation_efficiency = 1
+	}
+	monthly_chance = {
+		base_value = 2
+		
+		#modifier = {
+		#	additive = true
+		#	factor = 2
+		#	domain = {
+		#		national_value = order
+		#	}
+		#}
+		modifier = {
+			additive = true
+			factor = 1
+			domain = {
+				ruling_party_ideology = socialist
+			}
+		}
+	}
+}
+
+private_bank_monitoring = {
+	name = "Private Bank Monitoring"
+	subcategory = financial_institutions
+	portrait = coinage
+	icon = wealth
+	period = modern_age
+	spread_from_neighbor = false
+	prerequisites = {
+		bank_inspection_board
+	}
+	modifier = {
+		taxation_efficiency = 1
+	}
+	monthly_chance = {
+		base_value = 2
+		
+		modifier = {
+			additive = true
+			factor = 1
+			domain = {
+				ruling_party_policy = interventionism
+			}
+		}
+		modifier = {
+			additive = true
+			factor = 2
+			domain = {
+				ruling_party_policy = state_capitalism
+			}
+		}
+		#modifier = {
+		#	additive = true
+		#	factor = 1
+		#	domain = {
+		#		national_value = order
+		#	}
+		#}
 	}
 }
 

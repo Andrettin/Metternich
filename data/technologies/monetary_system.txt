@@ -51,6 +51,77 @@ modern_central_bank_system = {
 	}
 }
 
+interest_inflation_weapon = {
+	name = "Interest-Inflation Weapon"
+	subcategory = monetary_system
+	portrait = coinage
+	icon = chest
+	period = modern_age
+	spread_from_neighbor = false
+	prerequisites = {
+		modern_central_bank_system
+	}
+	modifier = {
+		taxation_efficiency = 1
+	}
+	monthly_chance = {
+		base_value = 2
+		
+		#modifier = {
+		#	additive = true
+		#	factor = 2
+		#	technology = international_monetary_exchange_rates
+		#}
+		modifier = {
+			additive = true
+			factor = 1
+			domain = {
+				ruling_party_policy = interventionism
+			}
+		}
+		modifier = {
+			additive = true
+			factor = 1
+			domain = {
+				ruling_party_policy = protectionism
+			}
+		}
+	}
+}
+
+state_bond_monetary_mechanism = {
+	name = "State Bond Monetary Mechanism"
+	subcategory = monetary_system
+	portrait = coinage
+	icon = chest
+	period = modern_age
+	spread_from_neighbor = false
+	prerequisites = {
+		modern_central_bank_system
+	}
+	modifier = {
+		taxation_efficiency = 1
+	}
+	monthly_chance = {
+		base_value = 2
+		
+		#modifier = {
+		#	additive = true
+		#	factor = 2
+		#	domain = {
+		#		national_value = order
+		#	}
+		#}
+		modifier = {
+			additive = true
+			factor = 1
+			domain = {
+				ruling_party_policy = interventionism
+			}
+		}
+	}
+}
+
 market_determined_exchange_rates = {
 	name = "Market-Determined Exchange Rates"
 	subcategory = monetary_system
