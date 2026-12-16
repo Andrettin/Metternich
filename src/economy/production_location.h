@@ -23,7 +23,6 @@ public:
 	bool process_gsml_scope(const gsml_data &scope);
 	void to_gsml_data(gsml_data &data) const;
 
-
 	int64_t get_employment_capacity_modifier(const employment_capacity_type *capacity_type) const;
 	void set_employment_capacity_modifier(const employment_capacity_type *capacity_type, const int64_t modifier);
 

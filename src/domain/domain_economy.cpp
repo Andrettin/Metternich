@@ -948,15 +948,27 @@ void domain_economy::change_commodity_output(const commodity *commodity, const d
 
 void domain_economy::calculate_site_commodity_outputs()
 {
-	for (const province *province : this->get_game_data()->get_provinces()) {
-		province->get_game_data()->calculate_site_commodity_outputs();
+	for (const site *site : this->get_game_data()->get_sites()) {
+		if (!site->is_holding() || !site->get_game_data()->is_built()) {
+			continue;
+		}
+
+		site->get_game_data()->calculate_commodity_outputs();
 	}
 }
 
 void domain_economy::calculate_site_commodity_output(const commodity *commodity)
 {
-	for (const province *province : this->get_game_data()->get_provinces()) {
-		province->get_game_data()->calculate_site_commodity_output(commodity);
+	for (const site *site : this->get_game_data()->get_sites()) {
+		if (!site->is_holding() || !site->get_game_data()->is_built()) {
+			continue;
+		}
+
+		if (!site->get_game_data()->produces_commodity(commodity) && !site->get_game_data()->get_base_commodity_outputs().contains(commodity)) {
+			continue;
+		}
+
+		site->get_game_data()->calculate_commodity_outputs();
 	}
 }
 
