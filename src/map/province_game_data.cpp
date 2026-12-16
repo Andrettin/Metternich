@@ -468,22 +468,6 @@ QCoro::Task<void> province_game_data::do_military_unit_recruitment()
 	}
 }
 
-QCoro::Task<void> province_game_data::do_construction()
-{
-	if (this->get_under_construction_pathway() == nullptr) {
-		co_return;
-	}
-
-	this->change_pathway_construction_progress(decimillesimal_int(100));
-
-	if (this->get_pathway_construction_progress() >= 100) {
-		const metternich::pathway *pathway = this->get_under_construction_pathway();
-		co_await this->set_pathway(this->get_under_construction_pathway());
-		this->set_under_construction_pathway(nullptr);
-		emit this->get_owner()->get_game_data()->pathway_built(pathway, this->province);
-	}
-}
-
 void province_game_data::do_population_literacy_change()
 {
 	if (this->get_population()->get_size() == 0) {
@@ -1504,13 +1488,13 @@ QString province_game_data::get_pathway_construction_progress_qstring() const
 	return QString::fromStdString(std::to_string(this->get_pathway_construction_progress().to_int()));
 }
 
-void province_game_data::change_pathway_construction_progress(const decimillesimal_int &change)
+void province_game_data::set_pathway_construction_progress(const decimillesimal_int &progress)
 {
-	if (change == 0) {
+	if (progress == this->get_pathway_construction_progress()) {
 		return;
 	}
 
-	this->pathway_construction_progress += change;
+	this->pathway_construction_progress = progress;
 	assert_throw(this->pathway_construction_progress >= 0);
 }
 

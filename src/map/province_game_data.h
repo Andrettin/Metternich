@@ -116,7 +116,6 @@ public:
 	[[nodiscard]] QCoro::Task<void> do_events();
 	void do_ai_turn();
 	[[nodiscard]] QCoro::Task<void> do_military_unit_recruitment();
-	[[nodiscard]] QCoro::Task<void> do_construction();
 	void do_population_literacy_change();
 
 	bool is_on_map() const;
@@ -250,7 +249,7 @@ public:
 	const decimillesimal_int &get_pathway_construction_progress() const;
 	Q_INVOKABLE qint64 get_pathway_construction_progress_commodity_quantity() const;
 	Q_INVOKABLE QString get_pathway_construction_progress_qstring() const;
-	void change_pathway_construction_progress(const decimillesimal_int &change);
+	void set_pathway_construction_progress(const decimillesimal_int &progress);
 
 	[[nodiscard]] QCoro::Task<void> check_routes();
 

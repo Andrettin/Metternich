@@ -204,6 +204,9 @@ QCoro::Task<void> civilian_unit::do_turn()
 				assert_throw(this->get_province() != nullptr);
 
 				co_await this->get_province()->get_game_data()->set_pathway(this->under_construction_pathway);
+				this->get_province()->get_game_data()->set_under_construction_pathway(nullptr);
+
+				emit this->get_owner()->get_game_data()->pathway_built(this->under_construction_pathway, this->get_province());
 
 				this->under_construction_pathway = nullptr;
 			}
@@ -611,6 +614,8 @@ void civilian_unit::build_pathway(const metternich::pathway *pathway)
 	for (const auto &[commodity, cost] : pathway->get_commodity_costs_for_province(this->get_province())) {
 		domain_economy->change_stored_commodity(commodity, -cost);
 	}
+
+	this->get_province()->get_game_data()->set_under_construction_pathway(this->under_construction_pathway);
 }
 
 bool civilian_unit::can_build_on_tile() const
@@ -624,9 +629,9 @@ void civilian_unit::build_on_tile()
 
 QCoro::Task<void> civilian_unit::cancel_work(const bool disbanding)
 {
-	if (this->get_under_construction_building() != nullptr) {
-		domain_economy *domain_economy = this->get_owner()->get_economy();
+	domain_economy *domain_economy = this->get_owner()->get_economy();
 
+	if (this->get_under_construction_building() != nullptr) {
 		for (const auto &[commodity, cost] : this->get_under_construction_building()->get_commodity_costs_for_site(this->get_under_construction_building_site())) {
 			domain_economy->change_stored_commodity(commodity, cost * (decimillesimal_int(100) - this->work_progress.value()) / 100);
 		}
@@ -635,11 +640,11 @@ QCoro::Task<void> civilian_unit::cancel_work(const bool disbanding)
 	}
 
 	if (this->under_construction_pathway != nullptr) {
-		domain_economy *domain_economy = this->get_owner()->get_economy();
-
 		for (const auto &[commodity, cost] : this->under_construction_pathway->get_commodity_costs_for_province(this->get_province())) {
 			domain_economy->change_stored_commodity(commodity, cost * (decimillesimal_int(100) - this->work_progress.value()) / 100);
 		}
+
+		this->get_province()->get_game_data()->set_under_construction_pathway(nullptr);
 	}
 
 	this->set_work_progress(std::nullopt);
@@ -826,6 +831,8 @@ void civilian_unit::set_work_progress(const std::optional<decimillesimal_int> &p
 	building_slot *under_construction_building_slot = this->get_under_construction_building_slot();
 	if (under_construction_building_slot != nullptr) {
 		under_construction_building_slot->set_construction_progress(progress.value_or(decimillesimal_int(0)));
+	} else if (this->under_construction_pathway != nullptr) {
+		this->get_province()->get_game_data()->set_pathway_construction_progress(progress.value_or(decimillesimal_int(0)));
 	}
 
 	emit work_progress_changed();
