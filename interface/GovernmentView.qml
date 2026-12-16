@@ -108,7 +108,7 @@ Item {
 		anchors.topMargin: 16 * scale_factor
 		anchors.horizontalCenter: parent.horizontalCenter
 		spacing: 16 * scale_factor
-		columns: 3
+		columns: 4
 		
 		Repeater {
 			model: domain_government.laws
