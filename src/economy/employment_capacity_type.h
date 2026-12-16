@@ -31,6 +31,9 @@ public:
 		this->employment_types.push_back(employment_type);
 	}
 
+	bool is_agricultural() const;
+	bool is_mining() const;
+
 signals:
 	void changed();
 
