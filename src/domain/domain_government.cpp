@@ -189,6 +189,8 @@ QCoro::Task<void> domain_government::set_law(const law_group *law_group, const l
 	co_await this->get_game_data()->check_government_type();
 
 	if (game::get()->is_running()) {
+		co_await this->check_institutions();
+
 		emit laws_changed();
 	}
 }
