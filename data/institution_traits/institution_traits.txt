@@ -14,4 +14,14 @@ national_bank = {
 	modifier = {
 		yearly_inflation_change = -0.1
 	}
+	ai_chance = {
+		modifier = {
+			factor = 2
+			inflation >= 5
+		}
+		modifier = {
+			factor = 1.25
+			inflation >= 10
+		}
+	}
 }

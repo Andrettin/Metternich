@@ -1,4 +1,5 @@
 europe = {
+	name = "Europe"
 	world = earth
 	
 	history = {
