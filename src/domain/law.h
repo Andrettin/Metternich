@@ -98,6 +98,11 @@ public:
 		return this->conditions.get();
 	}
 
+	const and_condition<domain> *get_gain_conditions() const
+	{
+		return this->gain_conditions.get();
+	}
+
 	const effect_list<const domain> *get_effects() const
 	{
 		return this->effects.get();
@@ -127,6 +132,7 @@ private:
 	technology *required_technology = nullptr;
 	commodity_map<decimillesimal_int> commodity_costs;
 	std::unique_ptr<const and_condition<domain>> conditions;
+	std::unique_ptr<const and_condition<domain>> gain_conditions;
 	std::unique_ptr<const effect_list<const domain>> effects;
 	std::unique_ptr<const modifier<const domain>> modifier;
 	std::unique_ptr<const factor<domain>> ai_chance;

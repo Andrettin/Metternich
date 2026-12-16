@@ -218,6 +218,10 @@ bool domain_government::can_gain_law(const law *law) const
 		return false;
 	}
 
+	if (law->get_gain_conditions() != nullptr && !law->get_gain_conditions()->check(this->domain)) {
+		return false;
+	}
+
 	return true;
 }
 
