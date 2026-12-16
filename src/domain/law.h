@@ -22,6 +22,9 @@ template <typename scope_type>
 class and_condition;
 
 template <typename scope_type>
+class effect_list;
+
+template <typename scope_type>
 class modifier;
 
 class law final : public named_data_entry, public data_type<law>
@@ -92,6 +95,11 @@ public:
 		return this->conditions.get();
 	}
 
+	const effect_list<const domain> *get_effects() const
+	{
+		return this->effects.get();
+	}
+
 	const modifier<const domain> *get_modifier() const
 	{
 		return this->modifier.get();
@@ -111,6 +119,7 @@ private:
 	technology *required_technology = nullptr;
 	commodity_map<decimillesimal_int> commodity_costs;
 	std::unique_ptr<const and_condition<domain>> conditions;
+	std::unique_ptr<const effect_list<const domain>> effects;
 	std::unique_ptr<const modifier<const domain>> modifier;
 };
 

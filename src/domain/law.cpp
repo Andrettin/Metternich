@@ -11,6 +11,7 @@
 #include "economy/commodity.h"
 #include "economy/province_taxation_type.h"
 #include "script/condition/and_condition.h"
+#include "script/effect/effect_list.h"
 #include "script/modifier.h"
 #include "technology/technology.h"
 #include "util/map_util.h"
@@ -36,6 +37,10 @@ void law::process_gsml_scope(const gsml_data &scope)
 		auto conditions = std::make_unique<and_condition<domain>>();
 		conditions->process_gsml_data(scope);
 		this->conditions = std::move(conditions);
+	} else if (tag == "effects") {
+		auto effects = std::make_unique<effect_list<const domain>>();
+		effects->process_gsml_data(scope);
+		this->effects = std::move(effects);
 	} else if (tag == "modifier") {
 		auto modifier = std::make_unique<metternich::modifier<const domain>>();
 		modifier->process_gsml_data(scope);
@@ -74,6 +79,10 @@ void law::check() const
 
 	if (this->get_conditions() != nullptr) {
 		this->get_conditions()->check_validity();
+	}
+
+	if (this->get_effects() != nullptr) {
+		this->get_effects()->check();
 	}
 }
 
@@ -143,6 +152,14 @@ QString law::get_modifier_string(const metternich::domain *domain) const
 		}
 
 		str += std::string(get_province_taxation_type_name(this->get_province_taxation_type()));
+	}
+
+	if (this->get_effects() != nullptr && !domain->get_government()->has_law(this)) {
+		if (!str.empty()) {
+			str += ", ";
+		}
+
+		str += this->get_effects()->get_effects_single_line_string(domain, read_only_context(domain));
 	}
 
 	return QString::fromStdString(str);

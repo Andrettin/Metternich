@@ -27,6 +27,7 @@
 #include "game/game.h"
 #include "item/item.h"
 #include "script/condition/and_condition.h"
+#include "script/effect/effect_list.h"
 #include "script/modifier.h"
 #include "ui/portrait.h"
 #include "util/assert_util.h"
@@ -177,6 +178,11 @@ QCoro::Task<void> domain_government::set_law(const law_group *law_group, const l
 
 		if (law->get_province_taxation_type() != province_taxation_type::none) {
 			this->get_game_data()->get_economy()->set_province_taxation_type(law->get_province_taxation_type());
+		}
+
+		if (game::get()->is_running() && law->get_effects() != nullptr) {
+			context ctx(this->domain);
+			co_await law->get_effects()->do_effects(this->domain, ctx);
 		}
 	}
 
