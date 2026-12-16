@@ -8,6 +8,7 @@
 #include "domain/policy.h"
 #include "domain/policy_type.h"
 #include "script/condition/and_condition.h"
+#include "script/factor.h"
 #include "script/modifier.h"
 #include "technology/technology.h"
 #include "util/string_util.h"
@@ -40,6 +41,10 @@ void institution::process_gsml_scope(const gsml_data &scope)
 		auto modifier = std::make_unique<metternich::modifier<const domain>>();
 		modifier->process_gsml_data(scope);
 		this->modifier = std::move(modifier);
+	} else if (tag == "ai_chance") {
+		auto factor = std::make_unique<metternich::factor<domain>>(100);
+		factor->process_gsml_data(scope);
+		this->ai_chance = std::move(factor);
 	} else {
 		named_data_entry::process_gsml_scope(scope);
 	}
@@ -72,6 +77,10 @@ void institution::initialize()
 
 		return lhs->get_identifier() < rhs->get_identifier();
 	});
+
+	if (this->ai_chance == nullptr) {
+		this->ai_chance = std::make_unique<factor<domain>>(100);
+	}
 
 	named_data_entry::initialize();
 }
@@ -178,6 +187,22 @@ QCoro::Task<void> institution::apply_modifier(const domain *domain, const int mu
 			co_await trait->get_modifier()->apply(domain, multiplier);
 		}
 	}
+}
+
+decimillesimal_int institution::calculate_ai_chance(const domain *domain) const
+{
+	decimillesimal_int ai_chance;
+	if (this->ai_chance != nullptr) {
+		ai_chance = this->ai_chance->calculate(domain);
+	}
+
+	for (const institution_trait *trait : this->get_traits()) {
+		if (trait->get_ai_chance() != nullptr) {
+			ai_chance = trait->get_ai_chance()->calculate(domain, ai_chance);
+		}
+	}
+
+	return ai_chance;
 }
 
 }

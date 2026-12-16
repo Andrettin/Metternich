@@ -21,6 +21,9 @@ template <typename scope_type>
 class and_condition;
 
 template <typename scope_type>
+class factor;
+
+template <typename scope_type>
 class modifier;
 
 class institution final : public named_data_entry, public data_type<institution>
@@ -92,6 +95,8 @@ public:
 	Q_INVOKABLE QString get_modifier_string(const metternich::domain *domain, const bool single_line) const;
 	[[nodiscard]] QCoro::Task<void> apply_modifier(const domain *domain, const int multiplier) const;
 
+	decimillesimal_int calculate_ai_chance(const domain *domain) const;
+
 signals:
 	void changed();
 
@@ -104,6 +109,7 @@ private:
 	std::unique_ptr<const and_condition<domain>> conditions;
 	std::vector<const institution_trait *> traits;
 	std::unique_ptr<const modifier<const domain>> modifier;
+	std::unique_ptr<const factor<domain>> ai_chance;
 };
 
 }

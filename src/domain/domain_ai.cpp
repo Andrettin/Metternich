@@ -9,6 +9,7 @@
 #include "domain/domain_game_data.h"
 #include "domain/domain_government.h"
 #include "domain/domain_military.h"
+#include "domain/institution.h"
 #include "domain/journal_entry.h"
 #include "domain/law.h"
 #include "domain/office.h"
@@ -83,6 +84,7 @@ QCoro::Task<void> domain_ai::do_turn()
 	assert_throw(this->get_game_data()->is_ai());
 
 	this->appoint_office_holders();
+	co_await this->appoint_institutions();
 
 	for (const province *province : this->get_game_data()->get_provinces()) {
 		province->get_game_data()->do_ai_turn();
@@ -152,6 +154,35 @@ void domain_ai::appoint_office_holders()
 		if (character != nullptr) {
 			this->domain->get_government()->set_appointed_office_holder(office, character);
 		}
+	}
+}
+
+QCoro::Task<void> domain_ai::appoint_institutions()
+{
+	for (const institution *institution : institution::get_all()) {
+		if (!this->domain->get_government()->can_appoint_institution(institution)) {
+			continue;
+		}
+
+		const decimillesimal_int ai_chance = institution->calculate_ai_chance(this->domain);
+
+		if (ai_chance <= 0) {
+			continue;
+		}
+
+		const metternich::institution *current_institution = this->domain->get_government()->get_institution(institution->get_type());
+		if (current_institution != nullptr && this->domain->get_government()->can_appoint_institution(current_institution)) {
+			const decimillesimal_int current_institution_ai_chance = current_institution->calculate_ai_chance(this->domain);
+			if (ai_chance <= current_institution_ai_chance) {
+				continue;
+			}
+		}
+
+		if (random::get()->generate(100ll * decimillesimal_int::divisor) >= ai_chance.get_value()) {
+			continue;
+		}
+
+		co_await this->domain->get_government()->appoint_institution_coro(institution);
 	}
 }
 

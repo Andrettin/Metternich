@@ -4,6 +4,7 @@
 
 #include "database/gsml_data.h"
 #include "script/condition/and_condition.h"
+#include "script/factor.h"
 #include "script/modifier.h"
 #include "technology/technology.h"
 
@@ -29,6 +30,10 @@ void institution_trait::process_gsml_scope(const gsml_data &scope)
 		auto modifier = std::make_unique<metternich::modifier<const domain>>();
 		modifier->process_gsml_data(scope);
 		this->modifier = std::move(modifier);
+	} else if (tag == "ai_chance") {
+		auto factor = std::make_unique<metternich::factor<domain>>();
+		factor->process_gsml_data(scope);
+		this->ai_chance = std::move(factor);
 	} else {
 		named_data_entry::process_gsml_scope(scope);
 	}

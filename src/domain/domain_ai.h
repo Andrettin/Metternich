@@ -36,6 +36,7 @@ public:
 	const technology *get_research_choice(const data_entry_map<technology_category, const technology *> &research_choice_map) const;
 
 	void appoint_office_holders();
+	[[nodiscard]] QCoro::Task<void> appoint_institutions();
 	[[nodiscard]] QCoro::Task<void> do_construction();
 	void assign_trade_orders();
 	[[nodiscard]] QCoro::Task<void> enact_laws();

@@ -13,6 +13,9 @@ template <typename scope_type>
 class and_condition;
 
 template <typename scope_type>
+class factor;
+
+template <typename scope_type>
 class modifier;
 
 class institution_trait final : public named_data_entry, public data_type<institution_trait>
@@ -58,6 +61,11 @@ public:
 		return this->modifier.get();
 	}
 
+	const factor<domain> *get_ai_chance() const
+	{
+		return this->ai_chance.get();
+	}
+
 signals:
 	void changed();
 
@@ -66,6 +74,7 @@ private:
 	technology *required_technology = nullptr;
 	std::unique_ptr<const and_condition<domain>> conditions;
 	std::unique_ptr<const modifier<const domain>> modifier;
+	std::unique_ptr<const factor<domain>> ai_chance;
 };
 
 }
