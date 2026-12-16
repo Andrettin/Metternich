@@ -32,7 +32,18 @@ public:
 		} else if (key == "value") {
 			this->value = decimillesimal_int(value);
 		} else {
-			assert_throw(false);
+			throw std::runtime_error(std::format("Invalid scaled militancy property: \"{}\".", key));
+		}
+	}
+
+	virtual void check() const override
+	{
+		if (this->ideology == nullptr) {
+			throw std::runtime_error("Scaled militancy effect has no ideology.");
+		}
+
+		if (this->value == 0) {
+			throw std::runtime_error("Scaled militancy effect has no value.");
 		}
 	}
 
@@ -48,7 +59,7 @@ public:
 
 	virtual std::string get_assignment_string() const override
 	{
-		return std::format("{} {} {} {}", this->value >= 0 ? "Gain" : "Lose", this->value.to_string(), this->ideology->get_name(), string::highlight("Militancy"));
+		return std::format("{} {} {} {}", this->value >= 0 ? "Gain" : "Lose", this->value.abs().to_string(), this->ideology->get_name(), string::highlight("Militancy"));
 	}
 
 private:
