@@ -4,3 +4,11 @@ industrial_company = {
 		coal_output_modifier = 5
 	}
 }
+
+national_bank = {
+	name = "National Bank"
+	required_technology = banking
+	modifier = {
+		yearly_inflation_change = -0.1
+	}
+}

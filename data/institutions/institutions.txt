@@ -24,3 +24,12 @@ traders = {
 		taxation_efficiency = -5
 	}
 }
+
+national_bank = {
+	name = "National Bank"
+	type = industrial_company
+	portrait = trading_post
+	traits = {
+		national_bank
+	}
+}
