@@ -3,6 +3,7 @@
 #include "script/modifier_effect/modifier_effect.h"
 
 #include "character/character.h"
+#include "script/modifier_effect/agricultural_employment_capacity_modifier_effect.h"
 #include "script/modifier_effect/agricultural_output_modifier_effect.h"
 #include "script/modifier_effect/ai_building_desire_modifier_effect.h"
 #include "script/modifier_effect/artillery_cost_modifier_effect.h"
@@ -63,6 +64,7 @@
 #include "script/modifier_effect/militancy_modifier_effect.h"
 #include "script/modifier_effect/military_unit_stat_modifier_effect.h"
 #include "script/modifier_effect/mineral_output_modifier_effect.h"
+#include "script/modifier_effect/mining_employment_capacity_modifier_effect.h"
 #include "script/modifier_effect/monthly_commodity_bonus_modifier_effect.h"
 #include "script/modifier_effect/monthly_technology_category_research_modifier_effect.h"
 #include "script/modifier_effect/movement_speed_modifier_effect.h"
@@ -334,7 +336,9 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 		static const std::string output_modifier_suffix = "_output_modifier";
 		static const std::string throughput_modifier_suffix = "_throughput_modifier";
 
-		if (key == "agricultural_output_modifier") {
+		if (key == "agricultural_employment_capacity_modifier") {
+			return std::make_unique<agricultural_employment_capacity_modifier_effect<scope_type>>(value);
+		} else if (key == "agricultural_output_modifier") {
 			return std::make_unique<agricultural_output_modifier_effect<scope_type>>(value);
 		} else if (key == "industrial_output_modifier") {
 			return std::make_unique<industrial_output_modifier_effect<scope_type>>(value);
@@ -344,6 +348,8 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<militancy_modifier_effect<scope_type>>(value);
 		} else if (key == "mineral_output_modifier") {
 			return std::make_unique<mineral_output_modifier_effect<scope_type>>(value);
+		} else if (key == "mining_employment_capacity_modifier") {
+			return std::make_unique<mining_employment_capacity_modifier_effect<scope_type>>(value);
 		} else if (key == "monthly_militancy") {
 			return std::make_unique<militancy_modifier_effect<scope_type>>(decimillesimal_int(value) * defines::get()->get_default_months_per_turn());
 		} else if (key == "resource_output_modifier") {
