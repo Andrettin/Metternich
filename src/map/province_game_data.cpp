@@ -2315,6 +2315,10 @@ void province_game_data::on_employment_capacity_modifier_changed(const employmen
 {
 	//recalculate the affected employment capacity for holdings in this province
 	for (const site *site : this->get_holding_sites()) {
+		if (!site->is_holding() || !site->get_game_data()->is_built()) {
+			continue;
+		}
+
 		site->get_game_data()->calculate_employment_capacity(capacity_type);
 	}
 }

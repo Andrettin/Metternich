@@ -768,6 +768,7 @@ QCoro::Task<void> site_game_data::set_owner(const domain *owner)
 		owner->get_game_data()->on_coastal_province_naval_range_changed(this->get_province(), new_owner_new_province_naval_range - new_owner_old_province_naval_range);
 	}
 
+	this->calculate_employment_capacities();
 	this->calculate_commodity_outputs();
 
 	if (game::get()->is_running()) {
@@ -2698,6 +2699,13 @@ void site_game_data::calculate_employment_capacity(const employment_capacity_typ
 	}
 	
 	this->set_employment_capacity(capacity_type, capacity);
+}
+
+void site_game_data::calculate_employment_capacities()
+{
+	for (const auto &[capacity_type, base_capacity] : this->base_employment_capacities) {
+		this->calculate_employment_capacity(capacity_type);
+	}
 }
 
 int64_t site_game_data::get_available_employment_capacity(const employment_capacity_type *capacity_type) const

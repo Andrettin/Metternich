@@ -497,6 +497,7 @@ public:
 	int64_t get_employment_capacity(const employment_capacity_type *capacity_type) const;
 	void set_employment_capacity(const employment_capacity_type *capacity_type, const int64_t capacity);
 	void calculate_employment_capacity(const employment_capacity_type *capacity_type);
+	void calculate_employment_capacities();
 
 	int64_t get_available_employment_capacity(const employment_capacity_type *capacity_type) const;
 	int64_t get_available_employment_input_capacity(const employment_type *employment_type) const;
