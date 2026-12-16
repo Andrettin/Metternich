@@ -208,21 +208,38 @@ bool domain_government::can_have_law(const metternich::law *law) const
 	return true;
 }
 
-bool domain_government::can_gain_law(const law *law) const
+bool domain_government::can_gain_law(const law *law, std::string *ungainable_reason) const
 {
 	if (!this->can_have_law(law)) {
 		return false;
 	}
 
 	if (vector::contains(this->get_game_data()->get_government_type()->get_forbidden_laws(), law)) {
+		if (ungainable_reason != nullptr) {
+			*ungainable_reason = "Not allowed for the current government type";
+		}
 		return false;
 	}
 
 	if (law->get_gain_conditions() != nullptr && !law->get_gain_conditions()->check(this->domain)) {
+		if (ungainable_reason != nullptr) {
+			*ungainable_reason = std::format("Requirements: {}", law->get_gain_conditions()->get_conditions_string(0, true));
+		}
 		return false;
 	}
 
 	return true;
+}
+
+QString domain_government::can_gain_law_qstring(const metternich::law *law) const
+{
+	std::string ungainable_reason;
+	const bool can_gain = this->can_gain_law(law, &ungainable_reason);
+	if (!can_gain) {
+		return QString::fromStdString(ungainable_reason);
+	}
+
+	return QString();
 }
 
 bool domain_government::can_enact_law(const metternich::law *law) const

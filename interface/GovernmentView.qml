@@ -152,8 +152,15 @@ Item {
 							onHoveredChanged: {
 								if (hovered) {
 									status_text = law.name
-									middle_status_text = costs_string
-									right_status_text = modifier_string
+									
+									var ungainable_reason = domain_government.can_gain_law_qstring(law)
+									if (ungainable_reason.length === 0 || law === current_law) {
+										middle_status_text = costs_string
+										right_status_text = modifier_string
+									} else {
+										middle_status_text = format_text(ungainable_reason)
+										right_status_text = ""
+									}
 								} else if (status_text === law.name) {
 									status_text = ""
 									middle_status_text = ""
