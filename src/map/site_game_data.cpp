@@ -2687,6 +2687,9 @@ void site_game_data::calculate_employment_capacity(const employment_capacity_typ
 	
 	int64_t employment_capacity_modifier = this->get_employment_capacity_modifier(capacity_type);
 	employment_capacity_modifier += this->get_province()->get_game_data()->get_employment_capacity_modifier(capacity_type);
+	if (this->get_owner() != nullptr) {
+		employment_capacity_modifier += this->get_owner()->get_economy()->get_employment_capacity_modifier(capacity_type);
+	}
 	if (employment_capacity_modifier != 0) {
 		capacity *= 100 + employment_capacity_modifier;
 		capacity /= 100;
