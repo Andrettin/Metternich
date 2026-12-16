@@ -179,11 +179,6 @@ QCoro::Task<void> domain_government::set_law(const law_group *law_group, const l
 		if (law->get_province_taxation_type() != province_taxation_type::none) {
 			this->get_game_data()->get_economy()->set_province_taxation_type(law->get_province_taxation_type());
 		}
-
-		if (game::get()->is_running() && law->get_effects() != nullptr) {
-			context ctx(this->domain);
-			co_await law->get_effects()->do_effects(this->domain, ctx);
-		}
 	}
 
 	co_await this->get_game_data()->check_government_type();
@@ -252,6 +247,11 @@ QCoro::Task<void> domain_government::enact_law_coro(const law *law)
 	}
 
 	co_await this->set_law(law->get_group(), law);
+
+	if (law->get_effects() != nullptr) {
+		context ctx(this->domain);
+		co_await law->get_effects()->do_effects(this->domain, ctx);
+	}
 }
 
 int domain_government::get_total_law_cost_modifier() const
