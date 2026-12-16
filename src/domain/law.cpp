@@ -65,6 +65,10 @@ void law::initialize()
 		this->required_technology->add_enabled_law(this);
 	}
 
+	if (this->ai_chance == nullptr) {
+		this->ai_chance = std::make_unique<factor<domain>>(100);
+	}
+
 	named_data_entry::initialize();
 }
 
