@@ -8,6 +8,9 @@ industrial_company = {
 national_bank = {
 	name = "National Bank"
 	required_technology = banking
+	conditions = {
+		law = financial_reform
+	}
 	modifier = {
 		yearly_inflation_change = -0.1
 	}

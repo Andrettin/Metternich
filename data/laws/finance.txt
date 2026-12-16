@@ -1,0 +1,24 @@
+no_financial_reform = {
+	name = "No Reform"
+	group = finance
+	icon = chest
+	commodity_costs = {
+		wealth = 1gb
+	}
+	modifier = {
+		monthly_militancy = -0.005
+	}
+}
+
+financial_reform = {
+	name = "Financial Reform"
+	group = finance
+	icon = chest
+	required_technology = banking
+	commodity_costs = {
+		wealth = 1gb
+	}
+	modifier = {
+		taxation_efficiency = 10
+	}
+}

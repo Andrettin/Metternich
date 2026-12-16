@@ -38,6 +38,11 @@ taxation = {
 	default_law = moderate_taxation
 }
 
+finance = {
+	name = "Finance"
+	default_law = no_financial_reform
+}
+
 trade = {
 	name = "Trade"
 	default_law = no_trade_law
