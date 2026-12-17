@@ -15,6 +15,7 @@ namespace archimedes {
 
 namespace metternich {
 
+class civilian_unit_type;
 class domain;
 class icon;
 class province;
@@ -65,6 +66,16 @@ public:
 	int get_transport_level() const
 	{
 		return this->transport_level;
+	}
+
+	const std::vector<const civilian_unit_type *> &get_builder_civilian_unit_types() const
+	{
+		return this->builder_civilian_unit_types;
+	}
+
+	void add_builder_civilian_unit_type(const civilian_unit_type *civilian_unit_type)
+	{
+		this->builder_civilian_unit_types.push_back(civilian_unit_type);
 	}
 
 	const skill *get_construction_skill() const
@@ -118,6 +129,7 @@ private:
 	const metternich::icon *icon = nullptr;
 	std::filesystem::path image_filepath;
 	int transport_level = 0;
+	std::vector<const civilian_unit_type *> builder_civilian_unit_types;
 	const skill *construction_skill = nullptr;
 	pathway *required_pathway = nullptr;
 	technology *required_technology = nullptr;

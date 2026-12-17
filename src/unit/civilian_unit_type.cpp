@@ -25,7 +25,9 @@ void civilian_unit_type::process_gsml_scope(const gsml_data &scope)
 		}
 	} else if (tag == "buildable_pathways") {
 		for (const std::string &value : values) {
-			this->buildable_pathways.insert(pathway::get(value));
+			pathway *pathway = pathway::get(value);
+			pathway->add_builder_civilian_unit_type(this);
+			this->buildable_pathways.insert(pathway);
 		}
 	} else if (tag == "buildable_buildings") {
 		for (const std::string &value : values) {
