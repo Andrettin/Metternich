@@ -2330,14 +2330,22 @@ QCoro::Task<void> game::create_exploration_diplomatic_map_image()
 
 	const domain_game_data *domain_game_data = this->get_player_domain()->get_game_data();
 
+	std::vector<bool> province_exploration;
+	province_exploration.resize(province::get_all().size());
+	for (const province *province : map::get()->get_provinces()) {
+		province_exploration[province->get_index()] = domain_game_data->is_province_explored(province);
+	}
+
 	for (int y = 0; y < this->exploration_diplomatic_map_image.height(); ++y) {
 		QRgb *image_data_line = reinterpret_cast<QRgb *>(this->exploration_diplomatic_map_image.scanLine(y));
 
 		for (int x = 0; x < this->exploration_diplomatic_map_image.width(); ++x) {
 			const QPoint pixel_pos = QPoint(x, y);
 			const QPoint tile_pos = tile_scale < 1 ? pixel_pos / tile_scale : pixel_pos;
+			const tile *tile = map::get()->get_tile(tile_pos);
+			const size_t tile_province_index = tile->get_province_index();
 
-			if (domain_game_data->is_tile_explored(tile_pos)) {
+			if (province_exploration[tile_province_index]) {
 				continue;
 			}
 
