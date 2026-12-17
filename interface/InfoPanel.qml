@@ -846,9 +846,10 @@ Rectangle {
 			
 			onClicked: {
 				if (selected_province.game_data.is_task_underway(task_type, metternich.game.player_domain)) {
-					cancel_pathway_construction_dialog.province = selected_province
-					cancel_pathway_construction_dialog.open()
-					cancel_pathway_construction_dialog.receive_focus()
+					cancel_province_task_dialog.province = selected_province
+					cancel_province_task_dialog.task_type = task_type
+					cancel_province_task_dialog.open()
+					cancel_province_task_dialog.receive_focus()
 				} else {
 					if (selected_province.game_data.can_do_task(task_type, metternich.game.player_domain).length === 0) {
 						selected_province.game_data.do_task(task_type, metternich.game.player_domain)

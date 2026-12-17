@@ -605,6 +605,9 @@ public:
 	bool is_task_underway(const province_task_type task_type, const domain *domain) const;
 	Q_INVOKABLE bool is_task_underway(const int task_type, const metternich::domain *domain) const;
 
+	[[nodiscard]] QCoro::Task<void> cancel_task_coro(const province_task_type task_type, const domain *domain);
+	Q_INVOKABLE QCoro::QmlTask cancel_task(const int task_type, const metternich::domain *domain);
+
 	const icon *get_task_icon(const province_task_type task_type) const;
 	Q_INVOKABLE const metternich::icon *get_task_icon(const int task_type) const;
 

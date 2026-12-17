@@ -3102,6 +3102,32 @@ bool province_game_data::is_task_underway(const int task_type, const domain *dom
 	return this->is_task_underway(static_cast<province_task_type>(task_type), domain);
 }
 
+QCoro::Task<void> province_game_data::cancel_task_coro(const province_task_type task_type, const domain *domain)
+{
+	switch (task_type) {
+		case province_task_type::pathway_construction:
+			co_await this->cancel_pathway_construction_coro();
+			break;
+		case province_task_type::exploration:
+			for (civilian_unit *civilian_unit : this->get_civilian_units()) {
+				if (civilian_unit->is_exploring() && civilian_unit->get_owner() == domain) {
+					co_await civilian_unit->cancel_work(false);
+					break;
+				}
+			}
+			break;
+		default:
+			break;
+	}
+
+	emit tasks_changed();
+}
+
+QCoro::QmlTask province_game_data::cancel_task(const int task_type, const domain *domain)
+{
+	return this->cancel_task_coro(static_cast<province_task_type>(task_type), domain);
+}
+
 const icon *province_game_data::get_task_icon(const province_task_type task_type) const
 {
 	switch (task_type) {

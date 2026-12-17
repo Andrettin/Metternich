@@ -146,8 +146,8 @@ Item {
 		id: cancel_construction_dialog
 	}
 	
-	CancelPathwayConstructionDialog {
-		id: cancel_pathway_construction_dialog
+	CancelProvinceTaskDialog {
+		id: cancel_province_task_dialog
 	}
 	
 	BuildBuildingChoiceDialog {

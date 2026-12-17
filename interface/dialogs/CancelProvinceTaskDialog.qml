@@ -3,13 +3,13 @@ import QtQuick.Controls
 import ".."
 
 DialogBase {
-	id: cancel_construction_dialog
+	id: cancel_task_dialog
 	width: 256 * scale_factor
 	height: no_button.y + no_button.height + 8 * scale_factor
-	title: "Cancel Pathway Construction?"
+	title: "Cancel Task?"
 	
 	property var province: null
-	readonly property var under_construction_pathway: province ? province.game_data.under_construction_pathway : null
+	property int task_type: null
 	
 	SmallText {
 		id: text
@@ -19,7 +19,7 @@ DialogBase {
 		anchors.leftMargin: 8 * scale_factor
 		anchors.right: parent.right
 		anchors.rightMargin: 8 * scale_factor
-		text: under_construction_pathway ? ("Do you wish to cancel the construction of a " + under_construction_pathway.name + " here?") : ""
+		text: "Are you sure that you wish to cancel this task?"
 		wrapMode: Text.WordWrap
 		horizontalAlignment: Text.AlignHCenter
 	}
@@ -31,9 +31,9 @@ DialogBase {
 		anchors.horizontalCenter: parent.horizontalCenter
 		text: "Yes"
 		onClicked: {
-			province.game_data.cancel_pathway_construction()
+			province.game_data.cancel_task(task_type, metternich.game.player_domain)
 			province = null
-			cancel_construction_dialog.close()
+			cancel_task_dialog.close()
 		}
 	}
 	
@@ -45,7 +45,7 @@ DialogBase {
 		text: "No"
 		onClicked: {
 			province = null
-			cancel_construction_dialog.close()
+			cancel_task_dialog.close()
 		}
 	}
 }
