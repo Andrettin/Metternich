@@ -828,7 +828,7 @@ Rectangle {
 			enabled: selected_province !== null && (selected_province.game_data.under_construction_pathway || can_build_pathway)
 			tooltip: enabled ? "" : small_text(unbuildable_reason)
 			
-			//the turn if referenced here so that this property updates whenever a turn passes
+			//the turn is referenced here so that this property updates whenever a turn passes
 			readonly property var buildable_pathway: selected_province !== null && selected_province.game_data.owner === metternich.game.player_domain && selected_province.game_data.under_construction_pathway === null && metternich.game.turn >= 0 ? selected_province.game_data.get_buildable_pathway(false, false) : null
 			
 			readonly property string unbuildable_reason: selected_province !== null && buildable_pathway && selected_province.game_data.under_construction_pathway === null && metternich.game.turn >= 0 ? selected_province.game_data.can_build_pathway_qstring(buildable_pathway, true, true) : ""
