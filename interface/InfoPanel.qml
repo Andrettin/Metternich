@@ -843,7 +843,7 @@ Rectangle {
 			readonly property string undoable_reason: selected_province !== null && can_potentially_do_task && !is_task_underway && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 && metternich.game.player_domain.game_data.economy.stored_commodities.length >= 0 ? selected_province.game_data.can_do_task(task_type, metternich.game.player_domain) : ""
 			readonly property bool can_do_task: undoable_reason.length === 0
 			
-			readonly property bool is_task_underway: selected_province !== null && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 ? selected_province.game_data.is_task_underway(task_type) : false
+			readonly property bool is_task_underway: selected_province !== null && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 ? selected_province.game_data.is_task_underway(task_type, metternich.game.player_domain) : false
 			
 			onClicked: {
 				if (selected_province.game_data.is_task_underway(task_type, metternich.game.player_domain)) {
@@ -871,7 +871,7 @@ Rectangle {
 			}
 			
 			function update_status_text() {
-				if (selected_province.game_data.is_task_underway(task_type, metternich.game.player_domain) !== null) {
+				if (selected_province.game_data.is_task_underway(task_type, metternich.game.player_domain)) {
 					status_text = "Cancel " + selected_province.game_data.under_construction_pathway.name + " construction"
 					middle_status_text = ""
 				} else {
