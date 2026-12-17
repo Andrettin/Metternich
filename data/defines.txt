@@ -7,6 +7,7 @@ default_base_terrain = plains
 unexplored_terrain = unexplored
 default_space_terrain = space
 exploration_enabled = true
+exploration_skill = survival
 
 default_scenario = margraviate_of_austria
 default_months_per_turn = 3

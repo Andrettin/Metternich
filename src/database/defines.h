@@ -6,7 +6,7 @@
 #include "util/decimillesimal_int.h"
 #include "util/singleton.h"
 
-Q_MOC_INCLUDE("character/domain_skill.h")
+Q_MOC_INCLUDE("character/skill.h")
 Q_MOC_INCLUDE("domain/institution_type.h")
 Q_MOC_INCLUDE("domain/office.h")
 Q_MOC_INCLUDE("domain/subject_type.h")
@@ -28,13 +28,13 @@ namespace metternich {
 class building_class;
 class commodity;
 class commodity_unit;
-class domain_skill;
 class icon;
 class institution_type;
 class music;
 class office;
 class portrait;
 class scenario;
+class skill;
 class sound;
 class subject_type;
 class terrain_type;
@@ -57,6 +57,7 @@ class defines final : public defines_base, public singleton<defines>
 	Q_PROPERTY(const metternich::terrain_type* unexplored_terrain MEMBER unexplored_terrain READ get_unexplored_terrain NOTIFY changed)
 	Q_PROPERTY(const metternich::terrain_type* default_space_terrain MEMBER default_space_terrain READ get_default_space_terrain NOTIFY changed)
 	Q_PROPERTY(bool exploration_enabled MEMBER exploration_enabled READ is_exploration_enabled NOTIFY changed)
+	Q_PROPERTY(const metternich::skill* exploration_skill MEMBER exploration_skill READ get_exploration_skill NOTIFY changed)
 	Q_PROPERTY(const metternich::commodity* wealth_commodity MEMBER wealth_commodity READ get_wealth_commodity NOTIFY changed)
 	Q_PROPERTY(const metternich::commodity* regency_commodity MEMBER regency_commodity READ get_regency_commodity NOTIFY changed)
 	Q_PROPERTY(const metternich::commodity* piety_commodity MEMBER piety_commodity NOTIFY changed)
@@ -206,6 +207,11 @@ public:
 	bool is_exploration_enabled() const
 	{
 		return this->exploration_enabled;
+	}
+
+	const skill *get_exploration_skill() const
+	{
+		return this->exploration_skill;
 	}
 
 	const commodity_map<int> &get_holding_commodity_bonuses() const
@@ -433,6 +439,7 @@ private:
 	const terrain_type *unexplored_terrain = nullptr;
 	const terrain_type *default_space_terrain = nullptr;
 	bool exploration_enabled = true;
+	const skill *exploration_skill = nullptr;
 	commodity_map<int> holding_commodity_bonuses;
 	commodity_map<int> river_holding_commodity_bonuses;
 	const commodity *wealth_commodity = nullptr;
