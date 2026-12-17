@@ -171,7 +171,7 @@ QCoro::Task<void> civilian_unit::do_turn()
 		if (this->work_progress == 100) {
 			this->set_work_progress(std::nullopt);
 
-			if (this->exploring) {
+			if (this->is_exploring()) {
 				//set the adjacent provinces to explored for the owner player
 				for (const metternich::province *neighbor_province : this->get_province()->get_map_data()->get_neighbor_provinces()) {
 					if (!this->get_owner()->get_game_data()->is_province_explored(neighbor_province)) {
@@ -251,7 +251,7 @@ bool civilian_unit::can_have_type(const civilian_unit_type *type) const
 		return true;
 	}
 
-	if (this->exploring && !type->is_explorer()) {
+	if (this->is_exploring() && !type->is_explorer()) {
 		return false;
 	}
 
@@ -832,7 +832,7 @@ void civilian_unit::increment_work_progress()
 
 	decimillesimal_int progress_change(100);
 
-	if (this->exploring) {
+	if (this->is_exploring()) {
 		progress_change = decimillesimal_int::min(progress_change, decimillesimal_int(100) / civilian_unit::exploration_turns);
 	}
 
@@ -900,6 +900,10 @@ std::vector<const civilian_unit_type *> civilian_unit::get_task_civilian_unit_ty
 		return this->get_under_construction_pathway()->get_builder_civilian_unit_types();
 	}
 
+	if (this->is_exploring()) {
+		return civilian_unit_type::get_explorer_civilian_unit_types();
+	}
+
 	return { this->get_type() };
 }
 
@@ -911,6 +915,10 @@ const skill *civilian_unit::get_task_skill() const
 
 	if (this->get_under_construction_pathway() != nullptr) {
 		return this->get_under_construction_pathway()->get_construction_skill();
+	}
+
+	if (this->is_exploring()) {
+		return defines::get()->get_exploration_skill();
 	}
 
 	return nullptr;

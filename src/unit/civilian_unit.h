@@ -165,6 +165,11 @@ public:
 	Q_INVOKABLE bool can_build_on_tile() const;
 	Q_INVOKABLE void build_on_tile();
 
+	bool is_exploring() const
+	{
+		return this->exploring;
+	}
+
 	[[nodiscard]] QCoro::Task<void> cancel_work(const bool disbanding);
 
 	Q_INVOKABLE QCoro::QmlTask cancel_work()
