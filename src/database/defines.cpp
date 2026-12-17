@@ -152,7 +152,7 @@ void defines::check() const
 		throw std::runtime_error("The default scenario has a parent scenario.");
 	}
 
-	if (this->is_exploration_enabled() && this->get_exploration_skill()  == nullptr) {
+	if (this->is_exploration_enabled() && this->get_exploration_skill() == nullptr) {
 		throw std::runtime_error("Exploration is enabled, but no exploration skill has been defined.");
 	}
 

@@ -3207,6 +3207,11 @@ QDate domain_game_data::get_historical_ruler_end_date(const character *character
 	return QDate();
 }
 
+QVariantList domain_game_data::get_civilian_units_qvariant_list() const
+{
+	return container::to_qvariant_list(this->get_civilian_units());
+}
+
 const character *domain_game_data::get_best_civilian_unit_character(std::vector<const civilian_unit_type *> civilian_unit_types, const skill *task_skill) const
 {
 	if (this->is_under_anarchy()) {
@@ -3302,6 +3307,10 @@ civilian_unit *domain_game_data::create_civilian_unit(const std::vector<const ci
 void domain_game_data::add_civilian_unit(qunique_ptr<civilian_unit> &&civilian_unit)
 {
 	this->civilian_units.push_back(std::move(civilian_unit));
+
+	if (game::get()->is_running()) {
+		emit civilian_units_changed();
+	}
 }
 
 void domain_game_data::remove_civilian_unit(civilian_unit *civilian_unit)
@@ -3313,6 +3322,10 @@ void domain_game_data::remove_civilian_unit(civilian_unit *civilian_unit)
 			this->civilian_units.erase(this->civilian_units.begin() + i);
 			return;
 		}
+	}
+
+	if (game::get()->is_running()) {
+		emit civilian_units_changed();
 	}
 }
 

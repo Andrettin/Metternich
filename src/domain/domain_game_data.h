@@ -135,6 +135,7 @@ class domain_game_data final :
 	Q_PROPERTY(QVariantList scripted_modifiers READ get_scripted_modifiers_qvariant_list NOTIFY scripted_modifiers_changed)
 	Q_PROPERTY(QVariantList characters READ get_characters_qvariant_list NOTIFY characters_changed)
 	Q_PROPERTY(QVariantList historical_rulers READ get_historical_rulers_qvariant_list NOTIFY characters_changed)
+	Q_PROPERTY(QVariantList civilian_units READ get_civilian_units_qvariant_list NOTIFY civilian_units_changed)
 	Q_PROPERTY(int explored_province_count READ get_explored_province_count NOTIFY explored_provinces_changed)
 	Q_PROPERTY(QVariantList active_journal_entries READ get_active_journal_entries_qvariant_list NOTIFY journal_entries_changed)
 	Q_PROPERTY(QVariantList inactive_journal_entries READ get_inactive_journal_entries_qvariant_list NOTIFY journal_entries_changed)
@@ -669,6 +670,7 @@ public:
 		return this->civilian_units;
 	}
 
+	QVariantList get_civilian_units_qvariant_list() const;
 	const character *get_best_civilian_unit_character(std::vector<const civilian_unit_type *> civilian_unit_types, const skill *task_skill) const;
 	civilian_unit *create_civilian_unit(const std::vector<const civilian_unit_type *> &civilian_unit_types, const province *deployment_province, const skill *task_skill);
 	void add_civilian_unit(qunique_ptr<civilian_unit> &&civilian_unit);
@@ -858,6 +860,7 @@ signals:
 	void item_slots_changed();
 	void scripted_modifiers_changed();
 	void characters_changed();
+	void civilian_units_changed();
 	void explored_provinces_changed();
 	void prospected_tiles_changed();
 	void journal_entries_changed();

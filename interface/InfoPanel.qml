@@ -829,9 +829,10 @@ Rectangle {
 			tooltip: enabled ? "" : small_text(unbuildable_reason)
 			
 			//the turn is referenced here so that this property updates whenever a turn passes
-			readonly property var buildable_pathway: selected_province !== null && selected_province.game_data.owner === metternich.game.player_domain && selected_province.game_data.under_construction_pathway === null && metternich.game.turn >= 0 ? selected_province.game_data.get_buildable_pathway(false, false) : null
+			//the player domain civilian units are referenced here so that this property updates whenever a civilian unit is deployed or disbanded
+			readonly property var buildable_pathway: selected_province !== null && selected_province.game_data.owner === metternich.game.player_domain && selected_province.game_data.under_construction_pathway === null && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 ? selected_province.game_data.get_buildable_pathway(false, false) : null
 			
-			readonly property string unbuildable_reason: selected_province !== null && buildable_pathway && selected_province.game_data.under_construction_pathway === null && metternich.game.turn >= 0 ? selected_province.game_data.can_build_pathway_qstring(buildable_pathway, true, true) : ""
+			readonly property string unbuildable_reason: selected_province !== null && buildable_pathway && selected_province.game_data.under_construction_pathway === null && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 ? selected_province.game_data.can_build_pathway_qstring(buildable_pathway, true, true) : ""
 			readonly property bool can_build_pathway: unbuildable_reason.length === 0
 			
 			onClicked: {
