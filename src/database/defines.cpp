@@ -156,6 +156,10 @@ void defines::check() const
 		throw std::runtime_error("Exploration is enabled, but no exploration skill has been defined.");
 	}
 
+	if (this->is_exploration_enabled() && this->get_exploration_icon() == nullptr) {
+		throw std::runtime_error("Exploration is enabled, but no exploration icon has been defined.");
+	}
+
 	if (this->get_domain_income_unit() == nullptr) {
 		throw std::runtime_error("No domain income unit has been defined.");
 	}
