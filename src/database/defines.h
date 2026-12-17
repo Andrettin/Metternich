@@ -58,6 +58,7 @@ class defines final : public defines_base, public singleton<defines>
 	Q_PROPERTY(const metternich::terrain_type* default_space_terrain MEMBER default_space_terrain READ get_default_space_terrain NOTIFY changed)
 	Q_PROPERTY(bool exploration_enabled MEMBER exploration_enabled READ is_exploration_enabled NOTIFY changed)
 	Q_PROPERTY(const metternich::skill* exploration_skill MEMBER exploration_skill READ get_exploration_skill NOTIFY changed)
+	Q_PROPERTY(const metternich::icon* exploration_icon MEMBER exploration_icon READ get_exploration_icon NOTIFY changed)
 	Q_PROPERTY(const metternich::commodity* wealth_commodity MEMBER wealth_commodity READ get_wealth_commodity NOTIFY changed)
 	Q_PROPERTY(const metternich::commodity* regency_commodity MEMBER regency_commodity READ get_regency_commodity NOTIFY changed)
 	Q_PROPERTY(const metternich::commodity* piety_commodity MEMBER piety_commodity NOTIFY changed)
@@ -212,6 +213,11 @@ public:
 	const skill *get_exploration_skill() const
 	{
 		return this->exploration_skill;
+	}
+
+	const icon *get_exploration_icon() const
+	{
+		return this->exploration_icon;
 	}
 
 	const commodity_map<int> &get_holding_commodity_bonuses() const
@@ -440,6 +446,7 @@ private:
 	const terrain_type *default_space_terrain = nullptr;
 	bool exploration_enabled = true;
 	const skill *exploration_skill = nullptr;
+	const icon *exploration_icon = nullptr;
 	commodity_map<int> holding_commodity_bonuses;
 	commodity_map<int> river_holding_commodity_bonuses;
 	const commodity *wealth_commodity = nullptr;
