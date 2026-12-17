@@ -319,7 +319,7 @@ Item {
 				return
 			}
 			
-			var effects_string = pathway.get_modifier_string(province, false)
+			var effects_string = pathway.get_modifier_qstring(province, false)
 			
 			var dialog = notification_dialog_component.createObject(map_view, {
 				title: "Pathway Built",
