@@ -866,17 +866,14 @@ Rectangle {
 					update_status_text()
 				} else {
 					status_text = ""
-					middle_status_text = ""
 				}
 			}
 			
 			function update_status_text() {
 				if (selected_province.game_data.is_task_underway(task_type, metternich.game.player_domain)) {
 					status_text = "Cancel " + selected_province.game_data.under_construction_pathway.name + " construction"
-					middle_status_text = ""
 				} else {
-					status_text = "Build " + buildable_pathway.name
-					middle_status_text = can_do_task ? buildable_pathway.get_modifier_string(selected_province, true) : buildable_pathway.get_commodity_costs_string_for_province(selected_province, true)
+					status_text = format_text("Build " + buildable_pathway.name + "\t\t" + buildable_pathway.get_commodity_costs_string_for_province(selected_province, true) + "\t\t" + buildable_pathway.get_modifier_string(selected_province, true))
 				}
 			}
 		}
