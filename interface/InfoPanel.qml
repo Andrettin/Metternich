@@ -829,25 +829,31 @@ Rectangle {
 		IconButton {
 			id: build_pathway_button
 			icon_identifier: can_potentially_do_task ? (selected_province.game_data.get_task_icon(task_type).identifier + (can_do_task ? "" : "/grayscale")) : "skull"
-			visible: selected_province !== null && selected_province.game_data.owner === metternich.game.player_domain && (selected_province.game_data.under_construction_pathway || can_potentially_do_task)
-			enabled: selected_province !== null && (selected_province.game_data.under_construction_pathway || can_do_task)
+			visible: selected_province !== null && selected_province.game_data.owner === metternich.game.player_domain && (is_task_underway || can_potentially_do_task)
+			enabled: selected_province !== null && (is_task_underway || can_do_task)
 			tooltip: enabled ? "" : small_text(undoable_reason)
 			
 			readonly property int task_type: InfoPanel.ProvinceTaskType.PathwayConstruction
 			
 			//the turn is referenced here so that this property updates whenever a turn passes
 			//the player domain civilian units are referenced here so that this property updates whenever a civilian unit is deployed or disbanded
-			readonly property var buildable_pathway: selected_province !== null && selected_province.game_data.owner === metternich.game.player_domain && selected_province.game_data.under_construction_pathway === null && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 ? selected_province.game_data.get_buildable_pathway(false, false) : null
+			readonly property var buildable_pathway: selected_province !== null && selected_province.game_data.owner === metternich.game.player_domain && !is_task_underway && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 ? selected_province.game_data.get_buildable_pathway(false, false) : null
 			readonly property bool can_potentially_do_task: buildable_pathway !== null
 			
-			readonly property string undoable_reason: selected_province !== null && can_potentially_do_task && selected_province.game_data.under_construction_pathway === null && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 ? selected_province.game_data.can_do_task(task_type, metternich.game.player_domain) : ""
+			readonly property string undoable_reason: selected_province !== null && can_potentially_do_task && !is_task_underway && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 && metternich.game.player_domain.game_data.economy.stored_commodities.length >= 0 ? selected_province.game_data.can_do_task(task_type, metternich.game.player_domain) : ""
 			readonly property bool can_do_task: undoable_reason.length === 0
 			
+			readonly property bool is_task_underway: selected_province !== null && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 ? selected_province.game_data.is_task_underway(task_type) : false
+			
 			onClicked: {
-				if (selected_province.game_data.under_construction_pathway !== null) {
+				if (selected_province.game_data.is_task_underway(task_type, metternich.game.player_domain)) {
 					selected_province.game_data.cancel_pathway_construction()
 				} else {
-					selected_province.game_data.build_pathway(buildable_pathway)
+					if (selected_province.game_data.can_do_task(task_type, metternich.game.player_domain).length === 0) {
+						selected_province.game_data.build_pathway(buildable_pathway)
+					} else {
+						metternich.defines.error_sound.play()
+					}
 				}
 				
 				update_status_text()
@@ -863,8 +869,9 @@ Rectangle {
 			}
 			
 			function update_status_text() {
-				if (selected_province.game_data.under_construction_pathway !== null) {
+				if (selected_province.game_data.is_task_underway(task_type, metternich.game.player_domain) !== null) {
 					status_text = "Cancel " + selected_province.game_data.under_construction_pathway.name + " construction"
+					middle_status_text = ""
 				} else {
 					status_text = "Build " + buildable_pathway.name
 					middle_status_text = can_do_task ? buildable_pathway.get_modifier_string(selected_province, true) : buildable_pathway.get_commodity_costs_string_for_province(selected_province, true)

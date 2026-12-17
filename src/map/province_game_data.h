@@ -598,6 +598,9 @@ public:
 	bool can_do_task(const province_task_type task_type, const domain *domain, std::string &undoable_reason) const;
 	Q_INVOKABLE QString can_do_task(const int task_type, const metternich::domain *domain) const;
 
+	bool is_task_underway(const province_task_type task_type, const domain *domain) const;
+	Q_INVOKABLE bool is_task_underway(const int task_type, const metternich::domain *domain) const;
+
 	const icon *get_task_icon(const province_task_type task_type) const;
 	Q_INVOKABLE const metternich::icon *get_task_icon(const int task_type) const;
 
