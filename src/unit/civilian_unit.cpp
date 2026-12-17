@@ -910,6 +910,10 @@ std::vector<const civilian_unit_type *> civilian_unit::get_task_civilian_unit_ty
 		return this->get_under_construction_building()->get_builder_civilian_unit_types();
 	}
 
+	if (this->get_under_construction_pathway() != nullptr) {
+		return this->get_under_construction_pathway()->get_builder_civilian_unit_types();
+	}
+
 	return { this->get_type() };
 }
 
@@ -917,6 +921,10 @@ const skill *civilian_unit::get_task_skill() const
 {
 	if (this->get_under_construction_building() != nullptr) {
 		return this->get_under_construction_building()->get_construction_skill();
+	}
+
+	if (this->get_under_construction_pathway() != nullptr) {
+		return this->get_under_construction_pathway()->get_construction_skill();
 	}
 
 	return nullptr;
