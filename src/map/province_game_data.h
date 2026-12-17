@@ -101,6 +101,7 @@ class province_game_data final :
 	Q_PROPERTY(QVariantList civilian_units READ get_civilian_units_qvariant_list NOTIFY civilian_units_changed)
 	Q_PROPERTY(QString province_level_taxation READ get_province_level_taxation_qstring NOTIFY province_level_taxation_changed)
 	Q_PROPERTY(QString tolls READ get_tolls_qstring NOTIFY tolls_changed)
+	Q_PROPERTY(int task_count READ get_task_count NOTIFY tasks_changed)
 
 public:
 	explicit province_game_data(const metternich::province *province);
@@ -598,11 +599,19 @@ public:
 	bool can_do_task(const province_task_type task_type, const domain *domain, std::string &undoable_reason) const;
 	Q_INVOKABLE QString can_do_task(const int task_type, const metternich::domain *domain) const;
 
+	[[nodiscard]] QCoro::Task<void> do_task_coro(const province_task_type task_type, const domain *domain);
+	Q_INVOKABLE QCoro::QmlTask do_task(const int task_type, const domain *domain);
+
 	bool is_task_underway(const province_task_type task_type, const domain *domain) const;
 	Q_INVOKABLE bool is_task_underway(const int task_type, const metternich::domain *domain) const;
 
 	const icon *get_task_icon(const province_task_type task_type) const;
 	Q_INVOKABLE const metternich::icon *get_task_icon(const int task_type) const;
+
+	int get_task_count() const
+	{
+		return static_cast<int>(this->get_civilian_units().size());
+	}
 
 	province_game_data &operator =(const province_game_data &other) = delete;
 
@@ -636,6 +645,7 @@ signals:
 	void civilian_units_changed();
 	void province_level_taxation_changed();
 	void tolls_changed();
+	void tasks_changed();
 
 private:
 	const metternich::province *province = nullptr;

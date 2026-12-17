@@ -3043,6 +3043,34 @@ QString province_game_data::can_do_task(const int task_type, const domain *domai
 	return QString();
 }
 
+QCoro::Task<void> province_game_data::do_task_coro(const province_task_type task_type, const domain *domain)
+{
+	switch (task_type) {
+		case province_task_type::pathway_construction:
+		{
+			const metternich::pathway *pathway = this->get_buildable_pathway(false, false);
+			if (pathway == nullptr) {
+				co_return;
+			}
+
+			co_await this->build_pathway_coro(pathway);
+			break;
+		}
+		case province_task_type::exploration:
+			domain->get_game_data()->explore_province(this->province);
+			break;
+		default:
+			break;
+	}
+
+	emit tasks_changed();
+}
+
+QCoro::QmlTask province_game_data::do_task(const int task_type, const domain *domain)
+{
+	return this->do_task_coro(static_cast<province_task_type>(task_type), domain);
+}
+
 bool province_game_data::is_task_underway(const province_task_type task_type, const domain *domain) const
 {
 	switch (task_type) {
