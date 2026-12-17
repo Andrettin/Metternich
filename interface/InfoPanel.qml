@@ -828,8 +828,8 @@ Rectangle {
 		
 		IconButton {
 			id: build_pathway_button
-			icon_identifier: buildable_pathway !== null ? (selected_province.game_data.get_task_icon(task_type).identifier + (can_do_task ? "" : "/grayscale")) : "skull"
-			visible: selected_province !== null && selected_province.game_data.owner === metternich.game.player_domain && (selected_province.game_data.under_construction_pathway || buildable_pathway !== null)
+			icon_identifier: can_potentially_do_task ? (selected_province.game_data.get_task_icon(task_type).identifier + (can_do_task ? "" : "/grayscale")) : "skull"
+			visible: selected_province !== null && selected_province.game_data.owner === metternich.game.player_domain && (selected_province.game_data.under_construction_pathway || can_potentially_do_task)
 			enabled: selected_province !== null && (selected_province.game_data.under_construction_pathway || can_do_task)
 			tooltip: enabled ? "" : small_text(undoable_reason)
 			
@@ -838,8 +838,9 @@ Rectangle {
 			//the turn is referenced here so that this property updates whenever a turn passes
 			//the player domain civilian units are referenced here so that this property updates whenever a civilian unit is deployed or disbanded
 			readonly property var buildable_pathway: selected_province !== null && selected_province.game_data.owner === metternich.game.player_domain && selected_province.game_data.under_construction_pathway === null && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 ? selected_province.game_data.get_buildable_pathway(false, false) : null
+			readonly property bool can_potentially_do_task: buildable_pathway !== null
 			
-			readonly property string undoable_reason: selected_province !== null && buildable_pathway && selected_province.game_data.under_construction_pathway === null && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 ? selected_province.game_data.can_do_task(task_type, metternich.game.player_domain) : ""
+			readonly property string undoable_reason: selected_province !== null && can_potentially_do_task && selected_province.game_data.under_construction_pathway === null && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 ? selected_province.game_data.can_do_task(task_type, metternich.game.player_domain) : ""
 			readonly property bool can_do_task: undoable_reason.length === 0
 			
 			onClicked: {
