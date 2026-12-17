@@ -5,6 +5,7 @@
 #include "economy/commodity_container.h"
 #include "map/terrain_type_container.h"
 
+Q_MOC_INCLUDE("character/skill.h")
 Q_MOC_INCLUDE("technology/technology.h")
 Q_MOC_INCLUDE("ui/icon.h")
 
@@ -17,6 +18,7 @@ namespace metternich {
 class domain;
 class icon;
 class province;
+class skill;
 class technology;
 class tile;
 
@@ -30,6 +32,7 @@ class pathway final : public named_data_entry, public data_type<pathway>
 	Q_PROPERTY(const metternich::icon* icon MEMBER icon READ get_icon NOTIFY changed)
 	Q_PROPERTY(std::filesystem::path image_filepath MEMBER image_filepath WRITE set_image_filepath)
 	Q_PROPERTY(int transport_level MEMBER transport_level READ get_transport_level NOTIFY changed)
+	Q_PROPERTY(const metternich::skill* construction_skill MEMBER construction_skill READ get_construction_skill NOTIFY changed)
 	Q_PROPERTY(metternich::pathway* required_pathway MEMBER required_pathway NOTIFY changed)
 	Q_PROPERTY(metternich::technology* required_technology MEMBER required_technology NOTIFY changed)
 	Q_PROPERTY(metternich::technology* river_crossing_required_technology MEMBER river_crossing_required_technology NOTIFY changed)
@@ -62,6 +65,11 @@ public:
 	int get_transport_level() const
 	{
 		return this->transport_level;
+	}
+
+	const skill *get_construction_skill() const
+	{
+		return this->construction_skill;
 	}
 
 	const pathway *get_required_pathway() const
@@ -110,6 +118,7 @@ private:
 	const metternich::icon *icon = nullptr;
 	std::filesystem::path image_filepath;
 	int transport_level = 0;
+	const skill *construction_skill = nullptr;
 	pathway *required_pathway = nullptr;
 	technology *required_technology = nullptr;
 	technology *river_crossing_required_technology = nullptr;

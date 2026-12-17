@@ -106,6 +106,10 @@ void pathway::check() const
 	assert_throw(this->get_transport_level() > 0);
 
 	assert_log(!this->get_image_filepath().empty());
+
+	if (this->get_construction_skill() == nullptr) {
+		throw std::runtime_error(std::format("Pathway \"{}\" has no construction skill.", this->get_identifier()));
+	}
 }
 
 void pathway::set_image_filepath(const std::filesystem::path &filepath)
