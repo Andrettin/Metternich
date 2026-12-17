@@ -906,15 +906,19 @@ void map::update_minimap_rect(const QRect &tile_rect)
 	std::vector<std::optional<QColor>> province_colors;
 	province_colors.resize(province::get_all().size());
 
-	for (int x = start_x; x <= end_x; ++x) {
-		for (int y = start_y; y <= end_y; ++y) {
+	std::vector<std::pair<QRgb, int>> pixel_color_counts;
+
+	for (int y = start_y; y <= end_y; ++y) {
+		QRgb *image_data_line = reinterpret_cast<QRgb *>(this->minimap_image.scanLine(y));
+
+		for (int x = start_x; x <= end_x; ++x) {
 			const QPoint pixel_pos(x, y);
 			const QPoint base_tile_pos = pixel_pos * tiles_per_pixel;
 
-			color_map<int> color_counts;
+			pixel_color_counts.clear();
 
-			for (int x_offset = 0; x_offset < tiles_per_pixel; ++x_offset) {
-				for (int y_offset = 0; y_offset < tiles_per_pixel; ++y_offset) {
+			for (int y_offset = 0; y_offset < tiles_per_pixel; ++y_offset) {
+				for (int x_offset = 0; x_offset < tiles_per_pixel; ++x_offset) {
 					const QPoint tile_pos = base_tile_pos + QPoint(x_offset, y_offset);
 					const tile *tile = this->get_tile(tile_pos);
 					const size_t tile_province_index = tile->get_province_index();
@@ -924,14 +928,32 @@ void map::update_minimap_rect(const QRect &tile_rect)
 						province_color = province::get_all()[tile_province_index]->get_game_data()->get_minimap_color();
 					}
 
-					++color_counts[province_color.value()];
+					const QRgb color_rgba = province_color.value().rgba();
+
+					bool found_color = false;
+					for (auto &[other_color_rgba, count] : pixel_color_counts) {
+						if (color_rgba == other_color_rgba) {
+							++count;
+							found_color = true;
+							break;
+						}
+					}
+					if (!found_color) {
+						pixel_color_counts.emplace_back(color_rgba, 1);
+					}
 				}
 			}
 
-			const std::optional<QColor> best_color = archimedes::map::get_highest_value_key(color_counts);
-			assert_throw(best_color.has_value() && best_color.value().isValid());
+			QRgb best_color_rgba{};
+			int best_count = 0;
+			for (const auto &[color_rgba, count] : pixel_color_counts) {
+				if (count > best_count) {
+					best_color_rgba = color_rgba;
+					best_count = count;
+				}
+			}
 
-			this->minimap_image.setPixelColor(pixel_pos, best_color.value());
+			image_data_line[x] = best_color_rgba;
 		}
 	}
 }
