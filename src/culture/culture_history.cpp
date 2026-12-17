@@ -19,7 +19,7 @@ QCoro::Task<void> culture_history::apply_to_domain(const domain *domain) const
 			continue;
 		}
 
-		co_await domain_game_data->explore_province(province);
+		co_await domain_game_data->on_province_explored(province);
 	}
 
 	for (const region *region : this->get_explored_regions()) {
@@ -28,7 +28,7 @@ QCoro::Task<void> culture_history::apply_to_domain(const domain *domain) const
 				continue;
 			}
 
-			co_await domain_game_data->explore_province(province);
+			co_await domain_game_data->on_province_explored(province);
 		}
 	}
 }

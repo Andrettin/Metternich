@@ -491,7 +491,7 @@ QCoro::Task<void> military_unit::move_to_province(const metternich::province *pr
 					continue;
 				}
 
-				co_await this->get_owner()->get_game_data()->explore_province(neighbor_province);
+				co_await this->get_owner()->get_game_data()->on_province_explored(neighbor_province);
 			}
 		}
 	}

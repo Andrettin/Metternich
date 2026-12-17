@@ -1362,7 +1362,7 @@ QCoro::Task<void> domain_game_data::add_province(const province *province)
 {
 	const bool was_alive = this->is_alive();
 
-	co_await this->explore_province(province);
+	co_await this->on_province_explored(province);
 
 	this->provinces.push_back(province);
 
@@ -1597,7 +1597,7 @@ QCoro::Task<void> domain_game_data::add_site(const site *site)
 	const bool was_alive = this->is_alive();
 
 	const province *site_province = site->get_map_data()->get_province();
-	co_await this->explore_province(site_province);
+	co_await this->on_province_explored(site_province);
 
 	this->sites.push_back(site);
 
@@ -3482,7 +3482,7 @@ bool domain_game_data::can_explore_province(const province *province, const bool
 	return true;
 }
 
-QCoro::Task<void> domain_game_data::explore_province(const province *province)
+QCoro::Task<void> domain_game_data::on_province_explored(const province *province)
 {
 	if (this->explored_provinces.contains(province)) {
 		co_return;
@@ -4119,7 +4119,7 @@ QCoro::Task<void> domain_game_data::release_domain(const metternich::domain *rel
 
 	//the released domain should get the same explored provinces as its previous owner
 	for (const province *explored_province : this->get_explored_provinces()) {
-		co_await releasable_domain->get_game_data()->explore_province(explored_province);
+		co_await releasable_domain->get_game_data()->on_province_explored(explored_province);
 	}
 
 	//ensure the released domain has an appropriate government, culture, religion and ruler

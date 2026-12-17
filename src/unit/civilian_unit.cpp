@@ -175,7 +175,7 @@ QCoro::Task<void> civilian_unit::do_turn()
 				//set the adjacent provinces to explored for the owner player
 				for (const metternich::province *neighbor_province : this->get_province()->get_map_data()->get_neighbor_provinces()) {
 					if (!this->get_owner()->get_game_data()->is_province_explored(neighbor_province)) {
-						co_await this->get_owner()->get_game_data()->explore_province(neighbor_province);
+						co_await this->get_owner()->get_game_data()->on_province_explored(neighbor_province);
 					}
 				}
 
