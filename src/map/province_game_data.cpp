@@ -2689,6 +2689,7 @@ void province_game_data::remove_civilian_unit(civilian_unit *civilian_unit)
 	std::erase(this->civilian_units, civilian_unit);
 
 	emit civilian_units_changed();
+	emit tasks_changed();
 }
 
 void province_game_data::calculate_site_commodity_outputs()

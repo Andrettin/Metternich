@@ -600,7 +600,7 @@ public:
 	Q_INVOKABLE QString can_do_task(const int task_type, const metternich::domain *domain) const;
 
 	[[nodiscard]] QCoro::Task<void> do_task_coro(const province_task_type task_type, const domain *domain);
-	Q_INVOKABLE QCoro::QmlTask do_task(const int task_type, const domain *domain);
+	Q_INVOKABLE QCoro::QmlTask do_task(const int task_type, const metternich::domain *domain);
 
 	bool is_task_underway(const province_task_type task_type, const domain *domain) const;
 	Q_INVOKABLE bool is_task_underway(const int task_type, const metternich::domain *domain) const;
