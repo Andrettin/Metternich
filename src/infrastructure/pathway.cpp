@@ -224,7 +224,7 @@ QString pathway::get_modifier_string(const province *province, const bool single
 			str += single_line ? ", " : "\n";
 		}
 
-		str = single_line ? this->get_domain_modifier()->get_single_line_string(province->get_game_data()->get_owner()) : this->get_domain_modifier()->get_string(province->get_game_data()->get_owner());
+		str += single_line ? this->get_domain_modifier()->get_single_line_string(province->get_game_data()->get_owner()) : this->get_domain_modifier()->get_string(province->get_game_data()->get_owner());
 	}
 
 	return QString::fromStdString(str);
