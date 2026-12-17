@@ -170,6 +170,8 @@ public:
 		return this->exploring;
 	}
 
+	void explore();
+
 	[[nodiscard]] QCoro::Task<void> cancel_work(const bool disbanding);
 
 	Q_INVOKABLE QCoro::QmlTask cancel_work()

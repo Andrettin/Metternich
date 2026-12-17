@@ -733,6 +733,7 @@ public:
 	Q_INVOKABLE bool is_province_explored(const metternich::province *province) const;
 	bool is_region_discovered(const region *region) const;
 	bool can_explore_province(const province *province, const bool check_available_builder, std::string *unexplorable_reason = nullptr) const;
+	void explore_province(const province *province);
 	[[nodiscard]] QCoro::Task<void> on_province_explored(const province *province);
 
 	const point_set &get_prospected_tiles() const

@@ -419,8 +419,7 @@ void civilian_unit::move_to(const metternich::province *province)
 	}
 
 	if (this->get_type()->is_explorer() && this->can_explore_province(province)) {
-		this->exploring = true;
-		this->set_work_progress(decimillesimal_int(0));
+		this->explore();
 		return;
 	}
 
@@ -625,6 +624,16 @@ bool civilian_unit::can_build_on_tile() const
 
 void civilian_unit::build_on_tile()
 {
+}
+
+void civilian_unit::explore()
+{
+	assert_throw(this->get_type()->is_explorer());
+	assert_throw(this->can_explore_province(province));
+	assert_throw(!this->exploring);
+
+	this->exploring = true;
+	this->set_work_progress(decimillesimal_int(0));
 }
 
 QCoro::Task<void> civilian_unit::cancel_work(const bool disbanding)

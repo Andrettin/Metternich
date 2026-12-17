@@ -3482,6 +3482,16 @@ bool domain_game_data::can_explore_province(const province *province, const bool
 	return true;
 }
 
+void domain_game_data::explore_province(const province *province)
+{
+	civilian_unit *explorer = this->create_civilian_unit(civilian_unit_type::get_explorer_civilian_unit_types(), province, defines::get()->get_exploration_skill());
+	if (explorer == nullptr) {
+		return;
+	}
+
+	explorer->explore();
+}
+
 QCoro::Task<void> domain_game_data::on_province_explored(const province *province)
 {
 	if (this->explored_provinces.contains(province)) {
