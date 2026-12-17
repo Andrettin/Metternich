@@ -412,7 +412,13 @@ int map::get_map_block_grid_height() const
 
 tile *map::get_tile(const size_t index) const
 {
-	return &this->tiles->at(index);
+	return &(*this->tiles)[index];
+}
+
+tile *map::get_tile(const int x, const int y) const
+{
+	const size_t index = this->get_pos_index(x, y);
+	return this->get_tile(index);
 }
 
 tile *map::get_tile(const QPoint &pos) const
@@ -903,7 +909,7 @@ void map::update_minimap_rect(const QRect &tile_rect)
 
 	const int tiles_per_pixel = (decimillesimal_int(1) / minimap_tile_scale).to_int();
 
-	std::vector<std::optional<QColor>> province_colors;
+	std::vector<std::optional<QRgb>> province_colors;
 	province_colors.resize(province::get_all().size());
 
 	std::vector<std::pair<QRgb, int>> pixel_color_counts;
@@ -923,12 +929,12 @@ void map::update_minimap_rect(const QRect &tile_rect)
 					const tile *tile = this->get_tile(tile_pos);
 					const size_t tile_province_index = tile->get_province_index();
 
-					std::optional<QColor> &province_color = province_colors[tile_province_index];
-					if (!province_color.has_value()) {
-						province_color = province::get_all()[tile_province_index]->get_game_data()->get_minimap_color();
+					std::optional<QRgb> &province_color_rgba = province_colors[tile_province_index];
+					if (!province_color_rgba.has_value()) {
+						province_color_rgba = province::get_all()[tile_province_index]->get_game_data()->get_minimap_color().rgba();
 					}
 
-					const QRgb color_rgba = province_color.value().rgba();
+					const QRgb color_rgba = province_color_rgba.value();
 
 					bool found_color = false;
 					for (auto &[other_color_rgba, count] : pixel_color_counts) {

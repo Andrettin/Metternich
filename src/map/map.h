@@ -85,6 +85,11 @@ public:
 			&& pos.y() < this->get_height());
 	}
 
+	size_t get_pos_index(const int x, const int y) const
+	{
+		return point::to_index(static_cast<size_t>(x), static_cast<size_t>(y), static_cast<size_t>(this->get_width()));
+	}
+
 	size_t get_pos_index(const QPoint &pos) const
 	{
 		return point::to_index(pos, static_cast<size_t>(this->get_width()));
@@ -96,6 +101,7 @@ public:
 	}
 
 	tile *get_tile(const size_t index) const;
+	tile *get_tile(const int x, const int y) const;
 	tile *get_tile(const QPoint &pos) const;
 	Q_INVOKABLE const metternich::province *get_tile_province(const QPoint &tile_pos) const;
 	void set_tile_province(const QPoint &tile_pos, province *province);
