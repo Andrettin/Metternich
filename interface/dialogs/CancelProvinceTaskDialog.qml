@@ -9,7 +9,7 @@ DialogBase {
 	title: "Cancel Task?"
 	
 	property var province: null
-	property int task_type: null
+	property int task_type: 0
 	
 	SmallText {
 		id: text
