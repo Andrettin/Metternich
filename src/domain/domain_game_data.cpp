@@ -3457,6 +3457,16 @@ bool domain_game_data::can_explore_province(const province *province, const bool
 		return false;
 	}
 
+	if (province->is_water_zone()) {
+		//water zones cannot be explored via exploration interactions (that is done via ships instead)
+		return false;
+	}
+
+	if (province->get_game_data()->get_owner() == nullptr) {
+		//unowned provinces cannot be explored
+		return false;
+	}
+
 	//at least one adjacent province must be unexplored
 	bool adjacent_unexplored = false;
 	for (const metternich::province *neighbor_province : province->get_map_data()->get_neighbor_provinces()) {
