@@ -603,6 +603,7 @@ set(map_HDRS
 	src/map/province_loyalty_level.h
 	src/map/province_map_data.h
 	src/map/province_map_mode.h
+	src/map/province_task_type.h
 	src/map/province_turn_data.h
 	src/map/region.h
 	src/map/region_history.h

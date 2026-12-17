@@ -54,6 +54,7 @@ class wonder;
 enum class domain_tier;
 enum class military_unit_category;
 enum class province_loyalty_level;
+enum class province_task_type;
 
 template <typename scope_type>
 class modifier;
@@ -590,6 +591,15 @@ public:
 	}
 
 	bool can_produce_commodity(const commodity *commodity) const;
+
+	bool can_potentially_do_task(const province_task_type task_type, const domain *domain) const;
+	Q_INVOKABLE bool can_potentially_do_task(const int task_type, const metternich::domain *domain) const;
+
+	bool can_do_task(const province_task_type task_type, const domain *domain, std::string &undoable_reason) const;
+	Q_INVOKABLE QString can_do_task(const int task_type, const metternich::domain *domain) const;
+
+	const icon *get_task_icon(const province_task_type task_type) const;
+	Q_INVOKABLE const metternich::icon *get_task_icon(const int task_type) const;
 
 	province_game_data &operator =(const province_game_data &other) = delete;
 

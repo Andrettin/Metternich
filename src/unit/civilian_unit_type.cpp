@@ -63,6 +63,10 @@ void civilian_unit_type::initialize()
 		this->required_technology->add_enabled_civilian_unit(this);
 	}
 
+	if (this->is_explorer()) {
+		civilian_unit_type::explorer_civilian_unit_types.push_back(this);
+	}
+
 	named_data_entry::initialize();
 }
 

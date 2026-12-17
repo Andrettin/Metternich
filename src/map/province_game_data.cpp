@@ -35,6 +35,7 @@
 #include "map/province_loyalty_level.h"
 #include "map/province_map_data.h"
 #include "map/province_map_mode.h"
+#include "map/province_task_type.h"
 #include "map/route.h"
 #include "map/route_game_data.h"
 #include "map/site.h"
@@ -2976,6 +2977,95 @@ bool province_game_data::can_produce_commodity(const commodity *commodity) const
 	}
 
 	return false;
+}
+
+bool province_game_data::can_potentially_do_task(const province_task_type task_type, const domain *domain) const
+{
+	switch (task_type) {
+		case province_task_type::pathway_construction:
+		{
+			if (domain != this->get_owner()) {
+				return false;
+			}
+
+			const metternich::pathway *pathway = this->get_buildable_pathway(false, false);
+			return pathway != nullptr;
+		}
+		case province_task_type::exploration:
+			return domain->get_game_data()->can_explore_province(this->province, false);
+		default:
+			break;
+	}
+
+	return false;
+}
+
+bool province_game_data::can_potentially_do_task(const int task_type, const domain *domain) const
+{
+	return this->can_potentially_do_task(static_cast<province_task_type>(task_type), domain);
+}
+
+bool province_game_data::can_do_task(const province_task_type task_type, const domain *domain, std::string &undoable_reason) const
+{
+	switch (task_type) {
+		case province_task_type::pathway_construction:
+		{
+			if (domain != this->get_owner()) {
+				return false;
+			}
+
+			const metternich::pathway *pathway = this->get_buildable_pathway(false, false);
+			if (pathway == nullptr) {
+				return false;
+			}
+
+			return this->can_build_pathway(pathway, true, true, &undoable_reason);
+		}
+		case province_task_type::exploration:
+			return domain->get_game_data()->can_explore_province(this->province, true, &undoable_reason);
+		default:
+			break;
+	}
+
+	return false;
+}
+
+QString province_game_data::can_do_task(const int task_type, const domain *domain) const
+{
+	std::string undoable_reason;
+	const bool can_do_task = this->can_do_task(static_cast<province_task_type>(task_type), domain, undoable_reason);
+
+	if (!can_do_task) {
+		assert_log(!undoable_reason.empty());
+		return QString::fromStdString(undoable_reason);
+	}
+
+	return QString();
+}
+
+const icon *province_game_data::get_task_icon(const province_task_type task_type) const
+{
+	switch (task_type) {
+		case province_task_type::pathway_construction:
+		{
+			const metternich::pathway *pathway = this->get_buildable_pathway(false, false);
+			if (pathway) {
+				return pathway->get_icon();
+			}
+			break;
+		}
+		case province_task_type::exploration:
+			return defines::get()->get_exploration_icon();
+		default:
+			break;
+	}
+
+	return nullptr;
+}
+
+const icon *province_game_data::get_task_icon(const int task_type) const
+{
+	return this->get_task_icon(static_cast<province_task_type>(task_type));
 }
 
 }

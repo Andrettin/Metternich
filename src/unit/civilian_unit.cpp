@@ -702,21 +702,7 @@ bool civilian_unit::can_explore_province(const metternich::province *province) c
 		return false;
 	}
 
-	if (!this->get_owner()->get_game_data()->is_province_explored(province)) {
-		//can only explore already-explored provinces which border non-explored ones
-		return false;
-	}
-
-	bool adjacent_unexplored = false;
-
-	for (const metternich::province *neighbor_province : province->get_map_data()->get_neighbor_provinces()) {
-		if (!this->get_owner()->get_game_data()->is_province_explored(neighbor_province)) {
-			adjacent_unexplored = true;
-			break;
-		}
-	}
-
-	return adjacent_unexplored;
+	return this->get_owner()->get_game_data()->can_explore_province(province, false);
 }
 
 bool civilian_unit::can_prospect_province(const metternich::province *province) const

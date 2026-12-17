@@ -39,6 +39,14 @@ public:
 	static constexpr const char property_class_identifier[] = "metternich::civilian_unit_type*";
 	static constexpr const char database_folder[] = "civilian_unit_types";
 
+	static const std::vector<const civilian_unit_type *> &get_explorer_civilian_unit_types()
+	{
+		return civilian_unit_type::explorer_civilian_unit_types;
+	}
+
+private:
+	static inline std::vector<const civilian_unit_type *> explorer_civilian_unit_types;
+
 public:
 	explicit civilian_unit_type(const std::string &identifier) : named_data_entry(identifier)
 	{

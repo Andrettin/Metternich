@@ -3450,6 +3450,38 @@ bool domain_game_data::is_region_discovered(const region *region) const
 	return false;
 }
 
+bool domain_game_data::can_explore_province(const province *province, const bool check_available_builder, std::string *unexplorable_reason) const
+{
+	if (!this->is_province_explored(province)) {
+		//can only explore already-explored provinces which border non-explored ones
+		return false;
+	}
+
+	//at least one adjacent province must be unexplored
+	bool adjacent_unexplored = false;
+	for (const metternich::province *neighbor_province : province->get_map_data()->get_neighbor_provinces()) {
+		if (!this->is_province_explored(neighbor_province)) {
+			adjacent_unexplored = true;
+			break;
+		}
+	}
+	if (!adjacent_unexplored) {
+		return false;
+	}
+
+	if (check_available_builder) {
+		const character *explorer_character = this->get_best_civilian_unit_character(civilian_unit_type::get_explorer_civilian_unit_types(), defines::get()->get_exploration_skill());
+		if (explorer_character == nullptr) {
+			if (unexplorable_reason != nullptr) {
+				*unexplorable_reason = "No suitable courtier available to explore.";
+			}
+			return false;
+		}
+	}
+
+	return true;
+}
+
 QCoro::Task<void> domain_game_data::explore_province(const province *province)
 {
 	if (this->explored_provinces.contains(province)) {
