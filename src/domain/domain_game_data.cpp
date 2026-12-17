@@ -3320,7 +3320,7 @@ void domain_game_data::remove_civilian_unit(civilian_unit *civilian_unit)
 	for (size_t i = 0; i < this->civilian_units.size(); ++i) {
 		if (this->civilian_units[i].get() == civilian_unit) {
 			this->civilian_units.erase(this->civilian_units.begin() + i);
-			return;
+			break;
 		}
 	}
 
