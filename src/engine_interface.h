@@ -162,6 +162,8 @@ public:
 
 	Q_INVOKABLE bool is_military_unit_category_selectable(const metternich::military_unit_category category);
 
+	Q_INVOKABLE int get_province_task_type_count() const;
+
 	Q_INVOKABLE QString date_to_string(const QDate &date) const;
 	Q_INVOKABLE QString get_indefinite_article(const QString &str) const;
 

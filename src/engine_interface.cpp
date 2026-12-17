@@ -26,6 +26,7 @@
 #include "map/province.h"
 #include "map/province_defines.h"
 #include "map/province_game_data.h"
+#include "map/province_task_type.h"
 #include "map/site.h"
 #include "map/site_game_data.h"
 #include "map/tile.h"
@@ -373,6 +374,11 @@ void engine_interface::move_selected_military_units_to(const QPoint &tile_pos)
 bool engine_interface::is_military_unit_category_selectable(const metternich::military_unit_category category)
 {
 	return metternich::is_military_unit_category_selectable(category);
+}
+
+int engine_interface::get_province_task_type_count() const
+{
+	return static_cast<int>(magic_enum::enum_count<province_task_type>());
 }
 
 QString engine_interface::date_to_string(const QDate &date) const

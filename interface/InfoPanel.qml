@@ -15,11 +15,6 @@ Rectangle {
 	property bool viewing_population_units: false
 	property bool viewing_holding_info: false
 	
-	enum ProvinceTaskType {
-		PathwayConstruction,
-		Exploration
-	}
-	
 	PanelTiledBackground {
 	}
 	
@@ -826,54 +821,58 @@ Rectangle {
 			}
 		}
 		
-		IconButton {
-			id: build_pathway_button
-			icon_identifier: can_potentially_do_task ? (selected_province.game_data.get_task_icon(task_type).identifier + (can_do_task ? "" : "/grayscale")) : "skull"
-			visible: selected_province !== null && (is_task_underway || can_potentially_do_task)
-			enabled: selected_province !== null && (is_task_underway || can_do_task)
-			tooltip: enabled ? "" : small_text(undoable_reason)
+		Repeater {
+			model: metternich.get_province_task_type_count()
 			
-			readonly property int task_type: InfoPanel.ProvinceTaskType.PathwayConstruction
-			
-			//the turn is referenced here so that this property updates whenever a turn passes
-			//the player domain civilian units are referenced here so that this property updates whenever a civilian unit is deployed or disbanded
-			readonly property bool can_potentially_do_task: selected_province !== null && !is_task_underway && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 ? selected_province.game_data.can_potentially_do_task(task_type, metternich.game.player_domain) : false
-			
-			readonly property string undoable_reason: selected_province !== null && can_potentially_do_task && !is_task_underway && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 && metternich.game.player_domain.game_data.economy.stored_commodities.length >= 0 ? selected_province.game_data.can_do_task(task_type, metternich.game.player_domain) : ""
-			readonly property bool can_do_task: undoable_reason.length === 0
-			
-			readonly property bool is_task_underway: selected_province !== null && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 && selected_province.game_data.task_count >= 0 ? selected_province.game_data.is_task_underway(task_type, metternich.game.player_domain) : false
-			
-			onClicked: {
-				if (selected_province.game_data.is_task_underway(task_type, metternich.game.player_domain)) {
-					cancel_province_task_dialog.province = selected_province
-					cancel_province_task_dialog.task_type = task_type
-					cancel_province_task_dialog.open()
-					cancel_province_task_dialog.receive_focus()
-				} else {
-					if (selected_province.game_data.can_do_task(task_type, metternich.game.player_domain).length === 0) {
-						selected_province.game_data.do_task(task_type, metternich.game.player_domain)
+			IconButton {
+				id: do_province_task_button
+				icon_identifier: can_potentially_do_task ? (selected_province.game_data.get_task_icon(task_type).identifier + (can_do_task ? "" : "/grayscale")) : "skull"
+				visible: selected_province !== null && (is_task_underway || can_potentially_do_task)
+				enabled: selected_province !== null && (is_task_underway || can_do_task)
+				tooltip: enabled ? "" : small_text(undoable_reason)
+				
+				readonly property int task_type: model.modelData
+				
+				//the turn is referenced here so that this property updates whenever a turn passes
+				//the player domain civilian units are referenced here so that this property updates whenever a civilian unit is deployed or disbanded
+				readonly property bool can_potentially_do_task: selected_province !== null && !is_task_underway && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 ? selected_province.game_data.can_potentially_do_task(task_type, metternich.game.player_domain) : false
+				
+				readonly property string undoable_reason: selected_province !== null && can_potentially_do_task && !is_task_underway && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 && metternich.game.player_domain.game_data.economy.stored_commodities.length >= 0 ? selected_province.game_data.can_do_task(task_type, metternich.game.player_domain) : ""
+				readonly property bool can_do_task: undoable_reason.length === 0
+				
+				readonly property bool is_task_underway: selected_province !== null && metternich.game.turn >= 0 && metternich.game.player_domain.game_data.civilian_units.length >= 0 && selected_province.game_data.task_count >= 0 ? selected_province.game_data.is_task_underway(task_type, metternich.game.player_domain) : false
+				
+				onClicked: {
+					if (selected_province.game_data.is_task_underway(task_type, metternich.game.player_domain)) {
+						cancel_province_task_dialog.province = selected_province
+						cancel_province_task_dialog.task_type = task_type
+						cancel_province_task_dialog.open()
+						cancel_province_task_dialog.receive_focus()
 					} else {
-						metternich.defines.error_sound.play()
+						if (selected_province.game_data.can_do_task(task_type, metternich.game.player_domain).length === 0) {
+							selected_province.game_data.do_task(task_type, metternich.game.player_domain)
+						} else {
+							metternich.defines.error_sound.play()
+						}
+					}
+					
+					update_status_text()
+				}
+				
+				onHoveredChanged: {
+					if (hovered) {
+						update_status_text()
+					} else {
+						status_text = ""
 					}
 				}
 				
-				update_status_text()
-			}
-			
-			onHoveredChanged: {
-				if (hovered) {
-					update_status_text()
-				} else {
-					status_text = ""
-				}
-			}
-			
-			function update_status_text() {
-				if (selected_province.game_data.is_task_underway(task_type, metternich.game.player_domain)) {
-					status_text = format_text(selected_province.game_data.get_task_cancellation_string(task_type))
-				} else {
-					status_text = format_text(selected_province.game_data.get_task_string(task_type))
+				function update_status_text() {
+					if (selected_province.game_data.is_task_underway(task_type, metternich.game.player_domain)) {
+						status_text = format_text(selected_province.game_data.get_task_cancellation_string(task_type))
+					} else {
+						status_text = format_text(selected_province.game_data.get_task_string(task_type))
+					}
 				}
 			}
 		}
