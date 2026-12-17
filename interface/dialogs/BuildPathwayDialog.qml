@@ -31,10 +31,14 @@ DialogBase {
 		anchors.horizontalCenter: parent.horizontalCenter
 		text: "Yes"
 		onClicked: {
-			province.game_data.build_pathway(pathway)
-			province = null
-			pathway = null
-			build_pathway_dialog.close()
+			if (province.game_data.can_build_pathway_qstring(pathway, true, true).length === 0) {
+				province.game_data.build_pathway(pathway)
+				province = null
+				pathway = null
+				build_pathway_dialog.close()
+			} else {
+				metternich.defines.error_sound.play()
+			}
 		}
 	}
 	
