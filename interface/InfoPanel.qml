@@ -844,14 +844,9 @@ Rectangle {
 			
 			onClicked: {
 				if (selected_province.game_data.under_construction_pathway !== null) {
-					cancel_pathway_construction_dialog.province = selected_province
-					cancel_pathway_construction_dialog.open()
-					cancel_pathway_construction_dialog.receive_focus()
+					selected_province.game_data.cancel_pathway_construction()
 				} else {
-					build_pathway_dialog.province = selected_province
-					build_pathway_dialog.pathway = buildable_pathway
-					build_pathway_dialog.open()
-					build_pathway_dialog.receive_focus()
+					selected_province.game_data.build_pathway(buildable_pathway)
 				}
 				
 				update_status_text()
@@ -862,6 +857,7 @@ Rectangle {
 					update_status_text()
 				} else {
 					status_text = ""
+					middle_status_text = ""
 				}
 			}
 			
@@ -870,6 +866,7 @@ Rectangle {
 					status_text = "Cancel " + selected_province.game_data.under_construction_pathway.name + " construction"
 				} else {
 					status_text = "Build " + buildable_pathway.name
+					middle_status_text = can_do_task ? buildable_pathway.get_modifier_string(selected_province, true) : buildable_pathway.get_commodity_costs_string_for_province(selected_province, true)
 				}
 			}
 		}
