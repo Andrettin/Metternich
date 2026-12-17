@@ -3076,6 +3076,10 @@ bool province_game_data::is_task_underway(const province_task_type task_type, co
 {
 	switch (task_type) {
 		case province_task_type::pathway_construction:
+			if (domain != this->get_owner()) {
+				return false;
+			}
+
 			return this->get_under_construction_pathway() != nullptr;
 		case province_task_type::exploration:
 		{
