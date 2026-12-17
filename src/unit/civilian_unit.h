@@ -154,7 +154,12 @@ public:
 	std::vector<const province *> get_buildable_provinces() const;
 	QVariantList get_buildable_provinces_qvariant_list() const;
 
-	const metternich::pathway *get_buildable_pathway() const;
+	const pathway *get_under_construction_pathway() const
+	{
+		return this->under_construction_pathway;
+	}
+
+	const pathway *get_buildable_pathway() const;
 	Q_INVOKABLE void build_pathway(const metternich::pathway *pathway);
 
 	Q_INVOKABLE bool can_build_on_tile() const;

@@ -69,6 +69,7 @@
 #include "util/exception_util.h"
 #include "util/map_util.h"
 #include "util/point_util.h"
+#include "util/string_util.h"
 #include "util/vector_random_util.h"
 #include "util/vector_util.h"
 
@@ -1403,7 +1404,7 @@ bool province_game_data::has_pathway_or_better(const metternich::pathway *pathwa
 	return this->get_pathway()->get_transport_level() >= pathway->get_transport_level();
 }
 
-bool province_game_data::can_build_pathway(const metternich::pathway *pathway) const
+bool province_game_data::can_build_pathway(const metternich::pathway *pathway, const bool check_commodity_storage, const bool check_available_builder, std::string *unbuildable_reason) const
 {
 	if (!pathway->is_buildable_in_province(this->province)) {
 		return false;
@@ -1415,8 +1416,23 @@ bool province_game_data::can_build_pathway(const metternich::pathway *pathway) c
 
 	const domain_economy *domain_economy = this->get_owner()->get_economy();
 
-	for (const auto &[commodity, cost] : pathway->get_commodity_costs_for_province(this->province)) {
-		if (cost > domain_economy->get_stored_commodity(commodity)) {
+	if (check_commodity_storage) {
+		for (const auto &[commodity, cost] : pathway->get_commodity_costs_for_province(this->province)) {
+			if (cost > domain_economy->get_stored_commodity(commodity)) {
+				if (unbuildable_reason != nullptr) {
+					*unbuildable_reason = std::format("{} needed to build {} {}.", commodity->value_to_string(cost, true), string::get_indefinite_article(pathway->get_name()), pathway->get_name());
+				}
+				return false;
+			}
+		}
+	}
+
+	if (check_available_builder) {
+		const character *builder_character = this->get_owner()->get_game_data()->get_best_civilian_unit_character(pathway->get_builder_civilian_unit_types(), pathway->get_construction_skill());
+		if (builder_character == nullptr) {
+			if (unbuildable_reason != nullptr) {
+				*unbuildable_reason = std::format("No suitable courtier available to build {} {}.", string::get_indefinite_article(pathway->get_name()), pathway->get_name());
+			}
 			return false;
 		}
 	}
@@ -1424,46 +1440,45 @@ bool province_game_data::can_build_pathway(const metternich::pathway *pathway) c
 	return true;
 }
 
-void province_game_data::build_pathway(const metternich::pathway *pathway)
+QCoro::Task<void> province_game_data::build_pathway_coro(const metternich::pathway *pathway)
 {
 	if (this->get_owner() == nullptr) {
-		return;
+		co_return;
+	}
+
+	civilian_unit *builder = this->get_owner()->get_game_data()->create_civilian_unit(pathway->get_builder_civilian_unit_types(), this->province, pathway->get_construction_skill());
+	if (builder == nullptr) {
+		co_return;
 	}
 
 	if (this->get_under_construction_pathway() != nullptr) {
-		this->cancel_pathway_construction();
+		co_await this->cancel_pathway_construction_coro();
 	}
 
-	domain_economy *domain_economy = this->get_owner()->get_economy();
-
-	for (const auto &[commodity, cost] : pathway->get_commodity_costs_for_province(this->province)) {
-		domain_economy->change_stored_commodity(commodity, -cost);
-	}
-
-	this->set_under_construction_pathway(pathway);
+	builder->build_pathway(pathway);
 }
 
-void province_game_data::cancel_pathway_construction()
+QCoro::Task<void> province_game_data::cancel_pathway_construction_coro()
 {
 	if (this->get_under_construction_pathway() == nullptr) {
-		return;
+		co_return;
 	}
 
-	if (this->get_owner() != nullptr) {
-		domain_economy *domain_economy = this->get_owner()->get_economy();
-
-		for (const auto &[commodity, cost] : this->get_under_construction_pathway()->get_commodity_costs_for_province(this->province)) {
-			domain_economy->change_stored_commodity(commodity, cost * (decimillesimal_int(100) - this->get_pathway_construction_progress()) / 100);
+	for (civilian_unit *civilian_unit : this->get_civilian_units()) {
+		if (civilian_unit->get_under_construction_pathway() == this->get_under_construction_pathway()) {
+			co_await civilian_unit->cancel_work(false);
+			break;
 		}
 	}
 
-	this->set_under_construction_pathway(nullptr);
+	//emit again to cause property bindings to update properly while taking into consideration the civilian unit disbanding already
+	emit under_construction_pathway_changed();
 }
 
-const pathway *province_game_data::get_buildable_pathway() const
+const pathway *province_game_data::get_buildable_pathway(const bool check_commodity_storage, const bool check_available_builder) const
 {
 	for (const metternich::pathway *pathway : pathway::get_all()) {
-		if (!this->can_build_pathway(pathway)) {
+		if (!this->can_build_pathway(pathway, check_commodity_storage, check_available_builder)) {
 			continue;
 		}
 

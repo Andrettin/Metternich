@@ -87,7 +87,7 @@ public:
 
 	bool can_have_wonder(const wonder *wonder) const;
 
-	[[nodiscard]] QCoro::Task<void> build_building_coro(const metternich::building_type *building);
+	[[nodiscard]] QCoro::Task<void> build_building_coro(const building_type *building);
 
 	Q_INVOKABLE QCoro::QmlTask build_building(const metternich::building_type *building)
 	{

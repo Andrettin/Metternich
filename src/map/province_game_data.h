@@ -241,10 +241,22 @@ public:
 
 	void set_under_construction_pathway(const pathway *pathway);
 	bool has_pathway_or_better(const pathway *pathway) const;
-	bool can_build_pathway(const pathway *pathway) const;
-	Q_INVOKABLE void build_pathway(const metternich::pathway *pathway);
-	Q_INVOKABLE void cancel_pathway_construction();
-	Q_INVOKABLE const metternich::pathway *get_buildable_pathway() const;
+	bool can_build_pathway(const pathway *pathway, const bool check_commodity_storage, const bool check_available_builder, std::string *unbuildable_reason = nullptr) const;
+	[[nodiscard]] QCoro::Task<void> build_pathway_coro(const pathway *pathway);
+
+	Q_INVOKABLE QCoro::QmlTask build_pathway(const metternich::pathway *pathway)
+	{
+		return this->build_pathway_coro(pathway);
+	}
+
+	[[nodiscard]] QCoro::Task<void> cancel_pathway_construction_coro();
+
+	Q_INVOKABLE QCoro::QmlTask cancel_pathway_construction()
+	{
+		return this->cancel_pathway_construction_coro();
+	}
+
+	Q_INVOKABLE const metternich::pathway *get_buildable_pathway(const bool check_commodity_storage, const bool check_available_builder) const;
 
 	const decimillesimal_int &get_pathway_construction_progress() const;
 	Q_INVOKABLE qint64 get_pathway_construction_progress_commodity_quantity() const;

@@ -193,12 +193,12 @@ QCoro::Task<void> domain_ai::do_construction()
 			continue;
 		}
 
-		const pathway *buildable_pathway = province->get_game_data()->get_buildable_pathway();
+		const pathway *buildable_pathway = province->get_game_data()->get_buildable_pathway(true, true);
 		if (buildable_pathway == nullptr) {
 			continue;
 		}
 
-		province->get_game_data()->build_pathway(buildable_pathway);
+		co_await province->get_game_data()->build_pathway_coro(buildable_pathway);
 	}
 
 	std::vector<std::pair<building_slot *, const building_type *>> buildable_slots;

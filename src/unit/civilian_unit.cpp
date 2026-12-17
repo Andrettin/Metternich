@@ -187,10 +187,10 @@ QCoro::Task<void> civilian_unit::do_turn()
 				this->prospecting = false;
 			}
 			
-			if (this->under_construction_building != nullptr) {
+			if (this->get_under_construction_building() != nullptr) {
 				assert_throw(this->under_construction_building_site != nullptr);
 
-				co_await this->under_construction_building_site->get_game_data()->add_building(this->under_construction_building);
+				co_await this->under_construction_building_site->get_game_data()->add_building(this->get_under_construction_building());
 
 				this->get_under_construction_building_slot()->set_under_construction_building(nullptr);
 
@@ -200,13 +200,13 @@ QCoro::Task<void> civilian_unit::do_turn()
 				this->under_construction_building_site = nullptr;
 			}
 
-			if (this->under_construction_pathway != nullptr) {
+			if (this->get_under_construction_pathway() != nullptr) {
 				assert_throw(this->get_province() != nullptr);
 
-				co_await this->get_province()->get_game_data()->set_pathway(this->under_construction_pathway);
+				co_await this->get_province()->get_game_data()->set_pathway(this->get_under_construction_pathway());
 				this->get_province()->get_game_data()->set_under_construction_pathway(nullptr);
 
-				emit this->get_owner()->get_game_data()->pathway_built(this->under_construction_pathway, this->get_province());
+				emit this->get_owner()->get_game_data()->pathway_built(this->get_under_construction_pathway(), this->get_province());
 
 				this->under_construction_pathway = nullptr;
 			}
@@ -263,7 +263,7 @@ bool civilian_unit::can_have_type(const civilian_unit_type *type) const
 		return false;
 	}
 
-	if (this->under_construction_pathway != nullptr && !type->can_build_pathway(this->under_construction_pathway)) {
+	if (this->get_under_construction_pathway() != nullptr && !type->can_build_pathway(this->get_under_construction_pathway())) {
 		return false;
 	}
 
@@ -595,7 +595,7 @@ const metternich::pathway *civilian_unit::get_buildable_pathway() const
 		return nullptr;
 	}
 
-	const pathway *buildable_pathway = this->get_province()->get_game_data()->get_buildable_pathway();
+	const pathway *buildable_pathway = this->get_province()->get_game_data()->get_buildable_pathway(true, false);
 	if (buildable_pathway != nullptr && this->get_type()->can_build_pathway(buildable_pathway)) {
 		return buildable_pathway;
 	}
@@ -615,7 +615,7 @@ void civilian_unit::build_pathway(const metternich::pathway *pathway)
 		domain_economy->change_stored_commodity(commodity, -cost);
 	}
 
-	this->get_province()->get_game_data()->set_under_construction_pathway(this->under_construction_pathway);
+	this->get_province()->get_game_data()->set_under_construction_pathway(this->get_under_construction_pathway());
 }
 
 bool civilian_unit::can_build_on_tile() const
@@ -639,8 +639,8 @@ QCoro::Task<void> civilian_unit::cancel_work(const bool disbanding)
 		this->get_under_construction_building_slot()->set_under_construction_building(nullptr);
 	}
 
-	if (this->under_construction_pathway != nullptr) {
-		for (const auto &[commodity, cost] : this->under_construction_pathway->get_commodity_costs_for_province(this->get_province())) {
+	if (this->get_under_construction_pathway() != nullptr) {
+		for (const auto &[commodity, cost] : this->get_under_construction_pathway()->get_commodity_costs_for_province(this->get_province())) {
 			domain_economy->change_stored_commodity(commodity, cost * (decimillesimal_int(100) - this->work_progress.value()) / 100);
 		}
 
@@ -831,7 +831,7 @@ void civilian_unit::set_work_progress(const std::optional<decimillesimal_int> &p
 	building_slot *under_construction_building_slot = this->get_under_construction_building_slot();
 	if (under_construction_building_slot != nullptr) {
 		under_construction_building_slot->set_construction_progress(progress.value_or(decimillesimal_int(0)));
-	} else if (this->under_construction_pathway != nullptr) {
+	} else if (this->get_under_construction_pathway() != nullptr) {
 		this->get_province()->get_game_data()->set_pathway_construction_progress(progress.value_or(decimillesimal_int(0)));
 	}
 
@@ -854,9 +854,9 @@ void civilian_unit::increment_work_progress()
 		progress_change = decimillesimal_int::min(progress_change, decimillesimal_int(100) / civilian_unit::prospection_turns);
 	}
 
-	if (this->under_construction_building != nullptr) {
+	if (this->get_under_construction_building() != nullptr) {
 		decimillesimal_int wealth_cost;
-		const commodity_map<decimillesimal_int> commodity_costs = this->under_construction_building->get_commodity_costs_for_site(this->under_construction_building_site);
+		const commodity_map<decimillesimal_int> commodity_costs = this->get_under_construction_building()->get_commodity_costs_for_site(this->under_construction_building_site);
 		if (commodity_costs.contains(defines::get()->get_wealth_commodity())) {
 			wealth_cost = commodity_costs.find(defines::get()->get_wealth_commodity())->second;
 		}
@@ -867,9 +867,9 @@ void civilian_unit::increment_work_progress()
 		progress_change = decimillesimal_int::min(progress_change, wealth_cost_progress * 100 / decimillesimal_int::max(this->get_owner()->get_economy()->get_deinflated_value(wealth_cost), decimillesimal_int::from_value(1)));
 	}
 
-	if (this->under_construction_pathway != nullptr) {
+	if (this->get_under_construction_pathway() != nullptr) {
 		decimillesimal_int wealth_cost;
-		const commodity_map<decimillesimal_int> commodity_costs = this->under_construction_pathway->get_commodity_costs_for_province(this->get_province());
+		const commodity_map<decimillesimal_int> commodity_costs = this->get_under_construction_pathway()->get_commodity_costs_for_province(this->get_province());
 		if (commodity_costs.contains(defines::get()->get_wealth_commodity())) {
 			wealth_cost = commodity_costs.find(defines::get()->get_wealth_commodity())->second;
 		}
