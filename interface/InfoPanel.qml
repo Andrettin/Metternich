@@ -823,43 +823,45 @@ Rectangle {
 		
 		IconButton {
 			id: build_pathway_button
-			icon_identifier: pathway !== null ? pathway.icon.identifier : "road"
-			visible: selected_civilian_unit !== null && !selected_civilian_unit.working && pathway !== null
+			icon_identifier: buildable_pathway !== null ? (buildable_pathway.icon.identifier + (can_build_pathway ? "" : "/grayscale")) : "skull"
+			visible: selected_province !== null && selected_province.game_data.owner === metternich.game.player_domain && (selected_province.game_data.under_construction_pathway || buildable_pathway !== null)
+			enabled: selected_province !== null && (selected_province.game_data.under_construction_pathway || can_build_pathway)
+			tooltip: enabled ? "" : small_text(unbuildable_reason)
 			
-			readonly property var pathway: selected_civilian_unit !== null ? selected_civilian_unit.buildable_pathway : null
+			//the turn if referenced here so that this property updates whenever a turn passes
+			readonly property var buildable_pathway: selected_province !== null && selected_province.game_data.owner === metternich.game.player_domain && selected_province.game_data.under_construction_pathway === null && metternich.game.turn >= 0 ? selected_province.game_data.get_buildable_pathway(false, false) : null
+			
+			readonly property string unbuildable_reason: selected_province !== null && buildable_pathway && selected_province.game_data.under_construction_pathway === null && metternich.game.turn >= 0 ? selected_province.game_data.can_build_pathway_qstring(buildable_pathway, true, true) : ""
+			readonly property bool can_build_pathway: unbuildable_reason.length === 0
 			
 			onClicked: {
-				selected_civilian_unit.build_pathway(pathway)
+				if (selected_province.game_data.under_construction_pathway !== null) {
+					cancel_pathway_construction_dialog.province = selected_province
+					cancel_pathway_construction_dialog.open()
+					cancel_pathway_construction_dialog.receive_focus()
+				} else {
+					build_pathway_dialog.province = selected_province
+					build_pathway_dialog.pathway = buildable_pathway
+					build_pathway_dialog.open()
+					build_pathway_dialog.receive_focus()
+				}
+				
+				update_status_text()
 			}
 			
 			onHoveredChanged: {
 				if (hovered) {
-					status_text = "Build " + pathway.name
-					middle_status_text = pathway.get_commodity_costs_string_for_province(selected_civilian_unit.province, true)
-					right_status_text = pathway.get_modifier_string(selected_civilian_unit.province, true)
+					update_status_text()
 				} else {
 					status_text = ""
-					middle_status_text = ""
-					right_status_text = ""
 				}
 			}
-		}
-		
-		IconButton {
-			id: build_building_button
-			icon_identifier: "cog"
-			visible: selected_civilian_unit !== null && !selected_civilian_unit.working && !selected_civilian_unit.moving && selected_civilian_unit.buildable_buildings.length > 0
 			
-			onClicked: {
-				build_building_choice_dialog.civilian_unit = selected_civilian_unit
-				build_building_choice_dialog.open()
-			}
-			
-			onHoveredChanged: {
-				if (hovered) {
-					status_text = "Build Structure"
+			function update_status_text() {
+				if (selected_province.game_data.under_construction_pathway !== null) {
+					status_text = "Cancel " + selected_province.game_data.under_construction_pathway.name + " construction"
 				} else {
-					status_text = ""
+					status_text = "Build " + buildable_pathway.name
 				}
 			}
 		}

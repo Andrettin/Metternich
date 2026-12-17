@@ -242,6 +242,7 @@ public:
 	void set_under_construction_pathway(const pathway *pathway);
 	bool has_pathway_or_better(const pathway *pathway) const;
 	bool can_build_pathway(const pathway *pathway, const bool check_commodity_storage, const bool check_available_builder, std::string *unbuildable_reason = nullptr) const;
+	Q_INVOKABLE QString can_build_pathway_qstring(const metternich::pathway *pathway, const bool check_commodity_storage, const bool check_available_builder) const;
 	[[nodiscard]] QCoro::Task<void> build_pathway_coro(const pathway *pathway);
 
 	Q_INVOKABLE QCoro::QmlTask build_pathway(const metternich::pathway *pathway)

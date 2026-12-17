@@ -1440,6 +1440,18 @@ bool province_game_data::can_build_pathway(const metternich::pathway *pathway, c
 	return true;
 }
 
+QString province_game_data::can_build_pathway_qstring(const metternich::pathway *pathway, const bool check_commodity_storage, const bool check_available_builder) const
+{
+	std::string unbuildable_reason;
+	const bool can_build = this->can_build_pathway(pathway, check_commodity_storage, check_available_builder, &unbuildable_reason);
+
+	if (!can_build) {
+		return QString::fromStdString(unbuildable_reason);
+	}
+
+	return QString();
+}
+
 QCoro::Task<void> province_game_data::build_pathway_coro(const metternich::pathway *pathway)
 {
 	if (this->get_owner() == nullptr) {
