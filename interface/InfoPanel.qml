@@ -847,7 +847,9 @@ Rectangle {
 			
 			onClicked: {
 				if (selected_province.game_data.is_task_underway(task_type, metternich.game.player_domain)) {
-					selected_province.game_data.cancel_pathway_construction()
+					cancel_pathway_construction_dialog.province = selected_province
+					cancel_pathway_construction_dialog.open()
+					cancel_pathway_construction_dialog.receive_focus()
 				} else {
 					if (selected_province.game_data.can_do_task(task_type, metternich.game.player_domain).length === 0) {
 						selected_province.game_data.build_pathway(buildable_pathway)
