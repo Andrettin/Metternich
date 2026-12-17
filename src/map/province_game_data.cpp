@@ -1704,6 +1704,24 @@ QColor province_game_data::get_technology_map_color() const
 	return province_color;
 }
 
+const QColor &province_game_data::get_minimap_color() const
+{
+	if (!game::get()->get_player_domain()->get_game_data()->is_province_explored(this->province)) {
+		return defines::get()->get_unexplored_terrain()->get_color();
+	}
+
+	if (this->province->is_water_zone()) {
+		return defines::get()->get_minimap_ocean_color();
+	}
+
+	const domain *domain = this->get_owner();
+	if (domain != nullptr) {
+		return domain->get_diplomacy()->get_diplomatic_map_color();
+	}
+
+	return defines::get()->get_map_blank_color();
+}
+
 void province_game_data::check_potential_text_rect(const QRect &rect, const QSize &label_size, QRect &best_rect, int64_t &best_score, int64_t &best_centroid_distance) const
 {
 	const int64_t label_width = label_size.width();

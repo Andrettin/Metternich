@@ -13,6 +13,7 @@
 #include "map/pathfinder.h"
 #include "map/province.h"
 #include "map/province_defines.h"
+#include "map/province_game_data.h"
 #include "map/province_map_data.h"
 #include "map/route.h"
 #include "map/site.h"
@@ -902,6 +903,9 @@ void map::update_minimap_rect(const QRect &tile_rect)
 
 	const int tiles_per_pixel = (decimillesimal_int(1) / minimap_tile_scale).to_int();
 
+	std::vector<std::optional<QColor>> province_colors;
+	province_colors.resize(province::get_all().size());
+
 	for (int x = start_x; x <= end_x; ++x) {
 		for (int y = start_y; y <= end_y; ++y) {
 			const QPoint pixel_pos(x, y);
@@ -912,27 +916,15 @@ void map::update_minimap_rect(const QRect &tile_rect)
 			for (int x_offset = 0; x_offset < tiles_per_pixel; ++x_offset) {
 				for (int y_offset = 0; y_offset < tiles_per_pixel; ++y_offset) {
 					const QPoint tile_pos = base_tile_pos + QPoint(x_offset, y_offset);
+					const tile *tile = this->get_tile(tile_pos);
+					const size_t tile_province_index = tile->get_province_index();
 
-					if (game::get()->get_player_domain()->get_game_data()->is_tile_explored(tile_pos)) {
-						const tile *tile = this->get_tile(tile_pos);
-
-						if (tile->get_province() != nullptr && tile->get_province()->is_water_zone()) {
-							++color_counts[defines::get()->get_minimap_ocean_color()];
-							continue;
-						}
-
-						const domain *domain = tile->get_owner();
-
-						if (domain != nullptr) {
-							++color_counts[domain->get_diplomacy()->get_diplomatic_map_color()];
-							continue;
-						} else if (tile->get_province() != nullptr && !tile->get_province()->is_water_zone()) {
-							++color_counts[defines::get()->get_map_blank_color()];
-							continue;
-						}
+					std::optional<QColor> &province_color = province_colors[tile_province_index];
+					if (!province_color.has_value()) {
+						province_color = province::get_all()[tile_province_index]->get_game_data()->get_minimap_color();
 					}
 
-					++color_counts[defines::get()->get_unexplored_terrain()->get_color()];
+					++color_counts[province_color.value()];
 				}
 			}
 

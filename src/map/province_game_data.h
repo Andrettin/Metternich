@@ -302,6 +302,7 @@ public:
 
 	const QColor &get_map_color() const;
 	QColor get_technology_map_color() const;
+	const QColor &get_minimap_color() const;
 
 	const QRect &get_text_rect() const
 	{
