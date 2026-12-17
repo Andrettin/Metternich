@@ -106,7 +106,8 @@ public:
 	}
 
 	commodity_map<decimillesimal_int> get_commodity_costs_for_province(const province *province) const;
-	Q_INVOKABLE QString get_commodity_costs_string_for_province(const metternich::province *province, const bool single_line) const;
+	std::string get_commodity_costs_string_for_province(const metternich::province *province, const bool single_line) const;
+	Q_INVOKABLE QString get_commodity_costs_qstring_for_province(const metternich::province *province, const bool single_line) const;
 
 	const metternich::modifier<const province> *get_modifier() const
 	{
@@ -120,7 +121,8 @@ public:
 
 	bool is_buildable_in_province(const province *province) const;
 
-	Q_INVOKABLE QString get_modifier_string(const metternich::province *province, const bool single_line) const;
+	std::string get_modifier_string(const metternich::province *province, const bool single_line) const;
+	Q_INVOKABLE QString get_modifier_qstring(const metternich::province *province, const bool single_line) const;
 
 signals:
 	void changed();

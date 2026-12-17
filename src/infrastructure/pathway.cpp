@@ -142,7 +142,7 @@ commodity_map<decimillesimal_int> pathway::get_commodity_costs_for_province(cons
 	return costs;
 }
 
-QString pathway::get_commodity_costs_string_for_province(const metternich::province *province, const bool single_line) const
+std::string pathway::get_commodity_costs_string_for_province(const metternich::province *province, const bool single_line) const
 {
 	std::string str;
 
@@ -171,7 +171,12 @@ QString pathway::get_commodity_costs_string_for_province(const metternich::provi
 		str += commodity->value_to_string(cost, true);
 	}
 
-	return QString::fromStdString(str);
+	return str;
+}
+
+QString pathway::get_commodity_costs_qstring_for_province(const metternich::province *province, const bool single_line) const
+{
+	return QString::fromStdString(this->get_commodity_costs_string_for_province(province, single_line));
 }
 
 bool pathway::is_buildable_in_province(const province *province) const
@@ -209,7 +214,7 @@ bool pathway::is_buildable_in_province(const province *province) const
 	return true;
 }
 
-QString pathway::get_modifier_string(const province *province, const bool single_line) const
+std::string pathway::get_modifier_string(const province *province, const bool single_line) const
 {
 	assert_throw(province != nullptr);
 
@@ -227,7 +232,12 @@ QString pathway::get_modifier_string(const province *province, const bool single
 		str += single_line ? this->get_domain_modifier()->get_single_line_string(province->get_game_data()->get_owner()) : this->get_domain_modifier()->get_string(province->get_game_data()->get_owner());
 	}
 
-	return QString::fromStdString(str);
+	return str;
+}
+
+QString pathway::get_modifier_qstring(const province *province, const bool single_line) const
+{
+	return QString::fromStdString(this->get_modifier_string(province, single_line));
 }
 
 }

@@ -608,6 +608,12 @@ public:
 	const icon *get_task_icon(const province_task_type task_type) const;
 	Q_INVOKABLE const metternich::icon *get_task_icon(const int task_type) const;
 
+	std::string get_task_string(const province_task_type task_type) const;
+	Q_INVOKABLE QString get_task_string(const int task_type) const;
+
+	std::string get_task_cancellation_string(const province_task_type task_type) const;
+	Q_INVOKABLE QString get_task_cancellation_string(const int task_type) const;
+
 	int get_task_count() const
 	{
 		return static_cast<int>(this->get_civilian_units().size());

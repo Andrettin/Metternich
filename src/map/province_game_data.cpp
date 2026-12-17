@@ -3104,7 +3104,7 @@ const icon *province_game_data::get_task_icon(const province_task_type task_type
 		case province_task_type::pathway_construction:
 		{
 			const metternich::pathway *pathway = this->get_buildable_pathway(false, false);
-			if (pathway) {
+			if (pathway != nullptr) {
 				return pathway->get_icon();
 			}
 			break;
@@ -3121,6 +3121,55 @@ const icon *province_game_data::get_task_icon(const province_task_type task_type
 const icon *province_game_data::get_task_icon(const int task_type) const
 {
 	return this->get_task_icon(static_cast<province_task_type>(task_type));
+}
+
+std::string province_game_data::get_task_string(const province_task_type task_type) const
+{
+	switch (task_type) {
+		case province_task_type::pathway_construction:
+		{
+			const metternich::pathway *pathway = this->get_buildable_pathway(false, false);
+			if (pathway != nullptr) {
+				return std::format("Build {}\t\t{}\t\t{}", pathway->get_name(), pathway->get_commodity_costs_string_for_province(this->province, true), pathway->get_modifier_string(this->province, true));
+			}
+			break;
+		}
+		case province_task_type::exploration:
+			return "Explore";
+		default:
+			break;
+	}
+
+	return std::string();
+}
+
+QString province_game_data::get_task_string(const int task_type) const
+{
+	return QString::fromStdString(this->get_task_string(static_cast<province_task_type>(task_type)));
+}
+
+std::string province_game_data::get_task_cancellation_string(const province_task_type task_type) const
+{
+	switch (task_type) {
+		case province_task_type::pathway_construction:
+		{
+			if (this->get_under_construction_pathway() != nullptr) {
+				return std::format("Cancel {} construction", this->get_under_construction_pathway()->get_name());
+			}
+			break;
+		}
+		case province_task_type::exploration:
+			return "Cancel Exploration";
+		default:
+			break;
+	}
+
+	return std::string();
+}
+
+QString province_game_data::get_task_cancellation_string(const int task_type) const
+{
+	return QString::fromStdString(this->get_task_cancellation_string(static_cast<province_task_type>(task_type)));
 }
 
 }
