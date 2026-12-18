@@ -3,6 +3,7 @@
 #include "script/modifier_effect/modifier_effect.h"
 
 #include "character/character.h"
+#include "script/modifier_effect/administrative_efficiency_modifier_effect.h"
 #include "script/modifier_effect/agricultural_employment_capacity_modifier_effect.h"
 #include "script/modifier_effect/agricultural_output_modifier_effect.h"
 #include "script/modifier_effect/ai_building_desire_modifier_effect.h"
@@ -315,7 +316,9 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 	if constexpr (std::is_same_v<scope_type, const domain> || std::is_same_v<scope_type, const province>) {
 		static const std::string commodity_bonus_for_tile_threshold_suffix = "_bonus_for_tile_threshold";
 
-		if (key == "fortification_defense_modifier") {
+		if (key == "administrative_efficiency") {
+			return std::make_unique<administrative_efficiency_modifier_effect<scope_type>>(value);
+		} else if (key == "fortification_defense_modifier") {
 			return std::make_unique<fortification_defense_modifier_effect<scope_type>>(value);
 		} else if (key == "taxation_efficiency") {
 			return std::make_unique<taxation_efficiency_modifier_effect<scope_type>>(value);

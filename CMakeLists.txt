@@ -74,6 +74,7 @@ set(database_SRCS
 source_group(database FILES ${database_SRCS})
 
 set(domain_SRCS
+	src/domain/administrative_location.cpp
 	src/domain/consulate.cpp
 	src/domain/consulate_container.cpp
 	src/domain/domain.cpp
@@ -453,6 +454,7 @@ set(database_HDRS
 source_group(database FILES ${database_HDRS})
 
 set(domain_HDRS
+	src/domain/administrative_location.h
 	src/domain/consulate.h
 	src/domain/consulate_container.h
 	src/domain/diplomacy_state.h
@@ -898,6 +900,7 @@ set(script_effect_HDRS
 source_group(script\\effect FILES ${script_effect_HDRS})
 
 set(script_modifier_effect_HDRS
+	src/script/modifier_effect/administrative_efficiency_modifier_effect.h
 	src/script/modifier_effect/agricultural_employment_capacity_modifier_effect.h
 	src/script/modifier_effect/agricultural_output_modifier_effect.h
 	src/script/modifier_effect/ai_building_desire_modifier_effect.h

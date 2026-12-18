@@ -1,6 +1,7 @@
 #pragma once
 
 #include "database/data_entry_container.h"
+#include "domain/administrative_location.h"
 #include "economy/commodity_container.h"
 #include "economy/production_location.h"
 #include "economy/resource_container.h"
@@ -62,6 +63,7 @@ class modifier;
 class province_game_data final :
 	public QObject,
 	public scripted_modifier_scope<province_game_data, const metternich::province>,
+	public administrative_location,
 	public population_holder,
 	public production_location
 {
@@ -520,6 +522,8 @@ public:
 	{
 		this->set_commodity_bonus_for_tile_threshold(commodity, threshold, this->get_commodity_bonus_for_tile_threshold(commodity, threshold) + value);
 	}
+
+	virtual void on_administrative_efficiency_modifier_changed(const int old_value, const int new_value) override;
 
 	const decimillesimal_int &get_province_level_taxation() const
 	{

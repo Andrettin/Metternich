@@ -141,7 +141,8 @@ void province_game_data::process_gsml_property(const gsml_property &property)
 	} else if (key == "movement_speed_modifier") {
 		this->movement_speed_modifier = std::stoi(value);
 	} else if (
-		!population_holder::process_gsml_property(property)
+		!administrative_location::process_gsml_property(property)
+		&& !population_holder::process_gsml_property(property)
 		&& !production_location::process_gsml_property(property)
 	) {
 		throw std::runtime_error(std::format("Invalid province game data property: \"{}\".", key));
@@ -339,6 +340,7 @@ gsml_data province_game_data::to_gsml_data() const
 		data.add_child(gsml_data::from_map(this->technology_category_spread_modifiers, "technology_category_spread_modifiers"));
 	}
 
+	administrative_location::to_gsml_data(data);
 	population_holder::to_gsml_data(data);
 	production_location::to_gsml_data(data);
 
@@ -2818,6 +2820,11 @@ void province_game_data::set_commodity_bonus_for_tile_threshold(const commodity 
 	}
 
 	this->calculate_site_commodity_output(commodity);
+}
+
+void province_game_data::on_administrative_efficiency_modifier_changed(const int old_value, const int new_value)
+{
+	this->change_taxation_efficiency_modifier(new_value - old_value);
 }
 
 QString province_game_data::get_province_level_taxation_qstring() const

@@ -2,6 +2,7 @@
 
 #include "character/character_container.h"
 #include "database/data_entry_container.h"
+#include "domain/administrative_location.h"
 #include "domain/law_group_container.h"
 #include "economy/commodity_container.h"
 
@@ -22,7 +23,9 @@ class office;
 enum class succession_gender_type;
 enum class succession_type;
 
-class domain_government final : public QObject
+class domain_government final :
+	public QObject,
+	public administrative_location
 {
 	Q_OBJECT
 
@@ -194,6 +197,8 @@ public:
 	{
 		this->law_cost_modifier += change;
 	}
+
+	virtual void on_administrative_efficiency_modifier_changed(const int old_value, const int new_value) override;
 
 signals:
 	void office_title_names_changed();

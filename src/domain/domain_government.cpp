@@ -64,7 +64,7 @@ void domain_government::process_gsml_property(const gsml_property &property)
 		this->succession_gender_type = string::to_enum<metternich::succession_gender_type>(value);
 	} else if (key == "law_cost_modifier") {
 		this->law_cost_modifier = std::stoi(value);
-	} else {
+	} else if (!administrative_location::process_gsml_property(property)) {
 		throw std::runtime_error(std::format("Invalid domain government property: \"{}\".", key));
 	}
 }
@@ -119,6 +119,8 @@ gsml_data domain_government::to_gsml_data() const
 	if (!this->appointed_office_holders.empty()) {
 		data.add_child(gsml_data::from_map(this->appointed_office_holders, "appointed_office_holders"));
 	}
+
+	administrative_location::to_gsml_data(data);
 
 	return data;
 }
@@ -1145,6 +1147,11 @@ const metternich::portrait *domain_government::get_war_minister_portrait() const
 	}
 
 	return defines::get()->get_war_minister_portrait();
+}
+
+void domain_government::on_administrative_efficiency_modifier_changed(const int old_value, const int new_value)
+{
+	this->domain->get_economy()->change_taxation_efficiency_modifier(new_value - old_value);
 }
 
 }
