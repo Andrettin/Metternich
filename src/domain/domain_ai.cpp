@@ -299,18 +299,15 @@ QCoro::Task<void> domain_ai::enact_laws()
 			continue;
 		}
 
-		decimillesimal_int ai_chance;
-		if (law->get_ai_chance() != nullptr) {
-			ai_chance = law->get_ai_chance()->calculate(this->domain);
-		}
+		const decimillesimal_int ai_chance = law->calculate_ai_chance(this->domain);
 
 		if (ai_chance <= 0) {
 			continue;
 		}
 
 		const metternich::law *current_law = this->domain->get_government()->get_law(law->get_group());
-		if (current_law != nullptr && current_law->get_ai_chance() != nullptr && this->domain->get_government()->can_gain_law(current_law)) {
-			const decimillesimal_int current_law_ai_chance = current_law->get_ai_chance()->calculate(this->domain);
+		if (current_law != nullptr && this->domain->get_government()->can_gain_law(current_law)) {
+			const decimillesimal_int current_law_ai_chance = current_law->calculate_ai_chance(this->domain);
 			if (ai_chance <= current_law_ai_chance) {
 				//do not enact a law if the AI chance for it is not greater than the AI chance for the current law, if the current law would still be a selectable option for the domain even if it were not already enacted
 				continue;

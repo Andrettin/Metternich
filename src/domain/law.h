@@ -2,6 +2,7 @@
 
 #include "database/data_type.h"
 #include "database/named_data_entry.h"
+#include "domain/idea.h"
 #include "economy/commodity_container.h"
 
 Q_MOC_INCLUDE("domain/domain.h")
@@ -11,7 +12,6 @@ Q_MOC_INCLUDE("ui/icon.h")
 
 namespace metternich {
 
-class domain;
 class law_group;
 class technology;
 enum class province_taxation_type;
@@ -19,18 +19,9 @@ enum class succession_gender_type;
 enum class succession_type;
 
 template <typename scope_type>
-class and_condition;
-
-template <typename scope_type>
 class effect_list;
 
-template <typename scope_type>
-class factor;
-
-template <typename scope_type>
-class modifier;
-
-class law final : public named_data_entry, public data_type<law>
+class law final : public named_data_entry, public idea, public data_type<law>
 {
 	Q_OBJECT
 
@@ -93,11 +84,6 @@ public:
 	commodity_map<decimillesimal_int> get_commodity_costs_for_domain(const domain *domain) const;
 	Q_INVOKABLE QString get_commodity_costs_for_domain_qstring(const metternich::domain *domain) const;
 
-	const and_condition<domain> *get_conditions() const
-	{
-		return this->conditions.get();
-	}
-
 	const and_condition<domain> *get_gain_conditions() const
 	{
 		return this->gain_conditions.get();
@@ -108,17 +94,7 @@ public:
 		return this->effects.get();
 	}
 
-	const modifier<const domain> *get_modifier() const
-	{
-		return this->modifier.get();
-	}
-
 	Q_INVOKABLE QString get_modifier_string(const metternich::domain *domain) const;
-
-	const factor<domain> *get_ai_chance() const
-	{
-		return this->ai_chance.get();
-	}
 
 signals:
 	void changed();
@@ -131,11 +107,8 @@ private:
 	metternich::succession_gender_type succession_gender_type {};
 	technology *required_technology = nullptr;
 	commodity_map<decimillesimal_int> commodity_costs;
-	std::unique_ptr<const and_condition<domain>> conditions;
 	std::unique_ptr<const and_condition<domain>> gain_conditions;
 	std::unique_ptr<const effect_list<const domain>> effects;
-	std::unique_ptr<const modifier<const domain>> modifier;
-	std::unique_ptr<const factor<domain>> ai_chance;
 };
 
 }

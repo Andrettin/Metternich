@@ -2,6 +2,7 @@
 
 #include "database/data_type.h"
 #include "database/named_data_entry.h"
+#include "domain/idea.h"
 
 Q_MOC_INCLUDE("domain/ideology.h")
 Q_MOC_INCLUDE("domain/institution_type.h")
@@ -10,23 +11,13 @@ Q_MOC_INCLUDE("ui/portrait.h")
 
 namespace metternich {
 
-class domain;
 class ideology;
 class institution_trait;
 class institution_type;
 class portrait;
 class technology;
 
-template <typename scope_type>
-class and_condition;
-
-template <typename scope_type>
-class factor;
-
-template <typename scope_type>
-class modifier;
-
-class institution final : public named_data_entry, public data_type<institution>
+class institution final : public named_data_entry, public idea, public data_type<institution>
 {
 	Q_OBJECT
 
@@ -73,11 +64,6 @@ public:
 		return this->obsolescence_technology;
 	}
 
-	const and_condition<domain> *get_conditions() const
-	{
-		return this->conditions.get();
-	}
-
 	bool has_trait(const institution_trait *trait) const;
 
 	const std::vector<const institution_trait *> &get_traits() const
@@ -85,17 +71,10 @@ public:
 		return this->traits;
 	}
 
-private:
-	const modifier<const domain> *get_modifier() const
-	{
-		return this->modifier.get();
-	}
-
-public:
 	Q_INVOKABLE QString get_modifier_string(const metternich::domain *domain, const bool single_line) const;
-	[[nodiscard]] QCoro::Task<void> apply_modifier(const domain *domain, const int multiplier) const;
+	[[nodiscard]] virtual QCoro::Task<void> apply_modifier(const domain *domain, const int multiplier) const override;
 
-	decimillesimal_int calculate_ai_chance(const domain *domain) const;
+	virtual decimillesimal_int calculate_ai_chance(const domain *domain) const override;
 
 signals:
 	void changed();
@@ -106,10 +85,7 @@ private:
 	const metternich::ideology *ideology = nullptr;
 	technology *required_technology = nullptr;
 	technology *obsolescence_technology = nullptr;
-	std::unique_ptr<const and_condition<domain>> conditions;
 	std::vector<const institution_trait *> traits;
-	std::unique_ptr<const modifier<const domain>> modifier;
-	std::unique_ptr<const factor<domain>> ai_chance;
 };
 
 }

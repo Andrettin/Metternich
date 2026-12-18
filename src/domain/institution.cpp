@@ -7,7 +7,6 @@
 #include "domain/institution_type.h"
 #include "domain/policy.h"
 #include "domain/policy_type.h"
-#include "script/condition/and_condition.h"
 #include "script/factor.h"
 #include "script/modifier.h"
 #include "technology/technology.h"
@@ -29,23 +28,11 @@ void institution::process_gsml_scope(const gsml_data &scope)
 	const std::string &tag = scope.get_tag();
 	const std::vector<std::string> &values = scope.get_values();
 
-	if (tag == "conditions") {
-		auto conditions = std::make_unique<and_condition<domain>>();
-		conditions->process_gsml_data(scope);
-		this->conditions = std::move(conditions);
-	} else if (tag == "traits") {
+	if (tag == "traits") {
 		for (const std::string &value : values) {
 			this->traits.push_back(institution_trait::get(value));
 		}
-	} else if (tag == "modifier") {
-		auto modifier = std::make_unique<metternich::modifier<const domain>>();
-		modifier->process_gsml_data(scope);
-		this->modifier = std::move(modifier);
-	} else if (tag == "ai_chance") {
-		auto factor = std::make_unique<metternich::factor<domain>>(100);
-		factor->process_gsml_data(scope);
-		this->ai_chance = std::move(factor);
-	} else {
+	} else if (!idea::process_gsml_scope(scope)) {
 		named_data_entry::process_gsml_scope(scope);
 	}
 }
@@ -78,9 +65,7 @@ void institution::initialize()
 		return lhs->get_identifier() < rhs->get_identifier();
 	});
 
-	if (this->ai_chance == nullptr) {
-		this->ai_chance = std::make_unique<factor<domain>>(100);
-	}
+	idea::initialize();
 
 	named_data_entry::initialize();
 }
@@ -131,9 +116,7 @@ void institution::check() const
 		}
 	}
 
-	if (this->get_conditions() != nullptr) {
-		this->get_conditions()->check_validity();
-	}
+	idea::check();
 
 	named_data_entry::check();
 }
@@ -178,9 +161,7 @@ QString institution::get_modifier_string(const metternich::domain *domain, const
 
 QCoro::Task<void> institution::apply_modifier(const domain *domain, const int multiplier) const
 {
-	if (this->get_modifier() != nullptr) {
-		co_await this->get_modifier()->apply(domain, multiplier);
-	}
+	co_await idea::apply_modifier(domain, multiplier);
 
 	for (const institution_trait *trait : this->get_traits()) {
 		if (trait->get_modifier() != nullptr) {
@@ -191,10 +172,7 @@ QCoro::Task<void> institution::apply_modifier(const domain *domain, const int mu
 
 decimillesimal_int institution::calculate_ai_chance(const domain *domain) const
 {
-	decimillesimal_int ai_chance;
-	if (this->ai_chance != nullptr) {
-		ai_chance = this->ai_chance->calculate(domain);
-	}
+	decimillesimal_int ai_chance = idea::calculate_ai_chance(domain);
 
 	for (const institution_trait *trait : this->get_traits()) {
 		if (trait->get_ai_chance() != nullptr) {

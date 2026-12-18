@@ -193,18 +193,15 @@ QCoro::Task<void> domain_government::set_law(const law_group *law_group, const l
 
 	const metternich::law *old_law = this->get_law(law_group);
 	if (old_law != nullptr) {
-		if (old_law->get_modifier() != nullptr) {
-			co_await old_law->get_modifier()->remove(this->domain);
-		}
+		co_await old_law->apply_modifier(this->domain, -1);
 	}
 
 	this->laws[law_group] = law;
 
 	if (law != nullptr) {
 		assert_throw(law->get_group() == law_group);
-		if (law->get_modifier() != nullptr) {
-			co_await law->get_modifier()->apply(this->domain);
-		}
+
+		co_await law->apply_modifier(this->domain, 1);
 
 		if (law->get_succession_type() != succession_type::none) {
 			co_await this->set_succession_type(law->get_succession_type());

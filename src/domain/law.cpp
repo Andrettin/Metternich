@@ -12,7 +12,6 @@
 #include "economy/province_taxation_type.h"
 #include "script/condition/and_condition.h"
 #include "script/effect/effect_list.h"
-#include "script/factor.h"
 #include "script/modifier.h"
 #include "technology/technology.h"
 #include "util/map_util.h"
@@ -34,10 +33,6 @@ void law::process_gsml_scope(const gsml_data &scope)
 
 	if (tag == "commodity_costs") {
 		commodity::parse_values(scope, this->commodity_costs);
-	} else if (tag == "conditions") {
-		auto conditions = std::make_unique<and_condition<domain>>();
-		conditions->process_gsml_data(scope);
-		this->conditions = std::move(conditions);
 	} else if (tag == "gain_conditions") {
 		auto conditions = std::make_unique<and_condition<domain>>();
 		conditions->process_gsml_data(scope);
@@ -46,15 +41,7 @@ void law::process_gsml_scope(const gsml_data &scope)
 		auto effects = std::make_unique<effect_list<const domain>>();
 		effects->process_gsml_data(scope);
 		this->effects = std::move(effects);
-	} else if (tag == "modifier") {
-		auto modifier = std::make_unique<metternich::modifier<const domain>>();
-		modifier->process_gsml_data(scope);
-		this->modifier = std::move(modifier);
-	} else if (tag == "ai_chance") {
-		auto factor = std::make_unique<metternich::factor<domain>>(100);
-		factor->process_gsml_data(scope);
-		this->ai_chance = std::move(factor);
-	} else {
+	} else if (!idea::process_gsml_scope(scope)) {
 		data_entry::process_gsml_scope(scope);
 	}
 }
@@ -69,9 +56,7 @@ void law::initialize()
 		this->required_technology->add_enabled_law(this);
 	}
 
-	if (this->ai_chance == nullptr) {
-		this->ai_chance = std::make_unique<factor<domain>>(100);
-	}
+	idea::initialize();
 
 	named_data_entry::initialize();
 }
@@ -90,10 +75,6 @@ void law::check() const
 		throw std::runtime_error(std::format("Law \"{}\" has no modifier, and does not affect succession or province taxation.", this->get_identifier()));
 	}
 
-	if (this->get_conditions() != nullptr) {
-		this->get_conditions()->check_validity();
-	}
-
 	if (this->get_gain_conditions() != nullptr) {
 		this->get_gain_conditions()->check_validity();
 	}
@@ -101,6 +82,8 @@ void law::check() const
 	if (this->get_effects() != nullptr) {
 		this->get_effects()->check();
 	}
+
+	idea::check();
 }
 
 QVariantList law::get_commodity_costs_qvariant_list() const
