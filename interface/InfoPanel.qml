@@ -15,6 +15,12 @@ Rectangle {
 	property bool viewing_population_units: false
 	property bool viewing_holding_info: false
 	
+	onSelected_site_game_dataChanged: {
+		if (selected_site_game_data === null) {
+			viewing_population_units = false
+		}
+	}
+	
 	PanelTiledBackground {
 	}
 	
@@ -261,7 +267,7 @@ Rectangle {
 				+ (selected_site_game_data.commodity_outputs.length > 0 ? ("\n" + get_commodity_outputs_string(selected_site_game_data.commodity_outputs)) : "")
 			) : "")
 		)
-		visible: (selected_province || selected_site) && !selected_garrison && !viewing_population && (!viewing_population_units || selected_province)
+		visible: (selected_province || selected_site) && !selected_garrison && !viewing_population && !viewing_population_units
 		
 		readonly property var holding_type: selected_site_game_data ? selected_site_game_data.holding_type : null
 		readonly property bool is_ruin: selected_site_game_data ? selected_site_game_data.ruin : null
