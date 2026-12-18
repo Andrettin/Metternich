@@ -2,6 +2,7 @@
 
 #include "domain/domain_ai.h"
 
+#include "database/defines.h"
 #include "database/gsml_data.h"
 #include "database/gsml_property.h"
 #include "domain/domain.h"
@@ -95,6 +96,7 @@ QCoro::Task<void> domain_ai::do_turn()
 	}
 
 	co_await this->do_construction();
+	this->do_exploration();
 	this->assign_trade_orders();
 
 	co_await this->enact_laws();
@@ -232,6 +234,32 @@ QCoro::Task<void> domain_ai::do_construction()
 		}
 
 		co_await building_slot->build_building_coro(buildable_building);
+	}
+}
+
+void domain_ai::do_exploration()
+{
+	if (!defines::get()->is_exploration_enabled()) {
+		return;
+	}
+
+	std::vector<const province *> explorable_provinces;
+
+	for (const province *province : this->get_game_data()->get_accessible_provinces()) {
+		if (this->get_game_data()->can_explore_province(province, true)) {
+			explorable_provinces.push_back(province);
+		}
+	}
+
+	while (!explorable_provinces.empty()) {
+		const province *province = vector::take_random(explorable_provinces);
+
+		if (!this->get_game_data()->can_explore_province(province, true)) {
+			//the building could no longer be buildable due to previous constructions having exhausted required courtiers
+			continue;
+		}
+
+		this->get_game_data()->explore_province(province);
 	}
 }
 

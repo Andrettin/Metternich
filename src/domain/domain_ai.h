@@ -38,6 +38,7 @@ public:
 	void appoint_office_holders();
 	[[nodiscard]] QCoro::Task<void> appoint_institutions();
 	[[nodiscard]] QCoro::Task<void> do_construction();
+	void do_exploration();
 	void assign_trade_orders();
 	[[nodiscard]] QCoro::Task<void> enact_laws();
 	[[nodiscard]] QCoro::Task<void> do_decisions();
