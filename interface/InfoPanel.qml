@@ -237,7 +237,7 @@ Rectangle {
 	}
 	
 	SmallText {
-		id: province_info_text
+		id: info_text
 		anchors.top: title.bottom
 		anchors.topMargin: 16 * scale_factor
 		anchors.horizontalCenter: parent.horizontalCenter
@@ -252,27 +252,16 @@ Rectangle {
 				+ (selected_province.game_data.fortification_level > 0 ? ("\nFortification Level: " + selected_province.game_data.fortification_level) : "")
 				+ (selected_province.game_data.province_level_taxation.length > 0 ? ("\nTaxation Income: " + selected_province.game_data.province_level_taxation) : "")
 				+ (selected_province.game_data.tolls.length > 0 ? ("\nTolls: " + selected_province.game_data.tolls) : "")
-			) : ""
-		)
-		visible: selected_province && !selected_garrison && !viewing_population
-	}
-	
-	SmallText {
-		id: site_info_text
-		anchors.top: title.bottom
-		anchors.topMargin: 16 * scale_factor
-		anchors.horizontalCenter: parent.horizontalCenter
-		text: format_text(
-			selected_site_game_data ? (
+			) : (selected_site_game_data ? (
 				(selected_site.game_data.owner !== null && !is_ruin ? ("Domain: " + selected_site.game_data.owner.game_data.name) : "")
 				+ (selected_site.game_data.owner !== null && selected_site.game_data.owner.game_data.realm !== selected_site.game_data.owner && !is_ruin ? ("\nRealm: " + selected_site.game_data.owner.game_data.realm.game_data.name) : "")
 				+ ((selected_site.holding_type !== null && !is_ruin) ? ("\nHolding Level: " + selected_site_game_data.holding_level + " (" + selected_site.holding_type.domain_skill.name + " " + selected_site_game_data.weighted_holding_level_percent + "%)") : "")
 				+ (construction_levels_string.length > 0 ? ("\n" + construction_levels_string) : "")
 				+ (holding_type !== null && population_visible ? ("\nPopulation: " + number_string(selected_site_game_data.population.size)) : "")
 				+ (selected_site_game_data.commodity_outputs.length > 0 ? ("\n" + get_commodity_outputs_string(selected_site_game_data.commodity_outputs)) : "")
-			) : ""
+			) : "")
 		)
-		visible: selected_site && !selected_garrison && !viewing_population && !viewing_population_units
+		visible: (selected_province || selected_site) && !selected_garrison && !viewing_population && !viewing_population_units
 		
 		readonly property var holding_type: selected_site_game_data ? selected_site_game_data.holding_type : null
 		readonly property bool is_ruin: selected_site_game_data ? selected_site_game_data.ruin : null
@@ -323,55 +312,26 @@ Rectangle {
 	}
 	
 	Grid {
-		id: site_attribute_grid
-		anchors.top: site_info_text.bottom
+		id: stat_grid
+		anchors.top: info_text.bottom
 		anchors.topMargin: 4 * scale_factor
 		anchors.horizontalCenter: parent.horizontalCenter
 		columns: 6
-		columnSpacing: 4 * scale_factor
-		rowSpacing: 4 * scale_factor
+		columnSpacing: 8 * scale_factor
+		rowSpacing: 8 * scale_factor
 		verticalItemAlignment: Grid.AlignVCenter
-		visible: site_info_text.visible
+		visible: info_text.visible
 		
 		Repeater {
 			model: selected_site_game_data ? selected_site_game_data.attribute_values : []
 			
-			Item {
-				width: attribute_icon.width + (16 * scale_factor) + 4 * scale_factor
-				height: Math.max(attribute_icon.height, attribute_label.height)
+			StatItem {
+				name: attribute.name
+				icon_identifier: attribute ? attribute.tiny_icon.identifier : ""
+				text: number_string(attribute_value)
 				
 				readonly property var attribute: model.modelData.key
 				readonly property int attribute_value: model.modelData.value
-			
-				Image {
-					id: attribute_icon
-					source: attribute ? ("image://icon/" + attribute.tiny_icon.identifier) : "image://empty/"
-					anchors.verticalCenter: parent.verticalCenter
-					anchors.left: parent.left
-				}
-
-				SmallText {
-					id: attribute_label
-					text: attribute_value
-					anchors.verticalCenter: parent.verticalCenter
-					anchors.left: attribute_icon.right
-					anchors.leftMargin: 4 * scale_factor
-				}
-
-				MouseArea {
-					anchors.top: attribute_icon.top
-					anchors.bottom: attribute_icon.bottom
-					anchors.left: attribute_icon.left
-					anchors.right: attribute_label.right
-					hoverEnabled: true
-					
-					onEntered: {
-						status_text = attribute.name
-					}
-					onExited: {
-						status_text = ""
-					}
-				}
 			}
 		}
 	}
@@ -529,7 +489,7 @@ Rectangle {
 	
 	PortraitButton {
 		id: holder_portrait
-		anchors.top: selected_site !== null && !selected_site.holding ? site_info_text.bottom : title.bottom
+		anchors.top: selected_site !== null && !selected_site.holding ? info_text.bottom : title.bottom
 		anchors.topMargin: 16 * scale_factor
 		anchors.horizontalCenter: parent.horizontalCenter
 		portrait_identifier: holder ? holder.game_data.portrait.identifier : ""
