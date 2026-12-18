@@ -30,6 +30,8 @@ public:
 
 	virtual void on_administrative_efficiency_modifier_changed(const int old_value, const int new_value)
 	{
+		Q_UNUSED(old_value);
+		Q_UNUSED(new_value);
 	}
 
 private:
