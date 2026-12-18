@@ -557,8 +557,8 @@ QCoro::Task<void> domain_game_data::do_turn()
 		if (game::get()->is_last_turn_of_quarter()) {
 			this->collect_regency();
 			co_await this->get_economy()->do_production();
-			co_await this->pay_maintenance();
-			this->do_law_enforcement();
+			co_await this->get_economy()->pay_maintenance();
+			this->get_government()->do_law_enforcement();
 		}
 
 		for (const character *character : this->get_characters()) {
@@ -683,102 +683,6 @@ void domain_game_data::collect_regency()
 	collected_regency = std::min(collected_regency, this->get_government()->get_ruler()->get_game_data()->get_reputation());
 
 	this->get_economy()->add_tributable_commodity(defines::get()->get_regency_commodity(), decimillesimal_int(collected_regency), income_transaction_type::tribute);
-}
-
-QCoro::Task<void> domain_game_data::pay_maintenance()
-{
-	const int effective_consumption = std::max(this->get_consumption_int(), 0);
-	const decimillesimal_int base_consumption_cost = decimillesimal_int(effective_consumption) * defines::get()->get_domain_income_unit_value();
-	const decimillesimal_int consumption_cost = this->get_economy()->get_inflated_value(base_consumption_cost);
-	const decimillesimal_int paid_consumption_cost = decimillesimal_int::min(consumption_cost, this->get_economy()->get_stored_commodity(defines::get()->get_wealth_commodity()));
-	if (paid_consumption_cost != 0) {
-		this->get_economy()->change_stored_commodity(defines::get()->get_wealth_commodity(), -paid_consumption_cost);
-
-		this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::consumption, paid_consumption_cost, nullptr, decimillesimal_int(0), this->domain);
-	}
-
-	std::vector<military_unit *> military_units_to_disband;
-
-	if (paid_consumption_cost < consumption_cost) {
-		//increase unrest if the domain cannot pay for its consumption
-		//increase unrest by decreasing province loyalty
-		this->change_province_loyalty(-2);
-
-		decimillesimal_int remaining_unpaid_consumption_cost = this->get_economy()->get_deinflated_value(consumption_cost - paid_consumption_cost) / defines::get()->get_domain_income_unit_value();
-
-		for (auto iterator = this->get_military()->get_military_units().rbegin(); iterator != this->get_military()->get_military_units().rend(); ++iterator) {
-			const qunique_ptr<military_unit> &military_unit = *iterator;
-			if (military_unit->get_type()->get_consumption() > 0) {
-				military_units_to_disband.push_back(military_unit.get());
-				remaining_unpaid_consumption_cost -= decimillesimal_int(military_unit->get_type()->get_consumption());
-
-				if (remaining_unpaid_consumption_cost <= 0) {
-					break;
-				}
-			}
-		}
-	}
-
-	for (const qunique_ptr<military_unit> &military_unit : this->get_military()->get_military_units()) {
-		if (vector::contains(military_units_to_disband, military_unit.get())) {
-			continue;
-		}
-
-		for (const auto &[commodity, base_maintenance_cost] : military_unit->get_type()->get_maintenance_commodity_costs()) {
-			const decimillesimal_int maintenance_cost = commodity->is_wealth() ? this->get_economy()->get_inflated_value(base_maintenance_cost) : base_maintenance_cost;
-			if (this->get_economy()->get_stored_commodity(commodity) >= maintenance_cost) {
-				this->get_economy()->change_stored_commodity(commodity, -maintenance_cost);
-
-				if (commodity == defines::get()->get_wealth_commodity()) {
-					this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::military_maintenance, maintenance_cost, nullptr, decimillesimal_int(0), this->domain);
-				} else {
-					this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::military_maintenance, decimillesimal_int(0), commodity, maintenance_cost, this->domain);
-				}
-			} else {
-				military_units_to_disband.push_back(military_unit.get());
-			}
-		}
-	}
-
-	for (military_unit *military_unit : military_units_to_disband) {
-		this->domain->get_turn_data()->add_disbanded_military_unit(military_unit->get_type());
-		co_await military_unit->disband(false);
-	}
-}
-
-void domain_game_data::do_law_enforcement()
-{
-	if (this->get_unrest() == 0) {
-		return;
-	}
-
-	int administrative_efficiency_modifier = this->get_government()->get_administrative_efficiency_modifier();
-	if (this->get_holding_count() > 0) {
-		int holding_average_administrative_efficiency_modifier = 0;
-		for (const site *site : this->get_sites()) {
-			if (!site->is_holding() || !site->get_game_data()->is_built()) {
-				continue;
-			}
-
-			holding_average_administrative_efficiency_modifier += site->get_game_data()->get_province()->get_game_data()->get_administrative_efficiency_modifier();
-		}
-		holding_average_administrative_efficiency_modifier /= this->get_holding_count();
-		administrative_efficiency_modifier += holding_average_administrative_efficiency_modifier;
-	}
-
-	//decrease unrest by enforcing the law
-	for (const auto &[attribute, attribute_value] : this->get_attribute_values()) {
-		if (!attribute->enforces_laws()) {
-			continue;
-		}
-
-		const int administrative_bonus = (this->get_attribute_value(attribute) * administrative_efficiency_modifier / 100).to_int();
-		const bool success = this->do_attribute_check(attribute, administrative_bonus);
-		if (success) {
-			//decrease unrest by increasing province loyalty
-			this->change_province_loyalty(1);
-		}
-	}
 }
 
 void domain_game_data::check_item_slots()

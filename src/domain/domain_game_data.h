@@ -162,8 +162,6 @@ public:
 	QCoro::Task<void> do_turn();
 
 	void collect_regency();
-	[[nodiscard]] QCoro::Task<void> pay_maintenance();
-	void do_law_enforcement();
 	void check_item_slots();
 	[[nodiscard]] QCoro::Task<void> do_population_growth();
 	void do_population_literacy_change();

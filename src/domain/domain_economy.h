@@ -59,6 +59,7 @@ public:
 	domain_game_data *get_game_data() const;
 
 	[[nodiscard]] QCoro::Task<void> do_production();
+	[[nodiscard]] QCoro::Task<void> pay_maintenance();
 	void do_trade();
 	[[nodiscard]] QCoro::Task<void> do_population_needs_purchasing(commodity_map<decimillesimal_int> &remaining_demands, const std::map<food_type, std::vector<const commodity *>> &food_type_commodities, const std::vector<const commodity *> &food_commodities, const std::map<luxury_type, std::vector<const commodity *>> &luxury_type_commodities);
 	void do_inflation();

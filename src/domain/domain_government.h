@@ -54,6 +54,8 @@ public:
 
 	domain_game_data *get_game_data() const;
 
+	void do_law_enforcement();
+
 	const std::string &get_office_title_name(const office *office) const;
 
 	Q_INVOKABLE QString get_office_title_name_qstring(const metternich::office *office) const
