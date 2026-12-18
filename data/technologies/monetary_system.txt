@@ -72,6 +72,72 @@ ad_hoc_money_bill_printing = {
 	}
 }
 
+decimal_monetary_system = {
+	name = "Decimal Monetary System"
+	subcategory = monetary_system
+	portrait = coinage
+	icon = wealth
+	period = steam_age
+	spread_from_neighbor = false
+	prerequisites = {
+		ad_hoc_money_bill_printing
+	}
+	modifier = {
+		taxation_efficiency = 3
+	}
+	monthly_chance = {
+		base_value = 2
+		
+		#modifier = {
+		#	additive = true
+		#	factor = 2
+		#	domain = {
+		#		national_value = order
+		#	}
+		#}
+		modifier = {
+			additive = true
+			factor = 1
+			domain = {
+				ruling_party_policy = interventionism
+			}
+		}
+	}
+}
+
+silver_standard = {
+	name = "Silver Standard"
+	subcategory = monetary_system
+	portrait = coinage
+	icon = wealth
+	period = steam_age
+	spread_from_neighbor = false
+	prerequisites = {
+		ad_hoc_money_bill_printing
+	}
+	modifier = {
+		taxation_efficiency = 3
+	}
+	monthly_chance = {
+		base_value = 2
+		
+		#modifier = {
+		#	additive = true
+		#	factor = 1
+		#	domain = {
+		#		national_value = equality
+		#	}
+		#}
+		modifier = {
+			additive = true
+			factor = 1
+			domain = {
+				ruling_party_policy = interventionism
+			}
+		}
+	}
+}
+
 private_bank_money_bill_printing = {
 	name = "Private Bank Money Bill Printing"
 	subcategory = monetary_system
@@ -106,6 +172,67 @@ private_bank_money_bill_printing = {
 	}
 }
 
+double_standard = {
+	name = "Double Standard"
+	subcategory = monetary_system
+	portrait = coinage
+	icon = wealth
+	period = industrial_age
+	spread_from_neighbor = false
+	prerequisites = {
+		silver_standard #seems reasonable
+		private_bank_money_bill_printing
+	}
+	modifier = {
+		taxation_efficiency = 2
+	}
+	monthly_chance = {
+		base_value = 2
+		
+		modifier = {
+			additive = true
+			factor = 2
+			technology = silver_standard
+		}
+		modifier = {
+			additive = true
+			factor = 3
+			average_consciousness >= 3
+		}
+	}
+}
+
+fixed_intramonetary_exchange_rates = {
+	name = "Fixed Intramonetary Exchange Rates"
+	subcategory = monetary_system
+	portrait = coinage
+	icon = wealth
+	period = industrial_age
+	spread_from_neighbor = false
+	prerequisites = {
+		private_bank_money_bill_printing
+	}
+	modifier = {
+		taxation_efficiency = 1
+	}
+	monthly_chance = {
+		base_value = 2
+		
+		modifier = {
+			additive = true
+			factor = 2
+			average_consciousness >= 2
+		}
+		modifier = {
+			additive = true
+			factor = 1
+			domain = {
+				ruling_party_policy = planned_economy
+			}
+		}
+	}
+}
+
 central_bank_money_bill_printing = {
 	name = "Central Bank Money Bill Printing"
 	subcategory = monetary_system
@@ -136,6 +263,84 @@ central_bank_money_bill_printing = {
 		#	factor = 1.02
 		#	tech_school = commerce_tech_school
 		#}
+	}
+}
+
+gold_standard = {
+	name = "Gold Standard"
+	subcategory = monetary_system
+	portrait = coinage
+	icon = wealth
+	period = imperial_age
+	spread_from_neighbor = false
+	prerequisites = {
+		double_standard #seems reasonable
+		central_bank_money_bill_printing
+	}
+	modifier = {
+		taxation_efficiency = 3
+	}
+	monthly_chance = {
+		base_value = 2
+		
+		modifier = {
+			additive = true
+			factor = 1
+			technology = double_standard
+		}
+		#modifier = {
+		#	additive = true
+		#	factor = 2
+		#	domain = {
+		#		has_character = ludwig_von_mises
+		#	}
+		#}
+		modifier = {
+			additive = true
+			factor = 3
+			domain = {
+				ruling_party_policy = laissez_faire
+			}
+		}
+	}
+}
+
+international_monetary_exchange_rates = {
+	name = "International Monetary Exchange Rates"
+	subcategory = monetary_system
+	portrait = coinage
+	icon = wealth
+	period = imperial_age
+	spread_from_neighbor = false
+	prerequisites = {
+		fixed_intramonetary_exchange_rates #seems reasonable
+		central_bank_money_bill_printing
+	}
+	modifier = {
+		taxation_efficiency = 1
+	}
+	monthly_chance = {
+		base_value = 2
+		
+		modifier = {
+			additive = true
+			factor = 2
+			technology = fixed_intramonetary_exchange_rates
+		}
+		modifier = {
+			additive = true
+			factor = 1
+			domain = {
+				regency >= 40
+			}
+		}
+		modifier = {
+			additive = true
+			factor = 2
+			domain = {
+				rank >= great_power
+			}
+		}
 	}
 }
 
@@ -255,7 +460,7 @@ state_bond_monetary_mechanism = {
 market_determined_exchange_rates = {
 	name = "Market-Determined Exchange Rates"
 	subcategory = monetary_system
-	portrait = trading_post
+	portrait = coinage
 	icon = wealth
 	period = modern_age
 	prerequisites = {
