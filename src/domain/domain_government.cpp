@@ -137,10 +137,6 @@ domain_game_data *domain_government::get_game_data() const
 
 void domain_government::do_law_enforcement()
 {
-	if (this->get_game_data()->get_unrest() == 0) {
-		return;
-	}
-
 	int administrative_efficiency_modifier = this->get_administrative_efficiency_modifier();
 	if (this->get_game_data()->get_holding_count() > 0) {
 		int holding_average_administrative_efficiency_modifier = 0;
