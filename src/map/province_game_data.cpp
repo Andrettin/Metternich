@@ -3028,8 +3028,7 @@ bool province_game_data::can_potentially_do_task(const province_task_type task_t
 		}
 		case province_task_type::exploration:
 		{
-			const province_set accessible_provinces = domain->get_game_data()->get_accessible_provinces();
-			if (!accessible_provinces.contains(this->province)) {
+			if (!domain->get_game_data()->is_province_accessible(this->province)) {
 				return false;
 			}
 
@@ -3065,8 +3064,7 @@ bool province_game_data::can_do_task(const province_task_type task_type, const d
 		}
 		case province_task_type::exploration:
 		{
-			const province_set accessible_provinces = domain->get_game_data()->get_accessible_provinces();
-			if (!accessible_provinces.contains(this->province)) {
+			if (!domain->get_game_data()->is_province_accessible(this->province)) {
 				return false;
 			}
 

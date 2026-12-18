@@ -1595,6 +1595,28 @@ province_set domain_game_data::get_accessible_provinces() const
 	return accessible_provinces;
 }
 
+bool domain_game_data::is_province_accessible(const province *province) const
+{
+	for (const site *site : this->get_sites()) {
+		if (!site->is_holding() || !site->get_game_data()->is_built()) {
+			continue;
+		}
+
+		const metternich::province *site_province = site->get_game_data()->get_province();
+		if (site_province == province) {
+			return true;
+		}
+	}
+
+	for (const metternich::domain *vassal : this->get_diplomacy()->get_vassals()) {
+		if (vassal->get_game_data()->is_province_accessible(province)) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
 QVariantList domain_game_data::get_sites_qvariant_list() const
 {
 	return container::to_qvariant_list(this->get_sites());

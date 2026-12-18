@@ -308,6 +308,7 @@ public:
 
 	province_set get_holding_provinces() const;
 	province_set get_accessible_provinces() const;
+	bool is_province_accessible(const province *province) const;
 
 	const std::vector<const site *> &get_sites() const
 	{
