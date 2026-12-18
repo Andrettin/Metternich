@@ -170,6 +170,23 @@ maritime_law = {
 	}
 }
 
+national_bureaucracy = {
+	name = "National Bureaucracy"
+	subcategory = government
+	portrait = grand_ducal_crown
+	icon = crown_royal
+	period = absolutism_age
+	prerequisites = {
+		feudalism #earlier government-related technology
+		#diplomatic_expertise
+		#money_lending
+		printing_press
+	}
+	modifier = {
+		administrative_efficiency = 10
+	}
+}
+
 rights_of_man = {
 	name = "Rights of Man"
 	subcategory = government
