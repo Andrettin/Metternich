@@ -94,6 +94,7 @@
 #include "util/point_util.h"
 #include "util/qunique_ptr.h"
 #include "util/rect_util.h"
+#include "util/set_util.h"
 #include "util/string_conversion_util.h"
 #include "util/string_util.h"
 #include "util/vector_random_util.h"
@@ -1583,8 +1584,14 @@ province_set domain_game_data::get_holding_provinces() const
 
 province_set domain_game_data::get_accessible_provinces() const
 {
-	//get provinces in which this domain has holdings
-	return this->get_holding_provinces();
+	//get provinces in which this domain has holdings, plus all provinces accessible to vassals
+	province_set accessible_provinces = this->get_holding_provinces();
+
+	for (const metternich::domain *vassal : this->get_diplomacy()->get_vassals()) {
+		set::merge(accessible_provinces, vassal->get_game_data()->get_accessible_provinces());
+	}
+
+	return accessible_provinces;
 }
 
 QVariantList domain_game_data::get_sites_qvariant_list() const
