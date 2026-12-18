@@ -9,7 +9,7 @@ loyalty = {
 	name = "Loyalty"
 	tiny_icon = alliance
 	check_dice = 1d20
-	decrease_unrest = true
+	law_enforcement = true
 }
 
 stability = {

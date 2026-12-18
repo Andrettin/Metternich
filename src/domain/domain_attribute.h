@@ -21,7 +21,7 @@ class domain_attribute final : public named_data_entry, public data_type<domain_
 	Q_PROPERTY(const metternich::icon *tiny_icon MEMBER tiny_icon READ get_tiny_icon NOTIFY changed)
 	Q_PROPERTY(archimedes::dice check_dice MEMBER check_dice READ get_check_dice NOTIFY changed)
 	Q_PROPERTY(bool taxable MEMBER taxable READ is_taxable NOTIFY changed)
-	Q_PROPERTY(bool decrease_unrest MEMBER decrease_unrest READ can_decrease_unrest NOTIFY changed)
+	Q_PROPERTY(bool law_enforcement MEMBER law_enforcement READ enforces_laws NOTIFY changed)
 
 public:
 	static constexpr const char class_identifier[] = "domain_attribute";
@@ -49,9 +49,9 @@ public:
 		return this->taxable;
 	}
 
-	bool can_decrease_unrest() const
+	bool enforces_laws() const
 	{
-		return this->decrease_unrest;
+		return this->law_enforcement;
 	}
 
 	const modifier<const domain> *get_value_modifier(const int value) const
@@ -71,7 +71,7 @@ private:
 	const metternich::icon *tiny_icon = nullptr;
 	dice check_dice;
 	bool taxable = false;
-	bool decrease_unrest = false;
+	bool law_enforcement = false;
 	std::map<int, std::unique_ptr<modifier<const domain>>> value_modifiers; //the domain modifiers applied for each value; these are cumulative
 };
 

@@ -558,7 +558,7 @@ QCoro::Task<void> domain_game_data::do_turn()
 			this->collect_regency();
 			co_await this->get_economy()->do_production();
 			co_await this->pay_maintenance();
-			this->decrease_unrest();
+			this->do_law_enforcement();
 		}
 
 		for (const character *character : this->get_characters()) {
@@ -746,10 +746,11 @@ QCoro::Task<void> domain_game_data::pay_maintenance()
 	}
 }
 
-void domain_game_data::decrease_unrest()
+void domain_game_data::do_law_enforcement()
 {
+	//decrease unrest by enforcing the law
 	for (const auto &[attribute, attribute_value] : this->get_attribute_values()) {
-		if (!attribute->can_decrease_unrest()) {
+		if (!attribute->enforces_laws()) {
 			continue;
 		}
 
