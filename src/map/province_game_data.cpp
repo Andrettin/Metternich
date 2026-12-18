@@ -2863,7 +2863,7 @@ void province_game_data::update_province_level_taxation()
 		return;
 	}
 
-	const decimillesimal_int income = average_result * (100 + this->get_taxation_efficiency_modifier()) / 100;
+	const decimillesimal_int income = average_result * (100 + this->get_taxation_efficiency_modifier() + this->get_owner()->get_economy()->get_taxation_efficiency_modifier()) / 100;
 	const decimillesimal_int taxed_income = this->process_taxable_target_income(income, this->get_level(), this->taxes_by_holding);
 
 	this->province_level_taxation = taxed_income;

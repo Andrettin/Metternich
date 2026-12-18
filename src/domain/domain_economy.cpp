@@ -1106,7 +1106,7 @@ void domain_economy::update_attribute_taxation()
 {
 	this->change_commodity_output(defines::get()->get_wealth_commodity(), -this->attribute_taxation);
 
-	int taxation_efficiency_modifier = 0;
+	int taxation_efficiency_modifier = this->get_taxation_efficiency_modifier();
 	if (this->get_game_data()->get_holding_count() > 0) {
 		int holding_average_taxation_efficiency_modifier = 0;
 		for (const site *site : this->get_game_data()->get_sites()) {
@@ -1661,11 +1661,11 @@ void domain_economy::change_taxation_efficiency_modifier(const int change)
 
 	this->taxation_efficiency_modifier += change;
 
-	for (const province *province : this->get_game_data()->get_provinces()) {
-		province->get_game_data()->change_taxation_efficiency_modifier(change);
-	}
-
 	this->update_attribute_taxation();
+
+	for (const province *province : this->get_game_data()->get_provinces()) {
+		province->get_game_data()->update_province_level_taxation();
+	}
 }
 
 void domain_economy::set_trade_efficiency_modifier(const int value)

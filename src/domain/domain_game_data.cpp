@@ -31,7 +31,6 @@
 #include "domain/subject_type.h"
 #include "economy/commodity.h"
 #include "economy/employment_type.h"
-#include "economy/expense_transaction_type.h"
 #include "economy/income_transaction_type.h"
 #include "economy/resource.h"
 #include "engine_interface.h"
@@ -1463,7 +1462,6 @@ QCoro::Task<void> domain_game_data::on_province_gained(const province *province,
 		co_await province_game_data->get_pathway()->get_domain_modifier()->apply(this->domain, multiplier);
 	}
 
-	province_game_data->change_taxation_efficiency_modifier(this->get_economy()->get_taxation_efficiency_modifier() * multiplier, false);
 	province_game_data->change_trade_efficiency_modifier(this->get_economy()->get_trade_efficiency_modifier() * multiplier);
 
 	for (const province_feature *feature : province_game_data->get_features()) {
