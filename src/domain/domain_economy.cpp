@@ -1045,6 +1045,20 @@ void domain_economy::update_attribute_taxation()
 {
 	this->change_commodity_output(defines::get()->get_wealth_commodity(), -this->attribute_taxation);
 
+	int taxation_efficiency_modifier = 0;
+	if (this->get_game_data()->get_holding_count() > 0) {
+		int holding_average_taxation_efficiency_modifier = 0;
+		for (const site *site : this->get_game_data()->get_sites()) {
+			if (!site->is_holding() || !site->get_game_data()->is_built()) {
+				continue;
+			}
+
+			holding_average_taxation_efficiency_modifier += site->get_game_data()->get_province()->get_game_data()->get_taxation_efficiency_modifier();
+		}
+		holding_average_taxation_efficiency_modifier /= this->get_game_data()->get_holding_count();
+		taxation_efficiency_modifier += holding_average_taxation_efficiency_modifier;
+	}
+
 	//update wealth income from attributes
 	this->attribute_taxation = decimillesimal_int(0);
 
@@ -1064,8 +1078,8 @@ void domain_economy::update_attribute_taxation()
 		average_result *= this->get_game_data()->get_attribute_check_chance(attribute, 0);
 		average_result /= 100;
 
-		if (this->get_taxation_efficiency_modifier() != 0) {
-			average_result *= 100 + this->get_taxation_efficiency_modifier();
+		if (taxation_efficiency_modifier != 0) {
+			average_result *= 100 + taxation_efficiency_modifier;
 			average_result /= 100;
 		}
 

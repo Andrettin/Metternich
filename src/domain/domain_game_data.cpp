@@ -748,13 +748,31 @@ QCoro::Task<void> domain_game_data::pay_maintenance()
 
 void domain_game_data::do_law_enforcement()
 {
+	if (this->get_unrest() == 0) {
+		return;
+	}
+
+	int administrative_efficiency_modifier = this->get_government()->get_administrative_efficiency_modifier();
+	if (this->get_holding_count() > 0) {
+		int holding_average_administrative_efficiency_modifier = 0;
+		for (const site *site : this->get_sites()) {
+			if (!site->is_holding() || !site->get_game_data()->is_built()) {
+				continue;
+			}
+
+			holding_average_administrative_efficiency_modifier += site->get_game_data()->get_province()->get_game_data()->get_administrative_efficiency_modifier();
+		}
+		holding_average_administrative_efficiency_modifier /= this->get_holding_count();
+		administrative_efficiency_modifier += holding_average_administrative_efficiency_modifier;
+	}
+
 	//decrease unrest by enforcing the law
 	for (const auto &[attribute, attribute_value] : this->get_attribute_values()) {
 		if (!attribute->enforces_laws()) {
 			continue;
 		}
 
-		const int administrative_bonus = (this->get_attribute_value(attribute) * this->get_government()->get_administrative_efficiency_modifier() / 100).to_int();
+		const int administrative_bonus = (this->get_attribute_value(attribute) * administrative_efficiency_modifier / 100).to_int();
 		const bool success = this->do_attribute_check(attribute, administrative_bonus);
 		if (success) {
 			//decrease unrest by increasing province loyalty
