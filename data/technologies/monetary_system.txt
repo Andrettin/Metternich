@@ -9,6 +9,27 @@ coinage = {
 	}
 }
 
+mint = {
+	name = "Mint"
+	subcategory = monetary_system
+	portrait = trading_post
+	icon = chest
+	period = feudal_age
+	prerequisites = {
+		coinage #mints make coins, so requiring Coinage feels logical
+		local_merchant_houses
+	}
+	modifier = {
+		trade_efficiency = 5
+	}
+	discovery_mean_time_to_happen = {
+		months = 500
+	}
+	spread_mean_time_to_happen = {
+		months = 3000
+	}
+}
+
 ad_hoc_money_bill_printing = {
 	name = "Ad-Hoc Money Bill Printing"
 	subcategory = monetary_system
@@ -16,7 +37,7 @@ ad_hoc_money_bill_printing = {
 	icon = wealth
 	period = napoleonic_age
 	prerequisites = {
-		coinage #earlier monetary technology
+		mint #earlier monetary technology
 		early_classical_theory_and_critique #to place it in the appropriate period
 	}
 	modifier = {
