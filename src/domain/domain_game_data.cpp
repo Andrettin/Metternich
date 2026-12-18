@@ -1588,7 +1588,8 @@ province_set domain_game_data::get_accessible_provinces() const
 	province_set accessible_provinces = this->get_holding_provinces();
 
 	for (const metternich::domain *vassal : this->get_diplomacy()->get_vassals()) {
-		set::merge(accessible_provinces, vassal->get_game_data()->get_accessible_provinces());
+		const province_set vassal_accessible_provinces = vassal->get_game_data()->get_accessible_provinces();
+		set::merge(accessible_provinces, vassal_accessible_provinces);
 	}
 
 	return accessible_provinces;
