@@ -1732,6 +1732,10 @@ void province_game_data::check_potential_text_rect(const QRect &rect, const QSiz
 	const int64_t comfortable_score = label_width * label_height * 150 / 100;
 	const int64_t score = std::min(fit_score, comfortable_score);
 
+	if (score < best_score) {
+		return;
+	}
+
 	const QPoint &territory_centroid = this->get_territory_centroid();
 
 	const int placed_width = std::min(rect.width(), label_size.width());
@@ -1779,13 +1783,25 @@ void province_game_data::calculate_text_rect()
 	const int tile_scale = province_defines::get()->get_province_map_tile_scale();
 	const int site_icon_tile_radius = (site_icon_area_pixel_size / 2 + tile_scale - 1) / tile_scale;
 	label_tile_size += QSize(2 * site_icon_tile_radius, 2 * site_icon_tile_radius);
+	const size_t province_index = this->province->get_index();
+
+	std::vector<bool> site_tiles;
+	site_tiles.resize(static_cast<size_t>(territory_rect.width()) * static_cast<size_t>(territory_rect.height()), false);
+	for (const site *site : this->province->get_map_data()->get_sites()) {
+		const QPoint &site_pos = site->get_map_data()->get_tile_pos();
+		if (territory_rect.contains(site_pos)) {
+			const QPoint relative_site_pos = site_pos - territory_rect.topLeft();
+			site_tiles[point::to_index(relative_site_pos, territory_rect.width())] = true;
+		}
+	}
 
 	for (int y = territory_rect.top(); y <= territory_rect.bottom(); ++y) {
 		for (int i = 0; i < territory_tile_width; ++i) {
 			const int x = territory_rect.left() + i;
 			const QPoint tile_pos(x, y);
+			const QPoint relative_tile_pos = tile_pos - territory_rect.topLeft();
 
-			const bool tile_usable = map->get_tile(tile_pos)->get_province() == this->province && map->get_tile_site(tile_pos) == nullptr;
+			const bool tile_usable = map->get_tile(tile_pos)->get_province_index() == province_index && !site_tiles[point::to_index(relative_tile_pos, territory_rect.width())];
 
 			heights[i] = tile_usable ? heights[i] + 1 : 0;
 		}
