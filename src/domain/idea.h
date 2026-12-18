@@ -35,7 +35,7 @@ protected:
 	}
 
 public:
-	virtual [[nodiscard]] QCoro::Task<void> apply_modifier(const domain *domain, const int multiplier) const;
+	[[nodiscard]] virtual QCoro::Task<void> apply_modifier(const domain *domain, const int multiplier) const;
 
 protected:
 	const factor<domain> *get_ai_chance() const
@@ -45,9 +45,6 @@ protected:
 
 public:
 	virtual decimillesimal_int calculate_ai_chance(const domain *domain) const;
-
-signals:
-	void changed();
 
 private:
 	std::unique_ptr<const and_condition<domain>> conditions;

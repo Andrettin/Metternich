@@ -3,6 +3,7 @@
 #include "domain/institution.h"
 
 #include "database/defines.h"
+#include "database/gsml_data.h"
 #include "domain/institution_trait.h"
 #include "domain/institution_type.h"
 #include "domain/policy.h"

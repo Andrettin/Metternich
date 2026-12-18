@@ -20,7 +20,6 @@ idea::~idea()
 bool idea::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "conditions") {
 		auto conditions = std::make_unique<and_condition<domain>>();

@@ -33,7 +33,6 @@
 #include "map/site_game_data.h"
 #include "script/condition/and_condition.h"
 #include "script/effect/effect_list.h"
-#include "script/modifier.h"
 #include "ui/portrait.h"
 #include "util/assert_util.h"
 #include "util/gender.h"
