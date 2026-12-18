@@ -9,6 +9,115 @@ coinage = {
 	}
 }
 
+ad_hoc_money_bill_printing = {
+	name = "Ad-Hoc Money Bill Printing"
+	subcategory = monetary_system
+	portrait = coinage
+	icon = wealth
+	period = napoleonic_age
+	prerequisites = {
+		coinage #earlier monetary technology
+		early_classical_theory_and_critique #to place it in the appropriate period
+	}
+	modifier = {
+		administrative_efficiency = 5
+	}
+	weight_factor = {
+		modifier = {
+			factor = 1.1
+		}
+		modifier = {
+			factor = 1.25
+			rank >= secondary_power
+		}
+		modifier = {
+			factor = 1.25
+			domain = {
+				ruling_party_policy = laissez_faire
+			}
+		}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 30
+		}
+		modifier = {
+			factor = 1.05
+			literacy_rate >= 60
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
+	}
+}
+
+private_bank_money_bill_printing = {
+	name = "Private Bank Money Bill Printing"
+	subcategory = monetary_system
+	portrait = coinage
+	icon = wealth
+	period = steam_age
+	prerequisites = {
+		ad_hoc_money_bill_printing
+		banking #seems reasonable
+	}
+	modifier = {
+		administrative_efficiency = 5
+	}
+	weight_factor = {
+		modifier = {
+			factor = 1.1
+		}
+		modifier = {
+			factor = 1.25
+			domain = {
+				ruling_party_policy = laissez_faire
+			}
+		}
+		modifier = {
+			factor = 1.25
+			rank >= secondary_power
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
+	}
+}
+
+central_bank_money_bill_printing = {
+	name = "Central Bank Money Bill Printing"
+	subcategory = monetary_system
+	portrait = coinage
+	icon = wealth
+	period = industrial_age
+	prerequisites = {
+		private_bank_money_bill_printing
+	}
+	modifier = {
+		administrative_efficiency = 5
+	}
+	weight_factor = {
+		modifier = {
+			factor = 1.1
+		}
+		modifier = {
+			factor = 1.1
+			rank >= secondary_power
+		}
+		modifier = {
+			factor = 1.25
+			domain = {
+				ruling_party_policy = laissez_faire
+			}
+		}
+		#modifier = {
+		#	factor = 1.02
+		#	tech_school = commerce_tech_school
+		#}
+	}
+}
+
 modern_central_bank_system = {
 	name = "Modern Central Bank System"
 	subcategory = monetary_system
@@ -16,10 +125,10 @@ modern_central_bank_system = {
 	icon = chest
 	period = imperial_age
 	prerequisites = {
-		coinage #earlier monetary technology
-		historical_theory #to place it in the appropriate period
+		central_bank_money_bill_printing
 	}
 	modifier = {
+		administrative_efficiency = 5
 		capitalist_bonus = 5
 	}
 	weight_factor = {
@@ -55,7 +164,7 @@ interest_inflation_weapon = {
 	name = "Interest-Inflation Weapon"
 	subcategory = monetary_system
 	portrait = coinage
-	icon = chest
+	icon = wealth
 	period = modern_age
 	spread_from_neighbor = false
 	prerequisites = {
@@ -93,7 +202,7 @@ state_bond_monetary_mechanism = {
 	name = "State Bond Monetary Mechanism"
 	subcategory = monetary_system
 	portrait = coinage
-	icon = chest
+	icon = wealth
 	period = modern_age
 	spread_from_neighbor = false
 	prerequisites = {
@@ -126,12 +235,13 @@ market_determined_exchange_rates = {
 	name = "Market-Determined Exchange Rates"
 	subcategory = monetary_system
 	portrait = trading_post
-	icon = chest
+	icon = wealth
 	period = modern_age
 	prerequisites = {
 		modern_central_bank_system
 	}
 	modifier = {
+		administrative_efficiency = 5
 		capitalist_bonus = 5
 	}
 	weight_factor = {
