@@ -14,7 +14,7 @@ Grid {
 		model: domain && domain.game_data ? domain.game_data.attribute_values : []
 		
 		StatItem {
-			name: attribute.name
+			name: attribute ? attribute.name : ""
 			icon_identifier: attribute ? attribute.tiny_icon.identifier : ""
 			text: number_string(attribute_value)
 			

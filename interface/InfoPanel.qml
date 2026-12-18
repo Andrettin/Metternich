@@ -261,7 +261,7 @@ Rectangle {
 				+ (selected_site_game_data.commodity_outputs.length > 0 ? ("\n" + get_commodity_outputs_string(selected_site_game_data.commodity_outputs)) : "")
 			) : "")
 		)
-		visible: (selected_province || selected_site) && !selected_garrison && !viewing_population && !viewing_population_units
+		visible: (selected_province || selected_site) && !selected_garrison && !viewing_population && (!viewing_population_units || selected_province)
 		
 		readonly property var holding_type: selected_site_game_data ? selected_site_game_data.holding_type : null
 		readonly property bool is_ruin: selected_site_game_data ? selected_site_game_data.ruin : null
@@ -326,7 +326,7 @@ Rectangle {
 			model: selected_site_game_data ? selected_site_game_data.attribute_values : []
 			
 			StatItem {
-				name: attribute.name
+				name: attribute ? attribute.name : ""
 				icon_identifier: attribute ? attribute.tiny_icon.identifier : ""
 				text: number_string(attribute_value)
 				
@@ -339,14 +339,14 @@ Rectangle {
 			name: "Administrative Efficiency"
 			icon_identifier: "law"
 			text: selected_province ? (number_string(selected_province.game_data.administrative_efficiency) + "%") : ""
-			visible: selected_province !== null
+			visible: selected_province !== null && selected_province.game_data.owner !== null
 		}
 		
 		StatItem {
 			name: "Taxation Efficiency"
 			icon_identifier: "trade_consulate"
 			text: selected_province ? (number_string(selected_province.game_data.taxation_efficiency) + "%") : ""
-			visible: selected_province !== null
+			visible: selected_province !== null && selected_province.game_data.owner !== null
 		}
 	}
 	
