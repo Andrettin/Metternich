@@ -753,7 +753,7 @@ void domain_game_data::decrease_unrest()
 			continue;
 		}
 
-		const int administrative_bonus = (this->get_attribute_value(attribute) * (100 + this->get_government()->get_administrative_efficiency_modifier()) / 100).to_int();
+		const int administrative_bonus = (this->get_attribute_value(attribute) * this->get_government()->get_administrative_efficiency_modifier() / 100).to_int();
 		const bool success = this->do_attribute_check(attribute, administrative_bonus);
 		if (success) {
 			//decrease unrest by increasing province loyalty
