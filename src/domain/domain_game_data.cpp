@@ -1603,6 +1603,10 @@ bool domain_game_data::is_province_accessible(const province *province) const
 		}
 
 		const metternich::domain *site_owner = site->get_game_data()->get_owner();
+		if (site_owner == nullptr) {
+			continue;
+		}
+
 		if (site_owner == this->domain || site_owner->get_diplomacy()->is_any_vassal_of(this->domain)) {
 			return true;
 		}
