@@ -3027,7 +3027,14 @@ bool province_game_data::can_potentially_do_task(const province_task_type task_t
 			return pathway != nullptr;
 		}
 		case province_task_type::exploration:
+		{
+			const province_set accessible_provinces = domain->get_game_data()->get_accessible_provinces();
+			if (!accessible_provinces.contains(this->province)) {
+				return false;
+			}
+
 			return domain->get_game_data()->can_explore_province(this->province, false);
+		}
 		default:
 			break;
 	}
@@ -3057,7 +3064,14 @@ bool province_game_data::can_do_task(const province_task_type task_type, const d
 			return this->can_build_pathway(pathway, true, true, &undoable_reason);
 		}
 		case province_task_type::exploration:
+		{
+			const province_set accessible_provinces = domain->get_game_data()->get_accessible_provinces();
+			if (!accessible_provinces.contains(this->province)) {
+				return false;
+			}
+
 			return domain->get_game_data()->can_explore_province(this->province, true, &undoable_reason);
+		}
 		default:
 			break;
 	}
