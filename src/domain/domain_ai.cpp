@@ -255,7 +255,7 @@ void domain_ai::do_exploration()
 		const province *province = vector::take_random(explorable_provinces);
 
 		if (!this->get_game_data()->can_explore_province(province, true)) {
-			//the province could no longer be explorable due to previous constructions having exhausted required courtiers
+			//the province could no longer be explorable due to previous explorations having exhausted required courtiers
 			continue;
 		}
 
