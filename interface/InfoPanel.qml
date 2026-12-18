@@ -334,6 +334,20 @@ Rectangle {
 				readonly property int attribute_value: model.modelData.value
 			}
 		}
+		
+		StatItem {
+			name: "Administrative Efficiency"
+			icon_identifier: "law"
+			text: selected_province ? (number_string(selected_province.game_data.administrative_efficiency) + "%") : ""
+			visible: selected_province !== null
+		}
+		
+		StatItem {
+			name: "Taxation Efficiency"
+			icon_identifier: "trade_consulate"
+			text: selected_province ? (number_string(selected_province.game_data.taxation_efficiency) + "%") : ""
+			visible: selected_province !== null
+		}
 	}
 	
 	CivilianUnitInfoArea {

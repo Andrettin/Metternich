@@ -1665,6 +1665,8 @@ void domain_economy::change_taxation_efficiency_modifier(const int change)
 
 	for (const province *province : this->get_game_data()->get_provinces()) {
 		province->get_game_data()->update_province_level_taxation();
+
+		emit province->get_game_data()->taxation_efficiency_changed();
 	}
 }
 

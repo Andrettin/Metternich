@@ -101,8 +101,10 @@ class province_game_data final :
 	Q_PROPERTY(QVariantList recruitable_military_unit_categories READ get_recruitable_military_unit_categories_qvariant_list NOTIFY owner_changed)
 	Q_PROPERTY(QVariantList military_unit_recruitment_counts READ get_military_unit_recruitment_counts_qvariant_list NOTIFY military_unit_recruitment_counts_changed)
 	Q_PROPERTY(QVariantList civilian_units READ get_civilian_units_qvariant_list NOTIFY civilian_units_changed)
+	Q_PROPERTY(int administrative_efficiency READ get_administrative_efficiency NOTIFY administrative_efficiency_changed)
 	Q_PROPERTY(QString province_level_taxation READ get_province_level_taxation_qstring NOTIFY province_level_taxation_changed)
 	Q_PROPERTY(QString tolls READ get_tolls_qstring NOTIFY tolls_changed)
+	Q_PROPERTY(int taxation_efficiency READ get_taxation_efficiency NOTIFY taxation_efficiency_changed)
 	Q_PROPERTY(int task_count READ get_task_count NOTIFY tasks_changed)
 
 public:
@@ -524,6 +526,7 @@ public:
 		this->set_commodity_bonus_for_tile_threshold(commodity, threshold, this->get_commodity_bonus_for_tile_threshold(commodity, threshold) + value);
 	}
 
+	int get_administrative_efficiency() const;
 	virtual void on_administrative_efficiency_modifier_changed(const int old_value, const int new_value) override;
 
 	const decimillesimal_int &get_province_level_taxation() const
@@ -542,6 +545,8 @@ public:
 
 	QString get_tolls_qstring() const;
 	void change_tolls(const decimillesimal_int &change);
+
+	int get_taxation_efficiency() const;
 
 	int get_taxation_efficiency_modifier() const
 	{
@@ -658,7 +663,9 @@ signals:
 	void entering_armies_changed();
 	void military_unit_recruitment_counts_changed();
 	void civilian_units_changed();
+	void administrative_efficiency_changed();
 	void province_level_taxation_changed();
+	void taxation_efficiency_changed();
 	void tolls_changed();
 	void tasks_changed();
 

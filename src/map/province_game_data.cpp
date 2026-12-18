@@ -84,6 +84,9 @@ province_game_data::province_game_data(const metternich::province *province)
 	this->province_loyalty = static_cast<int>(province_loyalty_level::loyal);
 
 	connect(this, &province_game_data::owner_changed, this, &province_game_data::fortification_level_changed);
+
+	connect(this, &province_game_data::owner_changed, this, &province_game_data::administrative_efficiency_changed);
+	connect(this, &province_game_data::owner_changed, this, &province_game_data::taxation_efficiency_changed);
 }
 
 province_game_data::~province_game_data()
@@ -2846,9 +2849,16 @@ void province_game_data::set_commodity_bonus_for_tile_threshold(const commodity 
 	this->calculate_site_commodity_output(commodity);
 }
 
+int province_game_data::get_administrative_efficiency() const
+{
+	return 100 + this->get_administrative_efficiency_modifier() + (this->get_owner() != nullptr ? this->get_owner()->get_government()->get_administrative_efficiency_modifier() : 0);
+}
+
 void province_game_data::on_administrative_efficiency_modifier_changed(const int old_value, const int new_value)
 {
 	this->change_taxation_efficiency_modifier(new_value - old_value);
+
+	emit administrative_efficiency_changed();
 }
 
 QString province_game_data::get_province_level_taxation_qstring() const
@@ -2887,7 +2897,7 @@ void province_game_data::update_province_level_taxation()
 		return;
 	}
 
-	const decimillesimal_int income = average_result * (100 + this->get_taxation_efficiency_modifier() + this->get_owner()->get_economy()->get_taxation_efficiency_modifier()) / 100;
+	const decimillesimal_int income = average_result * this->get_taxation_efficiency() / 100;
 	const decimillesimal_int taxed_income = this->process_taxable_target_income(income, this->get_level(), this->taxes_by_holding);
 
 	this->province_level_taxation = taxed_income;
@@ -2964,6 +2974,11 @@ void province_game_data::change_tolls(const decimillesimal_int &change)
 	}
 }
 
+int province_game_data::get_taxation_efficiency() const
+{
+	return 100 + this->get_taxation_efficiency_modifier() + (this->get_owner() != nullptr ? this->get_owner()->get_economy()->get_taxation_efficiency_modifier() : 0);
+}
+
 void province_game_data::change_taxation_efficiency_modifier(const int change)
 {
 	if (change == 0) {
@@ -2977,6 +2992,8 @@ void province_game_data::change_taxation_efficiency_modifier(const int change)
 	for (const domain *holding_domain : this->get_holding_domains()) {
 		holding_domain->get_economy()->update_attribute_taxation();
 	}
+
+	emit taxation_efficiency_changed();
 }
 
 void province_game_data::set_trade_efficiency_modifier(const int value)

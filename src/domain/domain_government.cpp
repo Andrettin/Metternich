@@ -1188,6 +1188,10 @@ const metternich::portrait *domain_government::get_war_minister_portrait() const
 void domain_government::on_administrative_efficiency_modifier_changed(const int old_value, const int new_value)
 {
 	this->domain->get_economy()->change_taxation_efficiency_modifier(new_value - old_value);
+
+	for (const province *province : this->get_game_data()->get_provinces()) {
+		emit province->get_game_data()->administrative_efficiency_changed();
+	}
 }
 
 }
