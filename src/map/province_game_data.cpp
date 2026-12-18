@@ -1597,6 +1597,30 @@ const std::vector<const site *> &province_game_data::get_holding_sites() const
 	return this->province->get_map_data()->get_holding_sites();
 }
 
+std::vector<const domain *> province_game_data::get_holding_domains() const
+{
+	std::vector<const domain *> holding_domains;
+
+	for (const site *holding_site : this->get_holding_sites()) {
+		if (!holding_site->get_game_data()->is_built()) {
+			continue;
+		}
+
+		const domain *holding_owner = holding_site->get_game_data()->get_owner();
+		if (holding_owner == nullptr) {
+			continue;
+		}
+
+		if (vector::contains(holding_domains, holding_owner)) {
+			continue;
+		}
+
+		holding_domains.push_back(holding_owner);
+	}
+
+	return holding_domains;
+}
+
 QVariantList province_game_data::get_features_qvariant_list() const
 {
 	return archimedes::container::to_qvariant_list(this->get_features());
@@ -2940,7 +2964,7 @@ void province_game_data::change_tolls(const decimillesimal_int &change)
 	}
 }
 
-void province_game_data::change_taxation_efficiency_modifier(const int change, const bool update_province_taxation)
+void province_game_data::change_taxation_efficiency_modifier(const int change)
 {
 	if (change == 0) {
 		return;
@@ -2948,8 +2972,10 @@ void province_game_data::change_taxation_efficiency_modifier(const int change, c
 
 	this->taxation_efficiency_modifier += change;
 
-	if (update_province_taxation) {
-		this->update_province_level_taxation();
+	this->update_province_level_taxation();
+
+	for (const domain *holding_domain : this->get_holding_domains()) {
+		holding_domain->get_economy()->update_attribute_taxation();
 	}
 }
 

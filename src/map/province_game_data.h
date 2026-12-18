@@ -284,6 +284,7 @@ public:
 	const std::vector<QPoint> &get_resource_tiles() const;
 	const std::vector<const site *> &get_sites() const;
 	const std::vector<const site *> &get_holding_sites() const;
+	std::vector<const domain *> get_holding_domains() const;
 
 	const data_entry_set<province_feature> &get_features() const
 	{
@@ -547,7 +548,7 @@ public:
 		return this->taxation_efficiency_modifier;
 	}
 
-	void change_taxation_efficiency_modifier(const int change, const bool update_province_taxation = true);
+	void change_taxation_efficiency_modifier(const int change);
 
 	int get_trade_efficiency_modifier() const
 	{
