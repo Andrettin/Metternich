@@ -35,7 +35,7 @@ public:
 	{
 		Q_UNUSED(scope);
 
-		return "Taxation Efficiency";
+		return "Administrative Efficiency";
 	}
 
 	virtual bool is_percent() const override
