@@ -558,6 +558,8 @@ void domain_government::set_appointed_idea(const idea_slot *idea_slot, const ide
 	}
 
 	if (idea != nullptr) {
+		assert_throw(idea->get_idea_slot() == idea_slot);
+
 		const commodity_map<decimillesimal_int> commodity_costs = idea->get_commodity_costs_for_domain(this->domain);
 		for (const auto &[commodity, cost] : commodity_costs) {
 			this->domain->get_economy()->change_stored_commodity(commodity, -cost);
