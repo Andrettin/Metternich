@@ -162,9 +162,7 @@ void site_game_data::process_gsml_scope(const gsml_data &scope)
 	} else if (tag == "construction_levels") {
 		scope.to_map(this->construction_levels);
 	} else if (tag == "features") {
-		for (const std::string &value : values) {
-			this->features.insert(site_feature::get(value));
-		}
+		scope.to_set(this->features);
 	} else if (tag == "attributes") {
 		scope.to_map(this->attribute_values);
 	} else if (tag == "attribute_roll_results") {
@@ -277,11 +275,7 @@ gsml_data site_game_data::to_gsml_data() const
 	}
 
 	if (!this->get_features().empty()) {
-		gsml_data features_data("features");
-		for (const site_feature *feature : this->get_features()) {
-			features_data.add_value(feature->get_identifier());
-		}
-		data.add_child(std::move(features_data));
+		data.add_child(gsml_data::from_container(this->get_features(), "features"));
 	}
 
 	if (!this->attribute_values.empty()) {

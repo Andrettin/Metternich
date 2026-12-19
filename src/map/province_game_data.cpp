@@ -155,16 +155,9 @@ void province_game_data::process_gsml_property(const gsml_property &property)
 void province_game_data::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
-	if (tag == "features") {
-		for (const std::string &value : values) {
-			this->features.insert(province_feature::get(value));
-		}
 	} else if (tag == "technologies") {
-		for (const std::string &value : values) {
-			this->technologies.insert(technology::get(value));
-		}
+		scope.to_set(this->technologies);
 	} else if (tag == "scripted_modifiers") {
 		scope.to_map(this->get_scripted_modifiers());
 	} else if (tag == "population") {
@@ -285,11 +278,7 @@ gsml_data province_game_data::to_gsml_data() const
 	}
 
 	if (!this->get_features().empty()) {
-		gsml_data features_data("features");
-		for (const province_feature *feature : this->get_features()) {
-			features_data.add_value(feature->get_identifier());
-		}
-		data.add_child(std::move(features_data));
+		data.add_child(gsml_data::from_container(this->get_features(), "features"));
 	}
 
 	if (!this->domain_skill_total_holding_levels.empty()) {
@@ -301,11 +290,7 @@ gsml_data province_game_data::to_gsml_data() const
 	}
 
 	if (!this->get_technologies().empty()) {
-		gsml_data technologies_data("technologies");
-		for (const technology *technology : this->get_technologies()) {
-			technologies_data.add_value(technology->get_identifier());
-		}
-		data.add_child(std::move(technologies_data));
+		data.add_child(gsml_data::from_container(this->get_technologies(), "technologies"));
 	}
 
 	if (!this->get_scripted_modifiers().empty()) {
