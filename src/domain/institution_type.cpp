@@ -25,9 +25,19 @@ void institution_type::check() const
 	named_data_entry::check();
 }
 
+const std::vector<const institution *> &institution_type::get_institutions() const
+{
+	return reinterpret_cast<const std::vector<const institution *> &>(this->get_ideas());
+}
+
 QVariantList institution_type::get_institutions_qvariant_list() const
 {
 	return container::to_qvariant_list(this->get_institutions());
+}
+
+void institution_type::add_institution(const institution *institution)
+{
+	this->add_idea(institution);
 }
 
 }

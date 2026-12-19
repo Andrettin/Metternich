@@ -2,12 +2,13 @@
 
 #include "database/data_type.h"
 #include "database/named_data_entry.h"
+#include "domain/idea_slot.h"
 
 namespace metternich {
 
 class institution;
 
-class institution_type final : public named_data_entry, public data_type<institution_type>
+class institution_type final : public named_data_entry, public idea_slot, public data_type<institution_type>
 {
 	Q_OBJECT
 
@@ -41,24 +42,15 @@ public:
 		return QString::fromStdString(this->get_slot_name());
 	}
 
-	const std::vector<const institution *> &get_institutions() const
-	{
-		return this->institutions;
-	}
-
+	const std::vector<const institution *> &get_institutions() const;
 	QVariantList get_institutions_qvariant_list() const;
-
-	void add_institution(const institution *institution)
-	{
-		this->institutions.push_back(institution);
-	}
+	void add_institution(const institution *institution);
 
 signals:
 	void changed();
 
 private:
 	std::string slot_name;
-	std::vector<const institution *> institutions;
 };
 
 }

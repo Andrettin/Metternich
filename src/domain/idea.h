@@ -22,7 +22,7 @@ class modifier;
 class idea
 {
 public:
-	explicit idea();
+	idea();
 	virtual ~idea();
 
 	bool process_gsml_property(const gsml_property &property);

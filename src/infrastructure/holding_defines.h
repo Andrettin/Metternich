@@ -9,6 +9,8 @@ Q_MOC_INCLUDE("infrastructure/construction_type.h")
 
 namespace metternich {
 
+class construction_type;
+
 class holding_defines final : public defines_base, public singleton<holding_defines>
 {
 	Q_OBJECT

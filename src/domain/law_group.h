@@ -2,12 +2,13 @@
 
 #include "database/data_type.h"
 #include "database/named_data_entry.h"
+#include "domain/idea_slot.h"
 
 namespace metternich {
 
 class law;
 
-class law_group final : public named_data_entry, public data_type<law_group>
+class law_group final : public named_data_entry, public idea_slot, public data_type<law_group>
 {
 	Q_OBJECT
 
@@ -25,17 +26,9 @@ public:
 
 	virtual void check() const override;
 
-	const std::vector<const law *> &get_laws() const
-	{
-		return this->laws;
-	}
-
+	const std::vector<const law *> &get_laws() const;
 	QVariantList get_laws_qvariant_list() const;
-
-	void add_law(const law *law)
-	{
-		this->laws.push_back(law);
-	}
+	void add_law(const law *law);
 
 	const law *get_default_law() const
 	{
@@ -46,7 +39,6 @@ signals:
 	void changed();
 
 private:
-	std::vector<const law *> laws;
 	const law *default_law = nullptr;
 };
 

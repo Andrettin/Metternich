@@ -22,9 +22,19 @@ void law_group::check() const
 	}
 }
 
+const std::vector<const law *> &law_group::get_laws() const
+{
+	return reinterpret_cast<const std::vector<const law *> &>(this->get_ideas());
+}
+
 QVariantList law_group::get_laws_qvariant_list() const
 {
 	return container::to_qvariant_list(this->get_laws());
+}
+
+void law_group::add_law(const law *law)
+{
+	this->add_idea(law);
 }
 
 }
