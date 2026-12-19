@@ -256,15 +256,12 @@ Rectangle {
 				+ (selected_province.game_data.owner !== null ? ("\nProvince Loyalty: " + selected_province.game_data.province_loyalty_name) : "")
 				+ (population_visible ? ("\nPopulation: " + number_string(selected_province.game_data.population.size)) : "")
 				+ (selected_province.game_data.fortification_level > 0 ? ("\nFortification Level: " + selected_province.game_data.fortification_level) : "")
-				+ (selected_province.game_data.province_level_taxation.length > 0 ? ("\nTaxation Income: " + selected_province.game_data.province_level_taxation) : "")
-				+ (selected_province.game_data.tolls.length > 0 ? ("\nTolls: " + selected_province.game_data.tolls) : "")
 			) : (selected_site_game_data ? (
 				(selected_site.game_data.owner !== null && !is_ruin ? ("Domain: " + selected_site.game_data.owner.game_data.name) : "")
 				+ (selected_site.game_data.owner !== null && selected_site.game_data.owner.game_data.realm !== selected_site.game_data.owner && !is_ruin ? ("\nRealm: " + selected_site.game_data.owner.game_data.realm.game_data.name) : "")
 				+ ((selected_site.holding_type !== null && !is_ruin) ? ("\nHolding Level: " + selected_site_game_data.holding_level + " (" + selected_site.holding_type.domain_skill.name + " " + selected_site_game_data.weighted_holding_level_percent + "%)") : "")
 				+ (construction_levels_string.length > 0 ? ("\n" + construction_levels_string) : "")
 				+ (holding_type !== null && population_visible ? ("\nPopulation: " + number_string(selected_site_game_data.population.size)) : "")
-				+ (selected_site_game_data.commodity_outputs.length > 0 ? ("\n" + get_commodity_outputs_string(selected_site_game_data.commodity_outputs)) : "")
 			) : "")
 		)
 		visible: (selected_province || selected_site) && !selected_garrison && !viewing_population && !viewing_population_units
@@ -317,58 +314,95 @@ Rectangle {
 		}
 	}
 	
-	Grid {
-		id: stat_grid
+	Column {
+		id: stat_column
 		anchors.top: info_text.bottom
 		anchors.topMargin: 4 * scale_factor
 		anchors.horizontalCenter: parent.horizontalCenter
-		columns: 6
-		columnSpacing: 8 * scale_factor
-		rowSpacing: 8 * scale_factor
-		verticalItemAlignment: Grid.AlignVCenter
+		spacing: 8 * scale_factor
 		visible: info_text.visible
 		
-		Repeater {
-			model: selected_site_game_data ? selected_site_game_data.attribute_values : []
+		Row {
+			id: site_attribute_row
+			anchors.horizontalCenter: parent.horizontalCenter
+			spacing: 8 * scale_factor
+			visible: selected_site_game_data !== null && selected_site_game_data.attribute_values.length > 0
 			
-			StatItem {
-				name: attribute ? attribute.name : ""
-				icon_identifier: attribute ? attribute.tiny_icon.identifier : ""
-				text: number_string(attribute_value)
+			Repeater {
+				model: selected_site_game_data ? selected_site_game_data.attribute_values : []
 				
-				readonly property var attribute: model.modelData.key
-				readonly property int attribute_value: model.modelData.value
+				StatItem {
+					name: attribute ? attribute.name : ""
+					icon_identifier: attribute ? attribute.tiny_icon.identifier : ""
+					text: number_string(attribute_value)
+					
+					readonly property var attribute: model.modelData.key
+					readonly property int attribute_value: model.modelData.value
+				}
 			}
 		}
 		
-		StatItem {
-			name: "Administrative Efficiency"
-			icon_identifier: "law"
-			text: selected_province ? (number_string(selected_province.game_data.administrative_efficiency) + "%") : ""
-			visible: selected_province !== null && selected_province.game_data.owner !== null
-		}
-		
-		StatItem {
-			name: "Taxation Efficiency"
-			icon_identifier: "trade_consulate"
-			text: selected_province ? (number_string(selected_province.game_data.taxation_efficiency) + "%") : ""
-			visible: selected_province !== null && selected_province.game_data.owner !== null
-		}
-		
-		StatItem {
-			name: "Trade Efficiency"
-			icon_identifier: "trade_consulate"
-			text: number_string(trade_efficiency) + "%"
-			visible: trade_efficiency > 0
+		Row {
+			id: commodity_output_and_efficiency_row
+			anchors.horizontalCenter: parent.horizontalCenter
+			spacing: 8 * scale_factor
+			visible: (selected_site_game_data !== null && selected_site_game_data.commodity_outputs.length > 0) || selected_province !== null || (selected_site_game_data !== null && selected_site_game_data.owner !== null && selected_site_game_data.holding_type !== null && selected_site_game_data.holding_type.economic)
 			
-			readonly property int trade_efficiency: selected_province !== null && selected_province.game_data.owner !== null ? selected_province.game_data.trade_efficiency : (selected_site_game_data !== null && selected_site_game_data.owner !== null && selected_site_game_data.holding_type !== null && selected_site_game_data.holding_type.economic ? selected_site_game_data.trade_efficiency : 0)
-		}
-		
-		StatItem {
-			name: "Trade Power"
-			icon_identifier: "trade_consulate"
-			text: selected_site_game_data ? (number_string(selected_site_game_data.trade_power) + "%") : ""
-			visible: selected_site_game_data !== null && selected_site_game_data.owner !== null && selected_site_game_data.holding_type !== null && selected_site_game_data.holding_type.economic
+			Repeater {
+				model: selected_site_game_data ? selected_site_game_data.commodity_outputs : []
+				
+				StatItem {
+					name: commodity ? (commodity.is_wealth() ? "Income" : (commodity.name + " Output")) : ""
+					icon_identifier: commodity ? commodity.tiny_icon.identifier : ""
+					text: commodity ? selected_site_game_data.get_commodity_output_qstring(commodity) : ""
+					
+					readonly property var commodity: model.modelData.key
+				}
+			}
+			
+			StatItem {
+				name: "Taxation Income"
+				icon_identifier: "trade_consulate"
+				text: selected_province ? selected_province.game_data.province_level_taxation : ""
+				visible: selected_province !== null && selected_province.game_data.owner !== null && selected_province.game_data.province_level_taxation.length > 0
+			}
+			
+			StatItem {
+				name: "Tolls"
+				icon_identifier: "trade_consulate"
+				text: selected_province ? selected_province.game_data.tolls : ""
+				visible: selected_province !== null && selected_province.game_data.owner !== null && selected_province.game_data.tolls.length > 0
+			}
+						
+			StatItem {
+				name: "Administrative Efficiency"
+				icon_identifier: "law"
+				text: selected_province ? (number_string(selected_province.game_data.administrative_efficiency) + "%") : ""
+				visible: selected_province !== null && selected_province.game_data.owner !== null
+			}
+			
+			StatItem {
+				name: "Taxation Efficiency"
+				icon_identifier: "trade_consulate"
+				text: selected_province ? (number_string(selected_province.game_data.taxation_efficiency) + "%") : ""
+				visible: selected_province !== null && selected_province.game_data.owner !== null
+			}
+			
+			StatItem {
+				name: "Trade Efficiency"
+				icon_identifier: "trade_consulate"
+				text: number_string(trade_efficiency) + "%"
+				visible: trade_efficiency > 0
+				
+				readonly property int trade_efficiency: selected_province !== null && selected_province.game_data.owner !== null ? selected_province.game_data.trade_efficiency : (selected_site_game_data !== null && selected_site_game_data.owner !== null && selected_site_game_data.holding_type !== null && selected_site_game_data.holding_type.economic ? selected_site_game_data.trade_efficiency : 0)
+			}
+			
+			StatItem {
+				name: "Trade Power"
+				icon_identifier: "trade_consulate"
+				text: selected_site_game_data ? (number_string(selected_site_game_data.trade_power) + "%") : ""
+				visible: selected_site_game_data !== null && selected_site_game_data.owner !== null && selected_site_game_data.holding_type !== null && selected_site_game_data.holding_type.economic
+			}
 		}
 	}
 	

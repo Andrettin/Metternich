@@ -3,7 +3,7 @@ import QtQuick.Controls
 
 Item {
 	id: stat_item
-	width: stat_icon.width + 4 * scale_factor + stat_label.width
+	width: stat_icon.width + (4 * scale_factor) + stat_label.width
 	height: Math.max(stat_icon.height, stat_label.height)
 	
 	property string name: ""
