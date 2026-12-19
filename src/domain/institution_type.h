@@ -51,6 +51,7 @@ signals:
 
 private:
 	std::string slot_name;
+	std::vector<const institution *> institutions;
 };
 
 }

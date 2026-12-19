@@ -27,7 +27,7 @@ void institution_type::check() const
 
 const std::vector<const institution *> &institution_type::get_institutions() const
 {
-	return reinterpret_cast<const std::vector<const institution *> &>(this->get_ideas());
+	return this->institutions;
 }
 
 QVariantList institution_type::get_institutions_qvariant_list() const
@@ -37,6 +37,8 @@ QVariantList institution_type::get_institutions_qvariant_list() const
 
 void institution_type::add_institution(const institution *institution)
 {
+	this->institutions.push_back(institution);
+
 	this->add_idea(institution);
 }
 

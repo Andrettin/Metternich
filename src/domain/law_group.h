@@ -40,6 +40,7 @@ signals:
 
 private:
 	const law *default_law = nullptr;
+	std::vector<const law *> laws;
 };
 
 }
