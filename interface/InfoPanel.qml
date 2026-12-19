@@ -300,28 +300,6 @@ Rectangle {
 			
 			return str
 		}
-		
-		function get_commodity_outputs_string(commodity_outputs) {
-			var str = ""
-			
-			for (var kv_pair of commodity_outputs) {
-				var commodity = kv_pair.key
-				
-				if (str.length > 0) {
-					str += "\n"
-				}
-				
-				if (commodity === metternich.defines.wealth_commodity) {
-					str += "Income"
-				} else {
-					str += commodity.name + " Output"
-				}
-				
-				str += ": " + selected_site_game_data.get_commodity_output_qstring(commodity)
-			}
-			
-			return str
-		}
 	}
 	
 	Column {
