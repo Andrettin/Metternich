@@ -173,7 +173,7 @@ void domain_ai::appoint_institutions()
 			continue;
 		}
 
-		const metternich::institution *current_appointed_institution = dynamic_cast<const metternich::institution * >(this->domain->get_government()->get_appointed_idea(institution->get_type()));
+		const metternich::institution *current_appointed_institution = dynamic_cast<const metternich::institution *>(this->domain->get_government()->get_appointed_idea(institution->get_type()));
 		const metternich::institution *current_institution = current_appointed_institution != nullptr ? current_appointed_institution : this->domain->get_government()->get_institution(institution->get_type());
 		if (current_institution != nullptr && this->domain->get_government()->can_appoint_institution(current_institution)) {
 			const decimillesimal_int current_institution_ai_chance = current_institution->calculate_ai_chance(this->domain);

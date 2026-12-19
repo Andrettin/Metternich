@@ -7,7 +7,7 @@ PortraitGridItem {
 	
 	property var institution_type: null
 	readonly property var institution: institution_type !== null && domain_government.institutions.length > 0 ? domain_government.get_institution(institution_type) : null
-	readonly property var appointed_institution: domain_government.appointed_ideas.length > 0 ? domain_government.get_appointed_idea_qobject(institution_type) : null //the check here is for the sake of property binding
+	readonly property var appointed_institution: institution_type !== null && domain_government.appointed_ideas.length > 0 ? domain_government.get_appointed_idea_qobject(institution_type) : null //the check here is for the sake of property binding
 	
 	onClicked: {
 		if (domain_government.get_appointable_institutions_qvariant_list(institution_type).length > 0) {
