@@ -305,8 +305,12 @@ bool domain_government::can_enact_law(const metternich::law *law) const
 		return false;
 	}
 
+	const idea *appointee = this->get_idea(law->get_group());
+	commodity_map<decimillesimal_int> appointee_commodity_costs = appointee != nullptr ? appointee->get_commodity_costs_for_domain(this->domain) : commodity_map<decimillesimal_int>();
+
 	for (const auto &[commodity, cost] : law->get_commodity_costs_for_domain(this->domain)) {
-		if (this->domain->get_economy()->get_stored_commodity(commodity) < cost) {
+		const decimillesimal_int effective_cost = decimillesimal_int::max(cost - appointee_commodity_costs[commodity], decimillesimal_int(0));
+		if (this->domain->get_economy()->get_stored_commodity(commodity) < effective_cost) {
 			return false;
 		}
 	}
