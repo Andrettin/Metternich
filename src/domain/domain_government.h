@@ -115,6 +115,8 @@ public:
 	const ideology *get_ruling_party_ideology() const;
 
 	const idea *get_idea(const idea_slot *idea_slot) const;
+	[[nodiscard]] QCoro::Task<void> set_idea(const idea_slot *idea_slot, const idea *idea);
+	bool can_have_idea(const idea *idea) const;
 
 	const idea_slot_map<const idea *> &get_appointed_ideas() const
 	{
@@ -125,6 +127,7 @@ public:
 	const idea *get_appointed_idea(const idea_slot *idea_slot) const;
 	Q_INVOKABLE const QObject *get_appointed_idea_qobject(const QObject *idea_slot) const;
 	void set_appointed_idea(const idea_slot *idea_slot, const idea *idea);
+	[[nodiscard]] QCoro::Task<void> check_ideas();
 
 	succession_type get_succession_type() const
 	{

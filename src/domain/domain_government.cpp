@@ -521,6 +521,29 @@ const idea *domain_government::get_idea(const idea_slot *idea_slot) const
 	}
 }
 
+QCoro::Task<void> domain_government::set_idea(const idea_slot *idea_slot, const idea *idea)
+{
+	if (const institution_type *institution_type = dynamic_cast<const metternich::institution_type *>(idea_slot)) {
+		co_await this->set_institution(institution_type, dynamic_cast<const institution *>(idea));
+	} else if (const law_group *law_group = dynamic_cast<const metternich::law_group *>(idea_slot)) {
+		co_await this->set_law(law_group, dynamic_cast<const law *>(idea));
+	} else {
+		assert_throw(false);
+	}
+}
+
+bool domain_government::can_have_idea(const idea *idea) const
+{
+	if (const institution *institution = dynamic_cast<const metternich::institution *>(idea)) {
+		return this->can_have_institution(institution);
+	} else if (const law *law = dynamic_cast<const metternich::law *>(idea)) {
+		return this->can_have_law(law);
+	} else {
+		assert_throw(false);
+		return false;
+	}
+}
+
 QVariantList domain_government::get_appointed_ideas_qvariant_list() const
 {
 	std::map<const QObject *, const QObject *> appointed_ideas;
@@ -573,6 +596,21 @@ void domain_government::set_appointed_idea(const idea_slot *idea_slot, const ide
 	if (game::get()->is_running()) {
 		emit appointed_ideas_changed();
 	}
+}
+
+QCoro::Task<void> domain_government::check_ideas()
+{
+	idea_slot_map<const idea *> appointed_ideas = this->get_appointed_ideas();
+	for (const auto &[idea_slot, idea] : appointed_ideas) {
+		if (this->can_have_idea(idea)) {
+			co_await this->set_idea(idea_slot, idea);
+		}
+
+		this->set_appointed_idea(idea_slot, nullptr);
+	}
+
+	co_await this->check_laws();
+	co_await this->check_institutions();
 }
 
 QCoro::Task<void> domain_government::set_succession_type(const metternich::succession_type succession_type)
