@@ -102,6 +102,8 @@ class site_game_data final :
 	Q_PROPERTY(qint64 population_capacity READ get_population_capacity NOTIFY population_capacity_changed)
 	Q_PROPERTY(QString population_growth_rate READ get_effective_population_growth_rate_qstring NOTIFY population_growth_rate_changed)
 	Q_PROPERTY(QVariantList commodity_outputs READ get_commodity_outputs_qvariant_list NOTIFY commodity_outputs_changed)
+	Q_PROPERTY(int trade_efficiency READ get_trade_efficiency NOTIFY trade_efficiency_changed)
+	Q_PROPERTY(int trade_power READ get_trade_power NOTIFY trade_power_changed)
 	Q_PROPERTY(int naval_range READ get_naval_range NOTIFY naval_range_changed)
 	Q_PROPERTY(QVariantList visiting_armies READ get_visiting_armies_qvariant_list NOTIFY visiting_armies_changed)
 
@@ -562,6 +564,8 @@ public:
 
 	void update_holding_level_income();
 
+	int get_trade_efficiency() const;
+
 	int get_trade_efficiency_modifier() const
 	{
 		return this->trade_efficiency_modifier;
@@ -573,6 +577,8 @@ public:
 	{
 		this->set_trade_efficiency_modifier(this->get_trade_efficiency_modifier() + change);
 	}
+
+	int get_trade_power() const;
 
 	int get_trade_power_modifier() const
 	{
@@ -657,6 +663,8 @@ signals:
 	void population_capacity_changed();
 	void population_growth_rate_changed();
 	void commodity_outputs_changed();
+	void trade_efficiency_changed();
+	void trade_power_changed();
 	void naval_range_changed();
 	void visiting_armies_changed();
 

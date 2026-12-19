@@ -2996,6 +2996,11 @@ void province_game_data::change_taxation_efficiency_modifier(const int change)
 	emit taxation_efficiency_changed();
 }
 
+int province_game_data::get_trade_efficiency() const
+{
+	return 100 + this->get_trade_efficiency_modifier();
+}
+
 void province_game_data::set_trade_efficiency_modifier(const int value)
 {
 	if (value == this->get_trade_efficiency_modifier()) {
@@ -3013,6 +3018,14 @@ void province_game_data::set_trade_efficiency_modifier(const int value)
 	for (const route *route : this->province->get_routes()) {
 		if (route->get_game_data()->is_active() && route->is_trade_route()) {
 			route->get_game_data()->apply_output(1);
+		}
+	}
+
+	emit trade_efficiency_changed();
+
+	for (const site *holding_site : this->get_holding_sites()) {
+		if (holding_site->get_game_data()->get_holding_type() == nullptr || !holding_site->get_game_data()->get_holding_type()->is_economic()) {
+			emit holding_site->get_game_data()->trade_efficiency_changed();
 		}
 	}
 }

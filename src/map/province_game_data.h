@@ -105,6 +105,7 @@ class province_game_data final :
 	Q_PROPERTY(QString province_level_taxation READ get_province_level_taxation_qstring NOTIFY province_level_taxation_changed)
 	Q_PROPERTY(QString tolls READ get_tolls_qstring NOTIFY tolls_changed)
 	Q_PROPERTY(int taxation_efficiency READ get_taxation_efficiency NOTIFY taxation_efficiency_changed)
+	Q_PROPERTY(int trade_efficiency READ get_trade_efficiency NOTIFY trade_efficiency_changed)
 	Q_PROPERTY(int task_count READ get_task_count NOTIFY tasks_changed)
 
 public:
@@ -555,6 +556,8 @@ public:
 
 	void change_taxation_efficiency_modifier(const int change);
 
+	int get_trade_efficiency() const;
+
 	int get_trade_efficiency_modifier() const
 	{
 		return this->trade_efficiency_modifier;
@@ -667,6 +670,7 @@ signals:
 	void province_level_taxation_changed();
 	void taxation_efficiency_changed();
 	void tolls_changed();
+	void trade_efficiency_changed();
 	void tasks_changed();
 
 private:

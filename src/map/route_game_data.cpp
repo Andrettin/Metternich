@@ -183,7 +183,7 @@ decimillesimal_int route_game_data::get_output() const
 	}
 
 	if (this->route->is_trade_route()) {
-		int trade_efficiency_modifier = 0;
+		int trade_efficiency = 0;
 		int trade_efficiency_location_count = 0;
 
 		for (const province *province : this->route->get_path_provinces()) {
@@ -191,28 +191,19 @@ decimillesimal_int route_game_data::get_output() const
 				continue;
 			}
 
-			trade_efficiency_modifier += province->get_game_data()->get_trade_efficiency_modifier();
+			trade_efficiency += province->get_game_data()->get_trade_efficiency();
 			++trade_efficiency_location_count;
 		}
 
 		for (const site *holding_site : this->route->get_connected_holdings()) {
-			trade_efficiency_modifier += holding_site->get_game_data()->get_trade_efficiency_modifier();
-
-			const province_game_data *holding_province_game_data = holding_site->get_game_data()->get_province()->get_game_data();
-			int province_trade_efficiency_modifier = holding_province_game_data->get_trade_efficiency_modifier();
-			if (holding_province_game_data->get_owner() != nullptr) {
-				//count the province trade efficiency modifier for the holding, but not the trade efficiency modifier of its owner, since the modifier of the holding's own owner is already taken into account
-				province_trade_efficiency_modifier -= holding_province_game_data->get_owner()->get_economy()->get_trade_efficiency_modifier();
-			}
-			trade_efficiency_modifier += province_trade_efficiency_modifier;
-
+			trade_efficiency += holding_site->get_game_data()->get_trade_efficiency();
 			++trade_efficiency_location_count;
 		}
 
 		assert_throw(trade_efficiency_location_count > 0);
-		trade_efficiency_modifier /= trade_efficiency_location_count;
+		trade_efficiency /= trade_efficiency_location_count;
 
-		output *= 100 + trade_efficiency_modifier;
+		output *= trade_efficiency;
 		output /= 100;
 	}
 
@@ -224,7 +215,7 @@ decimillesimal_int route_game_data::get_holding_output_share(const site *holding
 	decimillesimal_int holding_output_share = output;
 
 	if (this->route->is_trade_route()) {
-		holding_output_share *= std::max(100 + holding_site->get_game_data()->get_trade_power_modifier(), 0);
+		holding_output_share *= std::max(holding_site->get_game_data()->get_trade_power(), 0);
 		holding_output_share /= total_trade_power;
 	} else {
 		holding_output_share /= this->route->get_connected_holdings().size();
@@ -238,7 +229,7 @@ int route_game_data::get_total_trade_power() const
 	int total_trade_power = 0;
 
 	for (const site *holding_site : this->route->get_connected_holdings()) {
-		total_trade_power += std::max(100 + holding_site->get_game_data()->get_trade_power_modifier(), 0);
+		total_trade_power += std::max(holding_site->get_game_data()->get_trade_power(), 0);
 	}
 
 	return std::max(total_trade_power, 1);

@@ -3149,6 +3149,21 @@ void site_game_data::update_holding_level_income()
 	}
 }
 
+int site_game_data::get_trade_efficiency() const
+{
+	int trade_efficiency = 100 + this->get_trade_efficiency_modifier();
+
+	const province_game_data *province_game_data = this->get_province()->get_game_data();
+	int province_trade_efficiency_modifier = province_game_data->get_trade_efficiency_modifier();
+	if (province_game_data->get_owner() != nullptr) {
+		//count the province trade efficiency modifier for the holding, but not the trade efficiency modifier of its owner, since the modifier of the holding's own owner is already taken into account
+		province_trade_efficiency_modifier -= province_game_data->get_owner()->get_economy()->get_trade_efficiency_modifier();
+	}
+	trade_efficiency += province_trade_efficiency_modifier;
+
+	return trade_efficiency;
+}
+
 void site_game_data::set_trade_efficiency_modifier(const int value)
 {
 	if (value == this->get_trade_efficiency_modifier()) {
@@ -3168,6 +3183,13 @@ void site_game_data::set_trade_efficiency_modifier(const int value)
 			route->get_game_data()->apply_output(1);
 		}
 	}
+
+	emit trade_efficiency_changed();
+}
+
+int site_game_data::get_trade_power() const
+{
+	return 100 + this->get_trade_power_modifier();
 }
 
 void site_game_data::set_trade_power_modifier(const int value)
@@ -3189,6 +3211,8 @@ void site_game_data::set_trade_power_modifier(const int value)
 			route->get_game_data()->apply_output(1);
 		}
 	}
+
+	emit trade_power_changed();
 }
 
 void site_game_data::change_naval_range(const int change)

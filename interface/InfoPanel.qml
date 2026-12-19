@@ -354,6 +354,22 @@ Rectangle {
 			text: selected_province ? (number_string(selected_province.game_data.taxation_efficiency) + "%") : ""
 			visible: selected_province !== null && selected_province.game_data.owner !== null
 		}
+		
+		StatItem {
+			name: "Trade Efficiency"
+			icon_identifier: "trade_consulate"
+			text: number_string(trade_efficiency) + "%"
+			visible: trade_efficiency > 0
+			
+			readonly property int trade_efficiency: selected_province !== null && selected_province.game_data.owner !== null ? selected_province.game_data.trade_efficiency : (selected_site_game_data !== null && selected_site_game_data.owner !== null && selected_site_game_data.holding_type !== null && selected_site_game_data.holding_type.economic ? selected_site_game_data.trade_efficiency : 0)
+		}
+		
+		StatItem {
+			name: "Trade Power"
+			icon_identifier: "trade_consulate"
+			text: selected_site_game_data ? (number_string(selected_site_game_data.trade_power) + "%") : ""
+			visible: selected_site_game_data !== null && selected_site_game_data.owner !== null && selected_site_game_data.holding_type !== null && selected_site_game_data.holding_type.economic
+		}
 	}
 	
 	CivilianUnitInfoArea {
