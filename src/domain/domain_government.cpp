@@ -511,7 +511,7 @@ const ideology *domain_government::get_ruling_party_ideology() const
 
 const idea *domain_government::get_idea(const idea_slot *idea_slot) const
 {
-	if (const institution_type * institution_type = dynamic_cast<const metternich::institution_type *>(idea_slot)) {
+	if (const institution_type *institution_type = dynamic_cast<const metternich::institution_type *>(idea_slot)) {
 		return this->get_institution(institution_type);
 	} else if (const law_group *law_group = dynamic_cast<const metternich::law_group *>(idea_slot)) {
 		return this->get_law(law_group);
@@ -990,7 +990,11 @@ QCoro::Task<void> domain_government::check_office_holders()
 		}
 	}
 
-	this->appointed_office_holders.clear();
+	//clear unsuccessful appointments
+	const data_entry_map<office, const character *> appointed_office_holders = this->appointed_office_holders;
+	for (const auto &[office, appointee] : appointed_office_holders) {
+		this->set_appointed_office_holder(office, nullptr);
+	}
 }
 
 std::vector<const character *> domain_government::get_appointable_office_holders(const office *office) const
