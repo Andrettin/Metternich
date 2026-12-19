@@ -120,6 +120,7 @@ Item {
 				
 				readonly property var law_group: model.modelData.key
 				readonly property var current_law: model.modelData.value
+				readonly property var appointed_law: domain_government.appointed_ideas.length > 0 ? domain_government.get_appointed_idea_qobject(law_group) : null //the check here is for the sake of property binding
 				
 				SmallText {
 					id: law_group_label
@@ -139,29 +140,61 @@ Item {
 						
 						CustomCheckBox {
 							text: law.name
-							checked: law === current_law
-							checkable: !checked && domain_government.laws.length > 0 && domain_government.can_enact_law(law)
+							tristate: true
+							checkState: law === current_law ? Qt.Checked : (law === appointed_law ? Qt.PartiallyChecked : Qt.Unchecked)
 							visible: domain_government.laws.length > 0 && domain_government.can_have_law(law)
-							onCheckedChanged: {
+							nextCheckState: function() {
+								if (law === current_law) {
+									return Qt.Checked
+								}
+								
+								if (law === appointed_law) {
+									return Qt.Unchecked
+								}
+								
+								if (domain_government.can_enact_law(law)) {
+									return Qt.PartiallyChecked
+								}
+								
+								return Qt.Unchecked
+							}
+							onCheckStateChanged: {
 								if (law === current_law) {
 									return
 								}
 								
-								domain_government.enact_law(law)
+								if (law === appointed_law && checkState === Qt.Unchecked) {
+									domain_government.enact_law(current_law)
+								} else if (checkState === Qt.PartiallyChecked) {
+									domain_government.enact_law(law)
+								}
+								
+								update_status_text()
 							}
 							onHoveredChanged: {
+								update_status_text()
+							}
+							
+							function update_status_text() {
+								var text = ""
+								if (law === appointed_law) {
+									text = "Enacting " + law.name
+								} else {
+									text = law.name
+								}
+								
 								if (hovered) {
-									status_text = law.name
+									status_text = text
 									
 									var ungainable_reason = domain_government.can_gain_law_qstring(law)
-									if (ungainable_reason.length === 0 || law === current_law) {
+									if (ungainable_reason.length === 0 || law === current_law || law === appointed_law) {
 										middle_status_text = costs_string
 										right_status_text = modifier_string
 									} else {
 										middle_status_text = format_text(ungainable_reason)
 										right_status_text = ""
 									}
-								} else if (status_text === law.name) {
+								} else if (status_text === text) {
 									status_text = ""
 									middle_status_text = ""
 									right_status_text = ""

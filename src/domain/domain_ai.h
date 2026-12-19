@@ -40,7 +40,7 @@ public:
 	[[nodiscard]] QCoro::Task<void> do_construction();
 	void do_exploration();
 	void assign_trade_orders();
-	[[nodiscard]] QCoro::Task<void> enact_laws();
+	void enact_laws();
 	[[nodiscard]] QCoro::Task<void> do_decisions();
 
 	int get_building_desire_modifier(const building_type *building) const;

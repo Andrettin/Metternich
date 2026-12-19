@@ -79,12 +79,7 @@ public:
 	bool can_gain_law(const law *law, std::string *ungainable_reason = nullptr) const;
 	Q_INVOKABLE QString can_gain_law_qstring(const metternich::law *law) const;
 	Q_INVOKABLE bool can_enact_law(const metternich::law *law) const;
-	[[nodiscard]] QCoro::Task<void> enact_law_coro(const law *law);
-
-	Q_INVOKABLE QCoro::QmlTask enact_law(const metternich::law *law)
-	{
-		return this->enact_law_coro(law);
-	}
+	Q_INVOKABLE void enact_law(const metternich::law *law);
 
 	Q_INVOKABLE int get_total_law_cost_modifier() const;
 	[[nodiscard]] QCoro::Task<void> check_laws();

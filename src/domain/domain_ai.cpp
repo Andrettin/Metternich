@@ -14,6 +14,7 @@
 #include "domain/institution_type.h"
 #include "domain/journal_entry.h"
 #include "domain/law.h"
+#include "domain/law_group.h"
 #include "domain/office.h"
 #include "game/decision.h"
 #include "infrastructure/building_slot.h"
@@ -100,7 +101,7 @@ QCoro::Task<void> domain_ai::do_turn()
 	this->do_exploration();
 	this->assign_trade_orders();
 
-	co_await this->enact_laws();
+	this->enact_laws();
 	co_await this->do_decisions();
 }
 
@@ -294,7 +295,7 @@ void domain_ai::assign_trade_orders()
 	}
 }
 
-QCoro::Task<void> domain_ai::enact_laws()
+void domain_ai::enact_laws()
 {
 	for (const law *law : law::get_all()) {
 		if (!this->domain->get_government()->can_enact_law(law)) {
@@ -307,7 +308,8 @@ QCoro::Task<void> domain_ai::enact_laws()
 			continue;
 		}
 
-		const metternich::law *current_law = this->domain->get_government()->get_law(law->get_group());
+		const metternich::law *current_appointed_law = dynamic_cast<const metternich::law *>(this->domain->get_government()->get_appointed_idea(law->get_group()));
+		const metternich::law *current_law = current_appointed_law != nullptr ? current_appointed_law : this->domain->get_government()->get_law(law->get_group());
 		if (current_law != nullptr && this->domain->get_government()->can_gain_law(current_law)) {
 			const decimillesimal_int current_law_ai_chance = current_law->calculate_ai_chance(this->domain);
 			if (ai_chance <= current_law_ai_chance) {
@@ -320,7 +322,7 @@ QCoro::Task<void> domain_ai::enact_laws()
 			continue;
 		}
 
-		co_await this->domain->get_government()->enact_law_coro(law);
+		this->domain->get_government()->enact_law(law);
 	}
 }
 

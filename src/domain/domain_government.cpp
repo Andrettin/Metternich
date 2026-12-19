@@ -314,17 +314,12 @@ bool domain_government::can_enact_law(const metternich::law *law) const
 	return true;
 }
 
-QCoro::Task<void> domain_government::enact_law_coro(const law *law)
+void domain_government::enact_law(const law *law)
 {
-	for (const auto &[commodity, cost] : law->get_commodity_costs_for_domain(this->domain)) {
-		this->domain->get_economy()->change_stored_commodity(commodity, -cost);
-	}
-
-	co_await this->set_law(law->get_group(), law);
-
-	if (law->get_effects() != nullptr) {
-		context ctx(this->domain);
-		co_await law->get_effects()->do_effects(this->domain, ctx);
+	if (law == this->get_law(law->get_group())) {
+		this->set_appointed_idea(law->get_group(), nullptr);
+	} else {
+		this->set_appointed_idea(law->get_group(), law);
 	}
 }
 
