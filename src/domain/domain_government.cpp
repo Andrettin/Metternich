@@ -506,7 +506,7 @@ const idea *domain_government::get_appointed_idea(const idea_slot *idea_slot) co
 	return archimedes::map::get_or_default(this->appointed_ideas, idea_slot);
 }
 
-const QObject *domain_government::get_appointed_idea(const QObject *idea_slot) const
+const QObject *domain_government::get_appointed_idea_qobject(const QObject *idea_slot) const
 {
 	return dynamic_cast<const QObject *>(this->get_appointed_idea(dynamic_cast<const metternich::idea_slot *>(idea_slot)));
 }
