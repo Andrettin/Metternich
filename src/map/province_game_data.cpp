@@ -3024,7 +3024,7 @@ void province_game_data::set_trade_efficiency_modifier(const int value)
 	emit trade_efficiency_changed();
 
 	for (const site *holding_site : this->get_holding_sites()) {
-		if (holding_site->get_game_data()->get_holding_type() == nullptr || !holding_site->get_game_data()->get_holding_type()->is_economic()) {
+		if (holding_site->get_game_data()->get_holding_type() != nullptr && holding_site->get_game_data()->get_holding_type()->is_economic()) {
 			emit holding_site->get_game_data()->trade_efficiency_changed();
 		}
 	}
