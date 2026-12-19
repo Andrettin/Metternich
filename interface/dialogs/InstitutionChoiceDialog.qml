@@ -45,7 +45,7 @@ DialogBase {
 				tooltip: modifier_string.length > 0 ? format_text(small_text(modifier_string)) : ""
 				
 				readonly property var institution: model.modelData
-				readonly property string modifier_string: institution.get_modifier_string(metternich.game.player_domain, false)
+				readonly property string modifier_string: institution.get_modifier_qstring(metternich.game.player_domain, false)
 				readonly property string tooltip_string: modifier_string
 				
 				onClicked: {

@@ -170,7 +170,7 @@ Item {
 							
 							readonly property var law: model.modelData
 							readonly property string costs_string: law !== current_law ? ("Costs: " + law.get_commodity_costs_for_domain_qstring(domain)) : ""
-							readonly property string modifier_string: format_text(law.get_modifier_string(domain))
+							readonly property string modifier_string: format_text(law.get_modifier_qstring(domain))
 						}
 					}
 				}

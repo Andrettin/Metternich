@@ -12,8 +12,6 @@
 #include "economy/province_taxation_type.h"
 #include "script/condition/and_condition.h"
 #include "script/effect/effect_list.h"
-#include "script/modifier.h"
-#include "technology/technology.h"
 #include "util/map_util.h"
 #include "util/string_util.h"
 
@@ -25,6 +23,13 @@ law::law(const std::string &identifier) : named_data_entry(identifier)
 
 law::~law()
 {
+}
+
+void law::process_gsml_property(const gsml_property &property)
+{
+	if (!idea::process_gsml_property(property)) {
+		named_data_entry::process_gsml_property(property);
+	}
 }
 
 void law::process_gsml_scope(const gsml_data &scope)
@@ -50,10 +55,6 @@ void law::initialize()
 {
 	if (this->group != nullptr) {
 		this->group->add_law(this);
-	}
-
-	if (this->required_technology != nullptr) {
-		this->required_technology->add_enabled_law(this);
 	}
 
 	idea::initialize();
@@ -122,17 +123,15 @@ QString law::get_commodity_costs_for_domain_qstring(const metternich::domain *do
 	return QString::fromStdString(str);
 }
 
-QString law::get_modifier_string(const metternich::domain *domain) const
+std::string law::get_modifier_string(const domain *domain, const bool single_line) const
 {
-	std::string str;
+	std::string str = idea::get_modifier_string(domain, single_line);
 
-	if (this->get_modifier() != nullptr) {
-		str += this->get_modifier()->get_single_line_string(domain);
-	}
+	const std::string_view separator = single_line ? ", " : "\n";
 
 	if (this->get_succession_type() != succession_type::none) {
 		if (!str.empty()) {
-			str += ", ";
+			str += separator;
 		}
 
 		str += std::format("{} Succession", string::from_snake_case(magic_enum::enum_name(this->get_succession_type())));
@@ -140,7 +139,7 @@ QString law::get_modifier_string(const metternich::domain *domain) const
 
 	if (this->get_succession_gender_type() != succession_gender_type::none) {
 		if (!str.empty()) {
-			str += ", ";
+			str += separator;
 		}
 
 		str += std::format("{} Succession", get_succession_gender_type_name(this->get_succession_gender_type()));
@@ -148,7 +147,7 @@ QString law::get_modifier_string(const metternich::domain *domain) const
 
 	if (this->get_province_taxation_type() != province_taxation_type::none) {
 		if (!str.empty()) {
-			str += ", ";
+			str += separator;
 		}
 
 		str += std::string(get_province_taxation_type_name(this->get_province_taxation_type()));
@@ -156,13 +155,18 @@ QString law::get_modifier_string(const metternich::domain *domain) const
 
 	if (this->get_effects() != nullptr && !domain->get_government()->has_law(this)) {
 		if (!str.empty()) {
-			str += ", ";
+			str += separator;
 		}
 
 		str += this->get_effects()->get_effects_single_line_string(domain, read_only_context(domain));
 	}
 
-	return QString::fromStdString(str);
+	return str;
+}
+
+QString law::get_modifier_qstring(const domain *domain) const
+{
+	return QString::fromStdString(this->get_modifier_string(domain, true));
 }
 
 }

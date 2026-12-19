@@ -24,7 +24,6 @@ class institution final : public named_data_entry, public idea, public data_type
 	Q_PROPERTY(metternich::institution_type* type MEMBER type NOTIFY changed)
 	Q_PROPERTY(const metternich::portrait* portrait MEMBER portrait READ get_portrait NOTIFY changed)
 	Q_PROPERTY(const metternich::ideology* ideology MEMBER ideology READ get_ideology NOTIFY changed)
-	Q_PROPERTY(metternich::technology* required_technology MEMBER required_technology NOTIFY changed)
 	Q_PROPERTY(metternich::technology* obsolescence_technology MEMBER obsolescence_technology NOTIFY changed)
 
 public:
@@ -35,9 +34,25 @@ public:
 	explicit institution(const std::string &identifier);
 	~institution();
 
+	virtual void process_gsml_property(const gsml_property &property) override;
 	virtual void process_gsml_scope(const gsml_data &scope) override;
 	virtual void initialize() override;
 	virtual void check() const override;
+
+	virtual std::string_view get_idea_type_name() const override
+	{
+		return "Institution";
+	}
+
+	virtual const std::string &get_identifier() const override
+	{
+		return named_data_entry::get_identifier();
+	}
+
+	virtual const std::string &get_name() const override
+	{
+		return named_data_entry::get_name();
+	}
 
 	const institution_type *get_type() const
 	{
@@ -54,11 +69,6 @@ public:
 		return this->ideology;
 	}
 
-	const technology *get_required_technology() const
-	{
-		return this->required_technology;
-	}
-
 	const technology *get_obsolescence_technology() const
 	{
 		return this->obsolescence_technology;
@@ -71,8 +81,9 @@ public:
 		return this->traits;
 	}
 
-	Q_INVOKABLE QString get_modifier_string(const metternich::domain *domain, const bool single_line) const;
 	[[nodiscard]] virtual QCoro::Task<void> apply_modifier(const domain *domain, const int multiplier) const override;
+	virtual std::string get_modifier_string(const domain *domain, const bool single_line) const override;
+	Q_INVOKABLE QString get_modifier_qstring(const metternich::domain *domain, const bool single_line) const;
 
 	virtual decimillesimal_int calculate_ai_chance(const domain *domain) const override;
 
@@ -83,7 +94,6 @@ private:
 	institution_type *type = nullptr;
 	const metternich::portrait *portrait = nullptr;
 	const metternich::ideology *ideology = nullptr;
-	technology *required_technology = nullptr;
 	technology *obsolescence_technology = nullptr;
 	std::vector<const institution_trait *> traits;
 };

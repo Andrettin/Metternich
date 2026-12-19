@@ -6,6 +6,7 @@
 #include "script/condition/and_condition.h"
 #include "script/factor.h"
 #include "script/modifier.h"
+#include "technology/technology.h"
 
 namespace metternich {
 
@@ -15,6 +16,22 @@ idea::idea()
 
 idea::~idea()
 {
+}
+
+bool idea::process_gsml_property(const gsml_property &property)
+{
+	const std::string &key = property.get_key();
+	const std::string &value = property.get_value();
+
+	if (key == "required_technology") {
+		technology *technology = technology::get(value);
+		technology->add_enabled_idea(this);
+		this->required_technology = technology;
+	} else {
+		return false;
+	}
+
+	return true;
 }
 
 bool idea::process_gsml_scope(const gsml_data &scope)
@@ -59,6 +76,17 @@ QCoro::Task<void> idea::apply_modifier(const domain *domain, const int multiplie
 	if (this->get_modifier() != nullptr) {
 		co_await this->get_modifier()->apply(domain, multiplier);
 	}
+}
+
+std::string idea::get_modifier_string(const domain *domain, const bool single_line) const
+{
+	std::string str;
+
+	if (this->get_modifier() != nullptr) {
+		str += single_line ? this->get_modifier()->get_single_line_string(domain) : this->get_modifier()->get_string(domain);
+	}
+
+	return str;
 }
 
 decimillesimal_int idea::calculate_ai_chance(const domain *domain) const

@@ -10,10 +10,10 @@
 #include "domain/domain_game_data.h"
 #include "domain/domain_technology.h"
 #include "domain/government_type.h"
+#include "domain/idea.h"
 #include "domain/ideology.h"
 #include "domain/institution.h"
 #include "domain/institution_trait.h"
-#include "domain/law.h"
 #include "economy/commodity.h"
 #include "economy/employment_type.h"
 #include "economy/resource.h"
@@ -366,11 +366,10 @@ void technology::check() const
 		&& this->get_enabled_deities().empty()
 		&& this->get_enabled_employment_types().empty()
 		&& this->get_enabled_government_types().empty()
+		&& this->get_enabled_ideas().empty()
 		&& this->get_enabled_ideologies().empty()
 		&& this->get_enabled_item_types().empty()
-		&& this->get_enabled_institutions().empty()
 		&& this->get_enabled_institution_traits().empty()
-		&& this->get_enabled_laws().empty()
 		&& this->get_enabled_military_units().empty()
 		&& this->get_enabled_pathway_terrains().empty()
 		&& this->get_enabled_pathways().empty()
@@ -627,37 +626,32 @@ void technology::add_enabled_ideology(const ideology *ideology)
 	});
 }
 
-void technology::add_enabled_law(const law *law)
+void technology::add_enabled_idea(const idea *idea)
 {
-	this->enabled_laws.push_back(law);
+	this->enabled_ideas.push_back(idea);
 
-	std::sort(this->enabled_laws.begin(), this->enabled_laws.end(), [](const metternich::law *lhs, const metternich::law *rhs) {
+	std::sort(this->enabled_ideas.begin(), this->enabled_ideas.end(), [](const metternich::idea *lhs, const metternich::idea *rhs) {
+		if (lhs->get_idea_type_name() != rhs->get_idea_type_name()) {
+			return lhs->get_idea_type_name() < rhs->get_idea_type_name();
+		}
+
 		return lhs->get_identifier() < rhs->get_identifier();
 	});
 }
 
-void technology::add_enabled_institution(const institution *institution)
+std::vector<const idea *> technology::get_enabled_ideas_for_domain(const domain *domain) const
 {
-	this->enabled_institutions.push_back(institution);
+	std::vector<const idea *> ideas;
 
-	std::sort(this->enabled_institutions.begin(), this->enabled_institutions.end(), [](const metternich::institution *lhs, const metternich::institution *rhs) {
-		return lhs->get_identifier() < rhs->get_identifier();
-	});
-}
-
-std::vector<const institution *> technology::get_enabled_institutions_for_domain(const domain *domain) const
-{
-	std::vector<const institution *> institutions;
-
-	for (const institution *institution : this->get_enabled_institutions()) {
-		if (institution->get_conditions() != nullptr && !institution->get_conditions()->check(domain)) {
+	for (const idea *idea : this->get_enabled_ideas()) {
+		if (idea->get_conditions() != nullptr && !idea->get_conditions()->check(domain)) {
 			continue;
 		}
 
-		institutions.push_back(institution);
+		ideas.push_back(idea);
 	}
 
-	return institutions;
+	return ideas;
 }
 
 void technology::add_disabled_institution(const institution *institution)
@@ -951,28 +945,14 @@ std::string technology::get_effects_string(const domain *domain) const
 		}
 	}
 
-	if (!this->get_enabled_laws().empty()) {
-		for (const law *law : this->get_enabled_laws()) {
-			if (law->get_conditions() != nullptr && !law->get_conditions()->check(domain)) {
-				continue;
-			}
-
+	const std::vector<const idea *> enabled_ideas = this->get_enabled_ideas_for_domain(domain);
+	if (!this->get_enabled_ideas().empty()) {
+		for (const idea *idea : enabled_ideas) {
 			if (!str.empty()) {
 				str += "\n";
 			}
 
-			str += std::format("Enables {} law", law->get_name());
-		}
-	}
-
-	const std::vector<const institution *> enabled_institutions = this->get_enabled_institutions_for_domain(domain);
-	if (!enabled_institutions.empty()) {
-		for (const institution *institution : enabled_institutions) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Enables {} institution", institution->get_name());
+			str += std::format("Enables {} {}", idea->get_name(), string::lowered(idea->get_idea_type_name()));
 		}
 	}
 

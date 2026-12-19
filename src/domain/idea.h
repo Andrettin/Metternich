@@ -1,8 +1,14 @@
 #pragma once
 
+namespace archimedes {
+	class gsml_data;
+	class gsml_property;
+}
+
 namespace metternich {
 
 class domain;
+class technology;
 
 template <typename scope_type>
 class and_condition;
@@ -19,9 +25,20 @@ public:
 	explicit idea();
 	virtual ~idea();
 
+	bool process_gsml_property(const gsml_property &property);
 	bool process_gsml_scope(const gsml_data &scope);
 	void initialize();
 	void check() const;
+
+	virtual std::string_view get_idea_type_name() const = 0;
+
+	virtual const std::string &get_identifier() const = 0;
+	virtual const std::string &get_name() const = 0;
+
+	const technology *get_required_technology() const
+	{
+		return this->required_technology;
+	}
 
 	const and_condition<domain> *get_conditions() const
 	{
@@ -37,6 +54,8 @@ protected:
 public:
 	[[nodiscard]] virtual QCoro::Task<void> apply_modifier(const domain *domain, const int multiplier) const;
 
+	virtual std::string get_modifier_string(const domain *domain, const bool single_line) const;
+
 protected:
 	const factor<domain> *get_ai_chance() const
 	{
@@ -47,6 +66,7 @@ public:
 	virtual decimillesimal_int calculate_ai_chance(const domain *domain) const;
 
 private:
+	const technology *required_technology = nullptr;
 	std::unique_ptr<const and_condition<domain>> conditions;
 	std::unique_ptr<const modifier<const domain>> modifier;
 	std::unique_ptr<const factor<domain>> ai_chance;

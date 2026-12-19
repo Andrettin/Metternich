@@ -24,6 +24,13 @@ institution::~institution()
 {
 }
 
+void institution::process_gsml_property(const gsml_property &property)
+{
+	if (!idea::process_gsml_property(property)) {
+		named_data_entry::process_gsml_property(property);
+	}
+}
+
 void institution::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
@@ -42,10 +49,6 @@ void institution::initialize()
 {
 	if (this->type != nullptr) {
 		this->type->add_institution(this);
-	}
-
-	if (this->required_technology != nullptr) {
-		this->required_technology->add_enabled_institution(this);
 	}
 
 	if (this->obsolescence_technology != nullptr) {
@@ -127,13 +130,20 @@ bool institution::has_trait(const institution_trait *trait) const
 	return vector::contains(this->get_traits(), trait);
 }
 
-QString institution::get_modifier_string(const metternich::domain *domain, const bool single_line) const
+QCoro::Task<void> institution::apply_modifier(const domain *domain, const int multiplier) const
 {
-	std::string str;
+	co_await idea::apply_modifier(domain, multiplier);
 
-	if (this->get_modifier() != nullptr) {
-		str += single_line ? this->get_modifier()->get_single_line_string(domain) : this->get_modifier()->get_string(domain);
+	for (const institution_trait *trait : this->get_traits()) {
+		if (trait->get_modifier() != nullptr) {
+			co_await trait->get_modifier()->apply(domain, multiplier);
+		}
 	}
+}
+
+std::string institution::get_modifier_string(const domain *domain, const bool single_line) const
+{
+	std::string str = idea::get_modifier_string(domain, single_line);
 
 	for (const institution_trait *trait : this->get_traits()) {
 		if (!single_line) {
@@ -157,18 +167,12 @@ QString institution::get_modifier_string(const metternich::domain *domain, const
 		}
 	}
 
-	return QString::fromStdString(str);
+	return str;
 }
 
-QCoro::Task<void> institution::apply_modifier(const domain *domain, const int multiplier) const
+QString institution::get_modifier_qstring(const metternich::domain *domain, const bool single_line) const
 {
-	co_await idea::apply_modifier(domain, multiplier);
-
-	for (const institution_trait *trait : this->get_traits()) {
-		if (trait->get_modifier() != nullptr) {
-			co_await trait->get_modifier()->apply(domain, multiplier);
-		}
-	}
+	return QString::fromStdString(this->get_modifier_string(domain, single_line));
 }
 
 decimillesimal_int institution::calculate_ai_chance(const domain *domain) const

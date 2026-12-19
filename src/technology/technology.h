@@ -30,11 +30,11 @@ class domain;
 class employment_type;
 class government_type;
 class icon;
+class idea;
 class ideology;
 class institution;
 class institution_trait;
 class item_type;
-class law;
 class military_unit_type;
 class pathway;
 class portrait;
@@ -382,20 +382,13 @@ public:
 
 	void add_enabled_ideology(const ideology *ideology);
 
-	const std::vector<const law *> &get_enabled_laws() const
+	const std::vector<const idea *> &get_enabled_ideas() const
 	{
-		return this->enabled_laws;
+		return this->enabled_ideas;
 	}
 
-	void add_enabled_law(const law *law);
-
-	const std::vector<const institution *> &get_enabled_institutions() const
-	{
-		return this->enabled_institutions;
-	}
-
-	std::vector<const institution *> get_enabled_institutions_for_domain(const domain *domain) const;
-	void add_enabled_institution(const institution *institution);
+	std::vector<const idea *> get_enabled_ideas_for_domain(const domain *domain) const;
+	void add_enabled_idea(const idea *idea);
 
 	const std::vector<const institution *> &get_disabled_institutions() const
 	{
@@ -594,8 +587,7 @@ private:
 	std::vector<const military_unit_type *> enabled_military_units;
 	std::vector<const government_type *> enabled_government_types;
 	std::vector<const ideology *> enabled_ideologies;
-	std::vector<const law *> enabled_laws;
-	std::vector<const institution *> enabled_institutions;
+	std::vector<const idea *> enabled_ideas;
 	std::vector<const institution *> disabled_institutions;
 	std::vector<const institution_trait *> enabled_institution_traits;
 	std::vector<const deity *> enabled_deities; //FIXME: either remove this, or add a required technology field for deities
