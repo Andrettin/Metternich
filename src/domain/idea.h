@@ -1,5 +1,8 @@
 #pragma once
 
+#include "economy/commodity_container.h"
+#include "util/decimillesimal_int.h"
+
 namespace archimedes {
 	class gsml_data;
 	class gsml_property;
@@ -39,6 +42,8 @@ public:
 	{
 		return this->required_technology;
 	}
+
+	virtual commodity_map<decimillesimal_int> get_commodity_costs_for_domain(const domain *domain) const;
 
 	const and_condition<domain> *get_conditions() const
 	{

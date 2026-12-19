@@ -122,6 +122,7 @@ public:
 	QVariantList get_appointed_ideas_qvariant_list() const;
 	const idea *get_appointed_idea(const idea_slot *idea_slot) const;
 	Q_INVOKABLE const QObject *get_appointed_idea_qobject(const QObject *idea_slot) const;
+	void set_appointed_idea(const idea_slot *idea_slot, const idea *idea);
 
 	succession_type get_succession_type() const
 	{

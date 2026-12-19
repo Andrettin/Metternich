@@ -71,6 +71,13 @@ void idea::check() const
 	}
 }
 
+commodity_map<decimillesimal_int> idea::get_commodity_costs_for_domain(const domain *domain) const
+{
+	Q_UNUSED(domain);
+
+	return {};
+}
+
 QCoro::Task<void> idea::apply_modifier(const domain *domain, const int multiplier) const
 {
 	if (this->get_modifier() != nullptr) {

@@ -511,6 +511,36 @@ const QObject *domain_government::get_appointed_idea_qobject(const QObject *idea
 	return dynamic_cast<const QObject *>(this->get_appointed_idea(dynamic_cast<const metternich::idea_slot *>(idea_slot)));
 }
 
+void domain_government::set_appointed_idea(const idea_slot *idea_slot, const idea *idea)
+{
+	const metternich::idea *old_appointee = this->get_appointed_idea(idea_slot);
+	if (idea == old_appointee) {
+		return;
+	}
+
+	if (old_appointee != nullptr) {
+		const commodity_map<decimillesimal_int> commodity_costs = old_appointee->get_commodity_costs_for_domain(this->domain);
+		for (const auto &[commodity, cost] : commodity_costs) {
+			this->domain->get_economy()->change_stored_commodity(commodity, cost);
+		}
+	}
+
+	if (idea != nullptr) {
+		const commodity_map<decimillesimal_int> commodity_costs = idea->get_commodity_costs_for_domain(this->domain);
+		for (const auto &[commodity, cost] : commodity_costs) {
+			this->domain->get_economy()->change_stored_commodity(commodity, -cost);
+		}
+
+		this->appointed_ideas[idea_slot] = idea;
+	} else {
+		this->appointed_ideas.erase(idea_slot);
+	}
+
+	if (game::get()->is_running()) {
+		emit appointed_ideas_changed();
+	}
+}
+
 QCoro::Task<void> domain_government::set_succession_type(const metternich::succession_type succession_type)
 {
 	if (succession_type == this->get_succession_type()) {
