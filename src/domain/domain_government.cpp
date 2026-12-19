@@ -468,9 +468,9 @@ bool domain_government::can_appoint_institution(const institution *institution) 
 	return true;
 }
 
-QCoro::Task<void> domain_government::appoint_institution_coro(const institution *institution)
+void domain_government::appoint_institution(const institution *institution)
 {
-	co_await this->set_institution(institution->get_type(), institution);
+	this->set_appointed_idea(institution->get_type(), institution);
 }
 
 QCoro::Task<void> domain_government::check_institutions()

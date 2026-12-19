@@ -102,12 +102,7 @@ public:
 	bool has_institution(const institution *institution) const;
 	Q_INVOKABLE bool can_have_institution(const metternich::institution *institution) const;
 	Q_INVOKABLE bool can_appoint_institution(const metternich::institution *institution) const;
-	[[nodiscard]] QCoro::Task<void> appoint_institution_coro(const institution *institution);
-
-	Q_INVOKABLE QCoro::QmlTask appoint_institution(const metternich::institution *institution)
-	{
-		return this->appoint_institution_coro(institution);
-	}
+	Q_INVOKABLE void appoint_institution(const metternich::institution *institution);
 
 	[[nodiscard]] QCoro::Task<void> check_institutions();
 
