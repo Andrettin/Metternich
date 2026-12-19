@@ -47,6 +47,7 @@ class province;
 class province_feature;
 class religion;
 class religion_base;
+class route;
 class scripted_province_modifier;
 class site;
 class site_feature;
@@ -88,6 +89,7 @@ class province_game_data final :
 	Q_PROPERTY(QString province_loyalty_name READ get_province_loyalty_name NOTIFY province_loyalty_changed)
 	Q_PROPERTY(const metternich::pathway* pathway READ get_pathway NOTIFY pathway_changed)
 	Q_PROPERTY(const metternich::pathway* under_construction_pathway READ get_under_construction_pathway WRITE set_under_construction_pathway NOTIFY under_construction_pathway_changed)
+	Q_PROPERTY(QVariantList active_routes READ get_active_routes_qvariant_list NOTIFY active_routes_changed)
 	Q_PROPERTY(int fortification_level READ get_fortification_level_int NOTIFY fortification_level_changed)
 	Q_PROPERTY(QVariantList visible_sites READ get_visible_sites_qvariant_list NOTIFY visible_sites_changed)
 	Q_PROPERTY(QVariantList ruin_sites READ get_ruin_sites_qvariant_list NOTIFY ruin_sites_changed)
@@ -271,6 +273,14 @@ public:
 	Q_INVOKABLE QString get_pathway_construction_progress_qstring() const;
 	void set_pathway_construction_progress(const decimillesimal_int &progress);
 
+	const std::vector<const route *> &get_active_routes() const
+	{
+		return this->active_routes;
+	}
+
+	QVariantList get_active_routes_qvariant_list() const;
+	void add_active_route(const route *route);
+	void remove_active_route(const route *route);
 	[[nodiscard]] QCoro::Task<void> check_routes();
 
 	centesimal_int get_fortification_level() const;
@@ -652,6 +662,7 @@ signals:
 	void pathway_changed();
 	void under_construction_pathway_changed();
 	void fortification_level_changed();
+	void active_routes_changed();
 	void features_changed();
 	void map_image_changed();
 	void map_mode_image_changed(QString map_mode_identifier);
@@ -689,6 +700,7 @@ private:
 	const metternich::pathway *under_construction_pathway = nullptr;
 	decimillesimal_int pathway_construction_progress;
 	int fortification_defense_modifier = 0;
+	std::vector<const route *> active_routes;
 	data_entry_set<province_feature> features;
 	QRect text_rect;
 	int holding_count = 0; //only includes built holdings

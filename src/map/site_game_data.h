@@ -53,6 +53,7 @@ class portrait;
 class province;
 class religion;
 class resource;
+class route;
 class scripted_site_modifier;
 class site;
 class site_attribute;
@@ -90,6 +91,7 @@ class site_game_data final :
 	Q_PROPERTY(bool ruin READ is_ruin NOTIFY ruin_changed)
 	Q_PROPERTY(const metternich::icon* icon READ get_icon NOTIFY icon_changed)
 	Q_PROPERTY(const metternich::portrait* portrait READ get_portrait NOTIFY portrait_changed)
+	Q_PROPERTY(QVariantList active_routes READ get_active_routes_qvariant_list NOTIFY active_routes_changed)
 	Q_PROPERTY(QVariantList features READ get_features_qvariant_list NOTIFY features_changed)
 	Q_PROPERTY(QVariantList attribute_values READ get_attribute_values_qvariant_list NOTIFY attribute_values_changed)
 	Q_PROPERTY(QVariantList building_slots READ get_building_slots_qvariant_list CONSTANT)
@@ -275,6 +277,14 @@ public:
 	const icon *get_icon() const;
 	const portrait *get_portrait() const;
 
+	const std::vector<const route *> &get_active_routes() const
+	{
+		return this->active_routes;
+	}
+
+	QVariantList get_active_routes_qvariant_list() const;
+	void add_active_route(const route *route);
+	void remove_active_route(const route *route);
 	[[nodiscard]] QCoro::Task<void> check_routes();
 
 	const data_entry_set<site_feature> &get_features() const
@@ -655,6 +665,7 @@ signals:
 	void ruin_changed();
 	void icon_changed();
 	void portrait_changed();
+	void active_routes_changed();
 	void features_changed();
 	void attribute_values_changed();
 	void item_slots_changed();
@@ -680,6 +691,7 @@ private:
 	std::string holding_type_name;
 	int ruin_building_count = 0;
 	bool resource_discovered = false;
+	std::vector<const route *> active_routes;
 	data_entry_set<site_feature> features;
 	data_entry_map<site_attribute, int> attribute_values;
 	data_entry_map<site_attribute, std::map<dice, std::vector<int>>> attribute_roll_results;

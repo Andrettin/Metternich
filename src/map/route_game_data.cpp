@@ -114,8 +114,24 @@ QCoro::Task<void> route_game_data::set_active(const bool active)
 
 	if (active) {
 		co_await this->apply(1);
+
+		for (const province *path_province : this->route->get_path_provinces()) {
+			path_province->get_game_data()->add_active_route(this->route);
+		}
+
+		for (const site *holding_site : this->route->get_connected_holdings()) {
+			holding_site->get_game_data()->add_active_route(this->route);
+		}
 	} else {
 		co_await this->apply(-1);
+
+		for (const province *path_province : this->route->get_path_provinces()) {
+			path_province->get_game_data()->remove_active_route(this->route);
+		}
+
+		for (const site *holding_site : this->route->get_connected_holdings()) {
+			holding_site->get_game_data()->remove_active_route(this->route);
+		}
 	}
 
 	emit active_changed();

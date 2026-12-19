@@ -156,6 +156,10 @@ void province_game_data::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
 
+	if (tag == "active_routes") {
+		scope.to_vector(this->active_routes);
+	} else if (tag == "features") {
+		scope.to_set(this->features);
 	} else if (tag == "technologies") {
 		scope.to_set(this->technologies);
 	} else if (tag == "scripted_modifiers") {
@@ -275,6 +279,10 @@ gsml_data province_game_data::to_gsml_data() const
 
 	if (this->get_movement_speed_modifier() != 0) {
 		data.add_property("movement_speed_modifier", std::to_string(this->get_movement_speed_modifier()));
+	}
+
+	if (!this->get_active_routes().empty()) {
+		data.add_child(gsml_data::from_container(this->get_active_routes(), "active_routes"));
 	}
 
 	if (!this->get_features().empty()) {
@@ -1517,6 +1525,25 @@ void province_game_data::set_pathway_construction_progress(const decimillesimal_
 
 	this->pathway_construction_progress = progress;
 	assert_throw(this->pathway_construction_progress >= 0);
+}
+
+QVariantList province_game_data::get_active_routes_qvariant_list() const
+{
+	return archimedes::container::to_qvariant_list(this->get_active_routes());
+}
+
+void province_game_data::add_active_route(const route *route)
+{
+	this->active_routes.push_back(route);
+
+	emit active_routes_changed();
+}
+
+void province_game_data::remove_active_route(const route *route)
+{
+	std::erase(this->active_routes, route);
+
+	emit active_routes_changed();
 }
 
 QCoro::Task<void> province_game_data::check_routes()

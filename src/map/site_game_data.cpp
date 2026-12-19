@@ -161,6 +161,8 @@ void site_game_data::process_gsml_scope(const gsml_data &scope)
 		this->site->get_map_data()->set_tile_pos(tile_pos);
 	} else if (tag == "construction_levels") {
 		scope.to_map(this->construction_levels);
+	} else if (tag == "active_routes") {
+		scope.to_vector(this->active_routes);
 	} else if (tag == "features") {
 		scope.to_set(this->features);
 	} else if (tag == "attributes") {
@@ -272,6 +274,10 @@ gsml_data site_game_data::to_gsml_data() const
 
 	if (!this->get_construction_levels().empty()) {
 		data.add_child(gsml_data::from_map(this->construction_levels, "construction_levels"));
+	}
+
+	if (!this->get_active_routes().empty()) {
+		data.add_child(gsml_data::from_container(this->get_active_routes(), "active_routes"));
 	}
 
 	if (!this->get_features().empty()) {
@@ -1383,6 +1389,25 @@ const portrait *site_game_data::get_portrait() const
 	}
 
 	return nullptr;
+}
+
+QVariantList site_game_data::get_active_routes_qvariant_list() const
+{
+	return archimedes::container::to_qvariant_list(this->get_active_routes());
+}
+
+void site_game_data::add_active_route(const route *route)
+{
+	this->active_routes.push_back(route);
+
+	emit active_routes_changed();
+}
+
+void site_game_data::remove_active_route(const route *route)
+{
+	std::erase(this->active_routes, route);
+
+	emit active_routes_changed();
 }
 
 QCoro::Task<void> site_game_data::check_routes()
