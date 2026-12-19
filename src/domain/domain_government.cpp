@@ -600,7 +600,7 @@ void domain_government::set_appointed_idea(const idea_slot *idea_slot, const ide
 
 QCoro::Task<void> domain_government::check_ideas()
 {
-	idea_slot_map<const idea *> appointed_ideas = this->get_appointed_ideas();
+	const idea_slot_map<const idea *> appointed_ideas = this->get_appointed_ideas();
 	for (const auto &[idea_slot, idea] : appointed_ideas) {
 		if (this->can_have_idea(idea)) {
 			co_await this->set_idea(idea_slot, idea);
