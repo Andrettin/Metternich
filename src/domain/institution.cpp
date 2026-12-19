@@ -122,6 +122,11 @@ void institution::check() const
 	named_data_entry::check();
 }
 
+const idea_slot *institution::get_idea_slot() const
+{
+	return this->get_type();
+}
+
 bool institution::has_trait(const institution_trait *trait) const
 {
 	return vector::contains(this->get_traits(), trait);

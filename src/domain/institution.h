@@ -59,6 +59,8 @@ public:
 		return this->type;
 	}
 
+	virtual const idea_slot *get_idea_slot() const override;
+
 	const portrait *get_portrait() const
 	{
 		return this->portrait;

@@ -63,6 +63,8 @@ public:
 		return this->group;
 	}
 
+	virtual const idea_slot *get_idea_slot() const override;
+
 	const icon *get_icon() const
 	{
 		return this->icon;
@@ -89,7 +91,7 @@ public:
 	}
 
 	QVariantList get_commodity_costs_qvariant_list() const;
-	commodity_map<decimillesimal_int> get_commodity_costs_for_domain(const domain *domain) const;
+	virtual commodity_map<decimillesimal_int> get_commodity_costs_for_domain(const domain *domain) const override;
 	Q_INVOKABLE QString get_commodity_costs_for_domain_qstring(const metternich::domain *domain) const;
 
 	const and_condition<domain> *get_gain_conditions() const

@@ -81,6 +81,17 @@ void domain_government::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->laws);
 	} else if (tag == "institutions") {
 		scope.to_map(this->institutions);
+	} else if (tag == "appointed_ideas") {
+		scope.for_each_property([this](const gsml_property &property) {
+			const idea *idea = institution::try_get(property.get_value());
+			if (idea == nullptr) {
+				idea = law::get(property.get_value());
+			}
+
+			assert_throw(idea->get_idea_slot()->get_identifier() == property.get_key());
+
+			this->appointed_ideas[idea->get_idea_slot()] = idea;
+		});
 	} else if (tag == "office_holders") {
 		scope.for_each_property([this](const gsml_property &property) {
 			this->office_holders[office::get(property.get_key())] = game::get()->get_character(property.get_value());
@@ -114,6 +125,14 @@ gsml_data domain_government::to_gsml_data() const
 
 	if (!this->institutions.empty()) {
 		data.add_child(gsml_data::from_map(this->institutions, "institutions"));
+	}
+
+	if (!this->appointed_ideas.empty()) {
+		gsml_data appointed_ideas_data("appointed_ideas");
+		for (const auto &[idea_slot, idea] : this->appointed_ideas) {
+			appointed_ideas_data.add_property(idea_slot->get_identifier(), idea->get_identifier());
+		}
+		data.add_child(std::move(appointed_ideas_data));
 	}
 
 	if (!this->office_holders.empty()) {

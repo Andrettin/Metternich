@@ -11,6 +11,7 @@ namespace archimedes {
 namespace metternich {
 
 class domain;
+class idea_slot;
 class technology;
 
 template <typename scope_type>
@@ -37,6 +38,8 @@ public:
 
 	virtual const std::string &get_identifier() const = 0;
 	virtual const std::string &get_name() const = 0;
+
+	virtual const idea_slot *get_idea_slot() const = 0;
 
 	const technology *get_required_technology() const
 	{

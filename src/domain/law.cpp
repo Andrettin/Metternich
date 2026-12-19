@@ -87,6 +87,11 @@ void law::check() const
 	idea::check();
 }
 
+const idea_slot *law::get_idea_slot() const
+{
+	return this->get_group();
+}
+
 QVariantList law::get_commodity_costs_qvariant_list() const
 {
 	return archimedes::map::to_qvariant_list(this->get_commodity_costs());
