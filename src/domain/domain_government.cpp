@@ -470,7 +470,7 @@ bool domain_government::can_appoint_institution(const institution *institution) 
 
 void domain_government::appoint_institution(const institution *institution)
 {
-	if (institution == this->get_appointed_idea(institution->get_type())) {
+	if (institution == this->get_institution(institution->get_type())) {
 		this->set_appointed_idea(institution->get_type(), nullptr);
 	} else {
 		this->set_appointed_idea(institution->get_type(), institution);
