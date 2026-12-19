@@ -2,9 +2,4 @@ rancher = {
 	name = "Rancher"
 	unit_class = rancher
 	icon = rancher
-	improvable_resources = {
-		cattle
-		horses
-		sheep
-	}
 }

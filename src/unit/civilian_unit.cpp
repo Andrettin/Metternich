@@ -287,10 +287,6 @@ void civilian_unit::set_owner(const domain *domain)
 	connect(this->get_owner()->get_game_data(), &domain_game_data::holding_building_counts_changed, this, &civilian_unit::buildable_provinces_changed);
 	connect(this->get_owner()->get_technology(), &domain_technology::technologies_changed, this, &civilian_unit::buildable_provinces_changed);
 
-	connect(this->get_owner()->get_game_data(), &domain_game_data::provinces_changed, this, &civilian_unit::improvable_resources_changed);
-	connect(this->get_owner()->get_economy(), &domain_economy::commodity_outputs_changed, this, &civilian_unit::improvable_resources_changed);
-	connect(this->get_owner()->get_technology(), &domain_technology::technologies_changed, this, &civilian_unit::improvable_resources_changed);
-
 	connect(this->get_owner()->get_game_data(), &domain_game_data::provinces_changed, this, &civilian_unit::prospectable_provinces_changed);
 	connect(this->get_owner()->get_game_data(), &domain_game_data::prospected_tiles_changed, this, &civilian_unit::prospectable_provinces_changed);
 	connect(this->get_owner()->get_technology(), &domain_technology::technologies_changed, this, &civilian_unit::prospectable_provinces_changed);
@@ -667,42 +663,6 @@ QCoro::Task<void> civilian_unit::cancel_work(const bool disbanding)
 		//disband after work has stopped
 		co_await this->disband(false);
 	}
-}
-
-resource_map<std::vector<QPoint>> civilian_unit::get_improvable_resource_tiles() const
-{
-	resource_map<std::vector<QPoint>> resource_tiles;
-
-	if (this->get_type()->get_improvable_resources().empty()) {
-		return resource_tiles;
-	}
-
-	for (const metternich::province *province : this->get_owner()->get_game_data()->get_provinces()) {
-		for (const QPoint &tile_pos : province->get_game_data()->get_resource_tiles()) {
-			const site *site = map::get()->get_tile_site(tile_pos);
-			const resource *site_resource = site->get_game_data()->get_resource();
-
-			if (site_resource == nullptr) {
-				continue;
-			}
-
-			if (!this->get_type()->can_improve_resource(site_resource)) {
-				continue;
-			}
-
-			//const improvement *improvement = this->get_buildable_resource_improvement_for_tile(tile_pos);
-			//if (improvement != nullptr) {
-			//	resource_tiles[site_resource].push_back(tile_pos);
-			//}
-		}
-	}
-
-	return resource_tiles;
-}
-
-QVariantList civilian_unit::get_improvable_resource_tiles_qvariant_list() const
-{
-	return archimedes::map::to_qvariant_list(this->get_improvable_resource_tiles());
 }
 
 bool civilian_unit::can_explore_province(const metternich::province *province) const

@@ -19,11 +19,7 @@ void civilian_unit_type::process_gsml_scope(const gsml_data &scope)
 	const std::string &tag = scope.get_tag();
 	const std::vector<std::string> &values = scope.get_values();
 
-	if (tag == "improvable_resources") {
-		for (const std::string &value : values) {
-			this->improvable_resources.insert(resource::get(value));
-		}
-	} else if (tag == "buildable_pathways") {
+	if (tag == "buildable_pathways") {
 		for (const std::string &value : values) {
 			pathway *pathway = pathway::get(value);
 			pathway->add_builder_civilian_unit_type(this);

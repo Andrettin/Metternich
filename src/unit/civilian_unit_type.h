@@ -101,16 +101,6 @@ public:
 		return this->required_technology;
 	}
 
-	const resource_set &get_improvable_resources() const
-	{
-		return this->improvable_resources;
-	}
-
-	bool can_improve_resource(const resource *resource) const
-	{
-		return this->get_improvable_resources().contains(resource);
-	}
-
 	const pathway_set &get_buildable_pathways() const
 	{
 		return this->buildable_pathways;
@@ -149,7 +139,6 @@ private:
 	bool developer = false;
 	bool spy = false;
 	technology *required_technology = nullptr;
-	resource_set improvable_resources;
 	pathway_set buildable_pathways;
 	building_type_set buildable_buildings;
 };

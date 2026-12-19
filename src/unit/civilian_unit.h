@@ -45,7 +45,6 @@ class civilian_unit final : public QObject
 	Q_PROPERTY(QVariantList buildable_buildings READ get_buildable_buildings_qvariant_list NOTIFY buildable_buildings_changed)
 	Q_PROPERTY(QVariantList buildable_provinces READ get_buildable_provinces_qvariant_list NOTIFY buildable_provinces_changed)
 	Q_PROPERTY(const metternich::pathway* buildable_pathway READ get_buildable_pathway NOTIFY buildable_pathway_changed)
-	Q_PROPERTY(QVariantList improvable_resource_tiles READ get_improvable_resource_tiles_qvariant_list NOTIFY improvable_resources_changed)
 	Q_PROPERTY(QVariantList prospectable_provinces READ get_prospectable_provinces_qvariant_list NOTIFY prospectable_provinces_changed)
 
 public:
@@ -179,9 +178,6 @@ public:
 		return this->cancel_work(false);
 	}
 
-	resource_map<std::vector<QPoint>> get_improvable_resource_tiles() const;
-	QVariantList get_improvable_resource_tiles_qvariant_list() const;
-
 	bool can_explore_province(const province *province) const;
 
 	bool can_prospect_province(const province *province) const;
@@ -211,7 +207,6 @@ signals:
 	void buildable_buildings_changed();
 	void buildable_provinces_changed();
 	void buildable_pathway_changed();
-	void improvable_resources_changed();
 	void prospectable_provinces_changed();
 	void work_progress_changed();
 	void busy_changed();
