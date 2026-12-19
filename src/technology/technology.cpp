@@ -796,241 +796,199 @@ std::string technology::get_effects_string(const domain *domain) const
 		str += std::format("{} free {} for the first to research", this->get_free_technologies(), this->get_free_technologies() > 1 ? "technologies" : "technology");
 	}
 
-	if (!this->get_shared_commodities().empty()) {
-		for (const auto &[commodity, value] : this->get_shared_commodities_for_domain(domain)) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("+{} {}", value.to_int64(), commodity->get_name());
+	for (const auto &[commodity, value] : this->get_shared_commodities_for_domain(domain)) {
+		if (!str.empty()) {
+			str += "\n";
 		}
+
+		str += std::format("+{} {}", value.to_int64(), commodity->get_name());
 	}
 
-	if (!this->get_enabled_commodities().empty()) {
-		for (const commodity *commodity : this->get_enabled_commodities()) {
-			if (!commodity->is_enabled()) {
-				continue;
-			}
-
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Enables {} commodity", commodity->get_name());
+	for (const commodity *commodity : this->get_enabled_commodities()) {
+		if (!commodity->is_enabled()) {
+			continue;
 		}
+
+		if (!str.empty()) {
+			str += "\n";
+		}
+
+		str += std::format("Enables {} commodity", commodity->get_name());
 	}
 
-	if (!this->get_enabled_resources().empty()) {
-		for (const resource *resource : this->get_enabled_resources()) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Enables {} resource", resource->get_name());
+	for (const resource *resource : this->get_enabled_resources()) {
+		if (!str.empty()) {
+			str += "\n";
 		}
+
+		str += std::format("Enables {} resource", resource->get_name());
 	}
 
 	const std::vector<const building_type *> buildings = this->get_enabled_buildings_for_domain(domain);
-	if (!buildings.empty()) {
-		for (const building_type *building : buildings) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Enables {} building", building->get_name());
+	for (const building_type *building : buildings) {
+		if (!str.empty()) {
+			str += "\n";
 		}
+
+		str += std::format("Enables {} building", building->get_name());
 	}
 
 	const std::vector<const wonder *> enabled_wonders = this->get_enabled_wonders_for_domain(domain);
-	if (!enabled_wonders.empty()) {
-		for (const wonder *wonder : enabled_wonders) {
-			if (!wonder->is_enabled()) {
-				continue;
-			}
-
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Enables {} wonder", wonder->get_name());
+	for (const wonder *wonder : enabled_wonders) {
+		if (!wonder->is_enabled()) {
+			continue;
 		}
+
+		if (!str.empty()) {
+			str += "\n";
+		}
+
+		str += std::format("Enables {} wonder", wonder->get_name());
 	}
 
 	const std::vector<const wonder *> disabled_wonders = this->get_disabled_wonders_for_domain(domain);
-	if (!disabled_wonders.empty()) {
-		for (const wonder *wonder : disabled_wonders) {
-			if (!wonder->is_enabled()) {
-				continue;
-			}
+	for (const wonder *wonder : disabled_wonders) {
+		if (!wonder->is_enabled()) {
+			continue;
+		}
 
+		if (!str.empty()) {
+			str += "\n";
+		}
+
+		str += std::format("Obsoletes {} wonder", wonder->get_name());
+	}
+
+	for (const pathway *pathway : this->get_enabled_pathways()) {
+		if (!str.empty()) {
+			str += "\n";
+		}
+
+		str += std::format("Enables {}", pathway->get_name());
+	}
+
+	for (const pathway *pathway : this->get_enabled_river_crossing_pathways()) {
+		if (!str.empty()) {
+			str += "\n";
+		}
+
+		str += std::format("Enables {} across rivers", pathway->get_name());
+	}
+
+	for (const auto &[pathway, terrains] : this->get_enabled_pathway_terrains()) {
+		for (const terrain_type *terrain : terrains) {
 			if (!str.empty()) {
 				str += "\n";
 			}
 
-			str += std::format("Obsoletes {} wonder", wonder->get_name());
-		}
-	}
-
-	if (!this->get_enabled_pathways().empty()) {
-		for (const pathway *pathway : this->get_enabled_pathways()) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Enables {}", pathway->get_name());
-		}
-	}
-
-	if (!this->get_enabled_river_crossing_pathways().empty()) {
-		for (const pathway *pathway : this->get_enabled_river_crossing_pathways()) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Enables {} across rivers", pathway->get_name());
-		}
-	}
-
-	if (!this->get_enabled_pathway_terrains().empty()) {
-		for (const auto &[pathway, terrains] : this->get_enabled_pathway_terrains()) {
-			for (const terrain_type *terrain : terrains) {
-				if (!str.empty()) {
-					str += "\n";
-				}
-
-				str += std::format("Enables {} in {}", pathway->get_name(), terrain->get_name());
-			}
+			str += std::format("Enables {} in {}", pathway->get_name(), terrain->get_name());
 		}
 	}
 
 	const std::vector<const civilian_unit_type *> civilian_units = this->get_enabled_civilian_units_for_culture(domain->get_game_data()->get_culture());
-	if (!civilian_units.empty()) {
-		for (const civilian_unit_type *civilian_unit : civilian_units) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Enables {} civilian unit", civilian_unit->get_name());
+	for (const civilian_unit_type *civilian_unit : civilian_units) {
+		if (!str.empty()) {
+			str += "\n";
 		}
+
+		str += std::format("Enables {} civilian unit", civilian_unit->get_name());
 	}
 
 	const std::vector<const military_unit_type *> military_units = get_enabled_military_units_for_culture(domain->get_game_data()->get_culture());
-	if (!military_units.empty()) {
-		for (const military_unit_type *military_unit : military_units) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Enables {} {}", military_unit->get_name(), military_unit->is_ship() ? (military_unit->is_transporter() ? "merchant ship" : "warship") : (military_unit->is_transporter() ? "transporter" : "regiment"));
+	for (const military_unit_type *military_unit : military_units) {
+		if (!str.empty()) {
+			str += "\n";
 		}
+
+		str += std::format("Enables {} {}", military_unit->get_name(), military_unit->is_ship() ? (military_unit->is_transporter() ? "merchant ship" : "warship") : (military_unit->is_transporter() ? "transporter" : "regiment"));
 	}
 
-	if (!this->get_enabled_government_types().empty()) {
-		for (const government_type *government_type : this->get_enabled_government_types()) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Enables {} government type", government_type->get_name());
+	for (const government_type *government_type : this->get_enabled_government_types()) {
+		if (!str.empty()) {
+			str += "\n";
 		}
+
+		str += std::format("Enables {} government type", government_type->get_name());
 	}
 
-	if (!this->get_enabled_ideologies().empty()) {
-		for (const ideology *ideology : this->get_enabled_ideologies()) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Enables {} ideology", ideology->get_name());
+	for (const ideology *ideology : this->get_enabled_ideologies()) {
+		if (!str.empty()) {
+			str += "\n";
 		}
+
+		str += std::format("Enables {} ideology", ideology->get_name());
 	}
 
 	const std::vector<const idea *> enabled_ideas = this->get_enabled_ideas_for_domain(domain);
-	if (!this->get_enabled_ideas().empty()) {
-		for (const idea *idea : enabled_ideas) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Enables {} {}", idea->get_name(), string::lowered(idea->get_idea_type_name()));
+	for (const idea *idea : enabled_ideas) {
+		if (!str.empty()) {
+			str += "\n";
 		}
+
+		str += std::format("Enables {} {}", idea->get_name(), string::lowered(idea->get_idea_type_name()));
 	}
 
 	const std::vector<const institution *> disabled_institutions = this->get_disabled_institutions_for_domain(domain);
-	if (!disabled_institutions.empty()) {
-		for (const institution *institution : disabled_institutions) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Obsoletes {} institution", institution->get_name());
+	for (const institution *institution : disabled_institutions) {
+		if (!str.empty()) {
+			str += "\n";
 		}
+
+		str += std::format("Obsoletes {} institution", institution->get_name());
 	}
 
 	const std::vector<const institution_trait *> &enabled_institution_traits = this->get_enabled_institution_traits();
-	if (!enabled_institution_traits.empty()) {
-		for (const institution_trait *trait : enabled_institution_traits) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Enables {} {}", trait->get_name(), trait->get_policy() != nullptr ? "policy" : "institutions");
+	for (const institution_trait *trait : enabled_institution_traits) {
+		if (!str.empty()) {
+			str += "\n";
 		}
+
+		str += std::format("Enables {} {}", trait->get_name(), trait->get_policy() != nullptr ? "policy" : "institutions");
 	}
 
 	const std::vector<const deity *> enabled_deities = this->get_enabled_deities_for_domain(domain);
-	if (!enabled_deities.empty()) {
-		for (const deity *deity : enabled_deities) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Enables {} deity", deity->get_name());
+	for (const deity *deity : enabled_deities) {
+		if (!str.empty()) {
+			str += "\n";
 		}
+
+		str += std::format("Enables {} deity", deity->get_name());
 	}
 
 	const std::vector<const deity *> disabled_deities = this->get_disabled_deities_for_domain(domain);
-	if (!disabled_deities.empty()) {
-		for (const deity *deity : disabled_deities) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Obsoletes {} deity", deity->get_name());
+	for (const deity *deity : disabled_deities) {
+		if (!str.empty()) {
+			str += "\n";
 		}
+
+		str += std::format("Obsoletes {} deity", deity->get_name());
 	}
 
 	const std::vector<const employment_type *> &enabled_employment_types = this->get_enabled_employment_types();
-	if (!enabled_employment_types.empty()) {
-		for (const employment_type *employment_type : enabled_employment_types) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Enables {} employment type", employment_type->get_name());
+	for (const employment_type *employment_type : enabled_employment_types) {
+		if (!str.empty()) {
+			str += "\n";
 		}
+
+		str += std::format("Enables {} employment type", employment_type->get_name());
 	}
 
 	const std::vector<const item_type *> &enabled_item_types = this->get_enabled_item_types();
-	if (!enabled_item_types.empty()) {
-		for (const item_type *item_type : enabled_item_types) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Enables {} item type", item_type->get_name());
+	for (const item_type *item_type : enabled_item_types) {
+		if (!str.empty()) {
+			str += "\n";
 		}
+
+		str += std::format("Enables {} item type", item_type->get_name());
 	}
 
 	const std::vector<const spell *> &enabled_spells = this->get_enabled_spells();
-	if (!enabled_spells.empty()) {
-		for (const spell *spell : enabled_spells) {
-			if (!str.empty()) {
-				str += "\n";
-			}
-
-			str += std::format("Enables {} spell", spell->get_name());
+	for (const spell *spell : enabled_spells) {
+		if (!str.empty()) {
+			str += "\n";
 		}
+
+		str += std::format("Enables {} spell", spell->get_name());
 	}
 
 	return str;
