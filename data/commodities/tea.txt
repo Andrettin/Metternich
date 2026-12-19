@@ -1,8 +1,8 @@
 tea = {
 	name = "Tea"
 	type = resource
-	icon = tobacco
-	tiny_icon = trade_consulate
+	icon = tea
+	tiny_icon = tea_tiny
 	agricultural = true
 	base_price = 1
 	required_game_rule = additional_commodities

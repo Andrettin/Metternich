@@ -2,7 +2,7 @@ dye = {
 	name = "Dye"
 	type = resource
 	icon = cotton
-	tiny_icon = trade_consulate
+	tiny_icon = tea_tiny
 	base_price = 1
 	required_game_rule = additional_commodities
 }

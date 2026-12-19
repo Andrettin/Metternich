@@ -2,7 +2,7 @@ spices = {
 	name = "Spices"
 	type = resource
 	icon = spices
-	tiny_icon = trade_consulate
+	tiny_icon = tea_tiny
 	agricultural = true
 	wealth_value = 0.5
 }
