@@ -168,6 +168,9 @@ void province_game_data::process_gsml_scope(const gsml_data &scope)
 	} else if (tag == "scripted_modifiers") {
 		scope.to_map(this->get_scripted_modifiers());
 	} else if (tag == "population") {
+		//add the game population as an upper population here, since when loading a game that won't be done during initialization
+		QCoro::waitFor(this->get_population()->add_upper_population(game::get()->get_population()));
+
 		scope.process(this->get_population());
 	} else if (tag == "domain_skill_total_holding_levels") {
 		scope.to_map(this->domain_skill_total_holding_levels);
