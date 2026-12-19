@@ -203,14 +203,13 @@ Rectangle {
 		}
 		
 		Repeater {
-			model: selected_province !== null ? selected_province.routes : (selected_site !== null ? selected_site.routes : [])
+			model: selected_province !== null ? selected_province.game_data.active_routes : (selected_site !== null ? selected_site.game_data.active_routes : [])
 			
 			CustomIconImage {
 				id: route_icon
 				name: route.name
 				icon_identifier: "road"
 				description: modifier_string
-				visible: route.game_data.active
 				
 				readonly property var route: model.modelData
 				readonly property string modifier_string: selected_province !== null ? route.game_data.get_province_modifier_string(selected_province) : (selected_site !== null ? route.game_data.get_site_modifier_string(selected_site) : "")
@@ -378,14 +377,14 @@ Rectangle {
 				text: number_string(trade_efficiency) + "%"
 				visible: trade_efficiency > 0
 				
-				readonly property int trade_efficiency: selected_province !== null && selected_province.game_data.owner !== null ? selected_province.game_data.trade_efficiency : (selected_site_game_data !== null && selected_site_game_data.owner !== null && selected_site_game_data.holding_type !== null && selected_site_game_data.holding_type.economic ? selected_site_game_data.trade_efficiency : 0)
+				readonly property int trade_efficiency: selected_province !== null && selected_province.game_data.owner !== null && selected_province.game_data.active_routes.length > 0 ? selected_province.game_data.trade_efficiency : (selected_site_game_data !== null && selected_site_game_data.owner !== null && selected_site_game_data.holding_type !== null && selected_site_game_data.holding_type.economic && selected_site_game_data.active_routes.length > 0 ? selected_site_game_data.trade_efficiency : 0)
 			}
 			
 			StatItem {
 				name: "Trade Power"
 				icon_identifier: "trade_consulate"
 				text: selected_site_game_data ? (number_string(selected_site_game_data.trade_power) + "%") : ""
-				visible: selected_site_game_data !== null && selected_site_game_data.owner !== null && selected_site_game_data.holding_type !== null && selected_site_game_data.holding_type.economic
+				visible: selected_site_game_data !== null && selected_site_game_data.owner !== null && selected_site_game_data.holding_type !== null && selected_site_game_data.holding_type.economic && selected_site_game_data.active_routes.length > 0
 			}
 		}
 	}
