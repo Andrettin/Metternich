@@ -179,12 +179,23 @@ Rectangle {
 		anchors.horizontalCenter: parent.horizontalCenter
 		height: Math.max(feature_row.height, scripted_modifier_row.height)
 		spacing: 4 * scale_factor
+		visible: (selected_province !== null || selected_site !== null) && !selected_garrison && !viewing_population && !viewing_population_units && !viewing_holding_info
+		
+		CustomIconImage {
+			id: terrain_icon
+			name: terrain ? terrain.name : ""
+			icon_identifier: terrain ? terrain.icon.identifier : "mountains"
+			description: terrain ? terrain.get_modifier_string(selected_province) : ""
+			visible: selected_province !== null && terrain !== null
+			
+			readonly property var terrain: selected_province ? selected_province.map_data.terrain : null
+		}
 		
 		FeatureRow {
 			id: feature_row
 			anchors.verticalCenter: parent.verticalCenter
 			location: selected_site !== null ? selected_site : selected_province
-			visible: location && location.game_data.features.length > 0 && !selected_garrison && !viewing_population && !viewing_population_units && !viewing_holding_info
+			visible: location && location.game_data.features.length > 0
 		}
 		
 		CustomIconImage {
@@ -192,7 +203,7 @@ Rectangle {
 			name: pathway ? pathway.name : ""
 			icon_identifier: pathway ? pathway.icon.identifier : "mountains"
 			description: pathway ? pathway.get_modifier_qstring(selected_province, true) : ""
-			visible: selected_province !== null && pathway !== null && !selected_garrison && !viewing_population && !viewing_population_units
+			visible: selected_province !== null && pathway !== null
 			
 			readonly property var pathway: selected_province ? selected_province.game_data.pathway : null
 		}
@@ -205,7 +216,7 @@ Rectangle {
 				name: route.name
 				icon_identifier: "road"
 				description: modifier_string
-				visible: route.game_data.active && !selected_garrison && !viewing_population && !viewing_population_units
+				visible: route.game_data.active
 				
 				readonly property var route: model.modelData
 				readonly property string modifier_string: selected_province !== null ? route.game_data.get_province_modifier_string(selected_province) : (selected_site !== null ? route.game_data.get_site_modifier_string(selected_site) : "")
@@ -216,7 +227,7 @@ Rectangle {
 			id: scripted_modifier_row
 			anchors.verticalCenter: parent.verticalCenter
 			scope: selected_site !== null ? selected_site : selected_province
-			visible: scope !== null && !selected_garrison && scope.game_data.scripted_modifiers.length > 0 && !viewing_population && !viewing_population_units
+			visible: scope !== null && scope.game_data.scripted_modifiers.length > 0
 		}
 	}
 	
@@ -252,7 +263,6 @@ Rectangle {
 				(selected_province.game_data.owner !== null ? ("Domain: " + selected_province.game_data.owner.game_data.name) : "")
 				+ (selected_province.game_data.owner !== null && selected_province.game_data.owner.game_data.realm !== selected_province.game_data.owner ? ("\nRealm: " + selected_province.game_data.owner.game_data.realm.game_data.name) : "")
 				+ ("\nProvince Level: " + selected_province.game_data.level + "/" + selected_province.game_data.max_level)
-				+ ("\nTerrain: " + selected_province.map_data.terrain.name)
 				+ (selected_province.game_data.owner !== null ? ("\nProvince Loyalty: " + selected_province.game_data.province_loyalty_name) : "")
 				+ (population_visible ? ("\nPopulation: " + number_string(selected_province.game_data.population.size)) : "")
 				+ (selected_province.game_data.fortification_level > 0 ? ("\nFortification Level: " + selected_province.game_data.fortification_level) : "")
