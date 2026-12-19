@@ -1,6 +1,5 @@
 #pragma once
 
-#include "economy/resource_container.h"
 #include "map/site_container.h"
 #include "map/terrain_type_container.h"
 #include "util/decimillesimal_int.h"

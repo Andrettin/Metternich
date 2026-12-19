@@ -5,7 +5,6 @@
 #include "culture/cultural_group.h"
 #include "culture/culture.h"
 #include "database/gsml_data.h"
-#include "economy/resource.h"
 #include "infrastructure/building_type.h"
 #include "infrastructure/pathway.h"
 #include "technology/technology.h"

@@ -2,7 +2,6 @@
 
 #include "database/data_type.h"
 #include "database/named_data_entry.h"
-#include "economy/resource_container.h"
 #include "infrastructure/building_type_container.h"
 #include "infrastructure/pathway_container.h"
 
