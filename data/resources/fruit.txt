@@ -1,7 +1,6 @@
 fruit = {
 	name = "Fruit"
 	commodity = fruit
-	tiny_icon = trade_consulate
 	terrain_types = {
 		plains
 		savannah

@@ -1,7 +1,6 @@
 frogs = {
 	name = "Frogs"
-	icon = frog
-	tiny_icon = garrison
+	#icon = frog
 	terrain_types = {
 		swamp
 	}

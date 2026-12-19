@@ -1,7 +1,6 @@
 ivory = {
 	name = "Ivory"
 	commodity = ivory
-	tiny_icon = garrison
 	terrain_types = {
 		desert
 		forest

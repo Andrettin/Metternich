@@ -1,7 +1,6 @@
 sheep = {
 	name = "Sheep"
 	commodity = wool
-	tiny_icon = garrison
 	terrain_types = {
 		hills
 	}

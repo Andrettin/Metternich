@@ -1,7 +1,6 @@
 cattle = {
 	name = "Cattle"
 	commodity = cattle
-	tiny_icon = garrison
 	terrain_types = {
 		plains
 		savannah

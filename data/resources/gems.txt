@@ -1,7 +1,6 @@
 gems = {
 	name = "Gems"
 	commodity = gems
-	tiny_icon = trade_consulate
 	prospectable = true
 	terrain_types = {
 		mountains

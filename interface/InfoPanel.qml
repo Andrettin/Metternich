@@ -122,13 +122,7 @@ Rectangle {
 		source: icon_identifier.length > 0 ? ("image://icon/" + icon_identifier) : "image://empty/"
 		visible: !selected_garrison && !population_info_text.visible && icon_identifier.length > 0
 		
-		readonly property string icon_identifier: selected_civilian_unit ? selected_civilian_unit.icon.identifier : (
-			selected_site ? (
-				(selected_site.holding && selected_site.game_data.holding_type !== null) ? "" : (
-					selected_site.map_data.resource && selected_site.map_data.resource.icon ? selected_site.map_data.resource.icon.identifier : (selected_site.map_data.resource && selected_site.map_data.resource.commodity ? selected_site.map_data.resource.commodity.icon.identifier : "")
-				)
-			) : ""
-		)
+		readonly property string icon_identifier: selected_civilian_unit ? selected_civilian_unit.icon.identifier : ""
 		
 		MouseArea {
 			anchors.fill: parent

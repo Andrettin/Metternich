@@ -1,7 +1,6 @@
 bison = {
 	name = "Bison"
 	commodity = wild_game
-	tiny_icon = garrison
 	terrain_types = {
 		plains
 		#grassland

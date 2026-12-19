@@ -1,7 +1,6 @@
 timber = {
 	name = "Timber"
 	commodity = timber
-	tiny_icon = garrison
 	terrain_types = {
 		forest
 		scrub_forest

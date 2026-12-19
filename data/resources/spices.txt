@@ -1,7 +1,6 @@
 spices = {
 	name = "Spices"
 	commodity = spices
-	tiny_icon = trade_consulate
 	terrain_types = {
 		plains
 		savannah

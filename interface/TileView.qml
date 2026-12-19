@@ -88,16 +88,6 @@ Item {
 		readonly property bool selected: visible && selected_province === province && selected_garrison
 	}
 	
-	Image {
-		id: resource_icon
-		anchors.left: garrison_icon.left
-		anchors.leftMargin: 8 * scale_factor + 2 * scale_factor
-		anchors.top: parent.top
-		anchors.topMargin: 8 * scale_factor
-		source: resource ? ("image://icon/" + resource.tiny_icon.identifier) : "image://empty/"
-		visible: province !== null && is_center_tile && resource !== null && site && site.game_data.holding_type !== null)
-	}
-	
 	Rectangle {
 		id: selection_rectangle
 		anchors.fill: parent
@@ -306,20 +296,6 @@ Item {
 		
 		onEntered: {
 			status_text = "Garrison"
-		}
-	}
-	
-	MouseArea {
-		anchors.horizontalCenter: resource_icon.horizontalCenter
-		anchors.verticalCenter: resource_icon.verticalCenter
-		width: Math.min(resource_icon.width + 8 * scale_factor, tile_size)
-		height: Math.min(resource_icon.height + 8 * scale_factor, tile_size)
-		hoverEnabled: true
-		enabled: resource_icon.visible
-		visible: enabled
-		
-		onEntered: {
-			status_text = resource.name
 		}
 	}
 }

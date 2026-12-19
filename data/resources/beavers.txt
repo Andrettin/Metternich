@@ -1,8 +1,6 @@
 beavers = {
 	name = "Beavers"
-	icon = beaver
 	commodity = furs
-	tiny_icon = garrison
 	terrain_types = {
 		forest
 	}

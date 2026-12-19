@@ -59,28 +59,9 @@ void resource::initialize()
 
 void resource::check() const
 {
-	assert_throw(this->get_icon() != nullptr);
-
-	if (this->get_tiny_icon() == nullptr) {
-		throw std::runtime_error(std::format("Resource \"{}\" has no tiny icon.", this->get_identifier()));
-	}
-
 	if (this->get_site_types().empty()) {
 		throw std::runtime_error(std::format("Resource \"{}\" has no site types.", this->get_identifier()));
 	}
-}
-
-const metternich::icon *resource::get_icon() const
-{
-	if (this->icon != nullptr) {
-		return this->icon;
-	}
-
-	if (this->get_commodity() != nullptr) {
-		return this->get_commodity()->get_icon();
-	}
-
-	return nullptr;
 }
 
 bool resource::is_enabled() const

@@ -1,7 +1,6 @@
 gold = {
 	name = "Gold"
 	commodity = gold
-	tiny_icon = trade_consulate
 	prospectable = true
 	terrain_types = {
 		mountains

@@ -1,7 +1,6 @@
 sugar_cane = {
 	name = "Sugar Cane"
 	commodity = sugar_cane
-	tiny_icon = trade_consulate
 	terrain_types = {
 		savannah
 	}

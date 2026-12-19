@@ -1,7 +1,5 @@
 barringer_crater = {
 	name = "Barringer Crater"
-	icon = mountains
-	tiny_icon = alliance
 	natural_wonder = true
 	terrain_types = {
 		desert
@@ -18,8 +16,6 @@ barringer_crater = {
 cerro_de_potosi = {
 	name = "Cerro de Potosi"
 	commodity = silver
-	icon = mountains
-	tiny_icon = trade_consulate
 	natural_wonder = true
 	prospectable = true
 	terrain_types = {
@@ -32,8 +28,6 @@ cerro_de_potosi = {
 
 krakatoa = {
 	name = "Krakatoa"
-	icon = mountains
-	tiny_icon = alliance
 	natural_wonder = true
 	terrain_types = {
 		mountains
@@ -48,8 +42,6 @@ krakatoa = {
 
 mount_fuji = {
 	name = "Mount Fuji"
-	icon = mountains
-	tiny_icon = alliance
 	natural_wonder = true
 	terrain_types = {
 		mountains
@@ -66,8 +58,6 @@ mount_fuji = {
 
 mount_kailash = {
 	name = "Mount Kailash"
-	icon = mountains
-	tiny_icon = alliance
 	natural_wonder = true
 	terrain_types = {
 		mountains
@@ -83,8 +73,6 @@ mount_kailash = {
 
 mount_tlaloc = {
 	name = "Mount Tlaloc"
-	icon = mountains
-	tiny_icon = alliance
 	natural_wonder = true
 	terrain_types = {
 		mountains
@@ -101,8 +89,6 @@ mount_tlaloc = {
 
 old_faithful = {
 	name = "Old Faithful"
-	icon = mountains
-	tiny_icon = alliance
 	natural_wonder = true
 	terrain_types = {
 		mountains
@@ -118,8 +104,6 @@ old_faithful = {
 
 tsoodzil = {
 	name = "Tsoodzil"
-	icon = mountains
-	tiny_icon = alliance
 	natural_wonder = true
 	terrain_types = {
 		mountains

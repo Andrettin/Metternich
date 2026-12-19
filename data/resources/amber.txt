@@ -1,7 +1,6 @@
 amber = {
 	name = "Amber"
 	commodity = amber
-	tiny_icon = trade_consulate
 	prospectable = true
 	terrain_types = {
 		swamp

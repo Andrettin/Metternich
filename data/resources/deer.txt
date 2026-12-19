@@ -1,8 +1,6 @@
 deer = {
 	name = "Deer"
-	icon = deer
 	commodity = wild_game
-	tiny_icon = garrison
 	terrain_types = {
 		forest
 	}

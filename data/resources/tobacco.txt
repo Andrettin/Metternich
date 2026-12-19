@@ -1,7 +1,6 @@
 tobacco = {
 	name = "Tobacco"
 	commodity = tobacco
-	tiny_icon = trade_consulate
 	terrain_types = {
 		plains
 		savannah
