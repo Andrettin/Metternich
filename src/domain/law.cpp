@@ -42,10 +42,6 @@ void law::process_gsml_scope(const gsml_data &scope)
 		auto conditions = std::make_unique<and_condition<domain>>();
 		conditions->process_gsml_data(scope);
 		this->gain_conditions = std::move(conditions);
-	} else if (tag == "effects") {
-		auto effects = std::make_unique<effect_list<const domain>>();
-		effects->process_gsml_data(scope);
-		this->effects = std::move(effects);
 	} else if (!idea::process_gsml_scope(scope)) {
 		named_data_entry::process_gsml_scope(scope);
 	}
@@ -78,10 +74,6 @@ void law::check() const
 
 	if (this->get_gain_conditions() != nullptr) {
 		this->get_gain_conditions()->check_validity();
-	}
-
-	if (this->get_effects() != nullptr) {
-		this->get_effects()->check();
 	}
 
 	idea::check();

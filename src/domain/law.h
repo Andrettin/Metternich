@@ -16,9 +16,6 @@ enum class province_taxation_type;
 enum class succession_gender_type;
 enum class succession_type;
 
-template <typename scope_type>
-class effect_list;
-
 class law final : public named_data_entry, public idea, public data_type<law>
 {
 	Q_OBJECT
@@ -99,11 +96,6 @@ public:
 		return this->gain_conditions.get();
 	}
 
-	const effect_list<const domain> *get_effects() const
-	{
-		return this->effects.get();
-	}
-
 	virtual std::string get_modifier_string(const domain *domain, const bool single_line) const override;
 	Q_INVOKABLE QString get_modifier_qstring(const metternich::domain *domain) const;
 
@@ -118,7 +110,6 @@ private:
 	metternich::succession_gender_type succession_gender_type {};
 	commodity_map<decimillesimal_int> commodity_costs;
 	std::unique_ptr<const and_condition<domain>> gain_conditions;
-	std::unique_ptr<const effect_list<const domain>> effects;
 };
 
 }

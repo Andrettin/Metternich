@@ -532,15 +532,25 @@ QCoro::Task<void> domain_government::set_idea(const idea_slot *idea_slot, const 
 	}
 }
 
-bool domain_government::can_have_idea(const idea *idea) const
+bool domain_government::can_gain_idea(const idea *idea) const
 {
 	if (const institution *institution = dynamic_cast<const metternich::institution *>(idea)) {
 		return this->can_have_institution(institution);
 	} else if (const law *law = dynamic_cast<const metternich::law *>(idea)) {
-		return this->can_have_law(law);
+		return this->can_gain_law(law);
 	} else {
 		assert_throw(false);
 		return false;
+	}
+}
+
+QCoro::Task<void> domain_government::gain_idea(const idea *idea)
+{
+	co_await this->set_idea(idea->get_idea_slot(), idea);
+
+	if (idea->get_effects() != nullptr) {
+		context ctx(this->domain);
+		co_await idea->get_effects()->do_effects(this->domain, ctx);
 	}
 }
 
@@ -602,8 +612,8 @@ QCoro::Task<void> domain_government::check_ideas()
 {
 	const idea_slot_map<const idea *> appointed_ideas = this->get_appointed_ideas();
 	for (const auto &[idea_slot, idea] : appointed_ideas) {
-		if (this->can_have_idea(idea)) {
-			co_await this->set_idea(idea_slot, idea);
+		if (this->can_gain_idea(idea)) {
+			co_await this->gain_idea(idea);
 		}
 
 		this->set_appointed_idea(idea_slot, nullptr);

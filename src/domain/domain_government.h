@@ -116,7 +116,8 @@ public:
 
 	const idea *get_idea(const idea_slot *idea_slot) const;
 	[[nodiscard]] QCoro::Task<void> set_idea(const idea_slot *idea_slot, const idea *idea);
-	bool can_have_idea(const idea *idea) const;
+	bool can_gain_idea(const idea *idea) const;
+	[[nodiscard]] QCoro::Task<void> gain_idea(const idea *idea);
 
 	const idea_slot_map<const idea *> &get_appointed_ideas() const
 	{

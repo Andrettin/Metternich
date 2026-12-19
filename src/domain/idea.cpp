@@ -4,6 +4,7 @@
 
 #include "database/gsml_data.h"
 #include "script/condition/and_condition.h"
+#include "script/effect/effect_list.h"
 #include "script/factor.h"
 #include "script/modifier.h"
 #include "technology/technology.h"
@@ -46,6 +47,10 @@ bool idea::process_gsml_scope(const gsml_data &scope)
 		auto modifier = std::make_unique<metternich::modifier<const domain>>();
 		modifier->process_gsml_data(scope);
 		this->modifier = std::move(modifier);
+	} else if (tag == "effects") {
+		auto effects = std::make_unique<effect_list<const domain>>();
+		effects->process_gsml_data(scope);
+		this->effects = std::move(effects);
 	} else if (tag == "ai_chance") {
 		auto factor = std::make_unique<metternich::factor<domain>>(100);
 		factor->process_gsml_data(scope);
@@ -68,6 +73,10 @@ void idea::check() const
 {
 	if (this->get_conditions() != nullptr) {
 		this->get_conditions()->check_validity();
+	}
+
+	if (this->get_effects() != nullptr) {
+		this->get_effects()->check();
 	}
 }
 

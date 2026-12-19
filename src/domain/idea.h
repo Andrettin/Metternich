@@ -18,6 +18,9 @@ template <typename scope_type>
 class and_condition;
 
 template <typename scope_type>
+class effect_list;
+
+template <typename scope_type>
 class factor;
 
 template <typename scope_type>
@@ -62,6 +65,11 @@ protected:
 public:
 	[[nodiscard]] virtual QCoro::Task<void> apply_modifier(const domain *domain, const int multiplier) const;
 
+	const effect_list<const domain> *get_effects() const
+	{
+		return this->effects.get();
+	}
+
 	virtual std::string get_modifier_string(const domain *domain, const bool single_line) const;
 
 protected:
@@ -77,6 +85,7 @@ private:
 	const technology *required_technology = nullptr;
 	std::unique_ptr<const and_condition<domain>> conditions;
 	std::unique_ptr<const modifier<const domain>> modifier;
+	std::unique_ptr<const effect_list<const domain>> effects;
 	std::unique_ptr<const factor<domain>> ai_chance;
 };
 
