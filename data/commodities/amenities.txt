@@ -2,6 +2,7 @@ amenities = {
 	name = "Amenities"
 	type = resource
 	icon = music
+	tiny_icon = embassy
 	abstract = true
 	storable = false
 	provincial = true

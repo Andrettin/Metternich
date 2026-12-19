@@ -2,6 +2,7 @@ coffee = {
 	name = "Coffee"
 	type = resource
 	icon = coffee
+	tiny_icon = trade_consulate
 	agricultural = true
 	base_price = 1
 	required_game_rule = additional_commodities

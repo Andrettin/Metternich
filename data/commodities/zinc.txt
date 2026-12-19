@@ -2,6 +2,7 @@ zinc = {
 	name = "Zinc"
 	type = resource
 	icon = tin
+	tiny_icon = trade_consulate
 	mineral = true
 	base_price = 1
 	required_game_rule = brass_commodity

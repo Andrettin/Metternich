@@ -2,6 +2,7 @@ furs = {
 	name = "Furs"
 	type = resource
 	icon = furs
+	tiny_icon = trade_consulate
 	base_price = 1
 	required_technology = furs
 }

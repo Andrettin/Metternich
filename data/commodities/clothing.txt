@@ -2,6 +2,7 @@ clothing = {
 	name = "Clothing"
 	type = good
 	icon = clothing
+	tiny_icon = trade_consulate
 	industrial = true
 	base_price = 9
 }

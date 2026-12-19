@@ -2,6 +2,7 @@ steel = {
 	name = "Steel"
 	type = material
 	icon = steel
+	tiny_icon = trade_consulate
 	industrial = true
 	base_price = 3
 	required_game_rule = additional_commodities

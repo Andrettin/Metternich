@@ -2,6 +2,7 @@ culture = {
 	name = "Culture"
 	type = good
 	icon = music
+	tiny_icon = embassy
 	abstract = true
 	required_game_rule = culture_commodity
 }

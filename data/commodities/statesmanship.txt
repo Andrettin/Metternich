@@ -2,5 +2,6 @@ statesmanship = {
 	name = "Statesmanship"
 	type = resource
 	icon = bell
+	tiny_icon = embassy
 	abstract = true
 }

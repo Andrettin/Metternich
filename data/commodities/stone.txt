@@ -2,6 +2,7 @@ stone = {
 	name = "Stone"
 	type = resource
 	icon = stone
+	tiny_icon = trade_consulate
 	mineral = true
 	base_price = 1
 	required_game_rule = additional_commodities

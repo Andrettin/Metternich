@@ -2,6 +2,7 @@ tools = {
 	name = "Tools"
 	type = good
 	icon = tools
+	tiny_icon = trade_consulate
 	industrial = true
 	base_price = 9
 	required_game_rule = additional_commodities

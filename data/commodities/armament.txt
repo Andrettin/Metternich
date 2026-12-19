@@ -2,6 +2,7 @@ armament = {
 	name = "Armament"
 	type = good
 	icon = cannon
+	tiny_icon = war
 	industrial = true
 	base_price = 9
 	required_technology = renaissance

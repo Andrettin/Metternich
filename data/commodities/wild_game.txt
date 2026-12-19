@@ -2,6 +2,7 @@ wild_game = {
 	name = "Wild Game"
 	type = resource
 	icon = deer
+	tiny_icon = trade_consulate
 	food_type = meat
 	base_price = 1
 	required_game_rule = additional_commodities

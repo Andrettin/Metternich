@@ -118,7 +118,15 @@ void commodity::initialize()
 void commodity::check() const
 {
 	assert_throw(this->get_type() != commodity_type::none);
-	assert_throw(this->get_icon() != nullptr);
+
+	if (this->get_icon() == nullptr) {
+		throw std::runtime_error(std::format("Commodity \"{}\" has no icon.", this->get_identifier()));
+	}
+
+	if (this->get_tiny_icon() == nullptr) {
+		throw std::runtime_error(std::format("Commodity \"{}\" has no tiny icon.", this->get_identifier()));
+	}
+
 	assert_throw(this->get_wealth_value() >= 0);
 
 	if (this->is_local()) {

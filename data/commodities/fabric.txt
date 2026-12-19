@@ -2,6 +2,7 @@ fabric = {
 	name = "Fabric"
 	type = material
 	icon = fabric
+	tiny_icon = trade_consulate
 	industrial = true
 	base_price = 3
 }

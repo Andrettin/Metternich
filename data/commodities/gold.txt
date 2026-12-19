@@ -2,6 +2,7 @@ gold = {
 	name = "Gold"
 	type = resource
 	icon = gold
+	tiny_icon = trade_consulate
 	mineral = true
 	wealth_value = 2
 	units = {

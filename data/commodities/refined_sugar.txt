@@ -2,6 +2,7 @@ refined_sugar = {
 	name = "Refined Sugar"
 	type = material
 	icon = refined_sugar
+	tiny_icon = trade_consulate
 	industrial = true
 	base_price = 3
 	required_technology = sugar_refining

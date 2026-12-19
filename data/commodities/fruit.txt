@@ -2,6 +2,7 @@ fruit = {
 	name = "Fruit"
 	type = resource
 	icon = fruit
+	tiny_icon = trade_consulate
 	agricultural = true
 	food_type = fruit
 	base_price = 1

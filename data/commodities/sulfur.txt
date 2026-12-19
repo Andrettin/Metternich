@@ -2,6 +2,7 @@ sulfur = {
 	name = "Sulfur"
 	type = resource
 	icon = sulfur
+	tiny_icon = trade_consulate
 	mineral = true
 	base_price = 1
 	units = {

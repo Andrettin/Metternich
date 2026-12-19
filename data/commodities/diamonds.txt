@@ -2,6 +2,7 @@ diamonds = {
 	name = "Diamonds"
 	type = resource
 	icon = diamonds
+	tiny_icon = trade_consulate
 	mineral = true
 	wealth_value = 4
 	required_game_rule = additional_commodities

@@ -2,6 +2,7 @@ tobacco = {
 	name = "Tobacco"
 	type = resource
 	icon = tobacco
+	tiny_icon = trade_consulate
 	agricultural = true
 	base_price = 1
 	required_technology = tobacco

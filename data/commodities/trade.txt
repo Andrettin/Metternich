@@ -2,6 +2,7 @@ trade = {
 	name = "Trade"
 	type = resource
 	icon = wealth
+	tiny_icon = trade_consulate
 	wealth_value = 0.5
 	required_game_rule = trade_commodity
 }

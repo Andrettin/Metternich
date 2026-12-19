@@ -2,6 +2,7 @@ silk = {
 	name = "Silk"
 	type = resource
 	icon = silk
+	tiny_icon = trade_consulate
 	agricultural = true
 	base_price = 1
 	units = {

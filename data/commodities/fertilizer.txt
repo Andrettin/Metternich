@@ -2,6 +2,7 @@ fertilizer = {
 	name = "Fertilizer"
 	type = material
 	icon = sulfur
+	tiny_icon = trade_consulate
 	industrial = true
 	base_price = 3
 }

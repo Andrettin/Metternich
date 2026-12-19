@@ -2,6 +2,7 @@ liquor = {
 	name = "Liquor"
 	type = material
 	icon = wine
+	tiny_icon = trade_consulate
 	luxury_type = alcohol
 	industrial = true
 	base_price = 3

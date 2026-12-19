@@ -2,5 +2,6 @@ research = {
 	name = "Research"
 	type = resource
 	icon = research
+	tiny_icon = library_tiny
 	abstract = true
 }

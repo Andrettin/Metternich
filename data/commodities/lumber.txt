@@ -2,6 +2,7 @@ lumber = {
 	name = "Lumber"
 	type = material
 	icon = lumber
+	tiny_icon = trade_consulate
 	industrial = true
 	base_price = 3
 	

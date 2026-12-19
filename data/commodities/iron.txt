@@ -2,6 +2,7 @@ iron = {
 	name = "Iron"
 	type = resource
 	icon = iron
+	tiny_icon = trade_consulate
 	mineral = true
 	base_price = 1
 	units = {
