@@ -509,6 +509,18 @@ const ideology *domain_government::get_ruling_party_ideology() const
 	return ruling_party->get_ideology();
 }
 
+const idea *domain_government::get_idea(const idea_slot *idea_slot) const
+{
+	if (const institution_type * institution_type = dynamic_cast<const metternich::institution_type *>(idea_slot)) {
+		return this->get_institution(institution_type);
+	} else if (const law_group *law_group = dynamic_cast<const metternich::law_group *>(idea_slot)) {
+		return this->get_law(law_group);
+	} else {
+		assert_throw(false);
+		return nullptr;
+	}
+}
+
 QVariantList domain_government::get_appointed_ideas_qvariant_list() const
 {
 	std::map<const QObject *, const QObject *> appointed_ideas;
@@ -537,7 +549,8 @@ void domain_government::set_appointed_idea(const idea_slot *idea_slot, const ide
 		return;
 	}
 
-	if (old_appointee != nullptr) {
+	//restore the appointment costs of the previous appointee, unless the appointment is being cleared because they've become the idea for the idea slot
+	if (old_appointee != nullptr && old_appointee != this->get_idea(idea_slot)) {
 		const commodity_map<decimillesimal_int> commodity_costs = old_appointee->get_commodity_costs_for_domain(this->domain);
 		for (const auto &[commodity, cost] : commodity_costs) {
 			this->domain->get_economy()->change_stored_commodity(commodity, cost);
@@ -906,6 +919,14 @@ void domain_government::set_appointed_office_holder(const office *office, const 
 		return;
 	}
 
+	//restore the appointment costs of the previous appointee, unless the appointment is being cleared because they've become the office holder
+	if (old_appointee != nullptr && old_appointee != this->get_office_holder(office)) {
+		const commodity_map<int> commodity_costs = this->get_advisor_commodity_costs(office);
+		for (const auto &[commodity, cost] : commodity_costs) {
+			this->domain->get_economy()->change_stored_commodity(commodity, decimillesimal_int(cost));
+		}
+	}
+
 	if (character != nullptr) {
 		const commodity_map<int> commodity_costs = this->get_advisor_commodity_costs(office);
 		for (const auto &[commodity, cost] : commodity_costs) {
@@ -915,13 +936,6 @@ void domain_government::set_appointed_office_holder(const office *office, const 
 		this->appointed_office_holders[office] = character;
 	} else {
 		this->appointed_office_holders.erase(office);
-	}
-
-	if (old_appointee != nullptr) {
-		const commodity_map<int> commodity_costs = this->get_advisor_commodity_costs(office);
-		for (const auto &[commodity, cost] : commodity_costs) {
-			this->domain->get_economy()->change_stored_commodity(commodity, decimillesimal_int(cost));
-		}
 	}
 
 	if (game::get()->is_running()) {

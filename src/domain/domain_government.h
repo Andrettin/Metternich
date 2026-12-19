@@ -114,6 +114,8 @@ public:
 	const institution *get_ruling_party() const;
 	const ideology *get_ruling_party_ideology() const;
 
+	const idea *get_idea(const idea_slot *idea_slot) const;
+
 	const idea_slot_map<const idea *> &get_appointed_ideas() const
 	{
 		return this->appointed_ideas;
