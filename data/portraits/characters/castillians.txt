@@ -59,5 +59,6 @@ philip_ii_of_spain = {
 				type = base_class
 			}
 		}
+		birth_year >= 1500
 	}
 }

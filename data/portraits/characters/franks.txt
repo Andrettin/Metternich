@@ -1,0 +1,64 @@
+sigibert = {
+	filepath = "portraits/characters/sigibert.png"
+	character_conditions = {
+		gender = male
+		or = {
+			species = human
+			species = centaur
+			species = elf
+			species = half_elf
+			species = halfling
+			taxon = archon
+			species = air_elemental
+			species = titan
+			species = triton
+			species = water_elemental
+		}
+		not = {
+			cultural_group = african
+			cultural_group = amerindian
+			cultural_group = asian
+		}
+		or = {
+			character_class = {
+				character_class = aristocrat
+				type = base_class
+			}
+			character_class = {
+				character_class = blacksmith
+				type = base_class
+			}
+			character_class = {
+				character_class = paladin
+				type = base_class
+			}
+			character_class = {
+				character_class = ranger
+				type = base_class
+			}
+			character_class = {
+				character_class = warrior
+				type = base_class
+			}
+			taxon = archon
+			species = air_elemental
+			species = titan
+			species = triton
+			species = water_elemental
+		}
+		or = {
+			age_category < old
+			immortal = true
+			#no older portrait for these classes
+			character_class = {
+				character_class = blacksmith
+				type = base_class
+			}
+			character_class = {
+				character_class = ranger
+				type = base_class
+			}
+		}
+		birth_year < 1500
+	}
+}
