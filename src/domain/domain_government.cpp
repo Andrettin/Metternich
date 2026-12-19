@@ -490,6 +490,27 @@ const ideology *domain_government::get_ruling_party_ideology() const
 	return ruling_party->get_ideology();
 }
 
+QVariantList domain_government::get_appointed_ideas_qvariant_list() const
+{
+	std::map<const QObject *, const QObject *> appointed_ideas;
+
+	for (const auto &[idea_slot, idea] : this->get_appointed_ideas()) {
+		appointed_ideas[dynamic_cast<const QObject *>(idea_slot)] = dynamic_cast<const QObject *>(idea);
+	}
+
+	return container::to_qvariant_list(appointed_ideas);
+}
+
+const idea *domain_government::get_appointed_idea(const idea_slot *idea_slot) const
+{
+	return archimedes::map::get_or_default(this->appointed_ideas, idea_slot);
+}
+
+const QObject *domain_government::get_appointed_idea(const QObject *idea_slot) const
+{
+	return dynamic_cast<const QObject *>(this->get_appointed_idea(dynamic_cast<const metternich::idea_slot *>(idea_slot)));
+}
+
 QCoro::Task<void> domain_government::set_succession_type(const metternich::succession_type succession_type)
 {
 	if (succession_type == this->get_succession_type()) {

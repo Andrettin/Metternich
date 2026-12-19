@@ -27,6 +27,16 @@ public:
 	virtual void initialize() override;
 	virtual void check() const override;
 
+	virtual std::string_view get_idea_slot_type_name() const override
+	{
+		return "Institution Type";
+	}
+
+	virtual const std::string &get_identifier() const override
+	{
+		return named_data_entry::get_identifier();
+	}
+
 	const std::string &get_slot_name() const
 	{
 		return this->slot_name;

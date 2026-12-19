@@ -3,6 +3,7 @@
 #include "character/character_container.h"
 #include "database/data_entry_container.h"
 #include "domain/administrative_location.h"
+#include "domain/idea_slot_container.h"
 #include "domain/law_group_container.h"
 #include "economy/commodity_container.h"
 
@@ -16,6 +17,7 @@ namespace metternich {
 class character;
 class domain;
 class domain_game_data;
+class idea;
 class ideology;
 class institution;
 class law;
@@ -31,6 +33,7 @@ class domain_government final :
 
 	Q_PROPERTY(QVariantList laws READ get_laws_qvariant_list NOTIFY laws_changed)
 	Q_PROPERTY(QVariantList institutions READ get_institutions_qvariant_list NOTIFY institutions_changed)
+	Q_PROPERTY(QVariantList appointed_ideas READ get_appointed_ideas_qvariant_list NOTIFY appointed_ideas_changed)
 	Q_PROPERTY(const metternich::character* ruler READ get_ruler NOTIFY ruler_changed)
 	Q_PROPERTY(const metternich::character* heir READ get_heir NOTIFY heir_changed)
 	Q_PROPERTY(QVariantList office_holders READ get_office_holders_qvariant_list NOTIFY office_holders_changed)
@@ -110,6 +113,15 @@ public:
 
 	const institution *get_ruling_party() const;
 	const ideology *get_ruling_party_ideology() const;
+
+	const idea_slot_map<const idea *> &get_appointed_ideas() const
+	{
+		return this->appointed_ideas;
+	}
+
+	QVariantList get_appointed_ideas_qvariant_list() const;
+	const idea *get_appointed_idea(const idea_slot *idea_slot) const;
+	Q_INVOKABLE const QObject *get_appointed_idea(const QObject *idea_slot) const;
 
 	succession_type get_succession_type() const
 	{
@@ -206,6 +218,7 @@ signals:
 	void office_title_names_changed();
 	void laws_changed();
 	void institutions_changed();
+	void appointed_ideas_changed();
 	void ruler_changed();
 	void heir_changed();
 	void office_holders_changed();
@@ -216,6 +229,7 @@ private:
 	const metternich::domain *domain = nullptr;
 	law_group_map<const law *> laws;
 	data_entry_map<institution_type, const institution *> institutions;
+	idea_slot_map<const idea *> appointed_ideas;
 	metternich::succession_type succession_type {};
 	metternich::succession_gender_type succession_gender_type {};
 	data_entry_map<office, const character *> office_holders;

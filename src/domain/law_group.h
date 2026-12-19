@@ -26,6 +26,16 @@ public:
 
 	virtual void check() const override;
 
+	virtual std::string_view get_idea_slot_type_name() const override
+	{
+		return "Law Group";
+	}
+
+	virtual const std::string &get_identifier() const override
+	{
+		return named_data_entry::get_identifier();
+	}
+
 	const std::vector<const law *> &get_laws() const;
 	QVariantList get_laws_qvariant_list() const;
 	void add_law(const law *law);

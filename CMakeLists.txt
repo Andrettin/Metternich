@@ -96,6 +96,7 @@ set(domain_SRCS
 	src/domain/government_type_container.cpp
 	src/domain/idea.cpp
 	src/domain/idea_slot.cpp
+	src/domain/idea_slot_container.cpp
 	src/domain/ideology.cpp
 	src/domain/ideology_container.cpp
 	src/domain/institution.cpp
@@ -481,6 +482,7 @@ set(domain_HDRS
 	src/domain/government_type_container.h
 	src/domain/idea.h
 	src/domain/idea_slot.h
+	src/domain/idea_slot_container.h
 	src/domain/ideology.h
 	src/domain/ideology_container.h
 	src/domain/institution.h
