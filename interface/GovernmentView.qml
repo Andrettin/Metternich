@@ -156,6 +156,7 @@ Item {
 									return Qt.PartiallyChecked
 								}
 								
+								metternich.defines.error_sound.play() //cannot enact law
 								return Qt.Unchecked
 							}
 							onCheckStateChanged: {
@@ -167,8 +168,6 @@ Item {
 									domain_government.enact_law(current_law)
 								} else if (checkState === Qt.PartiallyChecked) {
 									domain_government.enact_law(law)
-								} else if (checkState === Qt.Unchecked) { //cannot enact law
-									metternich.defines.error_sound.play()
 								}
 								
 								update_status_text()
