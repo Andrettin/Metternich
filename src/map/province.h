@@ -109,7 +109,7 @@ public:
 		return this->map_data.get();
 	}
 
-	[[nodiscard]] QCoro::Task<void> reset_game_data();
+	void reset_game_data();
 
 	province_game_data *get_game_data() const
 	{

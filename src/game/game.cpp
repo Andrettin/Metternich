@@ -585,7 +585,7 @@ QCoro::Task<void> game::reset_game_data()
 	//clear data related to the game (i.e. the data determined by history), but not that related only to the map
 	//this is so that game setup speed can be faster if changing from one scenario to another with the same map template
 	for (province *province : province::get_all()) {
-		co_await province->reset_game_data();
+		province->reset_game_data();
 	}
 
 	for (site *site : site::get_all()) {
@@ -606,6 +606,10 @@ QCoro::Task<void> game::reset_game_data()
 
 QCoro::Task<void> game::initialize()
 {
+	for (const province *province : map::get()->get_provinces()) {
+		co_await province->get_game_data()->initialize();
+	}
+
 	for (const site *site : map::get()->get_sites()) {
 		co_await site->get_game_data()->initialize();
 	}

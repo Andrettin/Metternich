@@ -176,11 +176,9 @@ void province::reset_map_data()
 	this->map_data = make_qunique<province_map_data>(this);
 }
 
-QCoro::Task<void> province::reset_game_data()
+void province::reset_game_data()
 {
 	this->game_data = make_qunique<province_game_data>(this);
-	co_await this->get_game_data()->initialize();
-
 	this->reset_turn_data();
 }
 
