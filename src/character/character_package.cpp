@@ -35,20 +35,15 @@ void character_package::process_gsml_property(const gsml_property &property)
 void character_package::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "conditions") {
 		auto conditions = std::make_unique<and_condition<character>>();
 		conditions->process_gsml_data(scope);
 		this->conditions = std::move(conditions);
 	} else if (tag == "items") {
-		for (const std::string &value : values) {
-			this->items.push_back(item_type::get(value));
-		}
+		scope.to_vector(this->items);
 	} else if (tag == "spells") {
-		for (const std::string &value : values) {
-			this->spells.push_back(spell::get(value));
-		}
+		scope.to_vector(this->spells);
 	} else {
 		data_entry::process_gsml_scope(scope);
 	}

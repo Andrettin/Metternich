@@ -27,7 +27,6 @@ monster_type::~monster_type()
 void monster_type::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "stats") {
 		scope.for_each_property([this](const gsml_property &property) {
@@ -55,17 +54,13 @@ void monster_type::process_gsml_scope(const gsml_data &scope)
 			this->attribute_ratings[character_attribute::get(key)] = value;
 		});
 	} else if (tag == "traits") {
-		for (const std::string &value : values) {
-			this->traits.push_back(trait::get(value));
-		}
+		scope.to_vector(this->traits);
 	} else if (tag == "modifier") {
 		auto modifier = std::make_unique<metternich::modifier<const character>>();
 		modifier->process_gsml_data(scope);
 		this->modifier = std::move(modifier);
 	} else if (tag == "items") {
-		for (const std::string &value : values) {
-			this->items.push_back(item_type::get(value));
-		}
+		scope.to_vector(this->items);
 
 		scope.for_each_property([this](const gsml_property &property) {
 			const std::string &key = property.get_key();
@@ -78,11 +73,9 @@ void monster_type::process_gsml_scope(const gsml_data &scope)
 			}
 		});
 	} else if (tag == "spells") {
-		for (const std::string &value : values) {
-			this->spells.push_back(spell::get(value));
-		}
+		scope.to_vector(this->spells);
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

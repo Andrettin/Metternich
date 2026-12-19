@@ -280,13 +280,9 @@ void government_type::process_gsml_scope(const gsml_data &scope)
 			this->allowed_holding_types.push_back(holding_type);
 		}
 	} else if (tag == "allowed_holding_types") {
-		for (const std::string &value : values) {
-			this->allowed_holding_types.push_back(holding_type::get(value));
-		}
+		scope.to_vector(this->allowed_holding_types);
 	} else if (tag == "forbidden_laws") {
-		for (const std::string &value : values) {
-			this->forbidden_laws.push_back(law::get(value));
-		}
+		scope.to_vector(this->forbidden_laws);
 	} else if (tag == "default_laws") {
 		scope.for_each_property([this](const gsml_property &property) {
 			const law_group *law_group = law_group::get(property.get_key());
@@ -311,9 +307,7 @@ void government_type::process_gsml_scope(const gsml_data &scope)
 			character_class->add_allowed_government_type(this);
 		}
 	} else if (tag == "ruler_monster_types") {
-		for (const std::string &value : values) {
-			this->ruler_monster_types.push_back(monster_type::get(value));
-		}
+		scope.to_vector(this->ruler_monster_types);
 	} else if (tag == "title_names") {
 		government_type::process_title_name_scope(this->title_names, scope);
 	} else if (tag == "site_title_names") {

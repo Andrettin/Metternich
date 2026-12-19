@@ -86,10 +86,7 @@ void building_type::process_gsml_scope(const gsml_data &scope)
 			this->holding_types.push_back(holding_type);
 		}
 	} else if (tag == "required_buildings") {
-		for (const std::string &value : values) {
-			const building_type *required_building = building_type::get(value);
-			this->required_buildings.push_back(required_building);
-		}
+		scope.to_vector(this->required_buildings);
 	} else if (tag == "builder_civilian_unit_types") {
 		for (const std::string &value : values) {
 			civilian_unit_type *civilian_unit_type = civilian_unit_type::get(value);
@@ -97,9 +94,7 @@ void building_type::process_gsml_scope(const gsml_data &scope)
 			this->builder_civilian_unit_types.push_back(civilian_unit_type);
 		}
 	} else if (tag == "recruited_military_unit_categories") {
-		for (const std::string &value : values) {
-			this->recruited_military_unit_categories.push_back(string::to_enum<military_unit_category>(value));
-		}
+		scope.to_vector(this->recruited_military_unit_categories);
 	} else if (tag == "commodity_costs") {
 		commodity::parse_values(scope, this->commodity_costs);
 	} else if (tag == "commodity_cost_weights") {
@@ -137,11 +132,9 @@ void building_type::process_gsml_scope(const gsml_data &scope)
 		effect_list->process_gsml_data(scope);
 		this->effects = std::move(effect_list);
 	} else if (tag == "item_creation_types") {
-		for (const std::string &value : values) {
-			this->item_creation_types.push_back(item_creation_type::get(value));
-		}
+		scope.to_vector(this->item_creation_types);
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

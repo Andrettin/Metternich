@@ -20,22 +20,17 @@ item_material::~item_material()
 void item_material::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "item_classes") {
-		for (const std::string &value : values) {
-			this->item_classes.insert(item_class::get(value));
-		}
+		scope.to_set(this->item_classes);
 	} else if (tag == "item_types") {
-		for (const std::string &value : values) {
-			this->item_types.insert(item_type::get(value));
-		}
+		scope.to_set(this->item_types);
 	} else if (tag == "modifier") {
 		auto modifier = std::make_unique<metternich::modifier<const character>>();
 		modifier->process_gsml_data(scope);
 		this->modifier = std::move(modifier);
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

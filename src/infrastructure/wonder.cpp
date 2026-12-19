@@ -28,13 +28,9 @@ wonder::~wonder()
 void wonder::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "required_game_rules") {
-		for (const std::string &value : values) {
-			game_rule *rule = game_rule::get(value);
-			this->required_game_rules.push_back(rule);
-		}
+		scope.to_vector(this->required_game_rules);
 	} else if (tag == "commodity_costs") {
 		commodity::parse_values(scope, this->commodity_costs);
 	} else if (tag == "cost_factor") {
@@ -56,7 +52,7 @@ void wonder::process_gsml_scope(const gsml_data &scope)
 		this->domain_modifier = std::make_unique<modifier<const domain>>();
 		this->domain_modifier->process_gsml_data(scope);
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

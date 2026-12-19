@@ -26,12 +26,9 @@ void route_type::process_gsml_property(const gsml_property &property)
 void route_type::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "holding_types") {
-		for (const std::string &value : values) {
-			this->holding_types.push_back(holding_type::get(value));
-		}
+		scope.to_vector(this->holding_types);
 	} else {
 		named_data_entry::process_gsml_scope(scope);
 	}

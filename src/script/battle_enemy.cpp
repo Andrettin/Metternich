@@ -50,14 +50,11 @@ void battle_enemy::process_gsml_property(const gsml_property &property)
 void battle_enemy::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "placement_offset") {
 		this->placement_offset = scope.to_point();
 	} else if (tag == "items") {
-		for (const std::string &value : values) {
-			this->items.push_back(item_type::get(value));
-		}
+		scope.to_vector(this->items);
 
 		scope.for_each_property([this](const gsml_property &property) {
 			const std::string &key = property.get_key();

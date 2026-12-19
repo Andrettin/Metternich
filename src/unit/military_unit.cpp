@@ -173,14 +173,11 @@ void military_unit::process_gsml_property(const gsml_property &property)
 void military_unit::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "stats") {
 		scope.to_map(this->stats);
 	} else if (tag == "promotions") {
-		for (const std::string &value : values) {
-			this->promotions.push_back(promotion::get(value));
-		}
+		scope.to_vector(this->promotions);
 	} else {
 		throw std::runtime_error(std::format("Invalid military unit scope: \"{}\".", tag));
 	}

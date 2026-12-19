@@ -102,18 +102,13 @@ void domain_economy::process_gsml_property(const gsml_property &property)
 void domain_economy::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "available_commodities") {
 		this->available_commodities.clear();
-		for (const std::string &value : values) {
-			this->available_commodities.insert(commodity::get(value));
-		}
+		scope.to_set(this->available_commodities);
 	} else if (tag == "tradeable_commodities") {
 		this->tradeable_commodities.clear();
-		for (const std::string &value : values) {
-			this->tradeable_commodities.insert(commodity::get(value));
-		}
+		scope.to_set(this->tradeable_commodities);
 	} else if (tag == "stored_commodities") {
 		scope.to_map(this->stored_commodities);
 	} else if (tag == "commodity_storage_capacities") {

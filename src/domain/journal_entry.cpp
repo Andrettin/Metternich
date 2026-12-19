@@ -34,7 +34,6 @@ journal_entry::~journal_entry()
 void journal_entry::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "preconditions") {
 		auto conditions = std::make_unique<and_condition<domain>>();
@@ -69,17 +68,11 @@ void journal_entry::process_gsml_scope(const gsml_data &scope)
 		modifier->process_gsml_data(scope);
 		this->completion_modifier = std::move(modifier);
 	} else if (tag == "owned_provinces") {
-		for (const std::string &value : values) {
-			this->owned_provinces.push_back(province::get(value));
-		}
+		scope.to_vector(this->owned_provinces);
 	} else if (tag == "owned_sites") {
-		for (const std::string &value : values) {
-			this->owned_sites.push_back(site::get(value));
-		}
+		scope.to_vector(this->owned_sites);
 	} else if (tag == "built_buildings") {
-		for (const std::string &value : values) {
-			this->built_buildings.push_back(building_type::get(value));
-		}
+		scope.to_vector(this->built_buildings);
 	} else if (tag == "built_holding_buildings") {
 		scope.for_each_element([this](const gsml_property &property) {
 			const site *holding_site = site::get(property.get_key());
@@ -87,23 +80,16 @@ void journal_entry::process_gsml_scope(const gsml_data &scope)
 			this->built_holding_buildings[holding_site].push_back(building);
 		}, [this](const gsml_data &child_scope) {
 			const site *holding_site = site::get(child_scope.get_tag());
-
-			for (const std::string &value : child_scope.get_values()) {
-				this->built_holding_buildings[holding_site].push_back(building_type::get(value));
-			}
+			child_scope.to_vector(this->built_holding_buildings[holding_site]);
 		});
 	} else if (tag == "built_holding_site_levels") {
 		scope.to_map(this->built_holding_site_levels);
 	} else if (tag == "researched_technologies") {
-		for (const std::string &value : values) {
-			this->researched_technologies.push_back(technology::get(value));
-		}
+		scope.to_vector(this->researched_technologies);
 	} else if (tag == "recruited_characters") {
-		for (const std::string &value : values) {
-			this->recruited_characters.push_back(character::get(value));
-		}
+		scope.to_vector(this->recruited_characters);
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

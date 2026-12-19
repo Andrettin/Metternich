@@ -274,7 +274,6 @@ void character::process_gsml_property(const gsml_property &property)
 void character::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "stats") {
 		scope.for_each_property([this](const gsml_property &property) {
@@ -292,13 +291,9 @@ void character::process_gsml_scope(const gsml_data &scope)
 			this->attribute_ratings[character_attribute::get(key)] = value;
 		});
 	} else if (tag == "traits") {
-		for (const std::string &value : values) {
-			this->traits.push_back(trait::get(value));
-		}
+		scope.to_vector(this->traits);
 	} else if (tag == "starting_items") {
-		for (const std::string &value : values) {
-			this->starting_items.push_back(item_type::get(value));
-		}
+		scope.to_vector(this->starting_items);
 
 		scope.for_each_property([this](const gsml_property &property) {
 			const std::string &key = property.get_key();
@@ -311,9 +306,7 @@ void character::process_gsml_scope(const gsml_data &scope)
 			}
 		});
 	} else if (tag == "starting_spells") {
-		for (const std::string &value : values) {
-			this->starting_spells.push_back(spell::get(value));
-		}
+		scope.to_vector(this->starting_spells);
 	} else if (tag == "conditions") {
 		auto conditions = std::make_unique<and_condition<domain>>();
 		conditions->process_gsml_data(scope);

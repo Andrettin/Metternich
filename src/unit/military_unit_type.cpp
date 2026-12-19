@@ -39,7 +39,6 @@ namespace metternich {
 void military_unit_type::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "stats") {
 		scope.for_each_property([this](const gsml_property &property) {
@@ -55,27 +54,19 @@ void military_unit_type::process_gsml_scope(const gsml_data &scope)
 			this->stats[stat] = stat_value;
 		});
 	} else if (tag == "battle_resolution_types") {
-		for (const std::string &value : values) {
-			this->battle_resolution_types.push_back(string::to_enum<battle_resolution_type>(value));
-		}
+		scope.to_vector(this->battle_resolution_types);
 	} else if (tag == "commodity_costs") {
 		commodity::parse_values(scope, this->commodity_costs);
 	} else if (tag == "maintenance_commodity_costs") {
 		commodity::parse_values(scope, this->maintenance_commodity_costs);
 	} else if (tag == "free_promotions") {
-		for (const std::string &value : values) {
-			this->free_promotions.push_back(promotion::get(value));
-		}
+		scope.to_vector(this->free_promotions);
 	} else if (tag == "upgrades") {
-		for (const std::string &value : values) {
-			this->upgrades.insert(military_unit_type::get(value));
-		}
+		scope.to_set(this->upgrades);
 	} else if (tag == "allowed_terrains") {
-		for (const std::string &value : values) {
-			this->allowed_terrains.insert(terrain_type::get(value));
-		}
+		scope.to_set(this->allowed_terrains);
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

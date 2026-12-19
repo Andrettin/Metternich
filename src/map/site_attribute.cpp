@@ -20,12 +20,9 @@ site_attribute::~site_attribute()
 void site_attribute::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "affected_skills") {
-		for (const std::string &value : values) {
-			this->affected_skills.push_back(skill::get(value));
-		}
+		scope.to_vector(this->affected_skills);
 	} else if (tag == "value_modifiers") {
 		scope.for_each_child([this](const gsml_data &child_scope) {
 			const std::string &child_tag = child_scope.get_tag();
@@ -49,7 +46,7 @@ void site_attribute::process_gsml_scope(const gsml_data &scope)
 			}
 		});
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

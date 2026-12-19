@@ -57,7 +57,6 @@ void population_type::process_gsml_property(const gsml_property &property)
 void population_type::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "province_modifier") {
 		this->province_modifier = std::make_unique<modifier<const province>>();
@@ -66,9 +65,7 @@ void population_type::process_gsml_scope(const gsml_data &scope)
 		this->domain_modifier = std::make_unique<modifier<const domain>>();
 		this->domain_modifier->process_gsml_data(scope);
 	} else if (tag == "equivalent_population_types") {
-		for (const std::string &value : values) {
-			this->equivalent_population_types.push_back(population_type::get(value));
-		}
+		scope.to_vector(this->equivalent_population_types);
 	} else if (tag == "commodity_throughput_modifiers") {
 		scope.to_map(this->commodity_throughput_modifiers);
 	} else if (tag == "everyday_needs") {
@@ -114,7 +111,7 @@ void population_type::process_gsml_scope(const gsml_data &scope)
 	} else if (tag == "phenotype_small_icons") {
 		scope.to_map(this->phenotype_small_icons);
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

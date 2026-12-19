@@ -53,10 +53,7 @@ void battle_defines::process_gsml_scope(const gsml_data &scope)
 					const int attack_defense_difference = std::stoi(great_grandchild_scope.get_tag());
 
 					std::vector<attack_result> results;
-					for (const std::string &value : great_grandchild_scope.get_values()) {
-						const attack_result result = string::to_enum<attack_result>(value);
-						results.push_back(result);
-					}
+					great_grandchild_scope.to_vector(results);
 
 					assert_throw(!results.empty());
 

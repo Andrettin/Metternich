@@ -110,9 +110,7 @@ void character_class::process_gsml_scope(const gsml_data &scope)
 			prerequisite_class->advanced_classes.push_back(this);
 		}
 	} else if (tag == "primary_attributes") {
-		for (const std::string &value : values) {
-			this->primary_attributes.push_back(character_attribute::get(value));
-		}
+		scope.to_vector(this->primary_attributes);
 	} else if (tag == "variant_names") {
 		character_class::process_variant_name_scope(this->variant_names, scope);
 	} else if (tag == "save_bonus_tables") {
@@ -151,29 +149,17 @@ void character_class::process_gsml_scope(const gsml_data &scope)
 			this->attribute_modifiers[character_attribute::get(key)] = std::stoi(value);
 		});
 	} else if (tag == "exceptional_attributes") {
-		for (const std::string &value : values) {
-			this->exceptional_attributes.insert(character_attribute::get(value));
-		}
+		scope.to_set(this->exceptional_attributes);
 	} else if (tag == "class_skills") {
-		for (const std::string &value : values) {
-			this->class_skills.insert(skill::get(value));
-		}
+		scope.to_set(this->class_skills);
 	} else if (tag == "class_skill_groups") {
-		for (const std::string &value : values) {
-			this->class_skill_groups.insert(skill_group::get(value));
-		}
+		scope.to_set(this->class_skill_groups);
 	} else if (tag == "allowed_species") {
-		for (const std::string &value : values) {
-			this->allowed_species.push_back(species::get(value));
-		}
+		scope.to_vector(this->allowed_species);
 	} else if (tag == "allowed_cultures") {
-		for (const std::string &value : values) {
-			this->allowed_cultures.push_back(culture::get(value));
-		}
+		scope.to_vector(this->allowed_cultures);
 	} else if (tag == "allowed_holding_types") {
-		for (const std::string &value : values) {
-			this->allowed_holding_types.push_back(holding_type::get(value));
-		}
+		scope.to_vector(this->allowed_holding_types);
 	} else if (tag == "favored_holding_types") {
 		for (const std::string &value : values) {
 			const holding_type *holding_type = holding_type::get(value);
@@ -181,29 +167,18 @@ void character_class::process_gsml_scope(const gsml_data &scope)
 			this->allowed_holding_types.push_back(holding_type);
 		}
 	} else if (tag == "allowed_government_types") {
-		for (const std::string &value : values) {
-			const government_type *government_type = government_type::get(value);
-			this->allowed_government_types.push_back(government_type);
-		}
+		scope.to_vector(this->allowed_government_types);
 	} else if (tag == "allowed_equipment_types") {
 		scope.for_each_child([this](const gsml_data &child_scope) {
 			const std::string &child_tag = child_scope.get_tag();
 			const item_slot *item_slot = item_slot::get(child_tag);
-
-			for (const std::string &value : child_scope.get_values()) {
-				const item_type *item_type = item_type::get(value);
-				this->allowed_equipment_types[item_slot].push_back(item_type);
-			}
+			child_scope.to_vector(this->allowed_equipment_types[item_slot]);
 		});
 	} else if (tag == "allowed_equipment_classes") {
 		scope.for_each_child([this](const gsml_data &child_scope) {
 			const std::string &child_tag = child_scope.get_tag();
 			const item_slot *item_slot = item_slot::get(child_tag);
-
-			for (const std::string &value : child_scope.get_values()) {
-				const item_class *item_class = item_class::get(value);
-				this->allowed_equipment_classes[item_slot].push_back(item_class);
-			}
+			child_scope.to_vector(this->allowed_equipment_classes[item_slot]);
 		});
 	} else if (tag == "min_attribute_values") {
 		scope.for_each_property([this](const gsml_property &property) {
@@ -245,9 +220,7 @@ void character_class::process_gsml_scope(const gsml_data &scope)
 			}
 		});
 	} else if (tag == "starting_items") {
-		for (const std::string &value : values) {
-			this->starting_items.push_back(item_type::get(value));
-		}
+		scope.to_vector(this->starting_items);
 
 		scope.for_each_property([this](const gsml_property &property) {
 			const std::string &key = property.get_key();
@@ -260,11 +233,9 @@ void character_class::process_gsml_scope(const gsml_data &scope)
 			}
 		});
 	} else if (tag == "starting_spells") {
-		for (const std::string &value : values) {
-			this->starting_spells.push_back(spell::get(value));
-		}
+		scope.to_vector(this->starting_spells);
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

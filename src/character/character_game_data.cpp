@@ -198,7 +198,6 @@ void character_game_data::process_gsml_property(const gsml_property &property)
 void character_game_data::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "stats") {
 		scope.for_each_property([this](const gsml_property &stat_property) {
@@ -258,12 +257,8 @@ void character_game_data::process_gsml_scope(const gsml_data &scope)
 	} else if (tag == "trait_choices") {
 		scope.for_each_child([this](const gsml_data &child_scope) {
 			const std::string &child_tag = child_scope.get_tag();
-			const std::vector<std::string> &child_values = child_scope.get_values();
-
 			const trait_type *trait_type = trait_type::get(child_tag);
-			for (const std::string &child_value : child_values) {
-				this->trait_choices[trait_type].push_back(trait::get(child_value));
-			}
+			child_scope.to_vector(this->trait_choices[trait_type]);
 		});
 	} else if (tag == "scripted_modifiers") {
 		scope.to_map(this->get_scripted_modifiers());
@@ -274,9 +269,7 @@ void character_game_data::process_gsml_scope(const gsml_data &scope)
 	} else if (tag == "max_spell_charges") {
 		scope.to_map(this->max_spell_charges);
 	} else if (tag == "recipes") {
-		for (const std::string &value : values) {
-			this->recipes.push_back(recipe::get(value));
-		}
+		scope.to_vector(this->recipes);
 	} else if (tag == "items") {
 		scope.for_each_child([this](const gsml_data &child_scope) {
 			auto item = make_qunique<metternich::item>(child_scope);
@@ -301,17 +294,11 @@ void character_game_data::process_gsml_scope(const gsml_data &scope)
 			this->base_opinions[game::get()->get_character(property.get_key())] = std::stoi(property.get_value());
 		});
 	} else if (tag == "ruled_domains") {
-		for (const std::string &value : values) {
-			this->ruled_domains.insert(domain::get(value));
-		}
+		scope.to_set(this->ruled_domains);
 	} else if (tag == "reigned_domains") {
-		for (const std::string &value : values) {
-			this->reigned_domains.insert(domain::get(value));
-		}
+		scope.to_set(this->reigned_domains);
 	} else if (tag == "flags") {
-		for (const std::string &value : values) {
-			this->flags.insert(flag::get(value));
-		}
+		scope.to_set(this->flags);
 	} else {
 		throw std::runtime_error(std::format("Invalid character game data scope: \"{}\".", tag));
 	}

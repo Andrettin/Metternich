@@ -78,15 +78,9 @@ void deity::process_gsml_scope(const gsml_data &scope)
 			this->religions.push_back(religion);
 		}
 	} else if (tag == "major_domains") {
-		for (const std::string &value : values) {
-			const divine_domain *domain = divine_domain::get(value);
-			this->major_domains.push_back(domain);
-		}
+		scope.to_vector(this->major_domains);
 	} else if (tag == "minor_domains") {
-		for (const std::string &value : values) {
-			const divine_domain *domain = divine_domain::get(value);
-			this->minor_domains.push_back(domain);
-		}
+		scope.to_vector(this->minor_domains);
 	} else if (tag == "cultural_names") {
 		scope.for_each_property([this](const gsml_property &property) {
 			const culture_base *culture = cultural_group::try_get(property.get_key());
@@ -96,10 +90,7 @@ void deity::process_gsml_scope(const gsml_data &scope)
 			this->cultural_names[culture] = property.get_value();
 		});
 	} else if (tag == "traits") {
-		for (const std::string &value : values) {
-			const trait *trait = trait::get(value);
-			this->traits.push_back(trait);
-		}
+		scope.to_vector(this->traits);
 	} else if (tag == "domain_conditions") {
 		auto conditions = std::make_unique<and_condition<metternich::domain>>();
 		conditions->process_gsml_data(scope);

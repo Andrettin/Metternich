@@ -86,25 +86,19 @@ void domain::process_gsml_scope(const gsml_data &scope)
 			const std::string &child_tag = child_scope.get_tag();
 			const domain_tier tier = string::to_enum<domain_tier>(child_tag);
 
-			const std::vector<std::string> &child_values = child_scope.get_values();
 			std::vector<const province *> &tier_core_provinces = this->tier_core_provinces[tier];
-			for (const std::string &value : child_values) {
-				tier_core_provinces.push_back(province::get(value));
-			}
+			child_scope.to_vector(tier_core_provinces);
 		});
 	} else if (tag == "tier_core_holdings") {
 		scope.for_each_child([this](const gsml_data &child_scope) {
 			const std::string &child_tag = child_scope.get_tag();
 			const domain_tier tier = string::to_enum<domain_tier>(child_tag);
 
-			const std::vector<std::string> &child_values = child_scope.get_values();
 			std::vector<const site *> &tier_core_holdings = this->tier_core_holdings[tier];
-			for (const std::string &value : child_values) {
-				tier_core_holdings.push_back(site::get(value));
-			}
+			child_scope.to_vector(tier_core_holdings);
 		});
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

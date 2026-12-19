@@ -46,12 +46,9 @@ site::~site()
 void site::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "terrain_types") {
-		for (const std::string &value : values) {
-			this->terrain_types.push_back(terrain_type::get(value));
-		}
+		scope.to_vector(this->terrain_types);
 	} else if (tag == "cultural_names") {
 		scope.for_each_property([this](const gsml_property &property) {
 			const culture_base *culture = cultural_group::try_get(property.get_key());
@@ -61,19 +58,13 @@ void site::process_gsml_scope(const gsml_data &scope)
 			this->cultural_names[culture] = property.get_value();
 		});
 	} else if (tag == "features") {
-		for (const std::string &value : values) {
-			this->features.push_back(site_feature::get(value));
-		}
+		scope.to_vector(this->features);
 	} else if (tag == "title_names") {
 		government_type::process_site_title_name_scope(this->title_names, scope);
 	} else if (tag == "generation_provinces") {
-		for (const std::string &value : values) {
-			this->generation_provinces.push_back(province::get(value));
-		}
+		scope.to_vector(this->generation_provinces);
 	} else if (tag == "generation_regions") {
-		for (const std::string &value : values) {
-			this->generation_regions.push_back(region::get(value));
-		}
+		scope.to_vector(this->generation_regions);
 	} else if (tag == "building_class_types") {
 		scope.for_each_property([this](const gsml_property &property) {
 			const std::string &key = property.get_key();
@@ -84,7 +75,7 @@ void site::process_gsml_scope(const gsml_data &scope)
 			this->set_building_class_type(building_class, building_type);
 		});
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

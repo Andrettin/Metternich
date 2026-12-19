@@ -17,18 +17,11 @@ namespace metternich {
 void religion::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "major_divine_domains") {
-		for (const std::string &value : values) {
-			const divine_domain *domain = divine_domain::get(value);
-			this->major_divine_domains.push_back(domain);
-		}
+		scope.to_vector(this->major_divine_domains);
 	} else if (tag == "minor_divine_domains") {
-		for (const std::string &value : values) {
-			const divine_domain *domain = divine_domain::get(value);
-			this->minor_divine_domains.push_back(domain);
-		}
+		scope.to_vector(this->minor_divine_domains);
 	} else {
 		religion_base::process_gsml_scope(scope);
 	}

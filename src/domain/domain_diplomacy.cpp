@@ -60,12 +60,9 @@ void domain_diplomacy::process_gsml_property(const gsml_property &property)
 void domain_diplomacy::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "known_domains") {
-		for (const std::string &value : values) {
-			this->known_domains.insert(domain::get(value));
-		}
+		scope.to_set(this->known_domains);
 	} else if (tag == "diplomacy_states") {
 		scope.to_map(this->diplomacy_states);
 	} else if (tag == "diplomacy_state_counts") {

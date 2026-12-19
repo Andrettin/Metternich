@@ -22,12 +22,9 @@ province_feature::~province_feature()
 void province_feature::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "terrain_types") {
-		for (const std::string &value : values) {
-			this->terrain_types.push_back(terrain_type::get(value));
-		}
+		scope.to_vector(this->terrain_types);
 	} else if (tag == "conditions") {
 		this->conditions = std::make_unique<and_condition<province>>();
 		this->conditions->process_gsml_data(scope);
@@ -38,7 +35,7 @@ void province_feature::process_gsml_scope(const gsml_data &scope)
 		this->domain_modifier = std::make_unique<metternich::modifier<const domain>>();
 		this->domain_modifier->process_gsml_data(scope);
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

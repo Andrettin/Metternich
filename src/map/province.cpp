@@ -65,12 +65,9 @@ province::~province()
 void province::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "terrain_types") {
-		for (const std::string &value : values) {
-			this->terrain_types.push_back(terrain_type::get(value));
-		}
+		scope.to_vector(this->terrain_types);
 	} else if (tag == "cultural_names") {
 		scope.for_each_property([this](const gsml_property &property) {
 			const culture_base *culture = cultural_group::try_get(property.get_key());
@@ -80,15 +77,11 @@ void province::process_gsml_scope(const gsml_data &scope)
 			this->cultural_names[culture] = property.get_value();
 		});
 	} else if (tag == "features") {
-		for (const std::string &value : values) {
-			this->features.push_back(province_feature::get(value));
-		}
+		scope.to_vector(this->features);
 	} else if (tag == "resource_counts") {
 		scope.to_map(this->resource_counts);
 	} else if (tag == "generation_worlds") {
-		for (const std::string &value : values) {
-			this->generation_worlds.push_back(world::get(value));
-		}
+		scope.to_vector(this->generation_worlds);
 	} else {
 		named_data_entry::process_gsml_scope(scope);
 	}

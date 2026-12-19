@@ -27,9 +27,7 @@ void recipe::process_gsml_scope(const gsml_data &scope)
 	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "required_traits") {
-		for (const std::string &value : values) {
-			this->required_traits.emplace_back(trait::get(value));
-		}
+		scope.to_vector(this->required_traits);
 	} else if (tag == "crafter_conditions") {
 		auto conditions = std::make_unique<and_condition<character>>();
 		conditions->process_gsml_data(scope);
@@ -65,9 +63,7 @@ void recipe::process_gsml_scope(const gsml_data &scope)
 			this->materials.emplace_back(item_type, enchantment, quantity);
 		});
 	} else if (tag == "spells") {
-		for (const std::string &value : values) {
-			this->spells.emplace_back(spell::get(value));
-		}
+		scope.to_vector(this->spells);
 	} else if (tag == "item_creation_types") {
 		for (const std::string &value : values) {
 			item_creation_type *item_creation_type = item_creation_type::get(value);
@@ -82,7 +78,7 @@ void recipe::process_gsml_scope(const gsml_data &scope)
 			}
 		});
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

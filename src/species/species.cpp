@@ -176,17 +176,11 @@ void species::process_gsml_scope(const gsml_data &scope)
 			character_class->add_allowed_species(this);
 		}
 	} else if (tag == "unexceptional_attributes") {
-		for (const std::string &value : values) {
-			this->unexceptional_attributes.insert(character_attribute::get(value));
-		}
+		scope.to_set(this->unexceptional_attributes);
 	} else if (tag == "class_skills") {
-		for (const std::string &value : values) {
-			this->class_skills.insert(skill::get(value));
-		}
+		scope.to_set(this->class_skills);
 	} else if (tag == "class_skill_groups") {
-		for (const std::string &value : values) {
-			this->class_skill_groups.insert(skill_group::get(value));
-		}
+		scope.to_set(this->class_skill_groups);
 	} else if (tag == "min_attribute_values") {
 		scope.for_each_property([this](const gsml_property &property) {
 			const std::string &key = property.get_key();
@@ -230,10 +224,7 @@ void species::process_gsml_scope(const gsml_data &scope)
 			this->character_class_level_limits[character_class::get(key)] = value_int;
 		});
 	} else if (tag == "natural_weapons") {
-		for (const std::string &value : values) {
-			const item_type *item_type = item_type::get(value);
-			this->natural_weapons.push_back(item_type);
-		}
+		scope.to_vector(this->natural_weapons);
 	} else if (tag == "modifier") {
 		auto modifier = std::make_unique<metternich::modifier<const character>>();
 		modifier->process_gsml_data(scope);

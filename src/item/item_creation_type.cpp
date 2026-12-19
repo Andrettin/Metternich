@@ -27,12 +27,9 @@ item_creation_type::~item_creation_type()
 void item_creation_type::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "item_creation_subtypes") {
-		for (const std::string &value : values) {
-			this->item_creation_subtypes.push_back(item_creation_type::get(value));
-		}
+		scope.to_vector(this->item_creation_subtypes);
 
 		scope.for_each_property([this](const gsml_property &property) {
 			const int weight = std::stoi(property.get_value());
@@ -41,9 +38,7 @@ void item_creation_type::process_gsml_scope(const gsml_data &scope)
 			}
 		});
 	} else if (tag == "item_types") {
-		for (const std::string &value : values) {
-			this->item_types.push_back(item_type::get(value));
-		}
+		scope.to_vector(this->item_types);
 
 		scope.for_each_property([this](const gsml_property &property) {
 			const item_type *item_type = item_type::get(property.get_key());
@@ -53,9 +48,7 @@ void item_creation_type::process_gsml_scope(const gsml_data &scope)
 			}
 		});
 	} else if (tag == "enchantments") {
-		for (const std::string &value : values) {
-			this->enchantments.push_back(enchantment::get(value));
-		}
+		scope.to_vector(this->enchantments);
 
 		scope.for_each_property([this](const gsml_property &property) {
 			const enchantment *enchantment = enchantment::get(property.get_key());
@@ -65,9 +58,7 @@ void item_creation_type::process_gsml_scope(const gsml_data &scope)
 			}
 		});
 	} else if (tag == "spells") {
-		for (const std::string &value : values) {
-			this->spells.push_back(spell::get(value));
-		}
+		scope.to_vector(this->spells);
 
 		scope.for_each_property([this](const gsml_property &property) {
 			const spell *spell = spell::get(property.get_key());
@@ -77,9 +68,7 @@ void item_creation_type::process_gsml_scope(const gsml_data &scope)
 			}
 		});
 	} else if (tag == "recipes") {
-		for (const std::string &value : values) {
-			this->recipes.push_back(recipe::get(value));
-		}
+		scope.to_vector(this->recipes);
 
 		scope.for_each_property([this](const gsml_property &property) {
 			const recipe *recipe = recipe::get(property.get_key());

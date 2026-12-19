@@ -42,17 +42,11 @@ void enchantment::process_gsml_scope(const gsml_data &scope)
 	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "item_classes") {
-		for (const std::string &value : values) {
-			this->item_classes.insert(item_class::get(value));
-		}
+		scope.to_set(this->item_classes);
 	} else if (tag == "item_types") {
-		for (const std::string &value : values) {
-			this->item_types.insert(item_type::get(value));
-		}
+		scope.to_set(this->item_types);
 	} else if (tag == "subenchantments") {
-		for (const std::string &value : values) {
-			this->subenchantments.push_back(enchantment::get(value));
-		}
+		scope.to_vector(this->subenchantments);
 	} else if (tag == "conditions") {
 		auto conditions = std::make_unique<and_condition<character>>();
 		conditions->process_gsml_data(scope);
@@ -83,7 +77,7 @@ void enchantment::process_gsml_scope(const gsml_data &scope)
 			}
 		});
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

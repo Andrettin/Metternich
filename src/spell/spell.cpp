@@ -74,9 +74,7 @@ void spell::process_gsml_scope(const gsml_data &scope)
 			divine_domain->add_spell(this);
 		}
 	} else if (tag == "character_classes") {
-		for (const std::string &value : values) {
-			this->character_classes.push_back(character_class::get(value));
-		}
+		scope.to_vector(this->character_classes);
 	} else if (tag == "character_class_levels") {
 		scope.for_each_property([this](const gsml_property &property) {
 			const character_class *character_class = character_class::get(property.get_key());
@@ -85,9 +83,7 @@ void spell::process_gsml_scope(const gsml_data &scope)
 			this->character_classes.push_back(character_class);
 		});
 	} else if (tag == "material_components") {
-		for (const std::string &value : values) {
-			this->material_components.push_back(item_type::get(value));
-		}
+		scope.to_vector(this->material_components);
 
 		scope.for_each_property([this](const gsml_property &property) {
 			const item_type *item_type = item_type::get(property.get_key());

@@ -120,28 +120,17 @@ technology::~technology()
 void technology::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "cultures") {
-		for (const std::string &value : values) {
-			this->cultures.insert(culture::get(value));
-		}
+		scope.to_set(this->cultures);
 	} else if (tag == "cultural_groups") {
-		for (const std::string &value : values) {
-			this->cultural_groups.push_back(cultural_group::get(value));
-		}
+		scope.to_vector(this->cultural_groups);
 	} else if (tag == "religions") {
-		for (const std::string &value : values) {
-			this->religions.insert(religion::get(value));
-		}
+		scope.to_set(this->religions);
 	} else if (tag == "religious_groups") {
-		for (const std::string &value : values) {
-			this->religious_groups.push_back(religious_group::get(value));
-		}
+		scope.to_vector(this->religious_groups);
 	} else if (tag == "prerequisites") {
-		for (const std::string &value : values) {
-			this->prerequisites.push_back(technology::get(value));
-		}
+		scope.to_vector(this->prerequisites);
 	} else if (tag == "commodity_costs") {
 		commodity::parse_values(scope, this->commodity_costs);
 	} else if (tag == "cost_factor") {
@@ -203,7 +192,7 @@ void technology::process_gsml_scope(const gsml_data &scope)
 		this->spread_monthly_chance = std::make_unique<metternich::factor<province>>();
 		scope.process(this->spread_monthly_chance.get());
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

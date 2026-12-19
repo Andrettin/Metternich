@@ -158,7 +158,7 @@ void terrain_type::process_gsml_scope(const gsml_data &scope)
 			this->set_adjacency_subtiles(adjacency, subtiles);
 		});
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

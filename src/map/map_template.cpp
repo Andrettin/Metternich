@@ -81,18 +81,13 @@ bool map_template::is_site_in_province(const site *site, const province *provinc
 void map_template::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "ignored_provinces") {
-		for (const std::string &value : values) {
-			this->ignored_provinces.insert(province::get(value));
-		}
+		scope.to_set(this->ignored_provinces);
 	} else if (tag == "ignored_regions") {
-		for (const std::string &value : values) {
-			this->ignored_regions.insert(region::get(value));
-		}
+		scope.to_set(this->ignored_regions);
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

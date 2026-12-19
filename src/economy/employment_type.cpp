@@ -93,16 +93,13 @@ void employment_type::process_gsml_property(const gsml_property &property)
 void employment_type::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "input_commodities") {
 		commodity::parse_values(scope, this->input_commodities);
 	} else if (tag == "input_commodity_weights") {
 		scope.to_map(this->input_commodity_weights);
 	} else if (tag == "employee_types") {
-		for (const std::string &value : values) {
-			this->employee_types.insert(population_type::get(value));
-		}
+		scope.to_set(this->employee_types);
 	} else if (tag == "modifier") {
 		this->modifier = std::make_unique<metternich::modifier<const site>>();
 		this->modifier->process_gsml_data(scope);

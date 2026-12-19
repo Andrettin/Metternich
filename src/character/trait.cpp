@@ -60,10 +60,7 @@ void trait::process_gsml_scope(const gsml_data &scope)
 			this->add_type(trait_type);
 		}
 	} else if (tag == "opposite_traits") {
-		for (const std::string &value : values) {
-			const trait *opposite_trait = trait::get(value);
-			this->opposite_traits.push_back(opposite_trait);
-		}
+		scope.to_vector(this->opposite_traits);
 	} else if (tag == "attribute_bonuses") {
 		scope.to_map(this->attribute_bonuses);
 	} else if (tag == "conditions") {

@@ -178,7 +178,6 @@ void game::process_gsml_property(const gsml_property &property)
 void game::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	const bool processed = std::apply([&scope](auto &... delayed_effect_vectors) {
 		return (game::delayed_effects_from_gsml_scope(delayed_effect_vectors, scope) || ...);
@@ -200,9 +199,7 @@ void game::process_gsml_scope(const gsml_data &scope)
 			this->domains.push_back(domain);
 		});
 	} else if (tag == "countries") {
-		for (const std::string &value : values) {
-			this->countries.push_back(domain::get(value));
-		}
+		scope.to_vector(this->countries);
 	} else if (tag == "provinces") {
 		scope.for_each_child([this](const gsml_data &child_scope) {
 			province *province = province::get(child_scope.get_tag());

@@ -32,7 +32,6 @@ holding_type::~holding_type()
 void holding_type::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "level_commodity_costs") {
 		commodity::parse_values(scope, this->level_commodity_costs);
@@ -48,10 +47,7 @@ void holding_type::process_gsml_scope(const gsml_data &scope)
 	} else if (tag == "tier_levels") {
 		scope.to_map(this->tier_levels);
 	} else if (tag == "population_classes") {
-		for (const std::string &value : values) {
-			const population_class *population_class = population_class::get(value);
-			this->population_classes.push_back(population_class);
-		}
+		scope.to_vector(this->population_classes);
 	} else if (tag == "income_per_level_and_province_level") {
 		scope.for_each_child([this](const gsml_data &child_scope) {
 			const std::string &child_tag = child_scope.get_tag();
@@ -100,7 +96,7 @@ void holding_type::process_gsml_scope(const gsml_data &scope)
 		this->modifier = std::make_unique<metternich::modifier<const site>>();
 		this->modifier->process_gsml_data(scope);
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

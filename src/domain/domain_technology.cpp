@@ -70,12 +70,9 @@ void domain_technology::process_gsml_property(const gsml_property &property)
 void domain_technology::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "current_researches") {
-		for (const std::string &value : values) {
-			this->current_researches.insert(technology::get(value));
-		}
+		scope.to_set(this->current_researches);
 	} else if (tag == "current_research_progresses") {
 		scope.to_map(this->current_research_progresses);
 	} else if (tag == "technology_category_research_speed_modifiers") {

@@ -21,16 +21,11 @@ office::~office()
 void office::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "character_attributes") {
-		for (const std::string &value : values) {
-			this->character_attributes.push_back(character_attribute::get(value));
-		}
+		scope.to_vector(this->character_attributes);
 	} else if (tag == "skills") {
-		for (const std::string &value : values) {
-			this->skills.push_back(skill::get(value));
-		}
+		scope.to_vector(this->skills);
 	} else if (tag == "conditions") {
 		auto conditions = std::make_unique<and_condition<domain>>();
 		conditions->process_gsml_data(scope);
@@ -40,7 +35,7 @@ void office::process_gsml_scope(const gsml_data &scope)
 		conditions->process_gsml_data(scope);
 		this->holder_conditions = std::move(conditions);
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

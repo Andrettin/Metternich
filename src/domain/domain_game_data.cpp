@@ -184,13 +184,9 @@ void domain_game_data::process_gsml_scope(const gsml_data &scope)
 	} else if (tag == "site_attributes") {
 		scope.to_map(this->site_attribute_values);
 	} else if (tag == "provinces") {
-		for (const std::string &value : values) {
-			this->provinces.push_back(province::get(value));
-		}
+		scope.to_vector(this->provinces);
 	} else if (tag == "sites") {
-		for (const std::string &value : values) {
-			this->sites.push_back(site::get(value));
-		}
+		scope.to_vector(this->sites);
 	} else if (tag == "characters") {
 		for (const std::string &value : values) {
 			this->characters.push_back(game::get()->get_character(value));
@@ -225,29 +221,19 @@ void domain_game_data::process_gsml_scope(const gsml_data &scope)
 	} else if (tag == "free_building_class_counts") {
 		scope.to_map(this->free_building_class_counts);
 	} else if (tag == "flags") {
-		for (const std::string &value : values) {
-			this->flags.insert(flag::get(value));
-		}
+		scope.to_set(this->flags);
 	} else if (tag == "explored_provinces") {
-		for (const std::string &value : values) {
-			this->explored_provinces.insert(province::get(value));
-		}
+		scope.to_set(this->explored_provinces);
 	} else if (tag == "prospected_tiles") {
 		scope.for_each_child([this](const gsml_data &child_scope) {
 			this->prospected_tiles.insert(child_scope.to_point());
 		});
 	} else if (tag == "active_journal_entries") {
-		for (const std::string &value : values) {
-			this->active_journal_entries.push_back(journal_entry::get(value));
-		}
+		scope.to_vector(this->active_journal_entries);
 	} else if (tag == "inactive_journal_entries") {
-		for (const std::string &value : values) {
-			this->inactive_journal_entries.push_back(journal_entry::get(value));
-		}
+		scope.to_vector(this->inactive_journal_entries);
 	} else if (tag == "finished_journal_entries") {
-		for (const std::string &value : values) {
-			this->finished_journal_entries.push_back(journal_entry::get(value));
-		}
+		scope.to_vector(this->finished_journal_entries);
 	} else if (tag == "ai") {
 		scope.process(this->get_ai());
 	} else if (tag == "diplomacy") {

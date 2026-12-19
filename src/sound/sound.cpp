@@ -25,12 +25,9 @@ sound::~sound()
 void sound::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
-	const std::vector<std::string> &values = scope.get_values();
 
 	if (tag == "sounds") {
-		for (const std::string &value : values) {
-			this->sounds.push_back(sound::get(value));
-		}
+		scope.to_vector(this->sounds);
 	} else {
 		data_entry::process_gsml_scope(scope);
 	}
