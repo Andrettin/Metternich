@@ -381,12 +381,14 @@ Rectangle {
 				visible: selected_province !== null && selected_province.game_data.owner !== null
 			}
 			
+			/*
 			StatItem {
 				name: "Taxation Efficiency"
 				icon_identifier: "trade_consulate"
 				text: selected_province ? (number_string(selected_province.game_data.taxation_efficiency) + "%") : ""
 				visible: selected_province !== null && selected_province.game_data.owner !== null
 			}
+			*/
 			
 			StatItem {
 				name: "Trade Efficiency"
