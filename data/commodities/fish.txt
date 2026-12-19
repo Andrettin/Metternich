@@ -2,7 +2,7 @@ fish = {
 	name = "Fish"
 	type = resource
 	icon = fish
-	tiny_icon = trade_consulate
+	tiny_icon = harbor_tiny
 	food_type = meat
 	base_price = 1
 }

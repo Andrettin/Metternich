@@ -10,6 +10,10 @@ dungeon_door = {
 	filepath = "icons/tiny/sites/dungeon_door.png"
 }
 
+harbor_tiny = {
+	filepath = "icons/tiny/sites/harbor.png"
+}
+
 law = {
 	filepath = "icons/tiny/sites/law.png"
 }

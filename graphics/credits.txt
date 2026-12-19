@@ -234,6 +234,8 @@ The *_2x.png files are licensed under the same license as the corresponding file
 /graphics/icons/tiny/sites/castle_extra_1.png (by Jinn) (licensed under the CC0)
 /graphics/icons/tiny/sites/dungeon.png (by Jinn) (licensed under the CC0)
 /graphics/icons/tiny/sites/dungeon_door.png (by Jinn) (licensed under the CC0)
+/graphics/icons/tiny/sites/harbor.png (by Jinn) (licensed under the CC0)
+/graphics/icons/tiny/sites/harbor_extra_1.png (by Jinn) (licensed under the CC0)
 /graphics/icons/tiny/sites/law.png (by Jinn) (licensed under the CC0)
 /graphics/icons/tiny/sites/library.png (by Jinn) (licensed under the CC0)
 /graphics/icons/tiny/sites/library_extra_1.png (by Jinn) (licensed under the CC0)

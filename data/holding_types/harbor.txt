@@ -1,6 +1,6 @@
 harbor = {
 	name = "Harbor"
-	icon = trade_consulate
+	icon = harbor_tiny
 	portrait = dock
 	image_filepath = "tiles/settlements/town.png"
 	economic = true
