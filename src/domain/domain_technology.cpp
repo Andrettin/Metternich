@@ -107,11 +107,7 @@ gsml_data domain_technology::to_gsml_data() const
 	}
 
 	if (!this->current_researches.empty()) {
-		gsml_data current_researches_data("current_researches");
-		for (const technology *technology : this->current_researches) {
-			current_researches_data.add_value(technology->get_identifier());
-		}
-		data.add_child(std::move(current_researches_data));
+		data.add_child(gsml_data::from_container(this->current_researches, "current_researches"));
 	}
 
 	if (!this->current_research_progresses.empty()) {

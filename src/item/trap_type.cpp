@@ -24,7 +24,7 @@ void trap_type::process_gsml_scope(const gsml_data &scope)
 		this->trigger_effects = std::make_unique<effect_list<const character>>();
 		this->trigger_effects->process_gsml_data(scope);
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

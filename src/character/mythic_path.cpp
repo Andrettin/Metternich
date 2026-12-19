@@ -39,7 +39,7 @@ void mythic_path::process_gsml_scope(const gsml_data &scope)
 			this->tier_modifiers[tier]->process_gsml_data(child_scope);
 		});
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

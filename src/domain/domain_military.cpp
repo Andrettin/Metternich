@@ -116,11 +116,7 @@ gsml_data domain_military::to_gsml_data() const
 	data.add_property("leader_cost_modifier", std::to_string(this->leader_cost_modifier));
 
 	if (!this->leaders.empty()) {
-		gsml_data leaders_data("leaders");
-		for (const character *leader : this->leaders) {
-			leaders_data.add_value(leader->get_identifier());
-		}
-		data.add_child(std::move(leaders_data));
+		data.add_child(gsml_data::from_container(this->leaders, "leaders"));
 	}
 
 	if (!this->armies.empty()) {

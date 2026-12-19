@@ -291,23 +291,9 @@ gsml_data domain_game_data::to_gsml_data() const
 		data.add_child(gsml_data::from_map(this->site_attribute_values, "site_attributes"));
 	}
 
-	gsml_data provinces_data("provinces");
-	for (const province *province : this->get_provinces()) {
-		provinces_data.add_value(province->get_identifier());
-	}
-	data.add_child(std::move(provinces_data));
-
-	gsml_data sites_data("sites");
-	for (const site *site : this->get_sites()) {
-		sites_data.add_value(site->get_identifier());
-	}
-	data.add_child(std::move(sites_data));
-
-	gsml_data characters_data("characters");
-	for (const character *character : this->get_characters()) {
-		characters_data.add_value(character->get_identifier());
-	}
-	data.add_child(std::move(characters_data));
+	data.add_child(gsml_data::from_container(this->get_provinces(), "provinces"));
+	data.add_child(gsml_data::from_container(this->get_sites(), "sites"));
+	data.add_child(gsml_data::from_container(this->get_characters(), "characters"));
 
 	data.add_child(this->get_population()->to_gsml_data());
 	data.add_child(this->country_population->to_gsml_data("country_population"));
@@ -345,11 +331,7 @@ gsml_data domain_game_data::to_gsml_data() const
 	}
 
 	if (!this->explored_provinces.empty()) {
-		gsml_data explored_provinces_data("explored_provinces");
-		for (const province *province : this->explored_provinces) {
-			explored_provinces_data.add_value(province->get_identifier());
-		}
-		data.add_child(std::move(explored_provinces_data));
+		data.add_child(gsml_data::from_container(this->explored_provinces, "explored_provinces"));
 	}
 
 	if (!this->prospected_tiles.empty()) {
@@ -361,27 +343,15 @@ gsml_data domain_game_data::to_gsml_data() const
 	}
 
 	if (!this->active_journal_entries.empty()) {
-		gsml_data active_journal_entries_data("active_journal_entries");
-		for (const journal_entry *journal_entry : this->active_journal_entries) {
-			active_journal_entries_data.add_value(journal_entry->get_identifier());
-		}
-		data.add_child(std::move(active_journal_entries_data));
+		data.add_child(gsml_data::from_container(this->active_journal_entries, "active_journal_entries"));
 	}
 
 	if (!this->inactive_journal_entries.empty()) {
-		gsml_data inactive_journal_entries_data("inactive_journal_entries");
-		for (const journal_entry *journal_entry : this->inactive_journal_entries) {
-			inactive_journal_entries_data.add_value(journal_entry->get_identifier());
-		}
-		data.add_child(std::move(inactive_journal_entries_data));
+		data.add_child(gsml_data::from_container(this->inactive_journal_entries, "inactive_journal_entries"));
 	}
 
 	if (!this->finished_journal_entries.empty()) {
-		gsml_data finished_journal_entries_data("finished_journal_entries");
-		for (const journal_entry *journal_entry : this->finished_journal_entries) {
-			finished_journal_entries_data.add_value(journal_entry->get_identifier());
-		}
-		data.add_child(std::move(finished_journal_entries_data));
+		data.add_child(gsml_data::from_container(this->finished_journal_entries, "finished_journal_entries"));
 	}
 
 	if (!this->population_type_modifier_multipliers.empty()) {
@@ -401,11 +371,7 @@ gsml_data domain_game_data::to_gsml_data() const
 	}
 
 	if (!this->flags.empty()) {
-		gsml_data flags_data("flags");
-		for (const flag *flag : this->flags) {
-			flags_data.add_value(flag->get_identifier());
-		}
-		data.add_child(std::move(flags_data));
+		data.add_child(gsml_data::from_container(this->flags, "flags"));
 	}
 
 	data.add_child(this->get_ai()->to_gsml_data());

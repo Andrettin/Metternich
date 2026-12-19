@@ -97,11 +97,7 @@ gsml_data domain_diplomacy::to_gsml_data() const
 	data.add_property("diplomatic_penalty_for_expansion_modifier", std::to_string(this->diplomatic_penalty_for_expansion_modifier));
 
 	if (!this->known_domains.empty()) {
-		gsml_data known_domains_data("known_domains");
-		for (const metternich::domain *known_domain : this->known_domains) {
-			known_domains_data.add_value(known_domain->get_identifier());
-		}
-		data.add_child(std::move(known_domains_data));
+		data.add_child(gsml_data::from_container(this->known_domains, "known_domains"));
 	}
 
 	if (!this->diplomacy_states.empty()) {

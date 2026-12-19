@@ -164,7 +164,7 @@ void culture_base::process_gsml_scope(const gsml_data &scope)
 
 		this->ship_name_generator->add_names(values);
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

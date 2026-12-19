@@ -20,7 +20,7 @@ void pantheon::process_gsml_scope(const gsml_data &scope)
 			this->divine_rank_names[string::to_enum<divine_rank>(key)] = value;
 		});
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

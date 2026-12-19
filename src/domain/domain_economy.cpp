@@ -155,19 +155,11 @@ gsml_data domain_economy::to_gsml_data() const
 	data.add_property("attribute_taxation", this->attribute_taxation.to_string());
 
 	if (!this->available_commodities.empty()) {
-		gsml_data available_commodities_data("available_commodities");
-		for (const commodity *commodity : this->available_commodities) {
-			available_commodities_data.add_value(commodity->get_identifier());
-		}
-		data.add_child(std::move(available_commodities_data));
+		data.add_child(gsml_data::from_container(this->available_commodities, "available_commodities"));
 	}
 
 	if (!this->tradeable_commodities.empty()) {
-		gsml_data tradeable_commodities_data("tradeable_commodities");
-		for (const commodity *commodity : this->tradeable_commodities) {
-			tradeable_commodities_data.add_value(commodity->get_identifier());
-		}
-		data.add_child(std::move(tradeable_commodities_data));
+		data.add_child(gsml_data::from_container(this->tradeable_commodities, "tradeable_commodities"));
 	}
 
 	if (!this->stored_commodities.empty()) {

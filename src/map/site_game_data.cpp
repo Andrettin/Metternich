@@ -395,11 +395,7 @@ gsml_data site_game_data::to_gsml_data() const
 	}
 
 	if (!this->get_homed_characters().empty()) {
-		gsml_data homed_characters_data("homed_characters");
-		for (const character *character : this->get_homed_characters()) {
-			homed_characters_data.add_value(character->get_identifier());
-		}
-		data.add_child(std::move(homed_characters_data));
+		data.add_child(gsml_data::from_container(this->get_homed_characters(), "homed_characters"));
 	}
 
 	population_holder::to_gsml_data(data);

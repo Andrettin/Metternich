@@ -287,11 +287,7 @@ gsml_data game::to_gsml_data() const
 	}
 	data.add_child(std::move(domains_data));
 
-	gsml_data countries_data("countries");
-	for (const domain *country : this->get_countries()) {
-		countries_data.add_value(country->get_identifier());
-	}
-	data.add_child(std::move(countries_data));
+	data.add_child(gsml_data::from_container(this->get_countries(), "countries"));
 
 	gsml_data sites_data("sites");
 	for (const site *site : map::get()->get_sites()) {

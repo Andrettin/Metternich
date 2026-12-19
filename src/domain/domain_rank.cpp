@@ -23,7 +23,7 @@ void domain_rank::process_gsml_scope(const gsml_data &scope)
 		conditions->process_gsml_data(scope);
 		this->conditions = std::move(conditions);
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

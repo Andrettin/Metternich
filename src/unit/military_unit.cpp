@@ -215,11 +215,7 @@ gsml_data military_unit::to_gsml_data() const
 	}
 
 	if (!this->promotions.empty()) {
-		gsml_data promotions_data("promotions");
-		for (const promotion *promotion : this->promotions) {
-			promotions_data.add_value(promotion->get_identifier());
-		}
-		data.add_child(std::move(promotions_data));
+		data.add_child(gsml_data::from_container(this->promotions, "promotions"));
 	}
 
 	return data;

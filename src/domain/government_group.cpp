@@ -26,7 +26,7 @@ void government_group::process_gsml_scope(const gsml_data &scope)
 	} else if (tag == "forms_of_address") {
 		government_type::process_office_title_name_scope(this->forms_of_address, scope);
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

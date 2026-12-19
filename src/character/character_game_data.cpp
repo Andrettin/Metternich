@@ -454,11 +454,7 @@ gsml_data character_game_data::to_gsml_data() const
 	if (!this->trait_choices.empty()) {
 		gsml_data trait_choices_data("trait_choices");
 		for (const auto &[trait_type, traits] : this->trait_choices) {
-			gsml_data trait_type_data(trait_type->get_identifier());
-			for (const trait *trait : traits) {
-				trait_type_data.add_value(trait->get_identifier());
-			}
-			trait_choices_data.add_child(std::move(trait_type_data));
+			trait_choices_data.add_child(gsml_data::from_container(traits, std::string(trait_type->get_identifier())));
 		}
 		data.add_child(std::move(trait_choices_data));
 	}
@@ -480,11 +476,7 @@ gsml_data character_game_data::to_gsml_data() const
 	}
 
 	if (!this->recipes.empty()) {
-		gsml_data recipes_data("recipes");
-		for (const recipe *recipe : this->recipes) {
-			recipes_data.add_value(recipe->get_identifier());
-		}
-		data.add_child(std::move(recipes_data));
+		data.add_child(gsml_data::from_container(this->recipes, "recipes"));
 	}
 
 	if (!this->items.empty()) {
@@ -516,26 +508,14 @@ gsml_data character_game_data::to_gsml_data() const
 	}
 
 	if (!this->get_ruled_domains().empty()) {
-		gsml_data ruled_domains_data("ruled_domains");
-		for (const metternich::domain *domain : this->get_ruled_domains()) {
-			ruled_domains_data.add_value(domain->get_identifier());
-		}
-		data.add_child(std::move(ruled_domains_data));
+		data.add_child(gsml_data::from_container(this->get_ruled_domains(), "ruled_domains"));
 	}
 	if (!this->get_reigned_domains().empty()) {
-		gsml_data reigned_domains_data("reigned_domains");
-		for (const metternich::domain *domain : this->get_reigned_domains()) {
-			reigned_domains_data.add_value(domain->get_identifier());
-		}
-		data.add_child(std::move(reigned_domains_data));
+		data.add_child(gsml_data::from_container(this->get_reigned_domains(), "reigned_domains"));
 	}
 
 	if (!this->flags.empty()) {
-		gsml_data flags_data("flags");
-		for (const flag *flag : this->flags) {
-			flags_data.add_value(flag->get_identifier());
-		}
-		data.add_child(std::move(flags_data));
+		data.add_child(gsml_data::from_container(this->flags, "flags"));
 	}
 
 	return data;

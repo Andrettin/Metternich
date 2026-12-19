@@ -47,7 +47,7 @@ void law::process_gsml_scope(const gsml_data &scope)
 		effects->process_gsml_data(scope);
 		this->effects = std::move(effects);
 	} else if (!idea::process_gsml_scope(scope)) {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

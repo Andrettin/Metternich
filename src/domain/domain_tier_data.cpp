@@ -24,7 +24,7 @@ void domain_tier_data::process_gsml_scope(const gsml_data &scope)
 		modifier->process_gsml_data(scope);
 		this->modifier = std::move(modifier);
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 

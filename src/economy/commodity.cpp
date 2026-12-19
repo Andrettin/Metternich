@@ -90,7 +90,7 @@ void commodity::process_gsml_scope(const gsml_data &scope)
 			this->unit_values[unit] = unit_value;
 		});
 	} else {
-		data_entry::process_gsml_scope(scope);
+		named_data_entry::process_gsml_scope(scope);
 	}
 }
 
