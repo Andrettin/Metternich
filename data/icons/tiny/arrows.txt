@@ -1,0 +1,15 @@
+arrow_up = {
+	filepath = "icons/tiny/arrow_up.png"
+}
+
+arrow_down = {
+	filepath = "icons/tiny/arrow_down.png"
+}
+
+arrow_left = {
+	filepath = "icons/tiny/arrow_left.png"
+}
+
+arrow_right = {
+	filepath = "icons/tiny/arrow_right.png"
+}

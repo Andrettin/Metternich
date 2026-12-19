@@ -1,0 +1,39 @@
+trade_consulate = {
+	filepath = "icons/tiny/diplomacy/trade_consulate.png"
+}
+
+embassy = {
+	filepath = "icons/tiny/diplomacy/embassy.png"
+}
+
+alliance = {
+	filepath = "icons/tiny/diplomacy/alliance.png"
+}
+
+alliance_ring = {
+	filepath = "icons/tiny/diplomacy/alliance_ring.png"
+}
+
+empire = {
+	filepath = "icons/tiny/diplomacy/empire.png"
+}
+
+empire_crown = {
+	filepath = "icons/tiny/diplomacy/empire_crown.png"
+}
+
+non_aggression_pact = {
+	filepath = "icons/tiny/diplomacy/non_aggression_pact.png"
+}
+
+non_aggression_pact_shield = {
+	filepath = "icons/tiny/diplomacy/non_aggression_pact_shield.png"
+}
+
+peace = {
+	filepath = "icons/tiny/diplomacy/peace.png"
+}
+
+war = {
+	filepath = "icons/tiny/diplomacy/war.png"
+}

@@ -1,0 +1,27 @@
+castle = {
+	filepath = "icons/tiny/sites/castle.png"
+}
+
+dungeon = {
+	filepath = "icons/tiny/sites/dungeon.png"
+}
+
+dungeon_door = {
+	filepath = "icons/tiny/sites/dungeon_door.png"
+}
+
+law = {
+	filepath = "icons/tiny/sites/law.png"
+}
+
+library_tiny = {
+	filepath = "icons/tiny/sites/library.png"
+}
+
+temple = {
+	filepath = "icons/tiny/sites/temple.png"
+}
+
+university_tiny = {
+	filepath = "icons/tiny/sites/university.png"
+}
