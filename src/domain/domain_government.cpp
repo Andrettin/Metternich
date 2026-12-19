@@ -498,7 +498,7 @@ QVariantList domain_government::get_appointed_ideas_qvariant_list() const
 		appointed_ideas[dynamic_cast<const QObject *>(idea_slot)] = dynamic_cast<const QObject *>(idea);
 	}
 
-	return container::to_qvariant_list(appointed_ideas);
+	return archimedes::map::to_qvariant_list(appointed_ideas);
 }
 
 const idea *domain_government::get_appointed_idea(const idea_slot *idea_slot) const
