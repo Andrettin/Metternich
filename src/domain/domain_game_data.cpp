@@ -2428,8 +2428,7 @@ int domain_game_data::get_attribute_check_chance(const domain_attribute *attribu
 
 	const dice &check_dice = attribute->get_check_dice();
 
-	int chance = this->get_attribute_value(attribute).to_int();
-	chance += roll_modifier + this->get_attribute_check_control_modifier() - this->get_effective_unrest();
+	int chance = this->get_attribute_check_target(attribute, roll_modifier);
 
 	if (check_dice.get_sides() != 100) {
 		chance *= 100;
