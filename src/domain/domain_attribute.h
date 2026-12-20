@@ -70,6 +70,21 @@ public:
 		return nullptr;
 	}
 
+	bool has_check_chance_modifiers() const
+	{
+		return !this->check_chance_modifiers.empty();
+	}
+
+	const modifier<const domain> *get_check_chance_modifier(const int value) const
+	{
+		const auto find_iterator = this->check_chance_modifiers.find(value);
+		if (find_iterator != this->check_chance_modifiers.end()) {
+			return find_iterator->second.get();
+		}
+
+		return nullptr;
+	}
+
 signals:
 	void changed();
 
@@ -80,6 +95,7 @@ private:
 	bool law_enforcement = false;
 	bool stability = false; //used for stability checks
 	std::map<int, std::unique_ptr<modifier<const domain>>> value_modifiers; //the domain modifiers applied for each value; these are cumulative
+	std::map<int, std::unique_ptr<modifier<const domain>>> check_chance_modifiers; //the domain modifiers applied for each check chance value; these are cumulative
 };
 
 }

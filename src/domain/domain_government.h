@@ -57,7 +57,7 @@ public:
 
 	domain_game_data *get_game_data() const;
 
-	void do_law_enforcement();
+	[[nodiscard]] QCoro::Task<void> do_law_enforcement();
 
 	const std::string &get_office_title_name(const office *office) const;
 

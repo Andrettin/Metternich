@@ -507,9 +507,9 @@ QCoro::Task<void> domain_game_data::do_turn()
 
 		this->collect_regency();
 		co_await this->get_economy()->do_production();
-		this->do_stability();
+		co_await this->do_stability();
 		co_await this->get_economy()->pay_maintenance();
-		this->get_government()->do_law_enforcement();
+		co_await this->get_government()->do_law_enforcement();
 
 		for (const character *character : this->get_characters()) {
 			if (!character->get_game_data()->is_ruler()) {
@@ -541,7 +541,7 @@ QCoro::Task<void> domain_game_data::do_turn()
 		co_await this->do_population_cultural_change();
 		co_await this->do_population_promotion();
 		co_await this->do_population_employment();
-		this->do_population_ideological_change();
+		co_await this->do_population_ideological_change();
 
 		for (const province *province : this->get_provinces()) {
 			co_await province->get_game_data()->check_technologies();
@@ -634,7 +634,7 @@ void domain_game_data::collect_regency()
 	this->get_economy()->add_tributable_commodity(defines::get()->get_regency_commodity(), decimillesimal_int(collected_regency), income_transaction_type::tribute);
 }
 
-void domain_game_data::do_stability()
+QCoro::Task<void> domain_game_data::do_stability()
 {
 	for (const domain_attribute *attribute : domain_attribute::get_all()) {
 		if (!attribute->is_stability()) {
@@ -646,14 +646,14 @@ void domain_game_data::do_stability()
 		const bool success = this->do_attribute_check(attribute, 0, &roll_result);
 		if (success) {
 			//decrease unrest by increasing province loyalty
-			this->change_province_loyalty(1);
+			co_await this->change_province_loyalty(1);
 		} else {
 			const int target_failure_quantity = roll_result - this->get_attribute_check_target(attribute, 0);
 			if (target_failure_quantity >= 5) {
 				static constexpr dice unrest_dice(1, 4);
-				this->change_province_loyalty(-random::get()->roll_dice(unrest_dice));
+				co_await this->change_province_loyalty(-random::get()->roll_dice(unrest_dice));
 			} else {
-				this->change_province_loyalty(-1);
+				co_await this->change_province_loyalty(-1);
 			}
 		}
 	}
@@ -717,11 +717,11 @@ QCoro::Task<void> domain_game_data::do_population_employment()
 	}
 }
 
-void domain_game_data::do_population_ideological_change()
+QCoro::Task<void> domain_game_data::do_population_ideological_change()
 {
 	const std::vector<population_unit *> population_units = this->get_population_units();
 	for (population_unit *population_unit : population_units) {
-		population_unit->do_consciousness_and_militancy_change();
+		co_await population_unit->do_consciousness_and_militancy_change();
 		population_unit->check_ideologies();
 		population_unit->check_issues();
 	}
@@ -1428,7 +1428,7 @@ QCoro::Task<void> domain_game_data::on_province_gained(const province *province,
 	this->change_score(province_game_data->get_level() * 100 * multiplier);
 	this->change_domain_size(1 * multiplier);
 	this->change_domain_power(province_game_data->get_level() * multiplier);
-	this->change_unrest((static_cast<int>(province_loyalty_level::loyal) - province_game_data->get_province_loyalty()) * multiplier);
+	co_await this->change_unrest((static_cast<int>(province_loyalty_level::loyal) - province_game_data->get_province_loyalty()) * multiplier);
 
 	this->get_economy()->change_commodity_output(defines::get()->get_wealth_commodity(), province_game_data->get_province_level_taxation() * multiplier);
 	this->get_economy()->change_commodity_output(defines::get()->get_wealth_commodity(), province_game_data->get_tolls() * multiplier);
@@ -1839,6 +1839,10 @@ QCoro::Task<void> domain_game_data::change_holding_count(const int change)
 
 	const int old_holding_count = this->get_holding_count();
 
+	for (const domain_attribute *attribute : domain_attribute::get_all()) {
+		co_await this->on_attribute_check_chance_about_to_change(attribute);
+	}
+
 	this->holding_count += change;
 
 	for (const auto &[building, count] : this->holding_building_counts) {
@@ -1857,6 +1861,10 @@ QCoro::Task<void> domain_game_data::change_holding_count(const int change)
 	}
 
 	this->change_domain_size(change);
+
+	for (const domain_attribute *attribute : domain_attribute::get_all()) {
+		co_await this->on_attribute_check_chance_changed(attribute);
+	}
 
 	//the holding count can affect attribute taxation (via the attribute check control modifier)
 	this->get_economy()->update_attribute_taxation();
@@ -2359,6 +2367,8 @@ QCoro::Task<void> domain_game_data::change_attribute_value(const domain_attribut
 		co_return;
 	}
 
+	co_await this->on_attribute_check_chance_about_to_change(attribute);
+
 	const decimillesimal_int old_value = this->get_attribute_value(attribute);
 
 	const decimillesimal_int new_value = (this->attribute_values[attribute] += change);
@@ -2385,6 +2395,8 @@ QCoro::Task<void> domain_game_data::change_attribute_value(const domain_attribut
 			}
 		}
 	}
+
+	co_await this->on_attribute_check_chance_changed(attribute);
 
 	if (attribute->is_taxable()) {
 		this->get_economy()->update_attribute_taxation();
@@ -2441,6 +2453,34 @@ int domain_game_data::get_attribute_check_chance(const domain_attribute *attribu
 	return chance;
 }
 
+QCoro::Task<void> domain_game_data::on_attribute_check_chance_about_to_change(const domain_attribute *attribute)
+{
+	if (attribute->has_check_chance_modifiers()) {
+		const int attribute_check_chance = this->get_attribute_check_chance(attribute);
+
+		for (int i = 0; i <= attribute_check_chance; ++i) {
+			const modifier<const metternich::domain> *check_chance_modifier = attribute->get_check_chance_modifier(i);
+			if (check_chance_modifier != nullptr) {
+				co_await check_chance_modifier->remove(this->domain);
+			}
+		}
+	}
+}
+
+QCoro::Task<void> domain_game_data::on_attribute_check_chance_changed(const domain_attribute *attribute)
+{
+	if (attribute->has_check_chance_modifiers()) {
+		const int attribute_check_chance = this->get_attribute_check_chance(attribute);
+
+		for (int i = 0; i <= attribute_check_chance; ++i) {
+			const modifier<const metternich::domain> *check_chance_modifier = attribute->get_check_chance_modifier(i);
+			if (check_chance_modifier != nullptr) {
+				co_await check_chance_modifier->apply(this->domain);
+			}
+		}
+	}
+}
+
 int domain_game_data::get_attribute_check_control_modifier() const
 {
 	const int holding_count = this->get_holding_count();
@@ -2493,13 +2533,21 @@ void domain_game_data::set_consumption(const centesimal_int &consumption)
 	emit consumption_changed();
 }
 
-void domain_game_data::set_unrest(const int unrest)
+QCoro::Task<void> domain_game_data::set_unrest(const int unrest)
 {
 	if (unrest == this->get_unrest()) {
-		return;
+		co_return;
+	}
+
+	for (const domain_attribute *attribute : domain_attribute::get_all()) {
+		co_await this->on_attribute_check_chance_about_to_change(attribute);
 	}
 
 	this->unrest = unrest;
+
+	for (const domain_attribute *attribute : domain_attribute::get_all()) {
+		co_await this->on_attribute_check_chance_changed(attribute);
+	}
 
 	//unrest can affect attribute taxation
 	this->get_economy()->update_attribute_taxation();
@@ -2507,10 +2555,15 @@ void domain_game_data::set_unrest(const int unrest)
 	emit unrest_changed();
 }
 
-void domain_game_data::change_province_loyalty(const int change)
+QCoro::Task<void> domain_game_data::change_unrest(const int change)
+{
+	co_await this->set_unrest(this->get_unrest() + change);
+}
+
+QCoro::Task<void> domain_game_data::change_province_loyalty(const int change)
 {
 	if (change == 0) {
-		return;
+		co_return;
 	}
 
 	std::vector<const province *> provinces = this->get_provinces();
@@ -2527,11 +2580,11 @@ void domain_game_data::change_province_loyalty(const int change)
 	const int abs_change = std::abs(change);
 	for (int i = 0; i < abs_change; ++i) {
 		if (provinces.empty()) {
-			return;
+			co_return;
 		}
 
 		const province *chosen_province = vector::take_random(provinces);
-		chosen_province->get_game_data()->change_province_loyalty(number::sign(change));
+		co_await chosen_province->get_game_data()->change_province_loyalty(number::sign(change));
 	}
 }
 
@@ -2601,7 +2654,7 @@ QCoro::Task<void> domain_game_data::check_rebellions()
 		//restore loyalty to the maximum after rebellion
 		for (const province *province : rebellion_domain_provinces[rebellion_domain]) {
 			province_game_data *province_game_data = province->get_game_data();
-			province_game_data->change_province_loyalty(static_cast<int>(province_loyalty_level::loyal) - province_game_data->get_base_province_loyalty());
+			co_await province_game_data->change_province_loyalty(static_cast<int>(province_loyalty_level::loyal) - province_game_data->get_base_province_loyalty());
 		}
 	}
 }

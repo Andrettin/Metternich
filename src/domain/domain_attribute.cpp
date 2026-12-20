@@ -2,6 +2,7 @@
 
 #include "domain/domain_attribute.h"
 
+#include "database/gsml_data.h"
 #include "script/modifier.h"
 
 namespace metternich {
@@ -39,6 +40,15 @@ void domain_attribute::process_gsml_scope(const gsml_data &scope)
 				}
 				this->value_modifiers[i]->process_gsml_data(child_scope);
 			}
+		});
+	} else if (tag == "check_chance_modifiers") {
+		scope.for_each_child([this](const gsml_data &child_scope) {
+			const std::string &child_tag = child_scope.get_tag();
+			const int chance = std::stoi(child_tag);
+			if (!this->check_chance_modifiers.contains(chance)) {
+				this->check_chance_modifiers[chance] = std::make_unique<metternich::modifier<const domain>>();
+			}
+			this->check_chance_modifiers[chance]->process_gsml_data(child_scope);
 		});
 	} else {
 		named_data_entry::process_gsml_scope(scope);

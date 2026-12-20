@@ -226,12 +226,8 @@ public:
 		return this->province_loyalty;
 	}
 
-	void set_province_loyalty(const int province_loyalty);
-
-	void change_province_loyalty(const int change)
-	{
-		this->set_province_loyalty(this->get_province_loyalty() + change);
-	}
+	[[nodiscard]] QCoro::Task<void> set_province_loyalty(const int province_loyalty);
+	[[nodiscard]] QCoro::Task<void> change_province_loyalty(const int change);
 
 	province_loyalty_level get_province_loyalty_level() const;
 	QString get_province_loyalty_name() const;
@@ -413,7 +409,7 @@ public:
 	void clear_population_units();
 
 	[[nodiscard]] virtual QCoro::Task<void> on_population_type_size_changed(const population_type *population_type, const int64_t change) override;
-	virtual void on_average_militancy_changed(const decimillesimal_int &old_average_militancy, const decimillesimal_int &new_average_militancy) override;
+	[[nodiscard]] virtual QCoro::Task<void> on_average_militancy_changed(const decimillesimal_int &old_average_militancy, const decimillesimal_int &new_average_militancy) override;
 
 	const centesimal_int &get_population_type_modifier_multiplier(const population_type *population_type) const;
 	[[nodiscard]] QCoro::Task<void> set_population_type_modifier_multiplier(const population_type *population_type, const centesimal_int &value);

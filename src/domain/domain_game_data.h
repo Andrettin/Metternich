@@ -161,14 +161,14 @@ public:
 	[[nodiscard]] QCoro::Task<void> do_turn();
 
 	void collect_regency();
-	void do_stability();
+	[[nodiscard]] QCoro::Task<void> do_stability();
 	void check_item_slots();
 	[[nodiscard]] QCoro::Task<void> do_population_growth();
 	void do_population_literacy_change();
 	[[nodiscard]] QCoro::Task<void> do_population_cultural_change();
 	[[nodiscard]] QCoro::Task<void> do_population_promotion();
 	[[nodiscard]] QCoro::Task<void> do_population_employment();
-	void do_population_ideological_change();
+	[[nodiscard]] QCoro::Task<void> do_population_ideological_change();
 	[[nodiscard]] QCoro::Task<void> do_events();
 
 	domain_diplomacy *get_diplomacy() const
@@ -459,7 +459,9 @@ public:
 	[[nodiscard]] QCoro::Task<void> change_attribute_value(const domain_attribute *attribute, const decimillesimal_int &change);
 	bool do_attribute_check(const domain_attribute *attribute, const int roll_modifier, int *roll_result_output = nullptr) const;
 	int get_attribute_check_target(const domain_attribute *attribute, const int roll_modifier) const;
-	int get_attribute_check_chance(const domain_attribute *attribute, const int roll_modifier) const;
+	int get_attribute_check_chance(const domain_attribute *attribute, const int roll_modifier = 0) const;
+	[[nodiscard]] QCoro::Task<void> on_attribute_check_chance_about_to_change(const domain_attribute *attribute);
+	[[nodiscard]] QCoro::Task<void> on_attribute_check_chance_changed(const domain_attribute *attribute);
 	int get_attribute_check_control_modifier() const;
 
 	const data_entry_map<site_attribute, int> &get_site_attribute_values() const
@@ -493,19 +495,15 @@ public:
 		return this->unrest;
 	}
 
-	void set_unrest(const int unrest);
-
-	void change_unrest(const int change)
-	{
-		this->set_unrest(this->get_unrest() + change);
-	}
+	[[nodiscard]] QCoro::Task<void> set_unrest(const int unrest);
+	[[nodiscard]] QCoro::Task<void> change_unrest(const int change);
 
 	int get_effective_unrest() const
 	{
 		return std::max(this->get_unrest(), 0);
 	}
 
-	void change_province_loyalty(const int change);
+	[[nodiscard]] QCoro::Task<void> change_province_loyalty(const int change);
 	[[nodiscard]] QCoro::Task<void> check_rebellions();
 
 	int get_score() const

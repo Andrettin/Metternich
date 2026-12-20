@@ -280,7 +280,7 @@ QCoro::Task<void> population_unit::do_promotion(const bool is_demotion)
 	co_await this->get_site()->get_game_data()->change_population(this->get_type(), this->get_culture(), this->get_religion(), this->get_phenotype(), this->get_employment_type(), -promoted_size, this->get_percentages(), -lost_wealth, true);
 }
 
-void population_unit::do_consciousness_and_militancy_change()
+QCoro::Task<void> population_unit::do_consciousness_and_militancy_change()
 {
 	assert_throw(this->get_domain() != nullptr);
 
@@ -293,7 +293,7 @@ void population_unit::do_consciousness_and_militancy_change()
 	militancy_modifier += site_game_data->get_militancy_modifier() + site_game_data->get_population_type_militancy_modifier(this->get_type());
 
 	if (militancy_modifier != 0) {
-		this->change_militancy(militancy_modifier);
+		co_await this->change_militancy(militancy_modifier);
 	}
 }
 
@@ -463,7 +463,7 @@ QCoro::Task<void> population_unit::change_size(const int64_t change, const popul
 		this->set_fulfilled_luxury_needs_percent(static_cast<int>(((percentages.fulfilled_luxury_needs_percent * change) + (this->get_fulfilled_luxury_needs_percent() * this->get_size())) / new_size));
 
 		this->set_consciousness(((percentages.consciousness * change) + (this->get_consciousness() * this->get_size())) / new_size);
-		this->set_militancy(((percentages.militancy * change) + (this->get_militancy() * this->get_size())) / new_size);
+		co_await this->set_militancy(((percentages.militancy * change) + (this->get_militancy() * this->get_size())) / new_size);
 
 		//the ideology and issue percentages don't need to be updated here, since they are updated at the end of the turn anyway
 	}
@@ -857,16 +857,16 @@ void population_unit::set_consciousness(const decimillesimal_int &consciousness)
 	this->get_site()->get_game_data()->get_population()->change_total_consciousness(change * this->get_size());
 }
 
-void population_unit::set_militancy(const decimillesimal_int &militancy)
+QCoro::Task<void> population_unit::set_militancy(const decimillesimal_int &militancy)
 {
 	if (militancy == this->get_militancy()) {
-		return;
+		co_return;
 	} else if (militancy < 0) {
-		this->set_militancy(decimillesimal_int(0));
-		return;
+		co_await this->set_militancy(decimillesimal_int(0));
+		co_return;
 	} else if (militancy > population_unit::max_militancy) {
-		this->set_militancy(decimillesimal_int(population_unit::max_militancy));
-		return;
+		co_await this->set_militancy(decimillesimal_int(population_unit::max_militancy));
+		co_return;
 	}
 
 	const decimillesimal_int old_militancy = this->get_militancy();
@@ -874,7 +874,12 @@ void population_unit::set_militancy(const decimillesimal_int &militancy)
 	this->militancy = militancy;
 
 	const decimillesimal_int change = militancy - old_militancy;
-	this->get_site()->get_game_data()->get_population()->change_total_militancy(change * this->get_size());
+	co_await this->get_site()->get_game_data()->get_population()->change_total_militancy(change * this->get_size());
+}
+
+QCoro::Task<void> population_unit::change_militancy(const decimillesimal_int &change)
+{
+	co_await this->set_militancy(this->get_militancy() + change);
 }
 
 bool population_unit::is_food_producer() const

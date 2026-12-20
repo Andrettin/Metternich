@@ -312,7 +312,7 @@ QCoro::Task<void> domain_economy::pay_maintenance()
 	if (paid_consumption_cost < consumption_cost) {
 		//increase unrest if the domain cannot pay for its consumption
 		//increase unrest by decreasing province loyalty
-		this->get_game_data()->change_province_loyalty(-2);
+		co_await this->get_game_data()->change_province_loyalty(-2);
 
 		decimillesimal_int remaining_unpaid_consumption_cost = this->get_deinflated_value(consumption_cost - paid_consumption_cost) / defines::get()->get_domain_income_unit_value();
 
@@ -1109,7 +1109,7 @@ void domain_economy::update_attribute_taxation()
 		average_result -= this->get_game_data()->get_effective_unrest() * defines::get()->get_domain_income_unit_value();
 		average_result /= 3;
 
-		average_result *= this->get_game_data()->get_attribute_check_chance(attribute, 0);
+		average_result *= this->get_game_data()->get_attribute_check_chance(attribute);
 		average_result /= 100;
 
 		if (taxation_efficiency_modifier != 0) {

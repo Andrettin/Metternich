@@ -38,29 +38,10 @@ public:
 
 	void reset_population();
 
-	[[nodiscard]] virtual QCoro::Task<void> on_population_type_size_changed(const population_type *population_type, const int64_t change)
-	{
-		Q_UNUSED(population_type);
-		Q_UNUSED(change);
-		co_return;
-	}
-
-	virtual void on_population_main_culture_changed(const culture *culture)
-	{
-		Q_UNUSED(culture);
-	}
-
-	[[nodiscard]] virtual QCoro::Task<void> on_population_main_religion_changed(const religion *religion)
-	{
-		Q_UNUSED(religion);
-		co_return;
-	}
-
-	virtual void on_average_militancy_changed(const decimillesimal_int &old_average_militancy, const decimillesimal_int &new_average_militancy)
-	{
-		Q_UNUSED(old_average_militancy);
-		Q_UNUSED(new_average_militancy);
-	}
+	[[nodiscard]] virtual QCoro::Task<void> on_population_type_size_changed(const population_type *population_type, const int64_t change);
+	virtual void on_population_main_culture_changed(const culture *culture);
+	[[nodiscard]] virtual QCoro::Task<void> on_population_main_religion_changed(const religion *religion);
+	[[nodiscard]] virtual QCoro::Task<void> on_average_militancy_changed(const decimillesimal_int &old_average_militancy, const decimillesimal_int &new_average_militancy);
 
 	const decimillesimal_int &get_militancy_modifier() const;
 	void change_militancy_modifier(const decimillesimal_int &change);

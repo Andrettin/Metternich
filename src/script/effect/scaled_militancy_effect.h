@@ -52,9 +52,11 @@ public:
 		return this->value * scope->get_ideology_percent(this->ideology) / 100;
 	}
 
-	virtual void do_assignment_effect(population_unit *scope) const override
+	[[nodiscard]] virtual QCoro::Task<void> do_assignment_effect_coro(population_unit *scope, context &ctx) const override
 	{
-		scope->change_militancy(this->get_scaled_value(scope));
+		Q_UNUSED(ctx);
+
+		co_await scope->change_militancy(this->get_scaled_value(scope));
 	}
 
 	virtual std::string get_assignment_string() const override

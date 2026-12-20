@@ -126,10 +126,10 @@ void population::change_population_unit_count(const int change)
 	}
 }
 
-void population::change_size(const int64_t change)
+QCoro::Task<void> population::change_size(const int64_t change)
 {
 	if (change == 0) {
-		return;
+		co_return;
 	}
 
 	const decimillesimal_int old_average_militancy = this->get_average_militancy();
@@ -139,12 +139,12 @@ void population::change_size(const int64_t change)
 	assert_throw(this->size >= 0);
 
 	for (population *upper_population : this->upper_populations) {
-		upper_population->change_size(change);
+		co_await upper_population->change_size(change);
 	}
 
 	const decimillesimal_int new_average_militancy = this->get_average_militancy();
 	if (new_average_militancy != old_average_militancy && this->population_holder != nullptr) {
-		this->population_holder->on_average_militancy_changed(old_average_militancy, new_average_militancy);
+		co_await this->population_holder->on_average_militancy_changed(old_average_militancy, new_average_militancy);
 	}
 
 	if (game::get()->is_running()) {
@@ -467,10 +467,10 @@ decimillesimal_int population::get_average_militancy() const
 	return this->get_total_militancy() / this->get_size();
 }
 
-void population::change_total_militancy(const decimillesimal_int &change)
+QCoro::Task<void> population::change_total_militancy(const decimillesimal_int &change)
 {
 	if (change == 0) {
-		return;
+		co_return;
 	}
 
 	const decimillesimal_int old_average_militancy = this->get_average_militancy();
@@ -478,12 +478,12 @@ void population::change_total_militancy(const decimillesimal_int &change)
 	this->total_militancy += change;
 
 	for (population *upper_population : this->upper_populations) {
-		upper_population->change_total_militancy(change);
+		co_await upper_population->change_total_militancy(change);
 	}
 
 	const decimillesimal_int new_average_militancy = this->get_average_militancy();
 	if (new_average_militancy != old_average_militancy && this->population_holder != nullptr) {
-		this->population_holder->on_average_militancy_changed(old_average_militancy, new_average_militancy);
+		co_await this->population_holder->on_average_militancy_changed(old_average_militancy, new_average_militancy);
 	}
 
 	if (game::get()->is_running()) {
@@ -514,10 +514,10 @@ QCoro::Task<void> population::remove_upper_population(population *upper_populati
 QCoro::Task<void> population::change_from(population *other_population, const int change)
 {
 	this->change_population_unit_count(other_population->get_population_unit_count() * change);
-	this->change_size(other_population->get_size() * change);
+	co_await this->change_size(other_population->get_size() * change);
 	this->change_literate_size(other_population->get_literate_size() * change);
 	this->change_total_consciousness(other_population->get_total_consciousness() * change);
-	this->change_total_militancy(other_population->get_total_militancy() * change);
+	co_await this->change_total_militancy(other_population->get_total_militancy() * change);
 
 	for (const auto &[type, size] : other_population->get_type_sizes()) {
 		co_await this->change_type_size(type, size * change);
@@ -549,7 +549,7 @@ QCoro::Task<void> population::on_population_unit_gained(const population_unit *p
 	this->change_population_unit_count(multiplier);
 
 	const int64_t size = population_unit->get_size();
-	this->change_size(size * multiplier);
+	co_await this->change_size(size * multiplier);
 
 	co_await this->change_type_size(population_unit->get_type(), size * multiplier);
 	this->change_culture_size(population_unit->get_culture(), size * multiplier);
@@ -557,7 +557,7 @@ QCoro::Task<void> population::on_population_unit_gained(const population_unit *p
 	this->change_phenotype_size(population_unit->get_phenotype(), size * multiplier);
 	this->change_literate_size(population_unit->get_literate_size() * multiplier);
 	this->change_total_consciousness(population_unit->get_consciousness() * population_unit->get_size() * multiplier);
-	this->change_total_militancy(population_unit->get_militancy() * population_unit->get_size() * multiplier);
+	co_await this->change_total_militancy(population_unit->get_militancy() * population_unit->get_size() * multiplier);
 
 	for (const auto &[ideology, ideology_size] : population_unit->get_ideology_sizes()) {
 		this->change_ideology_size(ideology, ideology_size * multiplier);

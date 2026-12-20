@@ -74,7 +74,7 @@ public:
 	[[nodiscard]] QCoro::Task<void> do_cultural_change();
 	[[nodiscard]] QCoro::Task<void> do_promotion();
 	[[nodiscard]] QCoro::Task<void> do_promotion(const bool is_demotion);
-	void do_consciousness_and_militancy_change();
+	[[nodiscard]] QCoro::Task<void> do_consciousness_and_militancy_change();
 
 	std::string get_scope_name() const;
 
@@ -255,12 +255,8 @@ public:
 		return this->militancy;
 	}
 
-	void set_militancy(const decimillesimal_int &militancy);
-
-	void change_militancy(const decimillesimal_int &change)
-	{
-		this->set_militancy(this->get_militancy() + change);
-	}
+	[[nodiscard]] QCoro::Task<void> set_militancy(const decimillesimal_int &militancy);
+	[[nodiscard]] QCoro::Task<void> change_militancy(const decimillesimal_int &change);
 
 	bool is_food_producer() const;
 

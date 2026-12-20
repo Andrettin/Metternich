@@ -1279,10 +1279,10 @@ const QPoint &province_game_data::get_center_tile_pos() const
 	return this->province->get_map_data()->get_center_tile_pos();
 }
 
-void province_game_data::set_province_loyalty(const int province_loyalty)
+QCoro::Task<void> province_game_data::set_province_loyalty(const int province_loyalty)
 {
 	if (province_loyalty == this->get_province_loyalty()) {
-		return;
+		co_return;
 	}
 
 	const int change = province_loyalty - this->get_province_loyalty();
@@ -1291,12 +1291,17 @@ void province_game_data::set_province_loyalty(const int province_loyalty)
 
 	if (this->get_owner() != nullptr) {
 		//increasing province loyalty decreases unrest
-		this->get_owner()->get_game_data()->change_unrest(-change);
+		co_await this->get_owner()->get_game_data()->change_unrest(-change);
 	}
 
 	if (game::get()->is_running()) {
 		emit province_loyalty_changed();
 	}
+}
+
+QCoro::Task<void> province_game_data::change_province_loyalty(const int change)
+{
+	co_await this->set_province_loyalty(this->get_province_loyalty() + change);
 }
 
 province_loyalty_level province_game_data::get_province_loyalty_level() const
@@ -2347,11 +2352,11 @@ QCoro::Task<void> province_game_data::on_population_type_size_changed(const popu
 	}
 }
 
-void province_game_data::on_average_militancy_changed(const decimillesimal_int &old_average_militancy, const decimillesimal_int &new_average_militancy)
+QCoro::Task<void> province_game_data::on_average_militancy_changed(const decimillesimal_int &old_average_militancy, const decimillesimal_int &new_average_militancy)
 {
 	const int old_loyalty_modifier = province_game_data::get_average_militancy_province_loyalty_modifier(old_average_militancy);
 	const int new_loyalty_modifier = province_game_data::get_average_militancy_province_loyalty_modifier(new_average_militancy);
-	this->change_province_loyalty(new_loyalty_modifier - old_loyalty_modifier);
+	co_await this->change_province_loyalty(new_loyalty_modifier - old_loyalty_modifier);
 }
 
 const centesimal_int &province_game_data::get_population_type_modifier_multiplier(const population_type *population_type) const

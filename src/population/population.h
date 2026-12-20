@@ -59,7 +59,7 @@ public:
 		return this->size;
 	}
 
-	void change_size(const int64_t change);
+	[[nodiscard]] QCoro::Task<void> change_size(const int64_t change);
 
 	int64_t get_weighted_size() const;
 
@@ -178,7 +178,7 @@ public:
 		return this->total_militancy;
 	}
 
-	void change_total_militancy(const decimillesimal_int &change);
+	[[nodiscard]] QCoro::Task<void> change_total_militancy(const decimillesimal_int &change);
 
 	[[nodiscard]] QCoro::Task<void> add_upper_population(population *upper_population);
 	[[nodiscard]] QCoro::Task<void> remove_upper_population(population *upper_population);

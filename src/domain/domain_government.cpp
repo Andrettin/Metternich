@@ -153,7 +153,7 @@ domain_game_data *domain_government::get_game_data() const
 	return this->domain->get_game_data();
 }
 
-void domain_government::do_law_enforcement()
+QCoro::Task<void> domain_government::do_law_enforcement()
 {
 	int administrative_efficiency_modifier = this->get_administrative_efficiency_modifier();
 	if (this->get_game_data()->get_holding_count() > 0) {
@@ -179,7 +179,7 @@ void domain_government::do_law_enforcement()
 		const bool success = this->get_game_data()->do_attribute_check(attribute, administrative_bonus);
 		if (success) {
 			//decrease unrest by increasing province loyalty
-			this->get_game_data()->change_province_loyalty(1);
+			co_await this->get_game_data()->change_province_loyalty(1);
 		}
 	}
 }

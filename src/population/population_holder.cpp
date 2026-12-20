@@ -57,6 +57,31 @@ void population_holder::reset_population()
 	this->population = make_qunique<metternich::population>(this);
 }
 
+QCoro::Task<void> population_holder::on_population_type_size_changed(const population_type *population_type, const int64_t change)
+{
+	Q_UNUSED(population_type);
+	Q_UNUSED(change);
+	co_return;
+}
+
+void population_holder::on_population_main_culture_changed(const culture *culture)
+{
+	Q_UNUSED(culture);
+}
+
+QCoro::Task<void> population_holder::on_population_main_religion_changed(const religion *religion)
+{
+	Q_UNUSED(religion);
+	co_return;
+}
+
+QCoro::Task<void> population_holder::on_average_militancy_changed(const decimillesimal_int &old_average_militancy, const decimillesimal_int &new_average_militancy)
+{
+	Q_UNUSED(old_average_militancy);
+	Q_UNUSED(new_average_militancy);
+	co_return;
+}
+
 const decimillesimal_int &population_holder::get_militancy_modifier() const
 {
 	return this->militancy_modifier;

@@ -22,19 +22,25 @@ public:
 		return identifier;
 	}
 
-	virtual void do_assignment_effect(population_unit *scope) const override
+	[[nodiscard]] virtual QCoro::Task<void> do_assignment_effect_coro(population_unit *scope, context &ctx) const override
 	{
-		scope->set_militancy(this->value);
+		Q_UNUSED(ctx);
+
+		co_await scope->set_militancy(this->value);
 	}
 
-	virtual void do_addition_effect(population_unit *scope) const override
+	[[nodiscard]] virtual QCoro::Task<void> do_addition_effect_coro(population_unit *scope, context &ctx) const override
 	{
-		scope->change_militancy(this->value);
+		Q_UNUSED(ctx);
+
+		co_await scope->change_militancy(this->value);
 	}
 
-	virtual void do_subtraction_effect(population_unit *scope) const override
+	[[nodiscard]] virtual QCoro::Task<void> do_subtraction_effect_coro(population_unit *scope, context &ctx) const override
 	{
-		scope->change_militancy(-this->value);
+		Q_UNUSED(ctx);
+
+		co_await scope->change_militancy(-this->value);
 	}
 
 	virtual std::string get_assignment_string() const override
