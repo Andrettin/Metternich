@@ -3,10 +3,6 @@
 #include "economy/trade_location.h"
 
 #include "database/gsml_data.h"
-#include "economy/commodity.h"
-#include "economy/employment_capacity_type.h"
-#include "util/assert_util.h"
-#include "util/map_util.h"
 
 namespace metternich {
 
