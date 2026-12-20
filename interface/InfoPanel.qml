@@ -288,7 +288,7 @@ Rectangle {
 					str += "\n"
 				}
 				
-				str += construction_type.name + " Level: " + construction_level
+				str += construction_type.name + " Level: " + number_string(construction_level)
 			}
 			
 			return str

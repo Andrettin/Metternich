@@ -1120,17 +1120,7 @@ void site_game_data::update_weighted_holding_level()
 
 QVariantList site_game_data::get_construction_levels_qvariant_list() const
 {
-	data_entry_map<construction_type, QString> construction_levels;
-	for (const auto &[construction_type, construction_level] : this->get_construction_levels()) {
-		const int construction_level_int = construction_level.to_int();
-		if (construction_level_int == 0) {
-			continue;
-		}
-
-		construction_levels[construction_type] = QString::fromStdString(number::to_formatted_string(construction_level_int));
-	}
-
-	return archimedes::map::to_qvariant_list(construction_levels);
+	return archimedes::map::to_int_qvariant_list(this->get_construction_levels(), true);
 }
 
 const centesimal_int &site_game_data::get_construction_level(const construction_type *construction_type) const
@@ -1519,18 +1509,7 @@ QCoro::Task<void> site_game_data::check_features()
 
 QVariantList site_game_data::get_attribute_values_qvariant_list() const
 {
-	data_entry_map<site_attribute, int> attribute_values;
-
-	for (const auto &[attribute, attribute_value] : this->get_attribute_values()) {
-		const int attribute_value_int = attribute_value.to_int();
-		if (attribute_value_int == 0) {
-			continue;
-		}
-
-		attribute_values[attribute] = attribute_value_int;
-	}
-
-	return archimedes::map::to_qvariant_list(attribute_values);
+	return archimedes::map::to_int_qvariant_list(this->get_attribute_values(), true);
 }
 
 const decimillesimal_int &site_game_data::get_attribute_value(const site_attribute *attribute) const

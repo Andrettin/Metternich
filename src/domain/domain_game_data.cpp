@@ -2329,17 +2329,7 @@ std::vector<const metternich::domain *> domain_game_data::get_neighbor_countries
 
 QVariantList domain_game_data::get_attribute_values_qvariant_list() const
 {
-	data_entry_map<domain_attribute, int> attribute_values_int_map;
-	for (const auto &[attribute, attribute_value] : this->get_attribute_values()) {
-		const int attribute_value_int = attribute_value.to_int();
-		if (attribute_value_int == 0) {
-			continue;
-		}
-
-		attribute_values_int_map[attribute] = attribute_value_int;
-	}
-
-	return archimedes::map::to_qvariant_list(attribute_values_int_map);
+	return archimedes::map::to_int_qvariant_list(this->get_attribute_values(), true);
 }
 
 const decimillesimal_int &domain_game_data::get_attribute_value(const domain_attribute *attribute) const
@@ -2515,17 +2505,7 @@ QString domain_game_data::get_attribute_modifier_string(const metternich::domain
 
 QVariantList domain_game_data::get_site_attribute_values_qvariant_list() const
 {
-	data_entry_map<site_attribute, int> attribute_values_int_map;
-	for (const auto &[attribute, attribute_value] : this->get_site_attribute_values()) {
-		const int attribute_value_int = attribute_value.to_int();
-		if (attribute_value_int == 0) {
-			continue;
-		}
-
-		attribute_values_int_map[attribute] = attribute_value_int;
-	}
-
-	return archimedes::map::to_qvariant_list(attribute_values_int_map);
+	return archimedes::map::to_int_qvariant_list(this->get_site_attribute_values(), true);
 }
 
 const decimillesimal_int &domain_game_data::get_site_attribute_value(const site_attribute *attribute) const
