@@ -640,7 +640,7 @@ void domain_game_data::collect_regency()
 
 void domain_game_data::do_stability()
 {
-	for (const auto &[attribute, attribute_value] : this->get_attribute_values()) {
+	for (const domain_attribute *attribute : domain_attribute::get_all()) {
 		if (!attribute->is_stability()) {
 			continue;
 		}
@@ -652,7 +652,7 @@ void domain_game_data::do_stability()
 			//decrease unrest by increasing province loyalty
 			this->change_province_loyalty(1);
 		} else {
-			const int target_failure_quantity = roll_result - this->get_attribute_check_chance(attribute, 0);
+			const int target_failure_quantity = roll_result - this->get_attribute_check_target(attribute, 0);
 			if (target_failure_quantity >= 5) {
 				static constexpr dice unrest_dice(1, 4);
 				this->change_province_loyalty(-random::get()->roll_dice(unrest_dice));
