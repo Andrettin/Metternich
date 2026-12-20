@@ -29,7 +29,6 @@ public:
 		if constexpr (std::is_same_v<scope_type, const site>) {
 			co_await scope->get_game_data()->change_attribute_value(this->attribute, (this->value * multiplier).to_int());
 		} else {
-			assert_throw(this->value_dice.is_null());
 			co_await scope->get_game_data()->change_site_attribute_value(this->attribute, (this->value * multiplier).to_int());
 		}
 	}
