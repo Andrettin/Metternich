@@ -710,6 +710,7 @@ set(script_condition_HDRS
 	src/script/condition/any_subject_domain_condition.h
 	src/script/condition/artillery_condition.h
 	src/script/condition/attacking_commander_condition.h
+	src/script/condition/attribute_check_chance_condition.h
 	src/script/condition/available_employment_condition.h
 	src/script/condition/can_gain_building_class_condition.h
 	src/script/condition/can_gain_technology_condition.h
