@@ -59,6 +59,11 @@ public:
 		return std::format("{} {}: {}", value > 0 ? "Gain" : "Lose", this->get_base_string(scope), this->trait->get_name(scope ? scope->get_species() : nullptr, scope ? scope->get_gender() : gender::none));
 	}
 
+	virtual bool is_mergeable() const override
+	{
+		return false;
+	}
+
 private:
 	const metternich::trait *trait = nullptr;
 };

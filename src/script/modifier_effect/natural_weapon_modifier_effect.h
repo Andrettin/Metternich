@@ -81,6 +81,11 @@ public:
 		return std::format("{} {}: {}", value > 0 ? "Gain" : "Lose", this->get_base_string(scope), this->natural_weapon_type->get_name());
 	}
 
+	virtual bool is_mergeable() const override
+	{
+		return false;
+	}
+
 private:
 	const metternich::item_type *natural_weapon_type = nullptr;
 };

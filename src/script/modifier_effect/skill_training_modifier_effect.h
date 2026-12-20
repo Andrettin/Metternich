@@ -17,6 +17,8 @@ public:
 	{
 		this->skill = skill::get(value);
 		assert_throw(this->skill->is_trained_only());
+
+		this->value = decimillesimal_int(1);
 	}
 
 	virtual const std::string &get_identifier() const override
