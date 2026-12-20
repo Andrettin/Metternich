@@ -106,17 +106,7 @@ commodity_map<decimillesimal_int> law::get_commodity_costs_for_domain(const doma
 QString law::get_commodity_costs_for_domain_qstring(const metternich::domain *domain) const
 {
 	const commodity_map<decimillesimal_int> costs = this->get_commodity_costs_for_domain(domain);
-
-	std::string str;
-
-	for (const auto &[commodity, cost] : costs) {
-		if (!str.empty()) {
-			str += ", ";
-		}
-
-		str += commodity->value_to_string(cost, false);
-	}
-
+	const std::string str = commodity::costs_to_string(costs, ", ");
 	return QString::fromStdString(str);
 }
 

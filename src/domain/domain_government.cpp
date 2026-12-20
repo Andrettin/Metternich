@@ -21,6 +21,7 @@
 #include "domain/office.h"
 #include "domain/succession_gender_type.h"
 #include "domain/succession_type.h"
+#include "economy/commodity.h"
 #include "economy/province_taxation_type.h"
 #include "engine_interface.h"
 #include "game/domain_event.h"
@@ -974,16 +975,16 @@ void domain_government::set_appointed_office_holder(const office *office, const 
 
 	//restore the appointment costs of the previous appointee, unless the appointment is being cleared because they've become the office holder
 	if (old_appointee != nullptr && old_appointee != this->get_office_holder(office)) {
-		const commodity_map<int> commodity_costs = this->get_advisor_commodity_costs(office);
+		const commodity_map<decimillesimal_int> commodity_costs = this->get_advisor_commodity_costs(office, old_appointee);
 		for (const auto &[commodity, cost] : commodity_costs) {
-			this->domain->get_economy()->change_stored_commodity(commodity, decimillesimal_int(cost));
+			this->domain->get_economy()->change_stored_commodity(commodity, cost);
 		}
 	}
 
 	if (character != nullptr) {
-		const commodity_map<int> commodity_costs = this->get_advisor_commodity_costs(office);
+		const commodity_map<decimillesimal_int> commodity_costs = this->get_advisor_commodity_costs(office, character);
 		for (const auto &[commodity, cost] : commodity_costs) {
-			this->domain->get_economy()->change_stored_commodity(commodity, decimillesimal_int(-cost));
+			this->domain->get_economy()->change_stored_commodity(commodity, -cost);
 		}
 
 		this->appointed_office_holders[office] = character;
@@ -1181,9 +1182,12 @@ bool domain_government::can_appoint_office_holder(const office *office, const ch
 		return false;
 	}
 
-	const commodity_map<int> commodity_costs = this->get_advisor_commodity_costs(office);
+	const metternich::character *appointee = this->get_appointed_office_holder(office);
+	commodity_map<decimillesimal_int> appointee_commodity_costs = appointee != nullptr ? this->get_advisor_commodity_costs(office, appointee) : commodity_map<decimillesimal_int>();
+	const commodity_map<decimillesimal_int> commodity_costs = this->get_advisor_commodity_costs(office, character);
 	for (const auto &[commodity, cost] : commodity_costs) {
-		if (this->domain->get_economy()->get_stored_commodity(commodity) < cost) {
+		const decimillesimal_int effective_cost = decimillesimal_int::max(cost - appointee_commodity_costs[commodity], decimillesimal_int(0));
+		if (this->domain->get_economy()->get_stored_commodity(commodity) < effective_cost) {
 			return false;
 		}
 	}
@@ -1270,21 +1274,28 @@ QVariantList domain_government::get_available_offices_qvariant_list() const
 	return container::to_qvariant_list(this->get_available_offices());
 }
 
-commodity_map<int> domain_government::get_advisor_commodity_costs(const office *office) const
+commodity_map<decimillesimal_int> domain_government::get_advisor_commodity_costs(const office *office, const character *character) const
 {
-	commodity_map<int> commodity_costs;
+	commodity_map<decimillesimal_int> commodity_costs;
 
 	if (office != nullptr && office->is_appointable()) {
-		//const int cost = this->get_advisor_cost();
-		//commodity_costs[defines::get()->get_advisor_commodity()] = cost;
+		decimillesimal_int cost = decimillesimal_int(character->get_game_data()->get_level()) / 4;
+		if (character->get_game_data()->get_caster_level() > 0) {
+			cost += 1; //additional cost if the character is a spellcaster
+		}
+
+		commodity_costs[defines::get()->get_wealth_commodity()] = cost;
+		commodity_costs[defines::get()->get_regency_commodity()] = cost;
 	}
 
 	return commodity_costs;
 }
 
-QVariantList domain_government::get_advisor_commodity_costs_qvariant_list(const office *office) const
+QString domain_government::get_advisor_commodity_costs_qstring(const office *office, const character *character) const
 {
-	return archimedes::map::to_qvariant_list(this->get_advisor_commodity_costs(office));
+	const commodity_map<decimillesimal_int> costs = this->get_advisor_commodity_costs(office, character);
+	const std::string str = commodity::costs_to_string(costs, "\n\t");
+	return QString::fromStdString(str);
 }
 
 bool domain_government::can_have_appointable_offices() const

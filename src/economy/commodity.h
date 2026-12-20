@@ -77,6 +77,8 @@ public:
 	static void parse_values(const gsml_data &scope, commodity_map<decimillesimal_int> &values);
 	static commodity_map<decimillesimal_int> weights_to_costs(const decimillesimal_int &wealth_cost, const commodity_map<int> &commodity_cost_weights);
 
+	static std::string costs_to_string(const commodity_map<decimillesimal_int> &costs, const std::string_view separator);
+
 private:
 	static inline std::map<food_type, std::vector<const commodity *>> food_type_commodities;
 	static inline std::map<luxury_type, std::vector<const commodity *>> luxury_type_commodities;

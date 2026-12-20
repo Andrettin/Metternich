@@ -44,7 +44,7 @@ DialogBase {
 				tooltip: tooltip_string.length > 0 ? format_text(small_text(tooltip_string)) : ""
 				
 				readonly property var office_holder: model.modelData
-				readonly property string costs_string: costs_to_string(metternich.game.player_domain.game_data.government.get_advisor_commodity_costs_qvariant_list(office))
+				readonly property string costs_string: "Costs:\n\t" + metternich.game.player_domain.game_data.government.get_advisor_commodity_costs_qstring(office, office_holder)
 				readonly property string modifier_string: office_holder.game_data.get_office_modifier_qstring(metternich.game.player_domain, office)
 				readonly property string tooltip_string: costs_string + (costs_string.length > 0 && modifier_string.length > 0 ? "\n\n" : "") + modifier_string
 				

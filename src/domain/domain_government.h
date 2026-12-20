@@ -39,14 +39,11 @@ class domain_government final :
 	Q_PROPERTY(QVariantList office_holders READ get_office_holders_qvariant_list NOTIFY office_holders_changed)
 	Q_PROPERTY(QVariantList appointed_office_holders READ get_appointed_office_holders_qvariant_list NOTIFY appointed_office_holders_changed)
 	Q_PROPERTY(QVariantList available_offices READ get_available_offices_qvariant_list NOTIFY available_offices_changed)
-	Q_PROPERTY(int advisor_cost READ get_advisor_cost NOTIFY office_holders_changed)
 	Q_PROPERTY(const metternich::portrait* foreign_minister_portrait READ get_foreign_minister_portrait NOTIFY office_holders_changed)
 	Q_PROPERTY(const metternich::portrait* interior_minister_portrait READ get_interior_minister_portrait NOTIFY office_holders_changed)
 	Q_PROPERTY(const metternich::portrait* war_minister_portrait READ get_war_minister_portrait NOTIFY office_holders_changed)
 
 public:
-	static constexpr int base_advisor_cost = 80;
-
 	explicit domain_government(const metternich::domain *domain, const domain_game_data *game_data);
 	~domain_government();
 
@@ -175,23 +172,8 @@ public:
 	std::vector<const office *> get_appointable_available_offices() const;
 	QVariantList get_available_offices_qvariant_list() const;
 
-	int get_advisor_cost() const
-	{
-		int cost = 0;
-
-		const int advisor_count = static_cast<int>(this->get_office_holders().size() + this->get_appointed_office_holders().size()) - 1;
-
-		if (advisor_count <= 0) {
-			cost = domain_government::base_advisor_cost / 2;
-		} else {
-			cost = domain_government::base_advisor_cost * (advisor_count + 1);
-		}
-
-		return std::max(0, cost);
-	}
-
-	commodity_map<int> get_advisor_commodity_costs(const office *office) const;
-	Q_INVOKABLE QVariantList get_advisor_commodity_costs_qvariant_list(const metternich::office *office) const;
+	commodity_map<decimillesimal_int> get_advisor_commodity_costs(const office *office, const character *character) const;
+	Q_INVOKABLE QString get_advisor_commodity_costs_qstring(const metternich::office *office, const metternich::character *character) const;
 
 	bool can_have_appointable_offices() const;
 

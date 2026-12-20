@@ -63,6 +63,21 @@ commodity_map<decimillesimal_int> commodity::weights_to_costs(const decimillesim
 	return commodity_costs;
 }
 
+std::string commodity::costs_to_string(const commodity_map<decimillesimal_int> &costs, const std::string_view separator)
+{
+	std::string str;
+
+	for (const auto &[commodity, cost] : costs) {
+		if (!str.empty()) {
+			str += separator;
+		}
+
+		str += commodity->value_to_string(cost, false);
+	}
+
+	return str;
+}
+
 commodity::commodity(const std::string &identifier)
 	: named_data_entry(identifier), food_type(food_type::none)
 {
