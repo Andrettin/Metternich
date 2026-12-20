@@ -51,6 +51,11 @@ public:
 		return this->hit_dice;
 	}
 
+	virtual bool is_mergeable() const override
+	{
+		return false;
+	}
+
 private:
 	dice hit_dice;
 };

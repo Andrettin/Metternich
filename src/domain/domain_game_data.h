@@ -464,6 +464,7 @@ public:
 	int get_attribute_check_target(const domain_attribute *attribute, const int roll_modifier) const;
 	int calculate_attribute_check_chance(const domain_attribute *attribute, const int roll_modifier = 0) const;
 	int get_attribute_check_control_modifier() const;
+	Q_INVOKABLE QString get_attribute_modifier_string(const metternich::domain_attribute *attribute) const;
 
 	const data_entry_map<site_attribute, int> &get_site_attribute_values() const
 	{

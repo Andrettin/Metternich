@@ -8,6 +8,32 @@
 namespace metternich {
 
 template <typename scope_type>
+std::string modifier<scope_type>::get_merged_effects_string(const std::vector<std::pair<const modifier_effect<scope_type> *, decimillesimal_int>> &merged_effects, const scope_type *scope, const size_t indent, const bool ignore_decimals, const std::string_view separator)
+{
+	std::string str;
+	for (const auto &[modifier_effect, merged_value] : merged_effects) {
+		if (modifier_effect->is_hidden(scope)) {
+			continue;
+		}
+
+		if (modifier_effect->is_mergeable() && merged_value == 0) {
+			continue;
+		}
+
+		if (!str.empty()) {
+			str += separator;
+		}
+
+		if (modifier_effect->is_mergeable()) {
+			str += modifier_effect->get_value_string(scope, merged_value, indent, ignore_decimals, std::string(separator));
+		} else {
+			str += modifier_effect->get_string(scope, decimillesimal_int(1), indent, ignore_decimals, std::string(separator));
+		}
+	}
+	return str;
+}
+
+template <typename scope_type>
 modifier<scope_type>::modifier()
 {
 }
@@ -101,8 +127,28 @@ template <typename scope_type>
 bool modifier<scope_type>::has_positive_modifier_effect() const
 {
 	return std::ranges::any_of(this->get_modifier_effects(), [](const auto &modifier_effect) {
-		return !modifier_effect->is_negative(decimillesimal_int(1));
+		return !modifier_effect->is_negative(modifier_effect->get_value());
 	});
+}
+
+template <typename scope_type>
+void modifier<scope_type>::merge_effects(std::vector<std::pair<const modifier_effect<scope_type> *, decimillesimal_int>> &merged_effects, const scope_type *scope) const
+{
+	for (const auto &modifier_effect : this->get_modifier_effects()) {
+		bool found_existing = false;
+		if (modifier_effect->is_mergeable()) {
+			for (auto &[merged_effect, merged_effect_value] : merged_effects) {
+				if (merged_effect->get_identifier() == modifier_effect->get_identifier() && merged_effect->get_base_string(scope) == modifier_effect->get_base_string(scope)) {
+					found_existing = true;
+					merged_effect_value += modifier_effect->get_value();
+					break;
+				}
+			}
+		}
+		if (!found_existing) {
+			merged_effects.emplace_back(modifier_effect.get(), modifier_effect->get_value());
+		}
+	}
 }
 
 template class modifier<const character>;

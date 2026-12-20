@@ -40,9 +40,9 @@ public:
 		return "Militancy Modifier";
 	}
 
-	virtual bool is_negative(const decimillesimal_int &multiplier) const override
+	virtual bool is_negative(const decimillesimal_int &value) const override
 	{
-		return (this->value * multiplier) > 0;
+		return value > 0;
 	}
 
 	virtual bool are_decimals_relevant() const override

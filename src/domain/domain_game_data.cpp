@@ -2481,6 +2481,30 @@ int domain_game_data::get_attribute_check_control_modifier() const
 	return -holding_count;
 }
 
+QString domain_game_data::get_attribute_modifier_string(const metternich::domain_attribute *attribute) const
+{
+	std::vector<std::pair<const modifier_effect<const metternich::domain> *, decimillesimal_int>> merged_effects;
+
+	const int attribute_value = this->get_attribute_value(attribute).to_int();
+	for (int i = 0; i <= attribute_value; ++i) {
+		const modifier<const metternich::domain> *value_modifier = attribute->get_value_modifier(i);
+		if (value_modifier != nullptr) {
+			value_modifier->merge_effects(merged_effects, this->domain);
+		}
+	}
+
+	const int check_chance = this->get_attribute_check_chance(attribute);
+	for (int i = 0; i <= check_chance; ++i) {
+		const modifier<const metternich::domain> *check_chance_modifier = attribute->get_check_chance_modifier(i);
+		if (check_chance_modifier != nullptr) {
+			check_chance_modifier->merge_effects(merged_effects, this->domain);
+		}
+	}
+
+	const std::string str = modifier<const metternich::domain>::get_merged_effects_string(merged_effects, this->domain, 0, true, ", ");
+	return QString::fromStdString(str);
+}
+
 QVariantList domain_game_data::get_site_attribute_values_qvariant_list() const
 {
 	return archimedes::map::to_qvariant_list(this->get_site_attribute_values());

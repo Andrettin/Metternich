@@ -46,6 +46,11 @@ public:
 		return std::format("{} {}: {}", multiplier > 0 ? "Gain" : "Lose", this->get_base_string(scope), this->trait_type->get_name());
 	}
 
+	virtual bool is_mergeable() const override
+	{
+		return false;
+	}
+
 private:
 	const metternich::trait_type *trait_type = nullptr;
 };

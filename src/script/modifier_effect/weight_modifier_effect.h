@@ -35,11 +35,10 @@ public:
 		return "Weight";
 	}
 
-	virtual std::string get_number_string(const decimillesimal_int &multiplier, const bool ignore_decimals) const override
+	virtual std::string get_number_string(const decimillesimal_int &value, const bool ignore_decimals) const override
 	{
 		Q_UNUSED(ignore_decimals);
 
-		const decimillesimal_int value = this->get_multiplied_value(multiplier);
 		return std::format("{}{}", value >= 0 ? "+" : "0", string::from_weight(value.to_int(), false, preferences::get()->are_metric_measurements_enabled()));
 	}
 };

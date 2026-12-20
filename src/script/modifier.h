@@ -26,6 +26,8 @@ template <typename scope_type>
 class modifier final
 {
 public:
+	static std::string get_merged_effects_string(const std::vector<std::pair<const modifier_effect<scope_type> *, decimillesimal_int>> &merged_effects, const scope_type *scope, const size_t indent = 0, const bool ignore_decimals = true, const std::string_view separator = "\n");
+
 	modifier();
 	virtual ~modifier();
 
@@ -47,6 +49,8 @@ public:
 
 	void add_modifier_effect(std::unique_ptr<modifier_effect<scope_type>> &&modifier_effect);
 	bool has_positive_modifier_effect() const;
+
+	void merge_effects(std::vector<std::pair<const modifier_effect<scope_type> *, decimillesimal_int>> &merged_effects, const scope_type *scope) const;
 
 private:
 	std::vector<std::unique_ptr<modifier_effect<scope_type>>> modifier_effects;

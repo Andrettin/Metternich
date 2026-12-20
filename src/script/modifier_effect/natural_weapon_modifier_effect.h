@@ -72,13 +72,13 @@ public:
 		return "Natural Weapon";
 	}
 
-	virtual std::string get_string(const character *scope, const decimillesimal_int &multiplier, const size_t indent, const bool ignore_decimals, const std::string &separator) const override
+	virtual std::string get_value_string(const character *scope, const decimillesimal_int &value, const size_t indent, const bool ignore_decimals, const std::string &separator) const override
 	{
 		Q_UNUSED(indent);
 		Q_UNUSED(ignore_decimals);
 		Q_UNUSED(separator);
 
-		return std::format("{} {}: {}", (this->value * multiplier) > 0 ? "Gain" : "Lose", this->get_base_string(scope), this->natural_weapon_type->get_name());
+		return std::format("{} {}: {}", value > 0 ? "Gain" : "Lose", this->get_base_string(scope), this->natural_weapon_type->get_name());
 	}
 
 private:

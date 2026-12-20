@@ -53,6 +53,11 @@ public:
 		return this->scripted_modifier_effect->get_modifier().get_string(scope, multiplier, indent, ignore_decimals, separator);
 	}
 
+	virtual bool is_mergeable() const override
+	{
+		return false;
+	}
+
 private:
 	const scripted_modifier_effect_base<scope_type> *scripted_modifier_effect = nullptr;
 };

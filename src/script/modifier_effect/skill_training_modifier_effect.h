@@ -39,9 +39,9 @@ public:
 		return std::format("{} Training", this->skill->get_name(scope ? scope->get_species() : nullptr, scope ? scope->get_gender() : gender::none));
 	}
 
-	virtual std::string get_string(const character *scope, const decimillesimal_int &multiplier, const size_t indent, const bool ignore_decimals, const std::string &separator) const override
+	virtual std::string get_value_string(const character *scope, const decimillesimal_int &value, const size_t indent, const bool ignore_decimals, const std::string &separator) const override
 	{
-		Q_UNUSED(multiplier);
+		Q_UNUSED(value);
 		Q_UNUSED(indent);
 		Q_UNUSED(ignore_decimals);
 		Q_UNUSED(separator);

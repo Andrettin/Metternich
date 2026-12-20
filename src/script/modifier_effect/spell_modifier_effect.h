@@ -71,6 +71,11 @@ public:
 		}
 	}
 
+	virtual bool is_mergeable() const override
+	{
+		return false;
+	}
+
 private:
 	const metternich::spell *spell = nullptr;
 	int charges = 0;

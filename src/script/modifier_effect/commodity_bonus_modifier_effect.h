@@ -42,11 +42,10 @@ public:
 		}
 	}
 
-	virtual std::string get_number_string(const decimillesimal_int &multiplier, const bool ignore_decimals) const override
+	virtual std::string get_number_string(const decimillesimal_int &value, const bool ignore_decimals) const override
 	{
 		Q_UNUSED(ignore_decimals);
 
-		const decimillesimal_int value = this->get_multiplied_value(multiplier);
 		return (value >= 0 ? "+" : "") + this->commodity->value_to_string(value, false);
 	}
 
