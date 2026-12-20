@@ -181,6 +181,8 @@ void domain_game_data::process_gsml_scope(const gsml_data &scope)
 
 	if (tag == "attributes") {
 		scope.to_map(this->attribute_values);
+	} else if (tag == "attribute_check_chances") {
+		scope.to_map(this->attribute_check_chances);
 	} else if (tag == "site_attributes") {
 		scope.to_map(this->site_attribute_values);
 	} else if (tag == "provinces") {
@@ -285,6 +287,10 @@ gsml_data domain_game_data::to_gsml_data() const
 
 	if (!this->attribute_values.empty()) {
 		data.add_child(gsml_data::from_map(this->attribute_values, "attributes"));
+	}
+
+	if (!this->attribute_check_chances.empty()) {
+		data.add_child(gsml_data::from_map(this->attribute_check_chances, "attribute_check_chances"));
 	}
 
 	if (!this->site_attribute_values.empty()) {
