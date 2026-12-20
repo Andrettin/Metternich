@@ -22,7 +22,6 @@ class domain_attribute final : public named_data_entry, public data_type<domain_
 	Q_PROPERTY(archimedes::dice check_dice MEMBER check_dice READ get_check_dice NOTIFY changed)
 	Q_PROPERTY(bool taxable MEMBER taxable READ is_taxable NOTIFY changed)
 	Q_PROPERTY(bool law_enforcement MEMBER law_enforcement READ enforces_laws NOTIFY changed)
-	Q_PROPERTY(bool stability MEMBER stability READ is_stability NOTIFY changed)
 
 public:
 	static constexpr const char class_identifier[] = "domain_attribute";
@@ -53,11 +52,6 @@ public:
 	bool enforces_laws() const
 	{
 		return this->law_enforcement;
-	}
-
-	bool is_stability() const
-	{
-		return this->stability;
 	}
 
 	const modifier<const domain> *get_value_modifier(const int value) const
@@ -93,7 +87,6 @@ private:
 	dice check_dice;
 	bool taxable = false;
 	bool law_enforcement = false;
-	bool stability = false; //used for stability checks
 	std::map<int, std::unique_ptr<modifier<const domain>>> value_modifiers; //the domain modifiers applied for each value; these are cumulative
 	std::map<int, std::unique_ptr<modifier<const domain>>> check_chance_modifiers; //the domain modifiers applied for each check chance value; these are cumulative; they must not increase unrest or decrease domain attribute values for chances above 0%, or else there could be infinite recursion
 };

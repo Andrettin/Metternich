@@ -523,7 +523,6 @@ QCoro::Task<void> domain_game_data::do_turn()
 
 		this->collect_regency();
 		co_await this->get_economy()->do_production();
-		co_await this->do_stability();
 		co_await this->get_economy()->pay_maintenance();
 		co_await this->get_government()->do_law_enforcement();
 
@@ -648,31 +647,6 @@ void domain_game_data::collect_regency()
 	collected_regency = std::min(collected_regency, this->get_government()->get_ruler()->get_game_data()->get_reputation());
 
 	this->get_economy()->add_tributable_commodity(defines::get()->get_regency_commodity(), decimillesimal_int(collected_regency), income_transaction_type::tribute);
-}
-
-QCoro::Task<void> domain_game_data::do_stability()
-{
-	for (const domain_attribute *attribute : domain_attribute::get_all()) {
-		if (!attribute->is_stability()) {
-			continue;
-		}
-
-		//do stability check
-		int roll_result = 0;
-		const bool success = this->do_attribute_check(attribute, 0, &roll_result);
-		if (success) {
-			//decrease unrest by increasing province loyalty
-			co_await this->change_province_loyalty(1);
-		} else {
-			const int target_failure_quantity = roll_result - this->get_attribute_check_target(attribute, 0);
-			if (target_failure_quantity >= 5) {
-				static constexpr dice unrest_dice(1, 4);
-				co_await this->change_province_loyalty(-random::get()->roll_dice(unrest_dice));
-			} else {
-				co_await this->change_province_loyalty(-1);
-			}
-		}
-	}
 }
 
 void domain_game_data::check_item_slots()
