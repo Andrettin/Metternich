@@ -505,13 +505,11 @@ QCoro::Task<void> domain_game_data::do_turn()
 			co_await province->get_game_data()->do_turn();
 		}
 
-		if (game::get()->is_last_turn_of_quarter()) {
-			this->collect_regency();
-			co_await this->get_economy()->do_production();
-			this->do_stability();
-			co_await this->get_economy()->pay_maintenance();
-			this->get_government()->do_law_enforcement();
-		}
+		this->collect_regency();
+		co_await this->get_economy()->do_production();
+		this->do_stability();
+		co_await this->get_economy()->pay_maintenance();
+		this->get_government()->do_law_enforcement();
 
 		for (const character *character : this->get_characters()) {
 			if (!character->get_game_data()->is_ruler()) {
@@ -532,10 +530,8 @@ QCoro::Task<void> domain_game_data::do_turn()
 			co_await character->get_game_data()->decrement_scripted_modifiers();
 		}
 
-		if (game::get()->is_last_turn_of_quarter()) {
-			//fill item slots after AI characters have bought items, so that the player has a chance to buy items before they are snatched up by AI characters
-			this->check_item_slots();
-		}
+		//fill item slots after AI characters have bought items, so that the player has a chance to buy items before they are snatched up by AI characters
+		this->check_item_slots();
 
 		co_await this->get_military()->do_military_unit_recruitment();
 		co_await this->get_technology()->do_research();

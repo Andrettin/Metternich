@@ -530,15 +530,12 @@ QCoro::Task<void> character_game_data::initialize()
 
 void character_game_data::ply_trade()
 {
-
 	if (this->get_office() != nullptr) {
-		if (game::get()->is_last_turn_of_quarter()) {
-			//FIXME: this cost should be subtracted from the domain wealth, as maintenance
-			//FIXME: office holders should also cost regency as maintenance
-			static const decimillesimal_int gb_value = decimillesimal_int(1);
-			const decimillesimal_int income = gb_value * this->get_level() / 4;
-			this->change_wealth(income);
-		}
+		//FIXME: this cost should be subtracted from the domain wealth, as maintenance
+		//FIXME: office holders should also cost regency as maintenance
+		static const decimillesimal_int gb_value = decimillesimal_int(1);
+		const decimillesimal_int income = gb_value * this->get_level() / 4;
+		this->change_wealth(income);
 		return;
 	}
 
