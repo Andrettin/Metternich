@@ -1639,7 +1639,7 @@ bool site_game_data::do_attribute_check(const site_attribute *attribute, const i
 	return roll_result <= modified_attribute_value;
 }
 
-int site_game_data::get_attribute_check_chance(const site_attribute *attribute, const int roll_modifier) const
+int site_game_data::calculate_attribute_check_chance(const site_attribute *attribute, const int roll_modifier) const
 {
 	assert_throw(attribute != nullptr);
 

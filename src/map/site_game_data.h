@@ -319,7 +319,7 @@ public:
 	[[nodiscard]] QCoro::Task<void> add_attribute_roll_result(const site_attribute *attribute, const dice &dice, const int roll_result);
 	[[nodiscard]] QCoro::Task<void> remove_attribute_roll_result(const site_attribute *attribute, const dice &dice);
 	bool do_attribute_check(const site_attribute *attribute, const int roll_modifier) const;
-	int get_attribute_check_chance(const site_attribute *attribute, const int roll_modifier) const;
+	int calculate_attribute_check_chance(const site_attribute *attribute, const int roll_modifier) const;
 
 	const std::vector<qunique_ptr<building_slot>> &get_building_slots() const
 	{

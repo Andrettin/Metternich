@@ -2540,7 +2540,7 @@ bool character_game_data::do_attribute_check(const character_attribute *attribut
 	return roll_result <= modified_attribute_value;
 }
 
-int character_game_data::get_attribute_check_chance(const character_attribute *attribute, const int roll_modifier) const
+int character_game_data::calculate_attribute_check_chance(const character_attribute *attribute, const int roll_modifier) const
 {
 	assert_throw(attribute != nullptr);
 
