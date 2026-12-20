@@ -466,14 +466,14 @@ public:
 	int get_attribute_check_control_modifier() const;
 	Q_INVOKABLE QString get_attribute_modifier_string(const metternich::domain_attribute *attribute) const;
 
-	const data_entry_map<site_attribute, int> &get_site_attribute_values() const
+	const data_entry_map<site_attribute, decimillesimal_int> &get_site_attribute_values() const
 	{
 		return this->site_attribute_values;
 	}
 
 	QVariantList get_site_attribute_values_qvariant_list() const;
-	int get_site_attribute_value(const site_attribute *attribute) const;
-	[[nodiscard]] QCoro::Task<void> change_site_attribute_value(const site_attribute *attribute, const int change);
+	const decimillesimal_int &get_site_attribute_value(const site_attribute *attribute) const;
+	[[nodiscard]] QCoro::Task<void> change_site_attribute_value(const site_attribute *attribute, const decimillesimal_int &change);
 
 	const centesimal_int &get_consumption() const
 	{
@@ -894,7 +894,7 @@ private:
 	terrain_type_map<int> tile_terrain_counts;
 	data_entry_map<domain_attribute, decimillesimal_int> attribute_values;
 	data_entry_map<domain_attribute, int> attribute_check_chances;
-	data_entry_map<site_attribute, int> site_attribute_values;
+	data_entry_map<site_attribute, decimillesimal_int> site_attribute_values;
 	centesimal_int consumption;
 	int unrest = 0;
 	int score = 0;

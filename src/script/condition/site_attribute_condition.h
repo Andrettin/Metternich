@@ -7,11 +7,11 @@
 
 namespace metternich {
 
-class site_attribute_condition final : public numerical_condition<site, read_only_context>
+class site_attribute_condition final : public numerical_condition<site, read_only_context, decimillesimal_int>
 {
 public:
 	explicit site_attribute_condition(const site_attribute *attribute, const std::string &value, const gsml_operator condition_operator)
-		: numerical_condition<site, read_only_context>(value, condition_operator), attribute(attribute)
+		: numerical_condition<site, read_only_context, decimillesimal_int>(value, condition_operator), attribute(attribute)
 	{
 	}
 
@@ -21,7 +21,7 @@ public:
 		return class_identifier;
 	}
 
-	virtual int get_scope_value(const site *scope, const read_only_context &ctx) const override
+	virtual decimillesimal_int get_scope_value(const site *scope, const read_only_context &ctx) const override
 	{
 		Q_UNUSED(ctx);
 

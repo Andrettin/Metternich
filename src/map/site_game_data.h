@@ -307,15 +307,15 @@ public:
 	[[nodiscard]] QCoro::Task<void> remove_feature(const site_feature *feature);
 	[[nodiscard]] QCoro::Task<void> check_features();
 
-	const data_entry_map<site_attribute, int> &get_attribute_values() const
+	const data_entry_map<site_attribute, decimillesimal_int> &get_attribute_values() const
 	{
 		return this->attribute_values;
 	}
 
 	QVariantList get_attribute_values_qvariant_list() const;
 
-	int get_attribute_value(const site_attribute *attribute) const;
-	[[nodiscard]] QCoro::Task<void> change_attribute_value(const site_attribute *attribute, const int change);
+	const decimillesimal_int &get_attribute_value(const site_attribute *attribute) const;
+	[[nodiscard]] QCoro::Task<void> change_attribute_value(const site_attribute *attribute, const decimillesimal_int &change);
 	bool do_attribute_check(const site_attribute *attribute, const int roll_modifier) const;
 	int calculate_attribute_check_chance(const site_attribute *attribute, const int roll_modifier) const;
 
@@ -652,7 +652,7 @@ private:
 	bool resource_discovered = false;
 	std::vector<const route *> active_routes;
 	data_entry_set<site_feature> features;
-	data_entry_map<site_attribute, int> attribute_values;
+	data_entry_map<site_attribute, decimillesimal_int> attribute_values;
 	std::vector<qunique_ptr<building_slot>> building_slots;
 	building_slot_type_map<building_slot *> building_slot_map;
 	std::vector<qunique_ptr<population_unit>> population_units;

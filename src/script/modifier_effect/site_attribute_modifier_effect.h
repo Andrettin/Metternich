@@ -27,9 +27,9 @@ public:
 	[[nodiscard]] virtual QCoro::Task<void> apply_coro(const scope_type *scope, const decimillesimal_int &multiplier) const override
 	{
 		if constexpr (std::is_same_v<scope_type, const site>) {
-			co_await scope->get_game_data()->change_attribute_value(this->attribute, (this->value * multiplier).to_int());
+			co_await scope->get_game_data()->change_attribute_value(this->attribute, this->value * multiplier);
 		} else {
-			co_await scope->get_game_data()->change_site_attribute_value(this->attribute, (this->value * multiplier).to_int());
+			co_await scope->get_game_data()->change_site_attribute_value(this->attribute, this->value * multiplier);
 		}
 	}
 

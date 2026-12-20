@@ -1522,34 +1522,38 @@ QVariantList site_game_data::get_attribute_values_qvariant_list() const
 	return archimedes::map::to_qvariant_list(this->get_attribute_values());
 }
 
-int site_game_data::get_attribute_value(const site_attribute *attribute) const
+const decimillesimal_int &site_game_data::get_attribute_value(const site_attribute *attribute) const
 {
-	return archimedes::map::get_or_default(this->attribute_values, attribute);
+	static constexpr decimillesimal_int zero;
+	return archimedes::map::get_or_default(this->attribute_values, attribute, zero);
 }
 
-QCoro::Task<void> site_game_data::change_attribute_value(const site_attribute *attribute, const int change)
+QCoro::Task<void> site_game_data::change_attribute_value(const site_attribute *attribute, const decimillesimal_int &change)
 {
 	if (change == 0) {
 		co_return;
 	}
 
-	const int old_value = this->get_attribute_value(attribute);
+	const decimillesimal_int old_value = this->get_attribute_value(attribute);
 
-	const int new_value = (this->attribute_values[attribute] += change);
+	const decimillesimal_int new_value = (this->attribute_values[attribute] += change);
 
 	if (new_value == 0) {
 		this->attribute_values.erase(attribute);
 	}
 
+	const int old_value_int = old_value.to_int();
+	const int new_value_int = new_value.to_int();
+
 	if (change > 0) {
-		for (int i = old_value + 1; i <= new_value; ++i) {
+		for (int i = old_value_int + 1; i <= new_value_int; ++i) {
 			const modifier<const metternich::site> *value_modifier = attribute->get_value_modifier(i);
 			if (value_modifier != nullptr) {
 				co_await value_modifier->apply(this->site);
 			}
 		}
 	} else {
-		for (int i = old_value; i > new_value; --i) {
+		for (int i = old_value_int; i > new_value_int; --i) {
 			const modifier<const metternich::site> *value_modifier = attribute->get_value_modifier(i);
 			if (value_modifier != nullptr) {
 				co_await value_modifier->remove(this->site);
@@ -1572,7 +1576,7 @@ bool site_game_data::do_attribute_check(const site_attribute *attribute, const i
 		return false;
 	}
 
-	const int attribute_value = this->get_attribute_value(attribute);
+	const int attribute_value = this->get_attribute_value(attribute).to_int();
 	const int modified_attribute_value = attribute_value + roll_modifier;
 	return roll_result <= modified_attribute_value;
 }
@@ -1583,7 +1587,7 @@ int site_game_data::calculate_attribute_check_chance(const site_attribute *attri
 
 	static constexpr dice check_dice(1, 20);
 
-	int chance = this->get_attribute_value(attribute);
+	int chance = this->get_attribute_value(attribute).to_int();
 	chance += roll_modifier;
 
 	if (check_dice.get_sides() != 100) {
@@ -3228,7 +3232,7 @@ int site_game_data::get_skill_modifier(const skill *skill) const
 
 	for (const auto &[attribute, value] : this->get_attribute_values()) {
 		if (attribute->affects_skill(skill)) {
-			modifier += value;
+			modifier += value.to_int();
 		}
 	}
 

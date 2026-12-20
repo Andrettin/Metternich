@@ -2367,15 +2367,18 @@ QCoro::Task<void> domain_game_data::change_attribute_value(const domain_attribut
 	const int int_change = new_value.to_int() - old_value.to_int();
 	this->change_score(int_change * 10);
 
+	const int old_value_int = old_value.to_int();
+	const int new_value_int = new_value.to_int();
+
 	if (change > 0) {
-		for (int i = old_value.to_int() + 1; i <= new_value.to_int(); ++i) {
+		for (int i = old_value_int + 1; i <= new_value_int; ++i) {
 			const modifier<const metternich::domain> *value_modifier = attribute->get_value_modifier(i);
 			if (value_modifier != nullptr) {
 				co_await value_modifier->apply(this->domain);
 			}
 		}
 	} else {
-		for (int i = old_value.to_int(); i > new_value.to_int(); --i) {
+		for (int i = old_value_int; i > new_value_int; --i) {
 			const modifier<const metternich::domain> *value_modifier = attribute->get_value_modifier(i);
 			if (value_modifier != nullptr) {
 				co_await value_modifier->remove(this->domain);
@@ -2507,21 +2510,32 @@ QString domain_game_data::get_attribute_modifier_string(const metternich::domain
 
 QVariantList domain_game_data::get_site_attribute_values_qvariant_list() const
 {
-	return archimedes::map::to_qvariant_list(this->get_site_attribute_values());
+	data_entry_map<site_attribute, int> attribute_values_int_map;
+	for (const auto &[attribute, attribute_value] : this->get_site_attribute_values()) {
+		const int attribute_value_int = attribute_value.to_int();
+		if (attribute_value_int == 0) {
+			continue;
+		}
+
+		attribute_values_int_map[attribute] = attribute_value_int;
+	}
+
+	return archimedes::map::to_qvariant_list(attribute_values_int_map);
 }
 
-int domain_game_data::get_site_attribute_value(const site_attribute *attribute) const
+const decimillesimal_int &domain_game_data::get_site_attribute_value(const site_attribute *attribute) const
 {
-	return archimedes::map::get_or_default(this->site_attribute_values, attribute);
+	static constexpr decimillesimal_int zero;
+	return archimedes::map::get_or_default(this->site_attribute_values, attribute, zero);
 }
 
-QCoro::Task<void> domain_game_data::change_site_attribute_value(const site_attribute *attribute, const int change)
+QCoro::Task<void> domain_game_data::change_site_attribute_value(const site_attribute *attribute, const decimillesimal_int &change)
 {
 	if (change == 0) {
 		co_return;
 	}
 
-	const int new_value = (this->site_attribute_values[attribute] += change);
+	const decimillesimal_int new_value = (this->site_attribute_values[attribute] += change);
 
 	if (new_value == 0) {
 		this->site_attribute_values.erase(attribute);
