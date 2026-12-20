@@ -606,6 +606,10 @@ QCoro::Task<void> game::initialize()
 	for (const site *site : map::get()->get_sites()) {
 		co_await site->get_game_data()->initialize();
 	}
+
+	for (const domain *domain : domain::get_all()) {
+		co_await domain->get_game_data()->initialize();
+	}
 }
 
 QCoro::Task<void> game::apply_history(const QDate &start_date)

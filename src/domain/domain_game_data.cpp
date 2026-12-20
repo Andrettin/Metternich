@@ -386,6 +386,13 @@ gsml_data domain_game_data::to_gsml_data() const
 	return data;
 }
 
+QCoro::Task<void> domain_game_data::initialize()
+{
+	for (const domain_attribute *attribute : domain_attribute::get_all()) {
+		co_await this->on_attribute_check_chance_changed(attribute);
+	}
+}
+
 QCoro::Task<void> domain_game_data::apply_history(const QDate &start_date)
 {
 	const domain_history *domain_history = this->domain->get_history();
@@ -1845,6 +1852,10 @@ QCoro::Task<void> domain_game_data::change_holding_count(const int change)
 
 	this->holding_count += change;
 
+	for (const domain_attribute *attribute : domain_attribute::get_all()) {
+		co_await this->on_attribute_check_chance_changed(attribute);
+	}
+
 	for (const auto &[building, count] : this->holding_building_counts) {
 		if (building->get_weighted_domain_modifier() != nullptr) {
 			co_await building->get_weighted_domain_modifier()->apply(this->domain, decimillesimal_int(-count) / old_holding_count);
@@ -1861,10 +1872,6 @@ QCoro::Task<void> domain_game_data::change_holding_count(const int change)
 	}
 
 	this->change_domain_size(change);
-
-	for (const domain_attribute *attribute : domain_attribute::get_all()) {
-		co_await this->on_attribute_check_chance_changed(attribute);
-	}
 
 	//the holding count can affect attribute taxation (via the attribute check control modifier)
 	this->get_economy()->update_attribute_taxation();
@@ -2367,15 +2374,16 @@ QCoro::Task<void> domain_game_data::change_attribute_value(const domain_attribut
 		co_return;
 	}
 
-	co_await this->on_attribute_check_chance_about_to_change(attribute);
-
 	const decimillesimal_int old_value = this->get_attribute_value(attribute);
 
-	const decimillesimal_int new_value = (this->attribute_values[attribute] += change);
+	co_await this->on_attribute_check_chance_about_to_change(attribute);
 
+	const decimillesimal_int new_value = (this->attribute_values[attribute] += change);
 	if (new_value == 0) {
 		this->attribute_values.erase(attribute);
 	}
+
+	co_await this->on_attribute_check_chance_changed(attribute);
 
 	const int int_change = new_value.to_int() - old_value.to_int();
 	this->change_score(int_change * 10);
@@ -2395,8 +2403,6 @@ QCoro::Task<void> domain_game_data::change_attribute_value(const domain_attribut
 			}
 		}
 	}
-
-	co_await this->on_attribute_check_chance_changed(attribute);
 
 	if (attribute->is_taxable()) {
 		this->get_economy()->update_attribute_taxation();

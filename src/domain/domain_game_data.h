@@ -155,6 +155,8 @@ public:
 
 	gsml_data to_gsml_data() const;
 
+	[[nodiscard]] QCoro::Task<void> initialize();
+
 	[[nodiscard]] QCoro::Task<void> apply_history(const QDate &start_date);
 	[[nodiscard]] QCoro::Task<void> apply_ruler_history(const QDate &start_date);
 
