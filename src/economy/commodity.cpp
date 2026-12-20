@@ -72,7 +72,7 @@ std::string commodity::costs_to_string(const commodity_map<decimillesimal_int> &
 			str += separator;
 		}
 
-		str += commodity->value_to_string(cost, false);
+		str += commodity->value_to_string(cost, true);
 	}
 
 	return str;
