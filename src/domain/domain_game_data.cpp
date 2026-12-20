@@ -389,7 +389,10 @@ gsml_data domain_game_data::to_gsml_data() const
 QCoro::Task<void> domain_game_data::initialize()
 {
 	for (const domain_attribute *attribute : domain_attribute::get_all()) {
-		co_await this->on_attribute_check_chance_changed(attribute);
+		const modifier<const metternich::domain> *check_chance_modifier = attribute->get_check_chance_modifier(0);
+		if (check_chance_modifier != nullptr) {
+			co_await check_chance_modifier->apply(this->domain);
+		}
 	}
 }
 
@@ -1846,14 +1849,16 @@ QCoro::Task<void> domain_game_data::change_holding_count(const int change)
 
 	const int old_holding_count = this->get_holding_count();
 
+	data_entry_map<domain_attribute, int> old_attribute_check_chances;
 	for (const domain_attribute *attribute : domain_attribute::get_all()) {
-		co_await this->on_attribute_check_chance_about_to_change(attribute);
+		old_attribute_check_chances[attribute] = this->get_attribute_check_chance(attribute);
 	}
 
 	this->holding_count += change;
 
 	for (const domain_attribute *attribute : domain_attribute::get_all()) {
-		co_await this->on_attribute_check_chance_changed(attribute);
+		const int new_check_chance = this->calculate_attribute_check_chance(attribute);
+		co_await this->change_attribute_check_chance(attribute, new_check_chance - old_attribute_check_chances[attribute]);
 	}
 
 	for (const auto &[building, count] : this->holding_building_counts) {
@@ -2376,14 +2381,20 @@ QCoro::Task<void> domain_game_data::change_attribute_value(const domain_attribut
 
 	const decimillesimal_int old_value = this->get_attribute_value(attribute);
 
-	co_await this->on_attribute_check_chance_about_to_change(attribute);
+	data_entry_map<domain_attribute, int> old_attribute_check_chances;
+	for (const domain_attribute *attribute : domain_attribute::get_all()) {
+		old_attribute_check_chances[attribute] = this->get_attribute_check_chance(attribute);
+	}
 
 	const decimillesimal_int new_value = (this->attribute_values[attribute] += change);
 	if (new_value == 0) {
 		this->attribute_values.erase(attribute);
 	}
 
-	co_await this->on_attribute_check_chance_changed(attribute);
+	for (const domain_attribute *attribute : domain_attribute::get_all()) {
+		const int new_check_chance = this->calculate_attribute_check_chance(attribute);
+		co_await this->change_attribute_check_chance(attribute, new_check_chance - old_attribute_check_chances[attribute]);
+	}
 
 	const int int_change = new_value.to_int() - old_value.to_int();
 	this->change_score(int_change * 10);
@@ -2409,6 +2420,43 @@ QCoro::Task<void> domain_game_data::change_attribute_value(const domain_attribut
 	}
 
 	emit attribute_values_changed();
+}
+
+int domain_game_data::get_attribute_check_chance(const domain_attribute *attribute) const
+{
+	return archimedes::map::get_or_default(this->attribute_check_chances, attribute);
+}
+
+QCoro::Task<void> domain_game_data::change_attribute_check_chance(const domain_attribute *attribute, const int change)
+{
+	if (change == 0) {
+		co_return;
+	}
+
+	const int old_value = this->get_attribute_check_chance(attribute);
+
+	const int new_value = (this->attribute_check_chances[attribute] += change);
+	if (new_value == 0) {
+		this->attribute_check_chances.erase(attribute);
+	}
+
+	if (attribute->has_check_chance_modifiers()) {
+		if (change > 0) {
+			for (int i = old_value + 1; i <= new_value; ++i) {
+				const modifier<const metternich::domain> *check_chance_modifier = attribute->get_check_chance_modifier(i);
+				if (check_chance_modifier != nullptr) {
+					co_await check_chance_modifier->apply(this->domain);
+				}
+			}
+		} else {
+			for (int i = old_value; i > new_value; --i) {
+				const modifier<const metternich::domain> *check_chance_modifier = attribute->get_check_chance_modifier(i);
+				if (check_chance_modifier != nullptr) {
+					co_await check_chance_modifier->remove(this->domain);
+				}
+			}
+		}
+	}
 }
 
 bool domain_game_data::do_attribute_check(const domain_attribute *attribute, const int roll_modifier, int *roll_result_output) const
@@ -2440,7 +2488,7 @@ int domain_game_data::get_attribute_check_target(const domain_attribute *attribu
 	return modified_attribute_value;
 }
 
-int domain_game_data::get_attribute_check_chance(const domain_attribute *attribute, const int roll_modifier) const
+int domain_game_data::calculate_attribute_check_chance(const domain_attribute *attribute, const int roll_modifier) const
 {
 	assert_throw(attribute != nullptr);
 
@@ -2457,34 +2505,6 @@ int domain_game_data::get_attribute_check_chance(const domain_attribute *attribu
 	chance = std::max(chance, 5);
 
 	return chance;
-}
-
-QCoro::Task<void> domain_game_data::on_attribute_check_chance_about_to_change(const domain_attribute *attribute)
-{
-	if (attribute->has_check_chance_modifiers()) {
-		const int attribute_check_chance = this->get_attribute_check_chance(attribute);
-
-		for (int i = 0; i <= attribute_check_chance; ++i) {
-			const modifier<const metternich::domain> *check_chance_modifier = attribute->get_check_chance_modifier(i);
-			if (check_chance_modifier != nullptr) {
-				co_await check_chance_modifier->remove(this->domain);
-			}
-		}
-	}
-}
-
-QCoro::Task<void> domain_game_data::on_attribute_check_chance_changed(const domain_attribute *attribute)
-{
-	if (attribute->has_check_chance_modifiers()) {
-		const int attribute_check_chance = this->get_attribute_check_chance(attribute);
-
-		for (int i = 0; i <= attribute_check_chance; ++i) {
-			const modifier<const metternich::domain> *check_chance_modifier = attribute->get_check_chance_modifier(i);
-			if (check_chance_modifier != nullptr) {
-				co_await check_chance_modifier->apply(this->domain);
-			}
-		}
-	}
 }
 
 int domain_game_data::get_attribute_check_control_modifier() const
@@ -2545,14 +2565,16 @@ QCoro::Task<void> domain_game_data::set_unrest(const int unrest)
 		co_return;
 	}
 
+	data_entry_map<domain_attribute, int> old_attribute_check_chances;
 	for (const domain_attribute *attribute : domain_attribute::get_all()) {
-		co_await this->on_attribute_check_chance_about_to_change(attribute);
+		old_attribute_check_chances[attribute] = this->get_attribute_check_chance(attribute);
 	}
 
 	this->unrest = unrest;
 
 	for (const domain_attribute *attribute : domain_attribute::get_all()) {
-		co_await this->on_attribute_check_chance_changed(attribute);
+		const int new_check_chance = this->calculate_attribute_check_chance(attribute);
+		co_await this->change_attribute_check_chance(attribute, new_check_chance - old_attribute_check_chances[attribute]);
 	}
 
 	//unrest can affect attribute taxation

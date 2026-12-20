@@ -459,11 +459,11 @@ public:
 	QVariantList get_attribute_values_qvariant_list() const;
 	const decimillesimal_int &get_attribute_value(const domain_attribute *attribute) const;
 	[[nodiscard]] QCoro::Task<void> change_attribute_value(const domain_attribute *attribute, const decimillesimal_int &change);
+	int get_attribute_check_chance(const domain_attribute *attribute) const;
+	[[nodiscard]] QCoro::Task<void> change_attribute_check_chance(const domain_attribute *attribute, const int change);
 	bool do_attribute_check(const domain_attribute *attribute, const int roll_modifier, int *roll_result_output = nullptr) const;
 	int get_attribute_check_target(const domain_attribute *attribute, const int roll_modifier) const;
-	int get_attribute_check_chance(const domain_attribute *attribute, const int roll_modifier = 0) const;
-	[[nodiscard]] QCoro::Task<void> on_attribute_check_chance_about_to_change(const domain_attribute *attribute);
-	[[nodiscard]] QCoro::Task<void> on_attribute_check_chance_changed(const domain_attribute *attribute);
+	int calculate_attribute_check_chance(const domain_attribute *attribute, const int roll_modifier = 0) const;
 	int get_attribute_check_control_modifier() const;
 
 	const data_entry_map<site_attribute, int> &get_site_attribute_values() const
@@ -893,6 +893,7 @@ private:
 	QRect realm_text_rect;
 	terrain_type_map<int> tile_terrain_counts;
 	data_entry_map<domain_attribute, decimillesimal_int> attribute_values;
+	data_entry_map<domain_attribute, int> attribute_check_chances;
 	data_entry_map<site_attribute, int> site_attribute_values;
 	centesimal_int consumption;
 	int unrest = 0;

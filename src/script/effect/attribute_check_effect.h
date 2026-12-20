@@ -103,7 +103,7 @@ public:
 
 	virtual std::string get_assignment_string(scope_type *scope, const read_only_context &ctx, const size_t indent, const std::string &prefix) const override
 	{
-		std::string str = std::format("{} Check ({}% Chance)", this->attribute->get_name(), scope->get_game_data()->get_attribute_check_chance(this->attribute, this->roll_modifier));
+		std::string str = std::format("{} Check ({}% Chance)", this->attribute->get_name(), scope->get_game_data()->calculate_attribute_check_chance(this->attribute, this->roll_modifier));
 
 		if (this->roll_modifier != 0) {
 			str += "\n" + std::string(indent + 1, '\t') + std::format("Roll Modifier: {}", number::to_signed_string(this->roll_modifier));
