@@ -2486,7 +2486,7 @@ QString domain_game_data::get_attribute_modifier_string(const metternich::domain
 	std::vector<std::pair<const modifier_effect<const metternich::domain> *, decimillesimal_int>> merged_effects;
 
 	const int attribute_value = this->get_attribute_value(attribute).to_int();
-	for (int i = 0; i <= attribute_value; ++i) {
+	for (int i = 1; i <= attribute_value; ++i) {
 		const modifier<const metternich::domain> *value_modifier = attribute->get_value_modifier(i);
 		if (value_modifier != nullptr) {
 			value_modifier->merge_effects(merged_effects, this->domain);
