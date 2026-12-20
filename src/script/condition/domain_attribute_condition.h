@@ -7,11 +7,11 @@
 
 namespace metternich {
 
-class domain_attribute_condition final : public numerical_condition<domain, read_only_context>
+class domain_attribute_condition final : public numerical_condition<domain, read_only_context, decimillesimal_int>
 {
 public:
 	explicit domain_attribute_condition(const domain_attribute *attribute, const std::string &value, const gsml_operator condition_operator)
-		: numerical_condition<domain, read_only_context>(value, condition_operator), attribute(attribute)
+		: numerical_condition<domain, read_only_context, decimillesimal_int>(value, condition_operator), attribute(attribute)
 	{
 	}
 
@@ -21,11 +21,11 @@ public:
 		return class_identifier;
 	}
 
-	virtual int get_scope_value(const domain *scope, const read_only_context &ctx) const override
+	virtual decimillesimal_int get_scope_value(const domain *scope, const read_only_context &ctx) const override
 	{
 		Q_UNUSED(ctx);
 
-		return scope->get_game_data()->get_attribute_value(this->attribute).to_int();
+		return scope->get_game_data()->get_attribute_value(this->attribute);
 	}
 
 	virtual std::string get_value_name() const override
