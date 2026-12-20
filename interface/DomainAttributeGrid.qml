@@ -19,8 +19,8 @@ Grid {
 			text: number_string(attribute_value)
 			
 			readonly property var attribute: model.modelData
-			readonly property int attribute_value: attribute ? domain.game_data.get_attribute_value_int(attribute) : 0
-			readonly property string modifier_string: attribute ? domain.game_data.get_attribute_modifier_string(attribute) : ""
+			readonly property int attribute_value: attribute && domain ? domain.game_data.get_attribute_value_int(attribute) : 0
+			readonly property string modifier_string: attribute && domain ? domain.game_data.get_attribute_modifier_string(attribute) : ""
 		}
 	}
 	
