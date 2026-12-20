@@ -14,12 +14,13 @@ Grid {
 		model: domain && domain.game_data ? domain.game_data.attribute_values : []
 		
 		StatItem {
-			name: attribute ? attribute.name : ""
+			name: attribute ? format_text(attribute.name + "\t\t" + modifier_string) : ""
 			icon_identifier: attribute ? attribute.tiny_icon.identifier : ""
 			text: number_string(attribute_value)
 			
 			readonly property var attribute: model.modelData.key
 			readonly property int attribute_value: model.modelData.value
+			readonly property string modifier_string: domain.game_data.get_attribute_modifier_string(attribute)
 		}
 	}
 	
