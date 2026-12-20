@@ -493,31 +493,9 @@ public:
 	const decimillesimal_int &get_local_commodity_output(const commodity *commodity) const;
 	void change_local_commodity_output(const commodity *commodity, const decimillesimal_int &change);
 
-	const commodity_map<centesimal_int> &get_commodity_output_modifiers() const
+	virtual void on_commodity_output_modifier_changed(const commodity *commodity) override
 	{
-		return this->commodity_output_modifiers;
-	}
-
-	const centesimal_int &get_commodity_output_modifier(const commodity *commodity) const;
-
-	void set_commodity_output_modifier(const commodity *commodity, const centesimal_int &value)
-	{
-		if (value == this->get_commodity_output_modifier(commodity)) {
-			return;
-		}
-
-		if (value == 0) {
-			this->commodity_output_modifiers.erase(commodity);
-		} else {
-			this->commodity_output_modifiers[commodity] = value;
-		}
-
 		this->calculate_site_commodity_output(commodity);
-	}
-
-	void change_commodity_output_modifier(const commodity *commodity, const centesimal_int &change)
-	{
-		this->set_commodity_output_modifier(commodity, this->get_commodity_output_modifier(commodity) + change);
 	}
 
 	virtual void on_throughput_modifier_changed() override;
@@ -716,7 +694,6 @@ private:
 	military_unit_type_map<int> military_unit_recruitment_counts;
 	std::vector<civilian_unit *> civilian_units;
 	commodity_map<decimillesimal_int> local_commodity_outputs;
-	commodity_map<centesimal_int> commodity_output_modifiers;
 	commodity_map<std::map<int, int>> commodity_bonuses_for_tile_thresholds;
 	decimillesimal_int province_level_taxation; //taxation from the province level
 	site_map<decimillesimal_int> taxes_by_holding; //taxes paid to different holdings in the province

@@ -40,6 +40,8 @@ bool production_location::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->employment_capacity_modifiers);
 	} else if (tag == "commodity_throughput_modifiers") {
 		scope.to_map(this->commodity_throughput_modifiers);
+	} else if (tag == "commodity_output_modifiers") {
+		scope.to_map(this->commodity_output_modifiers);
 	} else {
 		return false;
 	}
@@ -57,6 +59,10 @@ void production_location::to_gsml_data(gsml_data &data) const
 
 	if (!this->commodity_throughput_modifiers.empty()) {
 		data.add_child(gsml_data::from_map(this->commodity_throughput_modifiers, "commodity_throughput_modifiers"));
+	}
+
+	if (!this->commodity_output_modifiers.empty()) {
+		data.add_child(gsml_data::from_map(this->commodity_output_modifiers, "commodity_output_modifiers"));
 	}
 }
 
@@ -111,6 +117,12 @@ void production_location::set_commodity_throughput_modifier(const commodity *com
 	}
 
 	this->on_commodity_throughput_modifier_changed(commodity);
+}
+
+const centesimal_int &production_location::get_commodity_output_modifier(const commodity *commodity) const
+{
+	static constexpr centesimal_int zero;
+	return archimedes::map::get_or_default(this->commodity_output_modifiers, commodity, zero);
 }
 
 }

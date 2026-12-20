@@ -70,10 +70,43 @@ public:
 		Q_UNUSED(commodity);
 	}
 
+	const commodity_map<centesimal_int> &get_commodity_output_modifiers() const
+	{
+		return this->commodity_output_modifiers;
+	}
+
+	const centesimal_int &get_commodity_output_modifier(const commodity *commodity) const;
+
+	void set_commodity_output_modifier(const commodity *commodity, const centesimal_int &value)
+	{
+		if (value == this->get_commodity_output_modifier(commodity)) {
+			return;
+		}
+
+		if (value == 0) {
+			this->commodity_output_modifiers.erase(commodity);
+		} else {
+			this->commodity_output_modifiers[commodity] = value;
+		}
+
+		this->on_commodity_output_modifier_changed(commodity);
+	}
+
+	void change_commodity_output_modifier(const commodity *commodity, const centesimal_int &change)
+	{
+		this->set_commodity_output_modifier(commodity, this->get_commodity_output_modifier(commodity) + change);
+	}
+
+	virtual void on_commodity_output_modifier_changed(const commodity *commodity)
+	{
+		Q_UNUSED(commodity);
+	}
+
 private:
 	data_entry_map<employment_capacity_type, int64_t> employment_capacity_modifiers;
 	int throughput_modifier = 0;
 	commodity_map<int> commodity_throughput_modifiers;
+	commodity_map<centesimal_int> commodity_output_modifiers;
 };
 
 }

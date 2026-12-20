@@ -181,8 +181,6 @@ void province_game_data::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->military_unit_recruitment_counts);
 	} else if (tag == "local_commodity_outputs") {
 		scope.to_map(this->local_commodity_outputs);
-	} else if (tag == "commodity_output_modifiers") {
-		scope.to_map(this->commodity_output_modifiers);
 	} else if (tag == "commodity_bonuses_for_tile_thresholds") {
 		scope.to_map(this->commodity_bonuses_for_tile_thresholds);
 	} else if (tag == "taxes_by_holding") {
@@ -321,10 +319,6 @@ gsml_data province_game_data::to_gsml_data() const
 
 	if (!this->local_commodity_outputs.empty()) {
 		data.add_child(gsml_data::from_map(this->local_commodity_outputs, "local_commodity_outputs"));
-	}
-
-	if (!this->commodity_output_modifiers.empty()) {
-		data.add_child(gsml_data::from_map(this->commodity_output_modifiers, "commodity_output_modifiers"));
 	}
 
 	if (!this->commodity_bonuses_for_tile_thresholds.empty()) {
@@ -2813,12 +2807,6 @@ void province_game_data::change_local_commodity_output(const commodity *commodit
 	if (output == 0) {
 		this->local_commodity_outputs.erase(commodity);
 	}
-}
-
-const centesimal_int &province_game_data::get_commodity_output_modifier(const commodity *commodity) const
-{
-	static constexpr centesimal_int zero;
-	return archimedes::map::get_or_default(this->commodity_output_modifiers, commodity, zero);
 }
 
 void province_game_data::on_throughput_modifier_changed()

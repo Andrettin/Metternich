@@ -535,31 +535,11 @@ public:
 	void set_commodity_output(const commodity *commodity, const decimillesimal_int &output);
 	void calculate_commodity_outputs();
 
-	const commodity_map<centesimal_int> &get_commodity_output_modifiers() const
+	virtual void on_commodity_output_modifier_changed(const commodity *commodity) override
 	{
-		return this->commodity_output_modifiers;
-	}
-
-	const centesimal_int &get_commodity_output_modifier(const commodity *commodity) const;
-
-	void set_commodity_output_modifier(const commodity *commodity, const centesimal_int &value)
-	{
-		if (value == this->get_commodity_output_modifier(commodity)) {
-			return;
-		}
-
-		if (value == 0) {
-			this->commodity_output_modifiers.erase(commodity);
-		} else {
-			this->commodity_output_modifiers[commodity] = value;
-		}
+		Q_UNUSED(commodity);
 
 		this->calculate_commodity_outputs();
-	}
-
-	void change_commodity_output_modifier(const commodity *commodity, const centesimal_int &change)
-	{
-		this->set_commodity_output_modifier(commodity, this->get_commodity_output_modifier(commodity) + change);
 	}
 
 	int get_total_commodity_throughput_modifier(const commodity *commodity) const;
@@ -710,7 +690,6 @@ private:
 	data_entry_map<employment_capacity_type, int64_t> employment_capacities;
 	commodity_map<decimillesimal_int> base_commodity_outputs;
 	commodity_map<decimillesimal_int> commodity_outputs;
-	commodity_map<centesimal_int> commodity_output_modifiers;
 	decimillesimal_int holding_level_income; //income from the holding's level
 	site_map<decimillesimal_int> taxes_by_holding; //taxes paid to different holdings in the same province
 	int trade_efficiency_modifier = 0;

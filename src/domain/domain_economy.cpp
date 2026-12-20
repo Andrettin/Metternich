@@ -123,8 +123,6 @@ void domain_economy::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->max_commodity_storages);
 	} else if (tag == "population_strata_tax_rates") {
 		scope.to_map(this->population_strata_tax_rates);
-	} else if (tag == "commodity_output_modifiers") {
-		scope.to_map(this->commodity_output_modifiers);
 	} else if (tag == "capital_commodity_output_modifiers") {
 		scope.to_map(this->capital_commodity_output_modifiers);
 	} else if (tag == "building_commodity_bonuses") {
@@ -188,10 +186,6 @@ gsml_data domain_economy::to_gsml_data() const
 
 	if (!this->population_strata_tax_rates.empty()) {
 		data.add_child(gsml_data::from_map(this->population_strata_tax_rates, "population_strata_tax_rates"));
-	}
-
-	if (!this->commodity_output_modifiers.empty()) {
-		data.add_child(gsml_data::from_map(this->commodity_output_modifiers, "commodity_output_modifiers"));
 	}
 
 	if (!this->capital_commodity_output_modifiers.empty()) {
@@ -1398,24 +1392,8 @@ void domain_economy::on_employment_capacity_modifier_changed(const employment_ca
 	}
 }
 
-const centesimal_int &domain_economy::get_commodity_output_modifier(const commodity *commodity) const
+void domain_economy::on_commodity_output_modifier_changed(const commodity *commodity)
 {
-	static constexpr centesimal_int zero;
-	return archimedes::map::get_or_default(this->commodity_output_modifiers, commodity, zero);
-}
-
-void domain_economy::set_commodity_output_modifier(const commodity *commodity, const centesimal_int &value)
-{
-	if (value == this->get_commodity_output_modifier(commodity)) {
-		return;
-	}
-
-	if (value == 0) {
-		this->commodity_output_modifiers.erase(commodity);
-	} else {
-		this->commodity_output_modifiers[commodity] = value;
-	}
-
 	this->calculate_site_commodity_output(commodity);
 }
 

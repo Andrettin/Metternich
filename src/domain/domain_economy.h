@@ -438,26 +438,6 @@ public:
 
 	virtual void on_employment_capacity_modifier_changed(const employment_capacity_type *capacity_type) override;
 
-	const commodity_map<centesimal_int> &get_commodity_output_modifiers() const
-	{
-		return this->commodity_output_modifiers;
-	}
-
-	const centesimal_int &get_commodity_output_modifier(const commodity *commodity) const;
-
-	Q_INVOKABLE int get_commodity_output_modifier(metternich::commodity *commodity) const
-	{
-		const metternich::commodity *const_commodity = commodity;
-		return this->get_commodity_output_modifier(const_commodity).to_int();
-	}
-
-	void set_commodity_output_modifier(const commodity *commodity, const centesimal_int &value);
-
-	void change_commodity_output_modifier(const commodity *commodity, const centesimal_int &change)
-	{
-		this->set_commodity_output_modifier(commodity, this->get_commodity_output_modifier(commodity) + change);
-	}
-
 	const commodity_map<centesimal_int> &get_capital_commodity_output_modifiers() const
 	{
 		return this->capital_commodity_output_modifiers;
@@ -470,6 +450,8 @@ public:
 	{
 		this->set_capital_commodity_output_modifier(commodity, this->get_capital_commodity_output_modifier(commodity) + change);
 	}
+
+	virtual void on_commodity_output_modifier_changed(const commodity *commodity) override;
 
 	virtual void on_throughput_modifier_changed() override;
 	virtual void on_commodity_throughput_modifier_changed(const commodity *commodity) override;
@@ -596,7 +578,6 @@ private:
 	commodity_map<decimillesimal_int> offers;
 	commodity_map<int> commodity_needs;
 	std::map<population_strata, int> population_strata_tax_rates;
-	commodity_map<centesimal_int> commodity_output_modifiers;
 	commodity_map<centesimal_int> capital_commodity_output_modifiers;
 	building_type_map<commodity_map<int>> building_commodity_bonuses;
 	commodity_map<std::map<int, int>> commodity_bonuses_for_tile_thresholds;

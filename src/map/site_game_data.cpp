@@ -215,8 +215,6 @@ void site_game_data::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->base_commodity_outputs);
 	} else if (tag == "commodity_outputs") {
 		scope.to_map(this->commodity_outputs);
-	} else if (tag == "commodity_output_modifiers") {
-		scope.to_map(this->commodity_output_modifiers);
 	} else if (tag == "taxes_by_holding") {
 		scope.to_map(this->taxes_by_holding);
 	} else if (tag == "homed_characters") {
@@ -372,10 +370,6 @@ gsml_data site_game_data::to_gsml_data() const
 
 	if (!this->commodity_outputs.empty()) {
 		data.add_child(gsml_data::from_map(this->commodity_outputs, "commodity_outputs"));
-	}
-
-	if (!this->commodity_output_modifiers.empty()) {
-		data.add_child(gsml_data::from_map(this->commodity_output_modifiers, "commodity_output_modifiers"));
 	}
 
 	if (!this->taxes_by_holding.empty()) {
@@ -3081,12 +3075,6 @@ void site_game_data::calculate_commodity_outputs()
 
 		this->set_commodity_output(commodity, output);
 	}
-}
-
-const centesimal_int &site_game_data::get_commodity_output_modifier(const commodity *commodity) const
-{
-	static constexpr centesimal_int zero;
-	return archimedes::map::get_or_default(this->commodity_output_modifiers, commodity, zero);
 }
 
 void site_game_data::on_throughput_modifier_changed()
