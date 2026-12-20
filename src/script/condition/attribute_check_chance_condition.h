@@ -46,7 +46,7 @@ public:
 	{
 		Q_UNUSED(ctx);
 
-		return scope->get_game_data()->get_attribute_check_chance(this->attribute);
+		return scope->get_game_data()->calculate_attribute_check_chance(this->attribute, 0);
 	}
 
 	virtual std::string get_base_value_string() const override

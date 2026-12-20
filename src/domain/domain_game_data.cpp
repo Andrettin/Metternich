@@ -1855,16 +1855,11 @@ QCoro::Task<void> domain_game_data::change_holding_count(const int change)
 
 	const int old_holding_count = this->get_holding_count();
 
-	data_entry_map<domain_attribute, int> old_attribute_check_chances;
-	for (const domain_attribute *attribute : domain_attribute::get_all()) {
-		old_attribute_check_chances[attribute] = this->get_attribute_check_chance(attribute);
-	}
-
 	this->holding_count += change;
 
 	for (const domain_attribute *attribute : domain_attribute::get_all()) {
 		const int new_check_chance = this->calculate_attribute_check_chance(attribute);
-		co_await this->change_attribute_check_chance(attribute, new_check_chance - old_attribute_check_chances[attribute]);
+		co_await this->change_attribute_check_chance(attribute, new_check_chance - this->get_attribute_check_chance(attribute));
 	}
 
 	for (const auto &[building, count] : this->holding_building_counts) {
@@ -2387,20 +2382,13 @@ QCoro::Task<void> domain_game_data::change_attribute_value(const domain_attribut
 
 	const decimillesimal_int old_value = this->get_attribute_value(attribute);
 
-	data_entry_map<domain_attribute, int> old_attribute_check_chances;
-	for (const domain_attribute *attribute : domain_attribute::get_all()) {
-		old_attribute_check_chances[attribute] = this->get_attribute_check_chance(attribute);
-	}
-
 	const decimillesimal_int new_value = (this->attribute_values[attribute] += change);
 	if (new_value == 0) {
 		this->attribute_values.erase(attribute);
 	}
 
-	for (const domain_attribute *attribute : domain_attribute::get_all()) {
-		const int new_check_chance = this->calculate_attribute_check_chance(attribute);
-		co_await this->change_attribute_check_chance(attribute, new_check_chance - old_attribute_check_chances[attribute]);
-	}
+	const int new_check_chance = this->calculate_attribute_check_chance(attribute);
+	co_await this->change_attribute_check_chance(attribute, new_check_chance - this->get_attribute_check_chance(attribute));
 
 	const int int_change = new_value.to_int() - old_value.to_int();
 	this->change_score(int_change * 10);
@@ -2571,16 +2559,11 @@ QCoro::Task<void> domain_game_data::set_unrest(const int unrest)
 		co_return;
 	}
 
-	data_entry_map<domain_attribute, int> old_attribute_check_chances;
-	for (const domain_attribute *attribute : domain_attribute::get_all()) {
-		old_attribute_check_chances[attribute] = this->get_attribute_check_chance(attribute);
-	}
-
 	this->unrest = unrest;
 
 	for (const domain_attribute *attribute : domain_attribute::get_all()) {
 		const int new_check_chance = this->calculate_attribute_check_chance(attribute);
-		co_await this->change_attribute_check_chance(attribute, new_check_chance - old_attribute_check_chances[attribute]);
+		co_await this->change_attribute_check_chance(attribute, new_check_chance - this->get_attribute_check_chance(attribute));
 	}
 
 	//unrest can affect attribute taxation
