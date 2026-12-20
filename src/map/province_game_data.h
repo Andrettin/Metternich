@@ -548,6 +548,7 @@ public:
 	virtual void on_trade_power_modifier_changed(const int old_value, const int new_value) override;
 
 	int get_technology_category_spread_modifier(const technology_category *category) const;
+	int get_total_technology_category_spread_modifier(const technology_category *category) const;
 
 	void change_technology_category_spread_modifier(const technology_category *category, const int change)
 	{

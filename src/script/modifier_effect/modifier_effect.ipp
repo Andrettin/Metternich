@@ -277,8 +277,6 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<max_level_modifier_effect>(value);
 		} else if (key == "movement_speed_modifier") {
 			return std::make_unique<movement_speed_modifier_effect>(value);
-		} else if (key == "technology_spread_modifier") {
-			return std::make_unique<technology_spread_modifier_effect>(value);
 		}
 	} else if constexpr (std::is_same_v<scope_type, const site>) {
 		static const std::string level_suffix = "_level";
@@ -322,6 +320,8 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<fortification_defense_modifier_effect<scope_type>>(value);
 		} else if (key == "taxation_efficiency") {
 			return std::make_unique<taxation_efficiency_modifier_effect<scope_type>>(value);
+		} else if (key == "technology_spread_modifier") {
+			return std::make_unique<technology_spread_modifier_effect<scope_type>>(value);
 		} else if (key.ends_with(commodity_bonus_for_tile_threshold_suffix)) {
 			const size_t commodity_identifier_size = key.size() - commodity_bonus_for_tile_threshold_suffix.size();
 			const commodity *commodity = commodity::get(key.substr(0, commodity_identifier_size));
@@ -443,10 +443,6 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 		} else if (tag == "research_speed_modifier") {
 			modifier_effect = std::make_unique<research_speed_modifier_effect>();
 		}
-	} else if constexpr (std::is_same_v<scope_type, const province>) {
-		if (tag == "technology_spread_modifier") {
-			modifier_effect = std::make_unique<technology_spread_modifier_effect>();
-		}
 	} else if constexpr (std::is_same_v<scope_type, const site>) {
 		if (tag == "employment_capacity") {
 			modifier_effect = std::make_unique<employment_capacity_modifier_effect>();
@@ -456,6 +452,12 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 	if constexpr (std::is_same_v<scope_type, const character> || std::is_same_v<scope_type, const domain>) {
 		if (tag == "military_unit_stat") {
 			modifier_effect = std::make_unique<military_unit_stat_modifier_effect<scope_type>>();
+		}
+	}
+
+	if constexpr (std::is_same_v<scope_type, const domain> || std::is_same_v<scope_type, const province>) {
+		if (tag == "technology_spread_modifier") {
+			modifier_effect = std::make_unique<technology_spread_modifier_effect<scope_type>>();
 		}
 	}
 

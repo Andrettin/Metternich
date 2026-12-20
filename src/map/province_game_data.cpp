@@ -3042,6 +3042,11 @@ int province_game_data::get_technology_category_spread_modifier(const technology
 	return archimedes::map::get_or_default(this->technology_category_spread_modifiers, category);
 }
 
+int province_game_data::get_total_technology_category_spread_modifier(const technology_category *category) const
+{
+	return this->get_technology_category_spread_modifier(category) + (this->get_owner() != nullptr ? this->get_owner()->get_technology()->get_technology_category_spread_modifier(category) : 0);
+}
+
 decimillesimal_int province_game_data::get_movement_cost() const
 {
 	decimillesimal_int movement_cost = decimillesimal_int(this->get_terrain()->get_movement_cost());

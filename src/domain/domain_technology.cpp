@@ -81,6 +81,8 @@ void domain_technology::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->technology_subcategory_research_speed_modifiers);
 	} else if (tag == "technology_category_quarterly_researches") {
 		scope.to_map(this->technology_category_quarterly_researches);
+	} else if (tag == "technology_category_spread_modifiers") {
+		scope.to_map(this->technology_category_spread_modifiers);
 	} else {
 		throw std::runtime_error(std::format("Invalid domain technology scope: \"{}\".", tag));
 	}
@@ -124,6 +126,10 @@ gsml_data domain_technology::to_gsml_data() const
 
 	if (!this->technology_category_quarterly_researches.empty()) {
 		data.add_child(gsml_data::from_map(this->technology_category_quarterly_researches, "technology_category_quarterly_researches"));
+	}
+
+	if (!this->technology_category_spread_modifiers.empty()) {
+		data.add_child(gsml_data::from_map(this->technology_category_spread_modifiers, "technology_category_spread_modifiers"));
 	}
 
 	return data;
@@ -268,7 +274,7 @@ QCoro::Task<void> domain_technology::do_technology_spread()
 		}
 
 		for (auto &[technology, spread_bonus] : technology_spread_bonuses) {
-			const int spread_modifier = province->get_game_data()->get_technology_category_spread_modifier(technology->get_category());
+			const int spread_modifier = province->get_game_data()->get_total_technology_category_spread_modifier(technology->get_category());
 			if (spread_modifier != 0) {
 				spread_bonus *= 100 + spread_modifier;
 				spread_bonus /= 100;
@@ -1039,6 +1045,11 @@ void domain_technology::set_technology_category_quarterly_research(const technol
 	} else {
 		this->technology_category_quarterly_researches[category] = value;
 	}
+}
+
+int domain_technology::get_technology_category_spread_modifier(const technology_category *category) const
+{
+	return archimedes::map::get_or_default(this->technology_category_spread_modifiers, category);
 }
 
 }

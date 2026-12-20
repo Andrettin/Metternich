@@ -176,6 +176,17 @@ public:
 		this->set_technology_category_quarterly_research(category, this->get_technology_category_quarterly_research(category) + value);
 	}
 
+	int get_technology_category_spread_modifier(const technology_category *category) const;
+
+	void change_technology_category_spread_modifier(const technology_category *category, const int change)
+	{
+		const int new_value = (this->technology_category_spread_modifiers[category] += change);
+
+		if (new_value == 0) {
+			this->technology_category_spread_modifiers.erase(category);
+		}
+	}
+
 signals:
 	void technologies_changed();
 	void current_researches_changed();
@@ -195,6 +206,7 @@ private:
 	data_entry_map<technology_subcategory, centesimal_int> technology_subcategory_research_speed_modifiers;
 	int gain_technologies_known_by_others_count = 0;
 	data_entry_map<technology_category, int64_t> technology_category_quarterly_researches;
+	data_entry_map<technology_category, int> technology_category_spread_modifiers;
 	std::unique_ptr<QPromise<void>> technology_chosen_promise;
 };
 

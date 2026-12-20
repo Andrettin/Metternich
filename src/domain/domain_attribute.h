@@ -95,7 +95,7 @@ private:
 	bool law_enforcement = false;
 	bool stability = false; //used for stability checks
 	std::map<int, std::unique_ptr<modifier<const domain>>> value_modifiers; //the domain modifiers applied for each value; these are cumulative
-	std::map<int, std::unique_ptr<modifier<const domain>>> check_chance_modifiers; //the domain modifiers applied for each check chance value; these are cumulative
+	std::map<int, std::unique_ptr<modifier<const domain>>> check_chance_modifiers; //the domain modifiers applied for each check chance value; these are cumulative; they must not increase unrest or decrease domain attribute values for chances above 0%, or else there could be infinite recursion
 };
 
 }
