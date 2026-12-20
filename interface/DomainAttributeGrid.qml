@@ -11,15 +11,15 @@ Grid {
 	property var domain: null
 	
 	Repeater {
-		model: domain && domain.game_data ? domain.game_data.attribute_values : []
+		model: domain && domain.game_data ? metternich.get_domain_attributes() : []
 		
 		StatItem {
 			name: attribute ? format_text(attribute.name + (modifier_string.length > 0 ? ("\t\t" + modifier_string) : "")) : ""
 			icon_identifier: attribute ? attribute.tiny_icon.identifier : ""
 			text: number_string(attribute_value)
 			
-			readonly property var attribute: model.modelData.key
-			readonly property int attribute_value: model.modelData.value
+			readonly property var attribute: model.modelData
+			readonly property int attribute_value: attribute ? domain.game_data.get_attribute_value_int(attribute) : 0
 			readonly property string modifier_string: attribute ? domain.game_data.get_attribute_modifier_string(attribute) : ""
 		}
 	}
@@ -35,6 +35,6 @@ Grid {
 		name: "Unrest"
 		icon_identifier: "war"
 		text: domain && domain.game_data ? number_string(domain.game_data.unrest) : ""
-		visible: domain && domain.game_data && domain.game_data.unrest !== 0
+		visible: domain && domain.game_data && domain.game_data.unrest > 0
 	}
 }

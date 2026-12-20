@@ -2348,6 +2348,11 @@ const decimillesimal_int &domain_game_data::get_attribute_value(const domain_att
 	return archimedes::map::get_or_default(this->attribute_values, attribute, zero);
 }
 
+int domain_game_data::get_attribute_value_int(const metternich::domain_attribute *attribute) const
+{
+	return this->get_attribute_value(attribute).to_int();
+}
+
 QCoro::Task<void> domain_game_data::change_attribute_value(const domain_attribute *attribute, const decimillesimal_int &change)
 {
 	if (change == 0) {

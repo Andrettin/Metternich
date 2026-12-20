@@ -7,6 +7,7 @@
 #include "database/preferences.h"
 #include "domain/consulate.h"
 #include "domain/domain.h"
+#include "domain/domain_attribute.h"
 #include "domain/domain_game_data.h"
 #include "domain/domain_military.h"
 #include "domain/domain_tier.h"
@@ -203,6 +204,11 @@ QVariantList engine_interface::get_decisions(const QString &decision_type_str) c
 	}
 
 	return container::to_qvariant_list(decisions);
+}
+
+QVariantList engine_interface::get_domain_attributes() const
+{
+	return container::to_qvariant_list(domain_attribute::get_all());
 }
 
 const domain_tier_data *engine_interface::get_domain_tier_data(const metternich::domain_tier tier) const

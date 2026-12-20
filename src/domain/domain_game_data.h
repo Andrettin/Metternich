@@ -457,6 +457,7 @@ public:
 
 	QVariantList get_attribute_values_qvariant_list() const;
 	const decimillesimal_int &get_attribute_value(const domain_attribute *attribute) const;
+	Q_INVOKABLE int get_attribute_value_int(const metternich::domain_attribute *attribute) const;
 	[[nodiscard]] QCoro::Task<void> change_attribute_value(const domain_attribute *attribute, const decimillesimal_int &change);
 	int get_attribute_check_chance(const domain_attribute *attribute) const;
 	[[nodiscard]] QCoro::Task<void> change_attribute_check_chance(const domain_attribute *attribute, const int change);
