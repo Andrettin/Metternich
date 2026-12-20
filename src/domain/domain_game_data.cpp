@@ -508,6 +508,7 @@ QCoro::Task<void> domain_game_data::do_turn()
 		if (game::get()->is_last_turn_of_quarter()) {
 			this->collect_regency();
 			co_await this->get_economy()->do_production();
+			this->do_stability();
 			co_await this->get_economy()->pay_maintenance();
 			this->get_government()->do_law_enforcement();
 		}
@@ -635,6 +636,31 @@ void domain_game_data::collect_regency()
 	collected_regency = std::min(collected_regency, this->get_government()->get_ruler()->get_game_data()->get_reputation());
 
 	this->get_economy()->add_tributable_commodity(defines::get()->get_regency_commodity(), decimillesimal_int(collected_regency), income_transaction_type::tribute);
+}
+
+void domain_game_data::do_stability()
+{
+	for (const auto &[attribute, attribute_value] : this->get_attribute_values()) {
+		if (!attribute->is_stability()) {
+			continue;
+		}
+
+		//do stability check
+		int roll_result = 0;
+		const bool success = this->do_attribute_check(attribute, 0, &roll_result);
+		if (success) {
+			//decrease unrest by increasing province loyalty
+			this->change_province_loyalty(1);
+		} else {
+			const int target_failure_quantity = roll_result - this->get_attribute_check_chance(attribute, 0);
+			if (target_failure_quantity >= 5) {
+				static constexpr dice unrest_dice(1, 4);
+				this->change_province_loyalty(-random::get()->roll_dice(unrest_dice));
+			} else {
+				this->change_province_loyalty(-1);
+			}
+		}
+	}
 }
 
 void domain_game_data::check_item_slots()
@@ -2389,10 +2415,15 @@ bool domain_game_data::do_attribute_check(const domain_attribute *attribute, con
 		return true;
 	}
 
+	const int attribute_check_target = this->get_attribute_check_target(attribute, roll_modifier);
+	return roll_result <= attribute_check_target;
+}
+
+int domain_game_data::get_attribute_check_target(const domain_attribute *attribute, const int roll_modifier) const
+{
 	const int attribute_value = this->get_attribute_value(attribute).to_int();
 	const int modified_attribute_value = attribute_value + roll_modifier + this->get_attribute_check_control_modifier() - this->get_effective_unrest();
-
-	return roll_result <= modified_attribute_value;
+	return modified_attribute_value;
 }
 
 int domain_game_data::get_attribute_check_chance(const domain_attribute *attribute, const int roll_modifier) const

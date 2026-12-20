@@ -158,10 +158,10 @@ public:
 	[[nodiscard]] QCoro::Task<void> apply_history(const QDate &start_date);
 	[[nodiscard]] QCoro::Task<void> apply_ruler_history(const QDate &start_date);
 
-	[[nodiscard]]
-	QCoro::Task<void> do_turn();
+	[[nodiscard]] QCoro::Task<void> do_turn();
 
 	void collect_regency();
+	void do_stability();
 	void check_item_slots();
 	[[nodiscard]] QCoro::Task<void> do_population_growth();
 	void do_population_literacy_change();
@@ -458,6 +458,7 @@ public:
 	const decimillesimal_int &get_attribute_value(const domain_attribute *attribute) const;
 	[[nodiscard]] QCoro::Task<void> change_attribute_value(const domain_attribute *attribute, const decimillesimal_int &change);
 	bool do_attribute_check(const domain_attribute *attribute, const int roll_modifier, int *roll_result_output = nullptr) const;
+	int get_attribute_check_target(const domain_attribute *attribute, const int roll_modifier) const;
 	int get_attribute_check_chance(const domain_attribute *attribute, const int roll_modifier) const;
 	int get_attribute_check_control_modifier() const;
 

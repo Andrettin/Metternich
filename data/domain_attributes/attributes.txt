@@ -16,4 +16,5 @@ stability = {
 	name = "Stability"
 	tiny_icon = alliance_ring
 	check_dice = 1d20
+	stability = true
 }
