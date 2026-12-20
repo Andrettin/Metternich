@@ -3,6 +3,6 @@ discovery = {
 	icon = research
 	modifier = {
 		#fame = 1
-		lore = 1d4
+		lore = 2.5 #1d4 average
 	}
 }
