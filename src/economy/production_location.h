@@ -76,21 +76,7 @@ public:
 	}
 
 	const centesimal_int &get_commodity_output_modifier(const commodity *commodity) const;
-
-	void set_commodity_output_modifier(const commodity *commodity, const centesimal_int &value)
-	{
-		if (value == this->get_commodity_output_modifier(commodity)) {
-			return;
-		}
-
-		if (value == 0) {
-			this->commodity_output_modifiers.erase(commodity);
-		} else {
-			this->commodity_output_modifiers[commodity] = value;
-		}
-
-		this->on_commodity_output_modifier_changed(commodity);
-	}
+	void set_commodity_output_modifier(const commodity *commodity, const centesimal_int &value);
 
 	void change_commodity_output_modifier(const commodity *commodity, const centesimal_int &change)
 	{

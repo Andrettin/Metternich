@@ -125,4 +125,19 @@ const centesimal_int &production_location::get_commodity_output_modifier(const c
 	return archimedes::map::get_or_default(this->commodity_output_modifiers, commodity, zero);
 }
 
+void production_location::set_commodity_output_modifier(const commodity *commodity, const centesimal_int &value)
+{
+	if (value == this->get_commodity_output_modifier(commodity)) {
+		return;
+	}
+
+	if (value == 0) {
+		this->commodity_output_modifiers.erase(commodity);
+	} else {
+		this->commodity_output_modifiers[commodity] = value;
+	}
+
+	this->on_commodity_output_modifier_changed(commodity);
+}
+
 }
