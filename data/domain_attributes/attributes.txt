@@ -17,4 +17,33 @@ stability = {
 	tiny_icon = alliance_ring
 	check_dice = 1d20
 	stability = true
+	check_chance_modifiers = {
+		0 = { #minimal stability
+			trade_power_modifier = -3
+		}
+		14 = { #low stability
+			trade_power_modifier = 1
+		}
+		28 = { #medium-low stability
+			trade_power_modifier = 1
+		}
+		42 = { #medium stability
+			trade_power_modifier = 1
+		}
+		59 = { #medium-high stability
+			taxation_efficiency = 5
+			trade_power_modifier = 1
+			technology_spread_modifier = 5
+		}
+		73 = { #high stability
+			taxation_efficiency = 5
+			trade_power_modifier = 1
+			technology_spread_modifier = 5
+		}
+		87 = { #maximal stability
+			taxation_efficiency = 5
+			trade_power_modifier = 1
+			technology_spread_modifier = 5
+		}
+	}
 }
