@@ -276,12 +276,16 @@ QCoro::Task<void> domain_technology::do_technology_spread()
 		for (auto &[technology, spread_bonus] : technology_spread_bonuses) {
 			const int spread_modifier = province->get_game_data()->get_total_technology_category_spread_modifier(technology->get_category());
 			if (spread_modifier != 0) {
-				spread_bonus *= 100 + spread_modifier;
+				spread_bonus *= std::max(100 + spread_modifier, 0);
 				spread_bonus /= 100;
 			}
 		}
 
 		for (const auto &[technology, spread_bonus] : technology_spread_bonuses) {
+			if (spread_bonus <= 0) {
+				continue;
+			}
+
 			if (technology->get_spread_event() != nullptr) {
 				//this technology already has a spread event, so we don't need to use spread mechanics
 				continue;
