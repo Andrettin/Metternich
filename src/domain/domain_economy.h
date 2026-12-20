@@ -3,6 +3,7 @@
 #include "economy/commodity_container.h"
 #include "economy/production_location.h"
 #include "economy/resource_container.h"
+#include "economy/trade_location.h"
 #include "infrastructure/building_type_container.h"
 #include "util/centesimal_int.h"
 #include "util/decimillesimal_int.h"
@@ -28,7 +29,8 @@ enum class province_taxation_type;
 
 class domain_economy final :
 	public QObject,
-	public production_location
+	public production_location,
+	public trade_location
 {
 	Q_OBJECT
 
@@ -517,29 +519,8 @@ public:
 
 	void change_taxation_efficiency_modifier(const int change);
 
-	int get_trade_efficiency_modifier() const
-	{
-		return this->trade_efficiency_modifier;
-	}
-
-	void set_trade_efficiency_modifier(const int value);
-
-	void change_trade_efficiency_modifier(const int change)
-	{
-		this->set_trade_efficiency_modifier(this->get_trade_efficiency_modifier() + change);
-	}
-
-	int get_trade_power_modifier() const
-	{
-		return this->trade_power_modifier;
-	}
-
-	void set_trade_power_modifier(const int value);
-
-	void change_trade_power_modifier(const int change)
-	{
-		this->set_trade_power_modifier(this->get_trade_power_modifier() + change);
-	}
+	virtual void on_trade_efficiency_modifier_changed(const int old_value, const int new_value) override;
+	virtual void on_trade_power_modifier_changed(const int old_value, const int new_value) override;
 
 signals:
 	void resource_counts_changed();
@@ -586,8 +567,6 @@ private:
 	commodity_map<centesimal_int> capital_commodity_bonuses;
 	commodity_map<centesimal_int> capital_commodity_bonuses_per_population;
 	int taxation_efficiency_modifier = 0;
-	int trade_efficiency_modifier = 0;
-	int trade_power_modifier = 0;
 };
 
 }

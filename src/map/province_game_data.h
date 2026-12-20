@@ -5,6 +5,7 @@
 #include "economy/commodity_container.h"
 #include "economy/production_location.h"
 #include "economy/resource_container.h"
+#include "economy/trade_location.h"
 #include "map/site_container.h"
 #include "population/population_holder.h"
 #include "population/population_type_container.h"
@@ -66,7 +67,8 @@ class province_game_data final :
 	public scripted_modifier_scope<province_game_data, const metternich::province>,
 	public administrative_location,
 	public population_holder,
-	public production_location
+	public production_location,
+	public trade_location
 {
 	Q_OBJECT
 
@@ -545,30 +547,9 @@ public:
 	void change_taxation_efficiency_modifier(const int change);
 
 	int get_trade_efficiency() const;
-
-	int get_trade_efficiency_modifier() const
-	{
-		return this->trade_efficiency_modifier;
-	}
-
-	void set_trade_efficiency_modifier(const int value);
-
-	void change_trade_efficiency_modifier(const int change)
-	{
-		this->set_trade_efficiency_modifier(this->get_trade_efficiency_modifier() + change);
-	}
-
-	int get_trade_power_modifier() const
-	{
-		return this->trade_power_modifier;
-	}
-
-	void set_trade_power_modifier(const int value);
-
-	void change_trade_power_modifier(const int change)
-	{
-		this->set_trade_power_modifier(this->get_trade_power_modifier() + change);
-	}
+	virtual void on_trade_efficiency_modifier_about_to_change() override;
+	virtual void on_trade_efficiency_modifier_changed(const int old_value, const int new_value) override;
+	virtual void on_trade_power_modifier_changed(const int old_value, const int new_value) override;
 
 	int get_technology_category_spread_modifier(const technology_category *category) const;
 
@@ -699,8 +680,6 @@ private:
 	site_map<decimillesimal_int> taxes_by_holding; //taxes paid to different holdings in the province
 	decimillesimal_int tolls; //tolls paid to the province's owner
 	int taxation_efficiency_modifier = 0;
-	int trade_efficiency_modifier = 0;
-	int trade_power_modifier = 0;
 	data_entry_map<technology_category, int> technology_category_spread_modifiers;
 	int movement_speed_modifier = 0;
 };

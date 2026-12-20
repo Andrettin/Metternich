@@ -3,6 +3,7 @@
 #include "database/data_entry_container.h"
 #include "economy/commodity_container.h"
 #include "economy/production_location.h"
+#include "economy/trade_location.h"
 #include "infrastructure/building_slot_type_container.h"
 #include "map/site_container.h"
 #include "population/population_holder.h"
@@ -70,7 +71,8 @@ class site_game_data final :
 	public QObject,
 	public scripted_modifier_scope<site_game_data, const metternich::site>,
 	public population_holder,
-	public production_location
+	public production_location,
+	public trade_location
 {
 	Q_OBJECT
 
@@ -555,32 +557,11 @@ public:
 	void update_holding_level_income();
 
 	int get_trade_efficiency() const;
-
-	int get_trade_efficiency_modifier() const
-	{
-		return this->trade_efficiency_modifier;
-	}
-
-	void set_trade_efficiency_modifier(const int value);
-
-	void change_trade_efficiency_modifier(const int change)
-	{
-		this->set_trade_efficiency_modifier(this->get_trade_efficiency_modifier() + change);
-	}
-
+	virtual void on_trade_efficiency_modifier_about_to_change() override;
+	virtual void on_trade_efficiency_modifier_changed(const int old_value, const int new_value) override;
 	int get_trade_power() const;
-
-	int get_trade_power_modifier() const
-	{
-		return this->trade_power_modifier;
-	}
-
-	void set_trade_power_modifier(const int value);
-
-	void change_trade_power_modifier(const int change)
-	{
-		this->set_trade_power_modifier(this->get_trade_power_modifier() + change);
-	}
+	virtual void on_trade_power_modifier_about_to_change() override;
+	virtual void on_trade_power_modifier_changed(const int old_value, const int new_value) override;
 
 	int get_naval_range() const
 	{
@@ -692,8 +673,6 @@ private:
 	commodity_map<decimillesimal_int> commodity_outputs;
 	decimillesimal_int holding_level_income; //income from the holding's level
 	site_map<decimillesimal_int> taxes_by_holding; //taxes paid to different holdings in the same province
-	int trade_efficiency_modifier = 0;
-	int trade_power_modifier = 0;
 	int naval_range = 0; //how much naval range this holding provides
 	std::vector<army *> visiting_armies; //armies visiting this site
 	std::vector<const character *> homed_characters;

@@ -2,6 +2,7 @@
 
 #include "database/data_entry_container.h"
 #include "economy/commodity_container.h"
+#include "util/centesimal_int.h"
 
 namespace archimedes {
 	class gsml_data;

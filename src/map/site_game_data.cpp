@@ -137,15 +137,12 @@ void site_game_data::process_gsml_property(const gsml_property &property)
 		this->quarterly_population_growth_rate = decimillesimal_int(value);
 	} else if (key == "holding_level_income") {
 		this->holding_level_income = decimillesimal_int(value);
-	} else if (key == "trade_efficiency_modifier") {
-		this->trade_efficiency_modifier = std::stoi(value);
-	} else if (key == "trade_power_modifier") {
-		this->trade_power_modifier = std::stoi(value);
 	} else if (key == "naval_range") {
 		this->naval_range = std::stoi(value);
 	} else if (
 		!population_holder::process_gsml_property(property)
 		&& !production_location::process_gsml_property(property)
+		&& !trade_location::process_gsml_property(property)
 	) {
 		throw std::runtime_error(std::format("Invalid site game data property: \"{}\".", key));
 	}
@@ -376,14 +373,6 @@ gsml_data site_game_data::to_gsml_data() const
 		data.add_child(gsml_data::from_map(this->taxes_by_holding, "taxes_by_holding"));
 	}
 
-	if (this->get_trade_efficiency_modifier() != 0) {
-		data.add_property("trade_efficiency_modifier", std::to_string(this->get_trade_efficiency_modifier()));
-	}
-
-	if (this->get_trade_power_modifier() != 0) {
-		data.add_property("trade_power_modifier", std::to_string(this->get_trade_power_modifier()));
-	}
-
 	if (this->naval_range != 0) {
 		data.add_property("naval_range", std::to_string(this->naval_range));
 	}
@@ -394,6 +383,7 @@ gsml_data site_game_data::to_gsml_data() const
 
 	population_holder::to_gsml_data(data);
 	production_location::to_gsml_data(data);
+	trade_location::to_gsml_data(data);
 
 	return data;
 }
@@ -3167,19 +3157,19 @@ int site_game_data::get_trade_efficiency() const
 	return trade_efficiency;
 }
 
-void site_game_data::set_trade_efficiency_modifier(const int value)
+void site_game_data::on_trade_efficiency_modifier_about_to_change()
 {
-	if (value == this->get_trade_efficiency_modifier()) {
-		return;
-	}
-
 	for (const route *route : this->site->get_routes()) {
 		if (route->get_game_data()->is_active() && route->is_trade_route()) {
 			route->get_game_data()->apply_output(-1);
 		}
 	}
+}
 
-	this->trade_efficiency_modifier = value;
+void site_game_data::on_trade_efficiency_modifier_changed(const int old_value, const int new_value)
+{
+	Q_UNUSED(old_value);
+	Q_UNUSED(new_value);
 
 	for (const route *route : this->site->get_routes()) {
 		if (route->get_game_data()->is_active() && route->is_trade_route()) {
@@ -3195,19 +3185,19 @@ int site_game_data::get_trade_power() const
 	return 100 + this->get_trade_power_modifier();
 }
 
-void site_game_data::set_trade_power_modifier(const int value)
+void site_game_data::on_trade_power_modifier_about_to_change()
 {
-	if (value == this->get_trade_power_modifier()) {
-		return;
-	}
-
 	for (const route *route : this->site->get_routes()) {
 		if (route->get_game_data()->is_active() && route->is_trade_route()) {
 			route->get_game_data()->apply_output(-1);
 		}
 	}
+}
 
-	this->trade_power_modifier = value;
+void site_game_data::on_trade_power_modifier_changed(const int old_value, const int new_value)
+{
+	Q_UNUSED(old_value);
+	Q_UNUSED(new_value);
 
 	for (const route *route : this->site->get_routes()) {
 		if (route->get_game_data()->is_active() && route->is_trade_route()) {

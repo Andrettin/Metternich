@@ -127,6 +127,7 @@ set(economy_SRCS
 	src/economy/production_location.cpp
 	src/economy/resource.cpp
 	src/economy/resource_container.cpp
+	src/economy/trade_location.cpp
 	src/economy/transaction.cpp
 )
 source_group(economy FILES ${economy_SRCS})
@@ -521,6 +522,7 @@ set(economy_HDRS
 	src/economy/province_taxation_type.h
 	src/economy/resource.h
 	src/economy/resource_container.h
+	src/economy/trade_location.h
 	src/economy/transaction.h
 )
 source_group(economy FILES ${economy_HDRS})
