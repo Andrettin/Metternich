@@ -289,10 +289,12 @@ void route_game_data::apply_output(const int multiplier)
 		});
 
 		if (!ownable_path_provinces.empty()) {
-			const decimillesimal_int base_toll_per_path_province = output * defines::get()->get_base_toll_percent() / 100 / ownable_path_provinces.size();
-
 			for (const province *path_province : ownable_path_provinces) {
-				const decimillesimal_int toll = base_toll_per_path_province;
+				if (path_province->get_game_data()->get_owner() == nullptr) {
+					continue;
+				}
+
+				const decimillesimal_int toll = output * path_province->get_game_data()->get_owner()->get_economy()->get_toll_rate() / 100 / ownable_path_provinces.size();
 				path_province->get_game_data()->change_tolls(toll * multiplier);
 				output -= toll;
 			}

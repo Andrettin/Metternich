@@ -88,6 +88,8 @@ void domain_economy::process_gsml_property(const gsml_property &property)
 		this->province_taxation_type = string::to_enum<metternich::province_taxation_type>(value);
 	} else if (key == "attribute_taxation") {
 		this->attribute_taxation = decimillesimal_int(value);
+	} else if (key == "toll_rate") {
+		this->toll_rate = std::stoi(value);
 	} else if (key == "taxation_efficiency_modifier") {
 		this->taxation_efficiency_modifier = std::stoi(value);
 	} else if (
@@ -197,6 +199,10 @@ gsml_data domain_economy::to_gsml_data() const
 
 	if (!this->overlord_commodity_tribute_rate_modifiers.empty()) {
 		data.add_child(gsml_data::from_map(this->overlord_commodity_tribute_rate_modifiers, "overlord_commodity_tribute_rate_modifiers"));
+	}
+
+	if (this->get_toll_rate() != 0) {
+		data.add_property("toll_rate", std::to_string(this->get_toll_rate()));
 	}
 
 	if (!this->capital_commodity_output_modifiers.empty()) {
@@ -1397,6 +1403,13 @@ void domain_economy::change_vassal_commodity_tribute_rate(const government_type 
 		return;
 	}
 
+	for (const metternich::domain *vassal : this->domain->get_diplomacy()->get_vassals()) {
+		if (vassal->get_game_data()->get_government_type() == government_type) {
+			const int tribute_rate = vassal->get_economy()->get_overlord_commodity_tribute_rate(defines::get()->get_wealth_commodity());
+			this->get_game_data()->change_economic_score(-vassal->get_game_data()->get_economic_score() * tribute_rate / 100);
+		}
+	}
+
 	const int new_value = (this->vassal_commodity_tribute_rates[government_type][commodity] += change);
 
 	if (new_value == 0) {
@@ -1404,6 +1417,13 @@ void domain_economy::change_vassal_commodity_tribute_rate(const government_type 
 
 		if (this->vassal_commodity_tribute_rates[government_type].empty()) {
 			this->vassal_commodity_tribute_rates.erase(government_type);
+		}
+	}
+
+	for (const metternich::domain *vassal : this->domain->get_diplomacy()->get_vassals()) {
+		if (vassal->get_game_data()->get_government_type() == government_type) {
+			const int tribute_rate = vassal->get_economy()->get_overlord_commodity_tribute_rate(defines::get()->get_wealth_commodity());
+			this->get_game_data()->change_economic_score(vassal->get_game_data()->get_economic_score() * tribute_rate / 100);
 		}
 	}
 }
@@ -1430,10 +1450,47 @@ void domain_economy::change_overlord_commodity_tribute_rate_modifier(const commo
 		return;
 	}
 
+	if (this->domain->get_diplomacy()->get_overlord() != nullptr) {
+		const int tribute_rate = this->get_overlord_commodity_tribute_rate(defines::get()->get_wealth_commodity());
+		this->domain->get_diplomacy()->get_overlord()->get_game_data()->change_economic_score(-this->get_game_data()->get_economic_score() * tribute_rate / 100);
+	}
+
 	const int new_value = (this->overlord_commodity_tribute_rate_modifiers[commodity] += change);
 
 	if (new_value == 0) {
 		this->overlord_commodity_tribute_rate_modifiers.erase(commodity);
+	}
+
+	if (this->domain->get_diplomacy()->get_overlord() != nullptr) {
+		const int tribute_rate = this->get_overlord_commodity_tribute_rate(defines::get()->get_wealth_commodity());
+		this->domain->get_diplomacy()->get_overlord()->get_game_data()->change_economic_score(this->get_game_data()->get_economic_score() * tribute_rate / 100);
+	}
+}
+
+void domain_economy::change_toll_rate(const int change)
+{
+	if (change == 0) {
+		return;
+	}
+
+	std::vector<const route *> affected_routes;
+	for (const province *province : this->get_game_data()->get_provinces()) {
+		for (const route *route : province->get_routes()) {
+			if (route->get_game_data()->is_active() && route->is_trade_route() && !vector::contains(affected_routes, route)) {
+				affected_routes.push_back(route);
+			}
+		}
+	}
+	for (const route *route : affected_routes) {
+		route->get_game_data()->apply_output(-1);
+	}
+
+	this->toll_rate += change;
+
+	for (const route *route : affected_routes) {
+		if (route->get_game_data()->is_active() && route->is_trade_route()) {
+			route->get_game_data()->apply_output(1);
+		}
 	}
 }
 

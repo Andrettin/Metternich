@@ -1,5 +1,5 @@
 feudal_vassal_tribute_exemption = {
-	name = "Feudal Vassal Tribute Exemption"
+	name = "Feudal Tribute Exemption"
 	group = feudal_vassal_tribute
 	icon = chest
 	commodity_costs = {
@@ -14,13 +14,13 @@ feudal_vassal_tribute_exemption = {
 		vassal_commodity_tribute_rate = {
 			government_group = monarchy
 			commodity = regency
-			value = 10
+			value = 0
 		}
 	}
 }
 
 small_feudal_vassal_tribute = {
-	name = "Small Feudal Vassal Tribute"
+	name = "Small Feudal Tribute"
 	group = feudal_vassal_tribute
 	icon = chest
 	commodity_costs = {
@@ -41,7 +41,7 @@ small_feudal_vassal_tribute = {
 }
 
 large_feudal_vassal_tribute = {
-	name = "Large Feudal Vassal Tribute"
+	name = "Large Feudal Tribute"
 	group = feudal_vassal_tribute
 	icon = chest
 	commodity_costs = {
@@ -62,7 +62,7 @@ large_feudal_vassal_tribute = {
 }
 
 harsh_feudal_vassal_tribute = {
-	name = "Harsh Feudal Vassal Tribute"
+	name = "Harsh Feudal Tribute"
 	group = feudal_vassal_tribute
 	icon = chest
 	commodity_costs = {

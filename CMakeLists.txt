@@ -1004,6 +1004,7 @@ set(script_modifier_effect_HDRS
 	src/script/modifier_effect/taxation_efficiency_modifier_effect.h
 	src/script/modifier_effect/technology_spread_modifier_effect.h
 	src/script/modifier_effect/throughput_modifier_effect.h
+	src/script/modifier_effect/toll_rate_modifier_effect.h
 	src/script/modifier_effect/trade_efficiency_modifier_effect.h
 	src/script/modifier_effect/trade_power_modifier_effect.h
 	src/script/modifier_effect/trait_modifier_effect.h

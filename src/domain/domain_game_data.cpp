@@ -1159,7 +1159,17 @@ QCoro::Task<void> domain_game_data::set_government_type(const metternich::govern
 		co_await this->get_government_type()->get_modifier()->apply(this->domain, -1);
 	}
 
+	if (this->get_diplomacy()->get_overlord() != nullptr) {
+		const int tribute_rate = this->get_economy()->get_overlord_commodity_tribute_rate(defines::get()->get_wealth_commodity());
+		this->get_diplomacy()->get_overlord()->get_game_data()->change_economic_score(-this->get_economic_score() * tribute_rate / 100);
+	}
+
 	this->government_type = government_type;
+
+	if (this->get_diplomacy()->get_overlord() != nullptr) {
+		const int tribute_rate = this->get_economy()->get_overlord_commodity_tribute_rate(defines::get()->get_wealth_commodity());
+		this->get_diplomacy()->get_overlord()->get_game_data()->change_economic_score(this->get_economic_score() * tribute_rate / 100);
+	}
 
 	if (this->get_government_type() != nullptr && this->get_government_type()->get_modifier() != nullptr) {
 		co_await this->get_government_type()->get_modifier()->apply(this->domain, 1);

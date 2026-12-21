@@ -457,6 +457,13 @@ public:
 	int get_overlord_commodity_tribute_rate_modifier(const commodity *commodity) const;
 	void change_overlord_commodity_tribute_rate_modifier(const commodity *commodity, const int change);
 
+	int get_toll_rate() const
+	{
+		return this->toll_rate;
+	}
+
+	void change_toll_rate(const int change);
+
 	virtual void on_employment_capacity_modifier_changed(const employment_capacity_type *capacity_type) override;
 
 	const commodity_map<centesimal_int> &get_capital_commodity_output_modifiers() const
@@ -580,6 +587,7 @@ private:
 	std::map<population_strata, int> population_strata_tax_rates;
 	government_type_map<commodity_map<int>> vassal_commodity_tribute_rates; //the tribute exacted from vassals
 	commodity_map<int> overlord_commodity_tribute_rate_modifiers; //the modifier for the tribute paid to the overlord
+	int toll_rate = 0;
 	commodity_map<centesimal_int> capital_commodity_output_modifiers;
 	building_type_map<commodity_map<int>> building_commodity_bonuses;
 	commodity_map<std::map<int, int>> commodity_bonuses_for_tile_thresholds;

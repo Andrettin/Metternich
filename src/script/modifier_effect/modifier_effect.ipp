@@ -95,6 +95,7 @@
 #include "script/modifier_effect/taxation_efficiency_modifier_effect.h"
 #include "script/modifier_effect/technology_spread_modifier_effect.h"
 #include "script/modifier_effect/throughput_modifier_effect.h"
+#include "script/modifier_effect/toll_rate_modifier_effect.h"
 #include "script/modifier_effect/trade_efficiency_modifier_effect.h"
 #include "script/modifier_effect/trade_power_modifier_effect.h"
 #include "script/modifier_effect/trait_modifier_effect.h"
@@ -228,6 +229,8 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<research_speed_modifier_effect>(value);
 		} else if (key == "storage_capacity") {
 			return std::make_unique<storage_capacity_modifier_effect>(value);
+		} else if (key == "toll_rate") {
+			return std::make_unique<toll_rate_modifier_effect>(value);
 		} else if (key == "unit_upgrade_cost_modifier") {
 			return std::make_unique<unit_upgrade_cost_modifier_effect>(value);
 		} else if (key == "unrest") {
