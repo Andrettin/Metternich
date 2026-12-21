@@ -1,5 +1,5 @@
-feudal_vassal_tribute_exemption = {
-	name = "Feudal Tribute Exemption"
+no_feudal_vassal_tribute = {
+	name = "No Feudal Tribute"
 	group = feudal_vassal_tribute
 	icon = chest
 	commodity_costs = {

@@ -1,0 +1,95 @@
+no_tribal_vassal_tribute = {
+	name = "No Tribal Tribute"
+	group = tribal_vassal_tribute
+	icon = chest
+	commodity_costs = {
+		wealth = 1gb
+	}
+	conditions = {
+		province_count > 0
+	}
+	modifier = {
+		vassal_commodity_tribute_rate = {
+			government_group = tribe
+			commodity = wealth
+			value = 0
+		}
+		vassal_commodity_tribute_rate = {
+			government_group = tribe
+			commodity = regency
+			value = 0
+		}
+	}
+}
+
+minimal_tribal_vassal_tribute = {
+	name = "Minimal Tribal Tribute"
+	group = tribal_vassal_tribute
+	icon = chest
+	commodity_costs = {
+		wealth = 1gb
+	}
+	conditions = {
+		province_count > 0
+	}
+	modifier = {
+		vassal_commodity_tribute_rate = {
+			government_group = tribe
+			commodity = wealth
+			value = 10
+		}
+		vassal_commodity_tribute_rate = {
+			government_group = tribe
+			commodity = regency
+			value = 10
+		}
+	}
+}
+
+medium_tribal_vassal_tribute = {
+	name = "Medium Tribal Tribute"
+	group = tribal_vassal_tribute
+	icon = chest
+	commodity_costs = {
+		wealth = 1gb
+	}
+	conditions = {
+		province_count > 0
+	}
+	modifier = {
+		vassal_commodity_tribute_rate = {
+			government_group = tribe
+			commodity = wealth
+			value = 20
+		}
+		vassal_commodity_tribute_rate = {
+			government_group = tribe
+			commodity = regency
+			value = 20
+		}
+	}
+}
+
+large_tribal_vassal_tribute = {
+	name = "Large Tribal Tribute"
+	group = tribal_vassal_tribute
+	icon = chest
+	commodity_costs = {
+		wealth = 1gb
+	}
+	conditions = {
+		province_count > 0
+	}
+	modifier = {
+		vassal_commodity_tribute_rate = {
+			government_group = tribe
+			commodity = wealth
+			value = 30
+		}
+		vassal_commodity_tribute_rate = {
+			government_group = tribe
+			commodity = regency
+			value = 20
+		}
+	}
+}

@@ -1,0 +1,95 @@
+no_church_vassal_tribute = {
+	name = "No Church Tribute"
+	group = church_vassal_tribute
+	icon = chest
+	commodity_costs = {
+		wealth = 1gb
+	}
+	conditions = {
+		province_count > 0
+	}
+	modifier = {
+		vassal_commodity_tribute_rate = {
+			government_group = theocracy
+			commodity = wealth
+			value = 0
+		}
+		vassal_commodity_tribute_rate = {
+			government_group = theocracy
+			commodity = regency
+			value = 0
+		}
+	}
+}
+
+minimal_church_vassal_tribute = {
+	name = "Minimal Church Tribute"
+	group = church_vassal_tribute
+	icon = chest
+	commodity_costs = {
+		wealth = 1gb
+	}
+	conditions = {
+		province_count > 0
+	}
+	modifier = {
+		vassal_commodity_tribute_rate = {
+			government_group = theocracy
+			commodity = wealth
+			value = 35
+		}
+		vassal_commodity_tribute_rate = {
+			government_group = theocracy
+			commodity = regency
+			value = 10
+		}
+	}
+}
+
+medium_church_vassal_tribute = {
+	name = "Medium Church Tribute"
+	group = church_vassal_tribute
+	icon = chest
+	commodity_costs = {
+		wealth = 1gb
+	}
+	conditions = {
+		province_count > 0
+	}
+	modifier = {
+		vassal_commodity_tribute_rate = {
+			government_group = theocracy
+			commodity = wealth
+			value = 45
+		}
+		vassal_commodity_tribute_rate = {
+			government_group = theocracy
+			commodity = regency
+			value = 20
+		}
+	}
+}
+
+large_church_vassal_tribute = {
+	name = "Large Church Tribute"
+	group = church_vassal_tribute
+	icon = chest
+	commodity_costs = {
+		wealth = 1gb
+	}
+	conditions = {
+		province_count > 0
+	}
+	modifier = {
+		vassal_commodity_tribute_rate = {
+			government_group = theocracy
+			commodity = wealth
+			value = 55
+		}
+		vassal_commodity_tribute_rate = {
+			government_group = theocracy
+			commodity = regency
+			value = 20
+		}
+	}
+}

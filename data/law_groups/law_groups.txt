@@ -40,12 +40,22 @@ taxation = {
 
 feudal_vassal_tribute = {
 	name = "Feudal Vassal Tribute"
-	default_law = feudal_vassal_tribute_exemption
+	default_law = no_feudal_vassal_tribute
 }
 
 burgher_vassal_tribute = {
 	name = "Burgher Vassal Tribute"
-	default_law = normal_burgher_vassal_tribute
+	default_law = medium_burgher_vassal_tribute
+}
+
+church_vassal_tribute = {
+	name = "Church Vassal Tribute"
+	default_law = minimal_church_vassal_tribute
+}
+
+tribal_vassal_tribute = {
+	name = "Tribal Vassal Tribute"
+	default_law = no_tribal_vassal_tribute
 }
 
 finance = {

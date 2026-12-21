@@ -23,8 +23,8 @@ minimal_burgher_vassal_tribute = {
 	}
 }
 
-normal_burgher_vassal_tribute = {
-	name = "Normal Burgher Tribute"
+medium_burgher_vassal_tribute = {
+	name = "Medium Burgher Tribute"
 	group = burgher_vassal_tribute
 	icon = chest
 	commodity_costs = {
