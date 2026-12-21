@@ -122,6 +122,8 @@ void domain_economy::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->max_commodity_storages);
 	} else if (tag == "population_strata_tax_rates") {
 		scope.to_map(this->population_strata_tax_rates);
+	} else if (tag == "overlord_commodity_tribute_rate_modifiers") {
+		scope.to_map(this->overlord_commodity_tribute_rate_modifiers);
 	} else if (tag == "capital_commodity_output_modifiers") {
 		scope.to_map(this->capital_commodity_output_modifiers);
 	} else if (tag == "building_commodity_bonuses") {
@@ -185,6 +187,10 @@ gsml_data domain_economy::to_gsml_data() const
 
 	if (!this->population_strata_tax_rates.empty()) {
 		data.add_child(gsml_data::from_map(this->population_strata_tax_rates, "population_strata_tax_rates"));
+	}
+
+	if (!this->overlord_commodity_tribute_rate_modifiers.empty()) {
+		data.add_child(gsml_data::from_map(this->overlord_commodity_tribute_rate_modifiers, "overlord_commodity_tribute_rate_modifiers"));
 	}
 
 	if (!this->capital_commodity_output_modifiers.empty()) {
@@ -655,7 +661,8 @@ void domain_economy::add_tributable_commodity(const commodity *commodity, const 
 		return;
 	}
 
-	if (this->domain->get_diplomacy()->get_overlord() == nullptr) {
+	const metternich::domain *overlord = this->domain->get_diplomacy()->get_overlord();
+	if (overlord == nullptr) {
 		this->change_stored_commodity(commodity, tributable_quantity);
 		return;
 	}
@@ -677,13 +684,13 @@ void domain_economy::add_tributable_commodity(const commodity *commodity, const 
 	const decimillesimal_int tribute = tributable_quantity * tribute_rate / 100;
 	const decimillesimal_int tributed_quantity = tributable_quantity - tribute;
 
-	this->domain->get_diplomacy()->get_overlord()->get_economy()->add_tributable_commodity(commodity, tribute, tribute_income_type);
+	overlord->get_economy()->add_tributable_commodity(commodity, tribute, tribute_income_type);
 
 	this->change_stored_commodity(commodity, tributed_quantity);
 
 	if (tribute != 0 && commodity == defines::get()->get_wealth_commodity()) {
-		this->domain->get_diplomacy()->get_overlord()->get_turn_data()->add_income_transaction(tribute_income_type, tribute, nullptr, decimillesimal_int(0), this->domain);
-		this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::tribute, tribute, nullptr, decimillesimal_int(0), this->domain->get_diplomacy()->get_overlord());
+		overlord->get_turn_data()->add_income_transaction(tribute_income_type, tribute, nullptr, decimillesimal_int(0), this->domain);
+		this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::tribute, tribute, nullptr, decimillesimal_int(0), overlord);
 	}
 }
 
@@ -1369,6 +1376,24 @@ void domain_economy::set_population_strata_tax_rate(const population_strata stra
 		this->population_strata_tax_rates.erase(strata);
 	} else {
 		this->population_strata_tax_rates[strata] = value;
+	}
+}
+
+int domain_economy::get_overlord_commodity_tribute_rate_modifier(const commodity *commodity) const
+{
+	return archimedes::map::get_or_default(this->overlord_commodity_tribute_rate_modifiers, commodity);
+}
+
+void domain_economy::change_overlord_commodity_tribute_rate_modifier(const commodity *commodity, const int change)
+{
+	if (change == 0) {
+		return;
+	}
+
+	const int new_value = (this->overlord_commodity_tribute_rate_modifiers[commodity] += change);
+
+	if (new_value == 0) {
+		this->overlord_commodity_tribute_rate_modifiers.erase(commodity);
 	}
 }
 

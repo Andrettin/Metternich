@@ -72,6 +72,7 @@
 #include "script/modifier_effect/natural_armor_class_modifier_effect.h"
 #include "script/modifier_effect/natural_weapon_modifier_effect.h"
 #include "script/modifier_effect/naval_range_modifier_effect.h"
+#include "script/modifier_effect/overlord_commodity_tribute_rate_modifier_effect.h"
 #include "script/modifier_effect/population_capacity_modifier_effect.h"
 #include "script/modifier_effect/population_capacity_modifier_modifier_effect.h"
 #include "script/modifier_effect/population_strata_tax_rate_modifier_effect.h"
@@ -434,6 +435,8 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			modifier_effect = std::make_unique<commodity_bonus_per_holding_modifier_effect<scope_type>>();
 		} else if (tag == "monthly_technology_category_research") {
 			modifier_effect = std::make_unique<monthly_technology_category_research_modifier_effect>();
+		} else if (tag == "overlord_commodity_tribute_rate_modifier") {
+			modifier_effect = std::make_unique<overlord_commodity_tribute_rate_modifier_effect>();
 		} else if (tag == "population_strata_tax_rate") {
 			modifier_effect = std::make_unique<population_strata_tax_rate_modifier_effect>();
 		} else if (tag == "quarterly_technology_category_research") {
