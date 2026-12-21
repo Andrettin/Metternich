@@ -22,12 +22,6 @@ castle = {
 				has_building_class = ruined_keep
 			}
 		}
-		"Castle" = {
-			not = {
-				has_building_class = ruined_castle_garden
-				has_building_class = ruined_keep
-			}
-		}
 		"Ruined Castle" = {
 			or = {
 				has_building_class = ruined_castle_garden
