@@ -122,14 +122,14 @@ Item {
 	StatusBar {
 		id: status_bar
 		anchors.bottom: parent.bottom
-		anchors.left: court_infopanel.right
+		anchors.left: balance_book_infopanel.visible ? balance_book_infopanel.right : court_infopanel.right
 		anchors.right: button_panel.left
 	}
 	
 	TopBar {
 		id: top_bar
 		anchors.top: parent.top
-		anchors.left: court_infopanel.right
+		anchors.left: balance_book_infopanel.visible ? balance_book_infopanel.right : court_infopanel.right
 		anchors.right: button_panel.left
 	}
 	
