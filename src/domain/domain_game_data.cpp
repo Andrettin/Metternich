@@ -2691,7 +2691,8 @@ void domain_game_data::change_economic_score(const int change)
 	}
 
 	if (this->get_diplomacy()->get_overlord() != nullptr) {
-		this->get_diplomacy()->get_overlord()->get_game_data()->change_economic_score(-this->get_economic_score() * this->get_diplomacy()->get_subject_type()->get_wealth_tribute_rate() / 100);
+		const int tribute_rate = this->get_economy()->get_overlord_commodity_tribute_rate(defines::get()->get_wealth_commodity());
+		this->get_diplomacy()->get_overlord()->get_game_data()->change_economic_score(-this->get_economic_score() * tribute_rate / 100);
 	}
 
 	this->economic_score += change;
@@ -2699,7 +2700,8 @@ void domain_game_data::change_economic_score(const int change)
 	this->change_score(change);
 
 	if (this->get_diplomacy()->get_overlord() != nullptr) {
-		this->get_diplomacy()->get_overlord()->get_game_data()->change_economic_score(this->get_economic_score() * this->get_diplomacy()->get_subject_type()->get_wealth_tribute_rate() / 100);
+		const int tribute_rate = this->get_economy()->get_overlord_commodity_tribute_rate(defines::get()->get_wealth_commodity());
+		this->get_diplomacy()->get_overlord()->get_game_data()->change_economic_score(this->get_economic_score() * tribute_rate / 100);
 	}
 }
 

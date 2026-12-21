@@ -101,6 +101,7 @@
 #include "script/modifier_effect/trait_of_type_modifier_effect.h"
 #include "script/modifier_effect/unit_upgrade_cost_modifier_effect.h"
 #include "script/modifier_effect/unrest_modifier_effect.h"
+#include "script/modifier_effect/vassal_commodity_tribute_rate_modifier_effect.h"
 #include "script/modifier_effect/vassal_opinion_modifier_effect.h"
 #include "script/modifier_effect/warship_cost_modifier_effect.h"
 #include "script/modifier_effect/weapon_damage_bonus_modifier_effect.h"
@@ -445,6 +446,8 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			modifier_effect = std::make_unique<storage_capacity_modifier_effect>();
 		} else if (tag == "research_speed_modifier") {
 			modifier_effect = std::make_unique<research_speed_modifier_effect>();
+		} else if (tag == "vassal_commodity_tribute_rate") {
+			modifier_effect = std::make_unique<vassal_commodity_tribute_rate_modifier_effect>();
 		}
 	} else if constexpr (std::is_same_v<scope_type, const site>) {
 		if (tag == "employment_capacity") {

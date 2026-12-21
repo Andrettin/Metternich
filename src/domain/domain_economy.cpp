@@ -122,6 +122,8 @@ void domain_economy::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->max_commodity_storages);
 	} else if (tag == "population_strata_tax_rates") {
 		scope.to_map(this->population_strata_tax_rates);
+	} else if (tag == "vassal_commodity_tribute_rates") {
+		scope.to_map(this->vassal_commodity_tribute_rates);
 	} else if (tag == "overlord_commodity_tribute_rate_modifiers") {
 		scope.to_map(this->overlord_commodity_tribute_rate_modifiers);
 	} else if (tag == "capital_commodity_output_modifiers") {
@@ -187,6 +189,10 @@ gsml_data domain_economy::to_gsml_data() const
 
 	if (!this->population_strata_tax_rates.empty()) {
 		data.add_child(gsml_data::from_map(this->population_strata_tax_rates, "population_strata_tax_rates"));
+	}
+
+	if (!this->vassal_commodity_tribute_rates.empty()) {
+		data.add_child(gsml_data::from_map(this->vassal_commodity_tribute_rates, "vassal_commodity_tribute_rates"));
 	}
 
 	if (!this->overlord_commodity_tribute_rate_modifiers.empty()) {
@@ -669,12 +675,7 @@ void domain_economy::add_tributable_commodity(const commodity *commodity, const 
 
 	assert_throw(this->domain->get_diplomacy()->get_subject_type() != nullptr);
 
-	int tribute_rate = 0;
-	if (commodity == defines::get()->get_wealth_commodity()) {
-		tribute_rate = this->domain->get_diplomacy()->get_subject_type()->get_wealth_tribute_rate();
-	} else if (commodity == defines::get()->get_regency_commodity()) {
-		tribute_rate = this->domain->get_diplomacy()->get_subject_type()->get_regency_tribute_rate();
-	}
+	const int tribute_rate = this->get_overlord_commodity_tribute_rate(commodity);
 
 	if (tribute_rate == 0) {
 		this->change_stored_commodity(commodity, decimillesimal_int(tributable_quantity));
@@ -1377,6 +1378,45 @@ void domain_economy::set_population_strata_tax_rate(const population_strata stra
 	} else {
 		this->population_strata_tax_rates[strata] = value;
 	}
+}
+
+int domain_economy::get_vassal_commodity_tribute_rate(const government_type *government_type, const commodity *commodity) const
+{
+	const auto find_iterator = this->vassal_commodity_tribute_rates.find(government_type);
+
+	if (find_iterator != this->vassal_commodity_tribute_rates.end()) {
+		return archimedes::map::get_or_default(find_iterator->second, commodity);
+	}
+
+	return 0;
+}
+
+void domain_economy::change_vassal_commodity_tribute_rate(const government_type *government_type, const commodity *commodity, const int change)
+{
+	if (change == 0) {
+		return;
+	}
+
+	const int new_value = (this->vassal_commodity_tribute_rates[government_type][commodity] += change);
+
+	if (new_value == 0) {
+		this->vassal_commodity_tribute_rates[government_type].erase(commodity);
+
+		if (this->vassal_commodity_tribute_rates[government_type].empty()) {
+			this->vassal_commodity_tribute_rates.erase(government_type);
+		}
+	}
+}
+
+int domain_economy::get_overlord_commodity_tribute_rate(const commodity *commodity) const
+{
+	const metternich::domain *overlord = this->domain->get_diplomacy()->get_overlord();
+	if (overlord == nullptr) {
+		return 0;
+	}
+
+	const int tribute_rate = overlord->get_economy()->get_vassal_commodity_tribute_rate(this->get_game_data()->get_government_type(), commodity) * (100 + this->get_overlord_commodity_tribute_rate_modifier(commodity)) / 100;
+	return tribute_rate;
 }
 
 int domain_economy::get_overlord_commodity_tribute_rate_modifier(const commodity *commodity) const

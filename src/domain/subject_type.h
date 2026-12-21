@@ -5,12 +5,14 @@
 
 namespace metternich {
 
+class domain;
+
+template <typename scope_type>
+class modifier;
+
 class subject_type final : public named_data_entry, public data_type<subject_type>
 {
 	Q_OBJECT
-
-	Q_PROPERTY(int wealth_tribute_rate MEMBER wealth_tribute_rate READ get_wealth_tribute_rate NOTIFY changed)
-	Q_PROPERTY(int regency_tribute_rate MEMBER regency_tribute_rate READ get_regency_tribute_rate NOTIFY changed)
 
 public:
 	static constexpr const char class_identifier[] = "subject_type";
@@ -20,22 +22,18 @@ public:
 	explicit subject_type(const std::string &identifier);
 	~subject_type();
 
-	int get_wealth_tribute_rate() const
-	{
-		return this->wealth_tribute_rate;
-	}
+	virtual void process_gsml_scope(const gsml_data &scope) override;
 
-	int get_regency_tribute_rate() const
+	const modifier<const domain> *get_modifier() const
 	{
-		return this->regency_tribute_rate;
+		return this->modifier.get();
 	}
 
 signals:
 	void changed();
 
 private:
-	int wealth_tribute_rate = 0;
-	int regency_tribute_rate = 0;
+	std::unique_ptr<const modifier<const domain>> modifier;
 };
 
 }

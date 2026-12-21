@@ -1,5 +1,9 @@
 march = {
 	name = "March"
-	wealth_tribute_rate = 10
-	regency_tribute_rate = 10
+	modifier = {
+		overlord_commodity_tribute_rate_modifier = {
+			commodity = wealth
+			value = -50
+		}
+	}
 }

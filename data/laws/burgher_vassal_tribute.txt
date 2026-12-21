@@ -1,0 +1,41 @@
+minimal_burgher_vassal_tribute = {
+	name = "Minimal Burgher Vassal Tribute"
+	group = burgher_vassal_tribute
+	icon = chest
+	commodity_costs = {
+		wealth = 1gb
+	}
+	modifier = {
+		vassal_commodity_tribute_rate = {
+			government_group = republic
+			commodity = wealth
+			value = 15
+		}
+		vassal_commodity_tribute_rate = {
+			government_group = republic
+			commodity = regency
+			value = 10
+		}
+	}
+}
+
+normal_burgher_vassal_tribute = {
+	name = "Normal Burgher Vassal Tribute"
+	group = burgher_vassal_tribute
+	icon = chest
+	commodity_costs = {
+		wealth = 1gb
+	}
+	modifier = {
+		vassal_commodity_tribute_rate = {
+			government_group = republic
+			commodity = wealth
+			value = 25
+		}
+		vassal_commodity_tribute_rate = {
+			government_group = republic
+			commodity = regency
+			value = 20
+		}
+	}
+}

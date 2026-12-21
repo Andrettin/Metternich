@@ -51,6 +51,16 @@ public:
 		return this->religious;
 	}
 
+	const std::vector<const government_type *> &get_government_types() const
+	{
+		return this->government_types;
+	}
+
+	void add_government_type(const government_type *government_type)
+	{
+		this->government_types.push_back(government_type);
+	}
+
 	const std::string &get_title_name(const domain_tier tier) const;
 	const std::string &get_site_title_name(const int tier) const;
 	const std::string &get_office_title_name(const office *office, const domain_tier tier, const gender gender) const;
@@ -63,6 +73,7 @@ private:
 	bool tribal = false; //tribal domains do not need to be declared war upon to be attacked, nor is war necessary for them to attack others
 	bool clade = false; //clade domains cannot attack non-clade domains, and do not need war declaration to be attacked
 	bool religious = false; //religious government types use the title names from their religion, rather than culture
+	std::vector<const government_type *> government_types;
 	title_name_map title_names;
 	site_title_name_map site_title_names;
 	office_title_name_map office_title_names;

@@ -23,6 +23,7 @@
 #include "map/terrain_type.h"
 #include "map/tile.h"
 #include "religion/religion.h"
+#include "script/modifier.h"
 #include "script/opinion_modifier.h"
 #include "util/assert_util.h"
 #include "util/centesimal_int.h"
@@ -170,7 +171,8 @@ QCoro::Task<void> domain_diplomacy::set_overlord(const metternich::domain *overl
 	}
 
 	if (this->get_overlord() != nullptr) {
-		this->get_overlord()->get_game_data()->change_economic_score(-this->get_game_data()->get_economic_score() * this->get_subject_type()->get_wealth_tribute_rate() / 100);
+		const int tribute_rate = this->domain->get_economy()->get_overlord_commodity_tribute_rate(defines::get()->get_wealth_commodity());
+		this->get_overlord()->get_game_data()->change_economic_score(-this->get_game_data()->get_economic_score() * tribute_rate / 100);
 
 		for (const auto &[resource, count] : this->domain->get_economy()->get_resource_counts()) {
 			this->get_overlord()->get_economy()->change_vassal_resource_count(resource, -count);
@@ -180,7 +182,8 @@ QCoro::Task<void> domain_diplomacy::set_overlord(const metternich::domain *overl
 	this->overlord = overlord;
 
 	if (this->get_overlord() != nullptr) {
-		this->get_overlord()->get_game_data()->change_economic_score(this->get_game_data()->get_economic_score() * this->get_subject_type()->get_wealth_tribute_rate() / 100);
+		const int tribute_rate = this->domain->get_economy()->get_overlord_commodity_tribute_rate(defines::get()->get_wealth_commodity());
+		this->get_overlord()->get_game_data()->change_economic_score(this->get_game_data()->get_economic_score() * tribute_rate / 100);
 
 		for (const auto &[resource, count] : this->domain->get_economy()->get_resource_counts()) {
 			this->get_overlord()->get_economy()->change_vassal_resource_count(resource, count);
@@ -243,7 +246,15 @@ QCoro::Task<void> domain_diplomacy::set_subject_type(const metternich::subject_t
 		co_return;
 	}
 
+	if (this->get_subject_type() != nullptr && this->get_subject_type()->get_modifier() != nullptr) {
+		co_await this->get_subject_type()->get_modifier()->remove(this->domain);
+	}
+
 	this->subject_type = subject_type;
+
+	if (this->get_subject_type() != nullptr && this->get_subject_type()->get_modifier() != nullptr) {
+		co_await this->get_subject_type()->get_modifier()->apply(this->domain);
+	}
 
 	if (game::get()->is_running()) {
 		emit subject_type_changed();

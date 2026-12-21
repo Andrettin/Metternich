@@ -1,0 +1,83 @@
+feudal_vassal_tribute_exemption = {
+	name = "Feudal Vassal Tribute Exemption"
+	group = feudal_vassal_tribute
+	icon = chest
+	commodity_costs = {
+		wealth = 1gb
+	}
+	modifier = {
+		vassal_commodity_tribute_rate = {
+			government_group = monarchy
+			commodity = wealth
+			value = 0
+		}
+		vassal_commodity_tribute_rate = {
+			government_group = monarchy
+			commodity = regency
+			value = 10
+		}
+	}
+}
+
+small_feudal_vassal_tribute = {
+	name = "Small Feudal Vassal Tribute"
+	group = feudal_vassal_tribute
+	icon = chest
+	commodity_costs = {
+		wealth = 1gb
+	}
+	modifier = {
+		vassal_commodity_tribute_rate = {
+			government_group = monarchy
+			commodity = wealth
+			value = 10
+		}
+		vassal_commodity_tribute_rate = {
+			government_group = monarchy
+			commodity = regency
+			value = 10
+		}
+	}
+}
+
+large_feudal_vassal_tribute = {
+	name = "Large Feudal Vassal Tribute"
+	group = feudal_vassal_tribute
+	icon = chest
+	commodity_costs = {
+		wealth = 1gb
+	}
+	modifier = {
+		vassal_commodity_tribute_rate = {
+			government_group = monarchy
+			commodity = wealth
+			value = 20
+		}
+		vassal_commodity_tribute_rate = {
+			government_group = monarchy
+			commodity = regency
+			value = 20
+		}
+	}
+}
+
+harsh_feudal_vassal_tribute = {
+	name = "Harsh Feudal Vassal Tribute"
+	group = feudal_vassal_tribute
+	icon = chest
+	commodity_costs = {
+		wealth = 1gb
+	}
+	modifier = {
+		vassal_commodity_tribute_rate = {
+			government_group = monarchy
+			commodity = wealth
+			value = 30
+		}
+		vassal_commodity_tribute_rate = {
+			government_group = monarchy
+			commodity = regency
+			value = 20
+		}
+	}
+}

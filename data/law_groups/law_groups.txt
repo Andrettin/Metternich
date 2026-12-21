@@ -38,6 +38,16 @@ taxation = {
 	default_law = moderate_taxation
 }
 
+feudal_vassal_tribute = {
+	name = "Feudal Vassal Tribute"
+	default_law = feudal_vassal_tribute_exemption
+}
+
+burgher_vassal_tribute = {
+	name = "Burgher Vassal Tribute"
+	default_law = normal_burgher_vassal_tribute
+}
+
 finance = {
 	name = "Finance"
 	default_law = no_financial_reform

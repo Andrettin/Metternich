@@ -323,6 +323,10 @@ void government_type::process_gsml_scope(const gsml_data &scope)
 
 void government_type::initialize()
 {
+	if (this->group != nullptr) {
+		this->group->add_government_type(this);
+	}
+
 	if (this->required_technology != nullptr) {
 		this->required_technology->add_enabled_government_type(this);
 	}

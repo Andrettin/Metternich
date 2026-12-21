@@ -1,5 +1,6 @@
 #pragma once
 
+#include "domain/government_type_container.h"
 #include "economy/commodity_container.h"
 #include "economy/production_location.h"
 #include "economy/resource_container.h"
@@ -438,6 +439,16 @@ public:
 		this->set_population_strata_tax_rate(strata, this->get_population_strata_tax_rate(strata) + change);
 	}
 
+	const government_type_map<commodity_map<int>> &get_vassal_commodity_tribute_rates() const
+	{
+		return this->vassal_commodity_tribute_rates;
+	}
+
+	int get_vassal_commodity_tribute_rate(const government_type *government_type, const commodity *commodity) const;
+	void change_vassal_commodity_tribute_rate(const government_type *government_type, const commodity *commodity, const int change);
+
+	int get_overlord_commodity_tribute_rate(const commodity *commodity) const;
+
 	const commodity_map<int> &get_overlord_commodity_tribute_rate_modifiers() const
 	{
 		return this->overlord_commodity_tribute_rate_modifiers;
@@ -567,6 +578,7 @@ private:
 	commodity_map<decimillesimal_int> offers;
 	commodity_map<int> commodity_needs;
 	std::map<population_strata, int> population_strata_tax_rates;
+	government_type_map<commodity_map<int>> vassal_commodity_tribute_rates; //the tribute exacted from vassals
 	commodity_map<int> overlord_commodity_tribute_rate_modifiers; //the modifier for the tribute paid to the overlord
 	commodity_map<centesimal_int> capital_commodity_output_modifiers;
 	building_type_map<commodity_map<int>> building_commodity_bonuses;
