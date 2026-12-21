@@ -55,6 +55,7 @@ warrior = {
 	}
 	favored_holding_types = {
 		castle
+		estate
 		royal_palace
 	}
 	min_attribute_values = {

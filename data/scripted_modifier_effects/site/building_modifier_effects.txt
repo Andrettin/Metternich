@@ -6,9 +6,24 @@ cathedral = {
 	law = 2
 }
 
+mansion = {
+	law = 1
+	society = 1
+}
+
 military_academy = {
 	law = 1
 	lore = 1
+}
+
+noble_villa = {
+	law = 1
+	society = 1
+}
+
+palace = {
+	law = 2
+	society = 1
 }
 
 trade_shop = {

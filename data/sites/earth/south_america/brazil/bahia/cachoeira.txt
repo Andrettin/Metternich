@@ -3,7 +3,7 @@ cachoeira = {
 	world = earth
 	geocoordinate = { -38.955833333333 -12.617777777778 }
 	type = holding
-	holding_type = castle #viscounty
+	holding_type = estate #viscounty
 	province = bahia
 	
 	history = {

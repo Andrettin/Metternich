@@ -6,8 +6,11 @@ colony = {
 	preferred_holding_types = {
 		castle
 		guild
-		harbor
 		royal_palace
+	}
+	allowed_holding_types = {
+		estate
+		harbor
 	}
 	default_laws = {
 		succession = elective

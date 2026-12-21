@@ -3,7 +3,7 @@ porto_seguro = {
 	world = earth
 	geocoordinate = { -39.08002832190 -16.42960569370 } #from Natural Earth
 	type = holding
-	holding_type = castle #barony/viscounty
+	holding_type = estate #barony/viscounty
 	#resource = coffee
 	province = bahia
 	

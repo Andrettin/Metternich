@@ -3,7 +3,7 @@ atholstan = {
 	world = earth
 	geocoordinate = { -74.17361111111111 45.03638888888889 } #Athelstan, Hinchinbrooke
 	type = holding
-	holding_type = castle #barony
+	holding_type = estate #barony
 	province = quebec
 	
 	history = {

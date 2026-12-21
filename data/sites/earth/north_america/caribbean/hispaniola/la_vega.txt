@@ -3,7 +3,7 @@ la_vega = {
 	world = earth
 	geocoordinate = { -70.516585 19.216591 } #from Natural Earth
 	type = holding
-	holding_type = castle #duchy
+	holding_type = estate #duchy
 	province = santo_domingo
 	
 	history = {

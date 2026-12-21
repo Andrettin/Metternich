@@ -3,7 +3,7 @@ portneuf = {
 	world = earth
 	geocoordinate = { -71.8833 46.7 }
 	type = holding
-	holding_type = castle #barony
+	holding_type = estate #barony
 	province = quebec
 	
 	history = {

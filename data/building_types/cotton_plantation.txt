@@ -9,6 +9,7 @@ cotton_plantation = {
 	required_technology = cotton_planting
 	holding_types = {
 		castle
+		estate
 		guild
 		temple
 	}
@@ -57,6 +58,7 @@ large_cotton_plantation = {
 	required_technology = large_cotton_plantations
 	holding_types = {
 		castle
+		estate
 		guild
 		temple
 	}
@@ -103,6 +105,7 @@ mechanized_cotton_plantation = {
 	required_technology = cotton_gin
 	holding_types = {
 		castle
+		estate
 		guild
 		temple
 	}
@@ -149,6 +152,7 @@ industrial_cotton_plantation = {
 	required_technology = cotton_gin
 	holding_types = {
 		castle
+		estate
 		guild
 		temple
 	}

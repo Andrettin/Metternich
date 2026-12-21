@@ -8,6 +8,7 @@ orchard = {
 	wealth_cost = 2gb
 	holding_types = {
 		castle
+		estate
 		guild
 		temple
 	}
@@ -56,6 +57,7 @@ improved_orchard = {
 	required_technology = seed_drill
 	holding_types = {
 		castle
+		estate
 		guild
 		temple
 	}
@@ -102,6 +104,7 @@ mechanized_orchard = {
 	required_technology = steel_plow
 	holding_types = {
 		castle
+		estate
 		guild
 		temple
 	}
@@ -148,6 +151,7 @@ industrial_orchard = {
 	required_technology = commercial_fertilizer
 	holding_types = {
 		castle
+		estate
 		guild
 		temple
 	}

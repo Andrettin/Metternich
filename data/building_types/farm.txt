@@ -8,6 +8,7 @@ cattle_ranch = {
 	wealth_cost = 2gb
 	holding_types = {
 		castle
+		estate
 		guild
 		temple
 	}
@@ -56,6 +57,7 @@ sheep_ranch = {
 	wealth_cost = 2gb
 	holding_types = {
 		castle
+		estate
 		guild
 		temple
 	}

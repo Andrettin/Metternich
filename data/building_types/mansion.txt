@@ -6,7 +6,9 @@ mansion = {
 	holding_level = 1
 	construction_skill = stonemasonry
 	#free_on_start_extra_technology = 0
+	wealth_cost = 10gb
 	holding_types = {
+		estate
 		patrician_palace
 		royal_palace
 	}
@@ -15,15 +17,11 @@ mansion = {
 		treasurer
 		engineer
 	}
-	commodity_costs = {
-		wealth = 10gb
-	}
 	modifier = {
-		law = 1
-		society = 1
+		scripted_modifier_effect = mansion
 	}
 	domain_modifier = {
-		stability = 1
+		scripted_modifier_effect = mansion
 	}
 }
 
@@ -36,6 +34,7 @@ great_mansion = {
 	base_building = mansion
 	construction_skill = stonemasonry
 	#free_on_start_extra_technology = 2
+	wealth_cost = 14gb
 	holding_types = {
 		patrician_palace
 		royal_palace
@@ -45,21 +44,11 @@ great_mansion = {
 		treasurer
 		engineer
 	}
-	commodity_costs = {
-		wealth = 14gb
-	}
 	modifier = {
-		law = 1
-		society = 1
+		scripted_modifier_effect = noble_villa
 	}
 	domain_modifier = {
-		economy = 1
-		loyalty = 1
-		stability = 1
-		#fame = 1
-	}
-	free_on_start_conditions = {
-		has_building_class = castle
+		scripted_modifier_effect = noble_villa
 	}
 }
 
@@ -72,7 +61,9 @@ palace = {
 	base_building = great_mansion
 	construction_skill = engineering
 	#free_on_start_extra_technology = 3.5
+	wealth_cost = 84gb
 	holding_types = {
+		estate
 		patrician_palace
 		royal_palace
 	}
@@ -81,18 +72,11 @@ palace = {
 		treasurer
 		engineer
 	}
-	commodity_costs = {
-		wealth = 84gb
-	}
 	modifier = {
-		law = 2
-		society = 1
+		scripted_modifier_effect = palace
 	}
 	domain_modifier = {
-		economy = 2
-		loyalty = 6
-		stability = 2
-		#fame = 1
+		scripted_modifier_effect = palace
 	}
 }
 
@@ -106,6 +90,7 @@ grand_palace = {
 	construction_skill = engineering
 	#free_on_start_extra_technology = 5
 	holding_types = {
+		estate
 		patrician_palace
 		royal_palace
 	}
@@ -115,13 +100,9 @@ grand_palace = {
 		engineer
 	}
 	modifier = {
-		law = 2
-		society = 1
+		scripted_modifier_effect = palace
 	}
 	domain_modifier = {
-		economy = 2
-		loyalty = 6
-		stability = 2
-		#fame = 1
+		scripted_modifier_effect = palace
 	}
 }

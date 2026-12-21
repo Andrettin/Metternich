@@ -3,7 +3,7 @@ orsainville = {
 	world = earth
 	geocoordinate = { -71.316666666667 46.9 } #Orsainville (seigneurie)
 	type = holding
-	holding_type = castle #barony and later county
+	holding_type = estate #barony and later county
 	province = quebec
 	
 	history = {

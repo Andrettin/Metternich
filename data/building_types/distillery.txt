@@ -7,7 +7,6 @@ liquor_distillery = {
 	construction_skill = brewing #distilling
 	wealth_cost = 6gb #same as brewery
 	holding_types = {
-		castle
 		guild
 	}
 	builder_civilian_unit_types = {

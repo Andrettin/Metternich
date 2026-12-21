@@ -3,7 +3,7 @@ saint_laurent = {
 	world = earth
 	geocoordinate = { -71.016666666667 46.866666666667 } #Saint-Laurent-de-l'Île-d'Orléans
 	type = holding
-	holding_type = castle #county
+	holding_type = estate #county
 	province = quebec
 	
 	history = {

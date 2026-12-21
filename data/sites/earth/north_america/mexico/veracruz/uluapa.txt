@@ -3,7 +3,7 @@ uluapa = {
 	world = earth
 	geocoordinate = { -95.80056 18.17194 } #Ex-Hacienda de Uluapan
 	type = holding
-	holding_type = castle #marquisate
+	holding_type = estate #marquisate
 	province = veracruz
 	
 	history = {

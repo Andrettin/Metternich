@@ -1,0 +1,30 @@
+estate = {
+	name = "Estate"
+	icon = non_aggression_pact_shield
+	portrait = aristocratic_palace
+	image_filepath = "tiles/settlements/town.png"
+	domain_skill = order
+	resource = true
+	tier_levels = {
+		barony = 1
+		viscounty = 2
+		county = 3
+		marquisate = 4
+		duchy = 5
+		grand_duchy = 6
+	}
+	population_classes = {
+		slaves
+		tribesmen
+		farmers
+		laborers
+		soldiers
+		bureaucrats
+		elder_statesmen
+		officers
+		aristocrats
+	}
+	
+	#estates cannot claim income from other holdings (as castles and royal palaces can), because they do not have a role in public administration
+	#instead, they must rely on economic and resource-producing buildings for their income
+}

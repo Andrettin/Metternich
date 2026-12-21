@@ -57,6 +57,7 @@ paladin = {
 	}
 	favored_holding_types = {
 		castle
+		estate
 		royal_palace
 		temple
 	}

@@ -3,7 +3,7 @@ earnscliffe = {
 	world = earth
 	geocoordinate = { -75.698888888889 45.4375 }
 	type = holding
-	holding_type = castle #barony
+	holding_type = estate #barony
 	province = ontario
 	
 	history = {

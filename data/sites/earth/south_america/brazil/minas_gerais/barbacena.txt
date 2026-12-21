@@ -3,7 +3,7 @@ barbacena = {
 	world = earth
 	geocoordinate = { -43.77000044920 -21.22001096720 } #from Natural Earth
 	type = holding
-	holding_type = castle #marquisate
+	holding_type = estate #marquisate
 	province = minas_gerais
 	#max_tier = marquisate
 }

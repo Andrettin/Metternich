@@ -9,6 +9,7 @@ tobacco_plantation = {
 	required_technology = tobacco_planting
 	holding_types = {
 		castle
+		estate
 		guild
 		temple
 	}
@@ -57,6 +58,7 @@ large_tobacco_plantation = {
 	required_technology = large_tobacco_plantations
 	holding_types = {
 		castle
+		estate
 		guild
 		temple
 	}
@@ -103,6 +105,7 @@ mechanized_tobacco_plantation = {
 	required_technology = tobacco_industry
 	holding_types = {
 		castle
+		estate
 		guild
 		temple
 	}
@@ -149,6 +152,7 @@ industrial_tobacco_plantation = {
 	required_technology = tobacco_industry
 	holding_types = {
 		castle
+		estate
 		guild
 		temple
 	}

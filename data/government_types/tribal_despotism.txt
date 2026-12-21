@@ -6,6 +6,9 @@ tribal_despotism = {
 	preferred_holding_types = {
 		castle
 	}
+	allowed_holding_types = {
+		estate
+	}
 	default_laws = {
 		succession = primogeniture
 		ruling_class = aristocracy

@@ -27,6 +27,10 @@ granary = {
 	stability = 1
 }
 
+mansion = {
+	stability = 1
+}
+
 military_academy = {
 	loyalty = 2
 	stability = 1
@@ -35,6 +39,20 @@ military_academy = {
 
 mine = {
 	economy = 2
+}
+
+noble_villa = {
+	economy = 1
+	loyalty = 1
+	stability = 1
+	#fame = 1
+}
+
+palace = {
+	economy = 2
+	loyalty = 6
+	stability = 2
+	#fame = 1
 }
 
 park = {

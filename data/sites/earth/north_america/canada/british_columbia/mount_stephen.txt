@@ -3,7 +3,7 @@ mount_stephen = {
 	world = earth
 	geocoordinate = { -116.436389 51.399166 }
 	type = holding
-	holding_type = castle #barony
+	holding_type = estate #barony
 	province = british_columbia
 	
 	history = {

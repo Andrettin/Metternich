@@ -7,6 +7,7 @@ monarchy = {
 	required_technology = monarchy
 	preferred_holding_types = {
 		castle
+		estate
 		royal_palace
 	}
 	allowed_holding_types = {
