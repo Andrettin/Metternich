@@ -36,6 +36,7 @@ great_mansion = {
 	#free_on_start_extra_technology = 2
 	wealth_cost = 14gb
 	holding_types = {
+		estate
 		patrician_palace
 		royal_palace
 	}
