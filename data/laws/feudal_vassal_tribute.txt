@@ -5,6 +5,9 @@ feudal_vassal_tribute_exemption = {
 	commodity_costs = {
 		wealth = 1gb
 	}
+	conditions = {
+		province_count > 0
+	}
 	modifier = {
 		vassal_commodity_tribute_rate = {
 			government_group = monarchy
@@ -25,6 +28,9 @@ small_feudal_vassal_tribute = {
 	icon = chest
 	commodity_costs = {
 		wealth = 1gb
+	}
+	conditions = {
+		province_count > 0
 	}
 	modifier = {
 		vassal_commodity_tribute_rate = {
@@ -47,6 +53,9 @@ large_feudal_vassal_tribute = {
 	commodity_costs = {
 		wealth = 1gb
 	}
+	conditions = {
+		province_count > 0
+	}
 	modifier = {
 		vassal_commodity_tribute_rate = {
 			government_group = monarchy
@@ -67,6 +76,9 @@ harsh_feudal_vassal_tribute = {
 	icon = chest
 	commodity_costs = {
 		wealth = 1gb
+	}
+	conditions = {
+		province_count > 0
 	}
 	modifier = {
 		vassal_commodity_tribute_rate = {

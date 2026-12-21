@@ -5,6 +5,9 @@ minimal_burgher_vassal_tribute = {
 	commodity_costs = {
 		wealth = 1gb
 	}
+	conditions = {
+		province_count > 0
+	}
 	modifier = {
 		vassal_commodity_tribute_rate = {
 			government_group = republic
@@ -26,6 +29,9 @@ normal_burgher_vassal_tribute = {
 	icon = chest
 	commodity_costs = {
 		wealth = 1gb
+	}
+	conditions = {
+		province_count > 0
 	}
 	modifier = {
 		vassal_commodity_tribute_rate = {
@@ -49,6 +55,9 @@ large_burgher_vassal_tribute = {
 	commodity_costs = {
 		wealth = 1gb
 	}
+	conditions = {
+		province_count > 0
+	}
 	modifier = {
 		vassal_commodity_tribute_rate = {
 			government_group = republic
@@ -70,6 +79,9 @@ harsh_burgher_vassal_tribute = {
 	icon = chest
 	commodity_costs = {
 		wealth = 1gb
+	}
+	conditions = {
+		province_count > 0
 	}
 	modifier = {
 		vassal_commodity_tribute_rate = {
