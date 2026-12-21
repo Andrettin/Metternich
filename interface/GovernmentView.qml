@@ -8,7 +8,7 @@ Item {
 	Flickable {
 		id: government_view_flickable
 		anchors.fill: parent
-		contentHeight: contentItem.childrenRect.height
+		contentHeight: contentItem.childrenRect.height + government_type_row.anchors.topMargin
 		boundsBehavior: Flickable.StopAtBounds
 		clip: true
 		
