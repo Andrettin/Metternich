@@ -52,15 +52,6 @@ Rectangle {
 		}
 	}
 	
-	SmallText {
-		id: inflation_label
-		text: "Inflation: +" + domain_game_data.economy.inflation + "%"
-		anchors.top: food_consumption_column.bottom
-		anchors.topMargin: 16 * scale_factor
-		anchors.left: parent.left
-		anchors.leftMargin: 4 * scale_factor
-	}
-	
 	TextButton {
 		id: back_button
 		anchors.horizontalCenter: parent.horizontalCenter
