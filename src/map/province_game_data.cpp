@@ -492,7 +492,19 @@ QCoro::Task<void> province_game_data::set_owner(const domain *domain)
 
 	const metternich::domain *old_owner = this->owner;
 
+	for (const route *route : this->province->get_routes()) {
+		if (route->get_game_data()->is_active() && route->is_trade_route()) {
+			route->get_game_data()->apply_output(-1);
+		}
+	}
+
 	this->owner = domain;
+
+	for (const route *route : this->province->get_routes()) {
+		if (route->get_game_data()->is_active() && route->is_trade_route()) {
+			route->get_game_data()->apply_output(1);
+		}
+	}
 
 	for (const site *site : this->get_sites()) {
 		const metternich::domain *site_owner = site->get_game_data()->get_owner();
