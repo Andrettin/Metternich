@@ -1,0 +1,14 @@
+uluapa = {
+	name = "Uluapa"
+	world = earth
+	geocoordinate = { -95.80056 18.17194 } #Ex-Hacienda de Uluapan
+	type = holding
+	holding_type = castle #marquisate
+	province = veracruz
+	
+	history = {
+		1710.5.26 = {
+			tier = marquisate #created as a marquisate on 1710.5.26; Source: Ricardo Ortega y Pérez Gallardo, "Marqueses de Uluapa", Historia Genealógica de las Familias más Antiguas de México, 3rd ed., vol. 1, 1908, pp. 1-2.
+		}
+	}
+}
