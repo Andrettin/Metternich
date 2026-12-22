@@ -10,11 +10,12 @@ mexico = {
 	default_capital = mexico_city
 	core_provinces = {
 		mexico
-		veracruz
+		baja_california
 		chiapas
 		oaxaca
-		baja_california
 		tabasco
+		tulancingo
+		veracruz
 		yucatan
 	}
 }

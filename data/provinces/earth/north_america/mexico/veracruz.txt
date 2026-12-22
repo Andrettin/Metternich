@@ -1,6 +1,7 @@
 veracruz = {
 	name = "Veracruz"
-	color = { 177 187 154 }
+	color = { 68 119 144 }
+	terrain = plains
 	default_provincial_capital = uluapa #veracruz
 	regions = {
 		mexico

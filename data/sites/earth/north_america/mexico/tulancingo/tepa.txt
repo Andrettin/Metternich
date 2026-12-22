@@ -1,0 +1,14 @@
+tepa = {
+	name = "Tepa"
+	world = earth
+	geocoordinate = { -98.6068611111111 19.85888888888889 } #Tepa el Grande
+	type = holding
+	holding_type = estate #county
+	province = tulancingo #Zempoala
+	
+	history = {
+		1775.10.6 = {
+			tier = county #created as a county on 1775.10.6; Source: Ricardo Ortega y Pérez Gallardo, "Condado de Tepa", Historia Genealógica de las Familias más Antiguas de México, 3rd ed., vol. 2, 1908, pp. 1-3.
+		}
+	}
+}
