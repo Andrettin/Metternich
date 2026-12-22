@@ -8,7 +8,7 @@ salvatierra = {
 	
 	history = {
 		1708.3.18 = {
-			tier = marquisate #created as a marquisate on 1708.3.18; Source: Ricardo Ortega y Pérez Gallardo, "Marquesado de Salvatierra", Historia Genealógica de las Familias más Antiguas de México, 3rd ed., vol. 1, 1908, pp. 1-2.
+			tier = marquisate #created as a marquisate on 1708.3.18; Source: Ricardo Ortega y Pérez Gallardo, "Marquesado de Salvatierra", Historia Genealógica de las Familias más Antiguas de México, 3rd ed., vol. 1, 1908, pp. 1-4.
 		}
 	}
 }
