@@ -1,6 +1,7 @@
 tribal_despotism = {
 	name = "Tribal Despotism"
 	group = tribe
+	color = { 92 31 23 }
 	icon = bow
 	primary_domain_attribute = loyalty
 	preferred_holding_types = {

@@ -1,5 +1,6 @@
 monarchy = {
 	name = "Monarchy"
+	color = { 91 133 207 }
 	site_title_names = {
 		1 = "Barony"
 		2 = "Viscounty"

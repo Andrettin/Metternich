@@ -1,5 +1,6 @@
 tribe = {
 	name = "Tribe"
+	color = { 92 31 23 }
 	tribal = true
 	title_names = {
 		barony = "Band"

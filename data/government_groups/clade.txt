@@ -1,5 +1,6 @@
 clade = {
 	name = "Clade"
+	color = { 10 35 2 }
 	clade = true
 	title_names = {
 		barony = "Species"

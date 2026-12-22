@@ -1,6 +1,7 @@
 monarchy = {
 	name = "Monarchy"
 	group = monarchy
+	color = { 91 133 207 }
 	icon = crown_royal
 	primary_domain_attribute = loyalty
 	regnal_numbering = true

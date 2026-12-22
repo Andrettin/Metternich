@@ -13,6 +13,7 @@
 #include "domain/domain_history.h"
 #include "domain/domain_technology.h"
 #include "domain/domain_turn_data.h"
+#include "domain/government_type.h"
 #include "domain/subject_type.h"
 #include "game/game.h"
 #include "map/diplomatic_map_mode.h"
@@ -783,6 +784,7 @@ void domain_diplomacy::create_diplomatic_map_image()
 	this->create_diplomatic_map_mode_image(diplomatic_map_mode::trade_zone);
 	this->create_diplomatic_map_mode_image(diplomatic_map_mode::temple);
 	this->create_diplomatic_map_mode_image(diplomatic_map_mode::cultural_society);
+	this->create_diplomatic_map_mode_image(diplomatic_map_mode::government_type);
 
 	if (game::get()->is_running()) {
 		emit diplomatic_map_image_changed();
@@ -969,6 +971,13 @@ void domain_diplomacy::create_diplomatic_map_mode_image(const diplomatic_map_mod
 					}
 					break;
 				}
+				case diplomatic_map_mode::government_type:
+					if (this->get_game_data()->get_government_type() != nullptr) {
+						color = &this->get_game_data()->get_government_type()->get_color();
+					} else {
+						color = &defines::get()->get_map_blank_color();
+					}
+					break;
 			}
 
 			const QRgb color_rgba = color->rgba();

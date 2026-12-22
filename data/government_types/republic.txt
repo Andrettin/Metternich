@@ -1,6 +1,7 @@
 republic = {
 	name = "Republic"
 	group = republic
+	color = { 209 125 130 }
 	icon = philosophy
 	primary_domain_attribute = economy
 	required_technology = republic

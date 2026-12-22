@@ -8,6 +8,7 @@
 #include "domain/government_type.h"
 #include "domain/office.h"
 #include "util/gender.h"
+#include "util/log_util.h"
 #include "util/map_util.h"
 #include "util/string_util.h"
 
@@ -27,6 +28,13 @@ void government_group::process_gsml_scope(const gsml_data &scope)
 		government_type::process_office_title_name_scope(this->forms_of_address, scope);
 	} else {
 		named_data_entry::process_gsml_scope(scope);
+	}
+}
+
+void government_group::check() const
+{
+	if (!this->get_color().isValid()) {
+		log::log_error(std::format("Government group \"{}\" has no color.", this->get_identifier()));
 	}
 }
 

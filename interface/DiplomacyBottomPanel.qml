@@ -232,6 +232,24 @@ Rectangle {
 				}
 			}
 		}
+		
+		IconButton {
+			id: government_type_map_mode_button
+			icon_identifier: "crown_royal"
+			highlighted: diplomatic_map.mode === DiplomaticMap.Mode.GovernmentType
+			
+			onClicked: {
+				diplomatic_map.mode = DiplomaticMap.Mode.GovernmentType
+			}
+			
+			onHoveredChanged: {
+				if (hovered) {
+					status_text = "Government Type Map"
+				} else {
+					status_text = ""
+				}
+			}
+		}
 	}
 	
 	Item {

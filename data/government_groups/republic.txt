@@ -1,5 +1,6 @@
 republic = {
 	name = "Republic"
+	color = { 209 125 130 }
 	title_names = {
 		duchy = "Petty Republic"
 		kingdom = "Republic"

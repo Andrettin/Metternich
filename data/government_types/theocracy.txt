@@ -1,6 +1,7 @@
 theocracy = {
 	name = "Theocracy"
 	group = theocracy
+	color = { 220 220 220 }
 	icon = wooden_cross
 	regnal_numbering = true
 	primary_domain_attribute = stability

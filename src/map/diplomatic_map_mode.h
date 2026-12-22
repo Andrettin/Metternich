@@ -9,7 +9,8 @@ enum class diplomatic_map_mode {
 	religious,
 	trade_zone,
 	temple,
-	cultural_society
+	cultural_society,
+	government_type
 };
 
 }

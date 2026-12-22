@@ -16,6 +16,7 @@
 #include "script/modifier.h"
 #include "technology/technology.h"
 #include "util/gender.h"
+#include "util/log_util.h"
 #include "util/map_util.h"
 #include "util/string_conversion_util.h"
 #include "util/string_util.h"
@@ -340,6 +341,10 @@ void government_type::check() const
 		throw std::runtime_error(std::format("Government type \"{}\" has no government group.", this->get_identifier()));
 	}
 
+	if (!this->color.isValid()) {
+		log::log_error(std::format("Government type \"{}\" has no color.", this->get_identifier()));
+	}
+
 	if (this->get_icon() == nullptr) {
 		throw std::runtime_error(std::format("Government type \"{}\" has no icon.", this->get_identifier()));
 	}
@@ -406,6 +411,15 @@ const std::string &government_type::get_form_of_address(const domain_tier tier, 
 	}
 
 	return this->get_group()->get_form_of_address(tier, gender);
+}
+
+const QColor &government_type::get_color() const
+{
+	if (this->color.isValid()) {
+		return this->color;
+	}
+
+	return this->get_group()->get_color();
 }
 
 bool government_type::is_holding_type_preferred(const holding_type *holding_type) const

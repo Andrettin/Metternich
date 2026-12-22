@@ -1,5 +1,6 @@
 theocracy = {
 	name = "Theocracy"
+	color = { 220 220 220 }
 	religious = true
 	title_names = {
 		barony = "Temple"

@@ -17,7 +17,8 @@ Flickable {
 		Religious,
 		TradeZone,
 		Temple,
-		CulturalSociety
+		CulturalSociety,
+		GovernmentType
 	}
 	
 	property string ocean_suffix: ""
@@ -283,6 +284,8 @@ Flickable {
 				return "/temple"
 			case DiplomaticMap.Mode.CulturalSociety:
 				return "/cultural_society"
+			case DiplomaticMap.Mode.GovernmentType:
+				return "/government_type"
 		}
 		
 		return ""
@@ -332,6 +335,11 @@ Flickable {
 			case DiplomaticMap.Mode.CulturalSociety:
 				if (province.game_data.cultural_society_domain !== null && domain !== null) {
 					return province.game_data.cultural_society_domain.game_data.titled_name
+				}
+				break
+			case DiplomaticMap.Mode.GovernmentType:
+				if (domain !== null && domain.game_data.government_type !== null) {
+					return domain.game_data.government_type.name
 				}
 				break
 		}

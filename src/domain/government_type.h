@@ -39,6 +39,7 @@ class government_type final : public named_data_entry, public data_type<governme
 	Q_OBJECT
 
 	Q_PROPERTY(metternich::government_group* group MEMBER group NOTIFY changed)
+	Q_PROPERTY(QColor color MEMBER color NOTIFY changed)
 	Q_PROPERTY(const metternich::icon* icon MEMBER icon READ get_icon NOTIFY changed)
 	Q_PROPERTY(const metternich::domain_attribute* primary_domain_attribute MEMBER primary_domain_attribute READ get_primary_domain_attribute NOTIFY changed)
 	Q_PROPERTY(bool regnal_numbering MEMBER regnal_numbering READ has_regnal_numbering NOTIFY changed)
@@ -86,6 +87,8 @@ public:
 	{
 		return this->group;
 	}
+
+	const QColor &get_color() const;
 
 	const icon *get_icon() const
 	{
@@ -144,6 +147,7 @@ signals:
 
 private:
 	government_group *group = nullptr;
+	QColor color;
 	const metternich::icon *icon = nullptr;
 	const domain_attribute *primary_domain_attribute = nullptr;
 	bool regnal_numbering = false; //whether this government type uses regnal numbers for its rulers

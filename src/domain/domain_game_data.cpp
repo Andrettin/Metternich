@@ -48,6 +48,7 @@
 #include "infrastructure/pathway.h"
 #include "infrastructure/wonder.h"
 #include "item/item.h"
+#include "map/diplomatic_map_mode.h"
 #include "map/map.h"
 #include "map/province.h"
 #include "map/province_feature.h"
@@ -1183,6 +1184,8 @@ QCoro::Task<void> domain_game_data::set_government_type(const metternich::govern
 	for (const site *site : this->get_sites()) {
 		site->get_game_data()->update_holding_type_name();
 	}
+
+	this->domain->get_turn_data()->set_diplomatic_map_mode_dirty(diplomatic_map_mode::government_type);
 
 	if (game::get()->is_running()) {
 		emit government_type_changed();

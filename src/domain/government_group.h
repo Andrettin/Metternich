@@ -16,6 +16,7 @@ class government_group final : public named_data_entry, public data_type<governm
 {
 	Q_OBJECT
 
+	Q_PROPERTY(QColor color MEMBER color READ get_color NOTIFY changed)
 	Q_PROPERTY(bool tribal MEMBER tribal READ is_tribal NOTIFY changed)
 	Q_PROPERTY(bool clade MEMBER clade READ is_clade NOTIFY changed)
 	Q_PROPERTY(bool religious MEMBER religious READ is_religious NOTIFY changed)
@@ -35,6 +36,12 @@ public:
 	}
 
 	virtual void process_gsml_scope(const gsml_data &scope) override;
+	virtual void check() const override;
+
+	const QColor &get_color() const
+	{
+		return this->color;
+	}
 
 	bool is_tribal() const
 	{
@@ -70,6 +77,7 @@ signals:
 	void changed();
 
 private:
+	QColor color;
 	bool tribal = false; //tribal domains do not need to be declared war upon to be attacked, nor is war necessary for them to attack others
 	bool clade = false; //clade domains cannot attack non-clade domains, and do not need war declaration to be attacked
 	bool religious = false; //religious government types use the title names from their religion, rather than culture
