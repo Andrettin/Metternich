@@ -406,7 +406,8 @@ public:
 		emit offers_changed();
 	}
 
-	std::vector<const domain *> get_known_domains_by_trade_priority() const;
+	bool can_trade_with(const metternich::domain *other_domain) const;
+	std::vector<const domain *> get_trade_domains_by_priority() const;
 	void do_sale(const metternich::domain *other_domain, const commodity *commodity, const decimillesimal_int &sold_quantity, const bool state_purchase, const bool is_bid);
 
 	const commodity_map<int> &get_commodity_needs() const

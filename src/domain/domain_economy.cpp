@@ -379,7 +379,7 @@ void domain_economy::do_trade()
 	try {
 		assert_throw(!this->get_game_data()->is_under_anarchy());
 
-		const std::vector<const metternich::domain *> trade_domains = this->get_known_domains_by_trade_priority();
+		const std::vector<const metternich::domain *> trade_domains = this->get_trade_domains_by_priority();
 
 		commodity_map<decimillesimal_int> offers = this->get_offers();
 		for (auto &[commodity, offer] : offers) {
@@ -415,7 +415,7 @@ QCoro::Task<void> domain_economy::do_population_needs_purchasing(commodity_map<d
 	assert_throw(!this->get_game_data()->is_under_anarchy());
 
 	std::vector<const metternich::domain *> trade_domains = { this->domain };
-	vector::merge(trade_domains, this->get_known_domains_by_trade_priority());
+	vector::merge(trade_domains, this->get_trade_domains_by_priority());
 
 	const std::vector<population_unit *> &domain_population_units = this->get_game_data()->get_population_units();
 
@@ -1293,10 +1293,35 @@ void domain_economy::prepare_offers()
 	}
 }
 
-std::vector<const domain *> domain_economy::get_known_domains_by_trade_priority() const
+bool domain_economy::can_trade_with(const metternich::domain *other_domain) const
+{
+	if (other_domain == this->domain) {
+		return true;
+	}
+
+	if (vector::contains(this->get_game_data()->get_neighbor_and_holding_countries(), other_domain)) {
+		return true;
+	}
+
+	//FIXME: allow domains to trade with any other domain that they share an active trade route with
+
+	if (this->get_game_data()->is_coastal()) {
+		//FIXME: only allow trading if within naval range
+		return true;
+	}
+
+	return false;
+}
+
+std::vector<const domain *> domain_economy::get_trade_domains_by_priority() const
 {
 	//get the known domains and sort them by priority
 	std::vector<const metternich::domain *> domains = container::to_vector(this->domain->get_diplomacy()->get_known_domains());
+
+	std::erase_if(domains, [this](const metternich::domain *domain) {
+		return !this->can_trade_with(domain) && !domain->get_economy()->can_trade_with(this->domain);
+	});
+
 	std::sort(domains.begin(), domains.end(), [this](const metternich::domain *lhs, const metternich::domain *rhs) {
 		if (this->domain->get_diplomacy()->is_vassal_of(lhs) != this->domain->get_diplomacy()->is_vassal_of(rhs)) {
 			return this->domain->get_diplomacy()->is_vassal_of(lhs);
