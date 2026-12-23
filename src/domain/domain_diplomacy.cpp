@@ -250,6 +250,15 @@ bool domain_diplomacy::is_any_overlord_of(const metternich::domain *domain) cons
 	return false;
 }
 
+int domain_diplomacy::get_vassalage_depth() const
+{
+	if (this->get_overlord() != nullptr) {
+		return this->get_overlord()->get_diplomacy()->get_vassalage_depth() + 1;
+	}
+
+	return 0;
+}
+
 QCoro::Task<void> domain_diplomacy::set_subject_type(const metternich::subject_type *subject_type)
 {
 	if (subject_type == this->get_subject_type()) {

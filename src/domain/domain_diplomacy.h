@@ -65,6 +65,8 @@ public:
 	bool is_overlord_of(const metternich::domain *domain) const;
 	bool is_any_overlord_of(const metternich::domain *domain) const;
 
+	int get_vassalage_depth() const;
+
 	Q_INVOKABLE bool is_independent() const
 	{
 		return this->get_overlord() == nullptr;
