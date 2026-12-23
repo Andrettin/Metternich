@@ -3737,17 +3737,28 @@ void domain_game_data::spread_naval_range_from(const std::vector<const province 
 
 		//spread naval range to adjacent water zones
 		for (const metternich::province *neighbor_province : province->get_map_data()->get_neighbor_provinces()) {
+			int province_spread_naval_range = spread_naval_range;
+
 			//non-water zones can only have naval range spread to them as a measure of whether they are reachable by water
-			if (!neighbor_province->is_water_zone() && spread_naval_range < -1) {
-				continue;
+			if (!neighbor_province->is_water_zone()) {
+				if (!province->is_water_zone()) {
+					//can only spread naval range from water zones to land provinces
+					continue;
+				}
+				if (naval_range < 0) {
+					continue;
+				}
+
+				//always spread naval range to coastal provinces as being at least slightly out of range
+				province_spread_naval_range = std::min(province_spread_naval_range, -1);
 			}
 
 			const int neighbor_naval_range = this->get_naval_range_for_province(neighbor_province);
-			if (spread_naval_range > neighbor_naval_range) {
-				this->naval_ranges_by_province[neighbor_province] = spread_naval_range;
+			if (province_spread_naval_range > neighbor_naval_range) {
+				this->naval_ranges_by_province[neighbor_province] = province_spread_naval_range;
 
 				if (neighbor_province->is_water_zone()) {
-					queue.emplace(spread_naval_range, neighbor_province);
+					queue.emplace(province_spread_naval_range, neighbor_province);
 				}
 			}
 		}
