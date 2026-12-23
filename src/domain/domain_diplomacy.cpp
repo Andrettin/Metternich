@@ -197,10 +197,10 @@ QCoro::Task<void> domain_diplomacy::set_overlord(const metternich::domain *overl
 
 	if (game::get()->is_running()) {
 		if (old_overlord != nullptr) {
-			old_overlord->get_game_data()->update_naval_range_domains();
+			old_overlord->get_game_data()->update_naval_range_domains(true);
 		}
 		if (overlord != nullptr) {
-			overlord->get_game_data()->update_naval_range_domains();
+			overlord->get_game_data()->update_naval_range_domains(true);
 		}
 
 		for (const province *province : this->get_game_data()->get_provinces()) {
