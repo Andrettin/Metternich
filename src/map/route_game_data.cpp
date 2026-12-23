@@ -23,6 +23,7 @@
 #include "util/point_util.h"
 #include "util/string_conversion_util.h"
 #include "util/string_util.h"
+#include "util/vector_util.h"
 
 namespace metternich {
 
@@ -131,6 +132,21 @@ QCoro::Task<void> route_game_data::set_active(const bool active)
 
 		for (const site *holding_site : this->route->get_connected_holdings()) {
 			holding_site->get_game_data()->remove_active_route(this->route);
+		}
+	}
+
+	if (game::get()->is_running()) {
+		std::vector<const domain *> domains_to_update;
+		for (const province *path_province : this->route->get_path_provinces()) {
+			for (const domain *holding_domain : path_province->get_game_data()->get_holding_domains()) {
+				if (!vector::contains(domains_to_update, holding_domain)) {
+					domains_to_update.push_back(holding_domain);
+				}
+			}
+		}
+
+		for (const domain *domain : domains_to_update) {
+			domain->get_economy()->update_tradeable_domains();
 		}
 	}
 
