@@ -1,6 +1,7 @@
 mexico = {
 	name = "Mexico"
-	color = { 215 42 255 }
+	color = { 90 76 91 }
+	terrain = mountains
 	default_provincial_capital = mexico_city
 	regions = {
 		mexico

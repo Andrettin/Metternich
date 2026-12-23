@@ -1,0 +1,17 @@
+atlixco = {
+	name = "Atlixco"
+	world = earth
+	geocoordinate = { -98.449996 18.900021 } #from Natural Earth
+	type = holding
+	holding_type = estate #duchy
+	province = puebla
+	cultural_names = {
+		castillian = "Atrisco"
+	}
+	
+	history = {
+		1708.4.17 = {
+			tier = duchy #created as the duchy of Atrisco on 1708.4.17; Source: Ampelio Alonso de Cadenas y López, "Heraldica de los Titulos Nobiliarios con Grandeza de España Concedidos en Indias", Hidalguía, no. 182, 1984, p. 35.
+		}
+	}
+}

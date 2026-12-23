@@ -13,6 +13,7 @@ mexico = {
 		baja_california
 		chiapas
 		oaxaca
+		puebla
 		tabasco
 		tulancingo
 		veracruz

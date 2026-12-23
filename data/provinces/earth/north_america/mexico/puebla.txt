@@ -1,0 +1,17 @@
+puebla = {
+	name = "Puebla"
+	color = { 16 176 64 }
+	terrain = mountains
+	default_provincial_capital = atlixco #puebla
+	regions = {
+		mexico
+	}
+	
+	history = {
+		1600 = {
+			owner = new_spain #part of New Spain in the 1600-1700 period; Source: William R. Shepherd, "Historical Atlas", 1911, p. 128.
+			culture = castillian
+			religion = catholic
+		}
+	}
+}
