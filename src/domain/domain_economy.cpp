@@ -1543,8 +1543,8 @@ void domain_economy::change_toll_rate(const int change)
 
 	std::vector<const route *> affected_routes;
 	for (const province *province : this->get_game_data()->get_provinces()) {
-		for (const route *route : province->get_routes()) {
-			if (route->get_game_data()->is_active() && route->is_trade_route() && !vector::contains(affected_routes, route)) {
+		for (const route *route : province->get_game_data()->get_active_routes()) {
+			if (route->is_trade_route() && !vector::contains(affected_routes, route)) {
 				affected_routes.push_back(route);
 			}
 		}
@@ -1556,9 +1556,7 @@ void domain_economy::change_toll_rate(const int change)
 	this->toll_rate += change;
 
 	for (const route *route : affected_routes) {
-		if (route->get_game_data()->is_active() && route->is_trade_route()) {
-			route->get_game_data()->apply_output(1);
-		}
+		route->get_game_data()->apply_output(1);
 	}
 }
 

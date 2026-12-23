@@ -934,10 +934,8 @@ void site_game_data::set_holding_level(const centesimal_int &level)
 
 	const centesimal_int holding_level_change = level - this->get_holding_level();
 
-	for (const route *route : this->site->get_routes()) {
-		if (route->get_game_data()->is_active()) {
-			route->get_game_data()->apply_output(-1);
-		}
+	for (const route *route : this->get_active_routes()) {
+		route->get_game_data()->apply_output(-1);
 	}
 
 	if (this->get_owner() != nullptr) {
@@ -982,10 +980,8 @@ void site_game_data::set_holding_level(const centesimal_int &level)
 
 	this->update_weighted_holding_level();
 
-	for (const route *route : this->site->get_routes()) {
-		if (route->get_game_data()->is_active()) {
-			route->get_game_data()->apply_output(1);
-		}
+	for (const route *route : this->get_active_routes()) {
+		route->get_game_data()->apply_output(1);
 	}
 
 	if (level > 0) {
@@ -3113,8 +3109,8 @@ int site_game_data::get_trade_efficiency() const
 
 void site_game_data::on_trade_efficiency_modifier_about_to_change()
 {
-	for (const route *route : this->site->get_routes()) {
-		if (route->get_game_data()->is_active() && route->is_trade_route()) {
+	for (const route *route : this->get_active_routes()) {
+		if (route->is_trade_route()) {
 			route->get_game_data()->apply_output(-1);
 		}
 	}
@@ -3125,8 +3121,8 @@ void site_game_data::on_trade_efficiency_modifier_changed(const int old_value, c
 	Q_UNUSED(old_value);
 	Q_UNUSED(new_value);
 
-	for (const route *route : this->site->get_routes()) {
-		if (route->get_game_data()->is_active() && route->is_trade_route()) {
+	for (const route *route : this->get_active_routes()) {
+		if (route->is_trade_route()) {
 			route->get_game_data()->apply_output(1);
 		}
 	}
@@ -3141,8 +3137,8 @@ int site_game_data::get_trade_power() const
 
 void site_game_data::on_trade_power_modifier_about_to_change()
 {
-	for (const route *route : this->site->get_routes()) {
-		if (route->get_game_data()->is_active() && route->is_trade_route()) {
+	for (const route *route : this->get_active_routes()) {
+		if (route->is_trade_route()) {
 			route->get_game_data()->apply_output(-1);
 		}
 	}
@@ -3153,8 +3149,8 @@ void site_game_data::on_trade_power_modifier_changed(const int old_value, const 
 	Q_UNUSED(old_value);
 	Q_UNUSED(new_value);
 
-	for (const route *route : this->site->get_routes()) {
-		if (route->get_game_data()->is_active() && route->is_trade_route()) {
+	for (const route *route : this->get_active_routes()) {
+		if (route->is_trade_route()) {
 			route->get_game_data()->apply_output(1);
 		}
 	}

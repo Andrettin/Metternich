@@ -33,13 +33,7 @@ public:
 			return false;
 		}
 
-		for (const route *route : province->get_routes()) {
-			if (route->get_game_data()->is_active()) {
-				return true;
-			}
-		}
-
-		return false;
+		return !province->get_game_data()->get_active_routes().empty();
 	}
 
 	virtual std::string get_assignment_string(const size_t indent) const override

@@ -492,16 +492,16 @@ QCoro::Task<void> province_game_data::set_owner(const domain *domain)
 
 	const metternich::domain *old_owner = this->owner;
 
-	for (const route *route : this->province->get_routes()) {
-		if (route->get_game_data()->is_active() && route->is_trade_route()) {
+	for (const route *route : this->get_active_routes()) {
+		if (route->is_trade_route()) {
 			route->get_game_data()->apply_output(-1);
 		}
 	}
 
 	this->owner = domain;
 
-	for (const route *route : this->province->get_routes()) {
-		if (route->get_game_data()->is_active() && route->is_trade_route()) {
+	for (const route *route : this->get_active_routes()) {
+		if (route->is_trade_route()) {
 			route->get_game_data()->apply_output(1);
 		}
 	}
@@ -3013,8 +3013,8 @@ int province_game_data::get_trade_efficiency() const
 
 void province_game_data::on_trade_efficiency_modifier_about_to_change()
 {
-	for (const route *route : this->province->get_routes()) {
-		if (route->get_game_data()->is_active() && route->is_trade_route()) {
+	for (const route *route : this->get_active_routes()) {
+		if (route->is_trade_route()) {
 			route->get_game_data()->apply_output(-1);
 		}
 	}
@@ -3025,8 +3025,8 @@ void province_game_data::on_trade_efficiency_modifier_changed(const int old_valu
 	Q_UNUSED(old_value);
 	Q_UNUSED(new_value);
 
-	for (const route *route : this->province->get_routes()) {
-		if (route->get_game_data()->is_active() && route->is_trade_route()) {
+	for (const route *route : this->get_active_routes()) {
+		if (route->is_trade_route()) {
 			route->get_game_data()->apply_output(1);
 		}
 	}
