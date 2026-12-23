@@ -171,12 +171,14 @@ QCoro::Task<void> domain_diplomacy::set_overlord(const metternich::domain *overl
 		throw std::runtime_error(std::format("Tried to set \"{}\" as the overlord of \"{}\", but the former does not have a higher tier than the latter.", overlord->get_identifier(), this->domain->get_identifier()));
 	}
 
-	if (this->get_overlord() != nullptr) {
+	const metternich::domain *old_overlord = this->get_overlord();
+
+	if (old_overlord != nullptr) {
 		const int tribute_rate = this->domain->get_economy()->get_overlord_commodity_tribute_rate(defines::get()->get_wealth_commodity());
-		this->get_overlord()->get_game_data()->change_economic_score(-this->get_game_data()->get_economic_score() * tribute_rate / 100);
+		old_overlord->get_game_data()->change_economic_score(-this->get_game_data()->get_economic_score() * tribute_rate / 100);
 
 		for (const auto &[resource, count] : this->domain->get_economy()->get_resource_counts()) {
-			this->get_overlord()->get_economy()->change_vassal_resource_count(resource, -count);
+			old_overlord->get_economy()->change_vassal_resource_count(resource, -count);
 		}
 	}
 
@@ -191,6 +193,15 @@ QCoro::Task<void> domain_diplomacy::set_overlord(const metternich::domain *overl
 		}
 	} else {
 		co_await this->set_subject_type(nullptr);
+	}
+
+	if (this->get_game_data()->is_coastal()) {
+		if (old_overlord != nullptr) {
+			old_overlord->get_game_data()->update_naval_range_domains();
+		}
+		if (overlord != nullptr) {
+			overlord->get_game_data()->update_naval_range_domains();
+		}
 	}
 
 	if (game::get()->is_running()) {
