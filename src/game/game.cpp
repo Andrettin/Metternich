@@ -1772,6 +1772,7 @@ QCoro::Task<void> game::on_setup_finished()
 		domain_game_data *domain_game_data = domain->get_game_data();
 		domain_government *domain_government = domain->get_government();
 
+		domain_game_data->update_neighbor_countries(false);
 		co_await domain_game_data->check_government_type();
 		co_await domain_government->check_laws();
 		co_await domain_game_data->check_culture();

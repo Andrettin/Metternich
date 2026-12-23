@@ -36,7 +36,8 @@ public:
 
 	[[nodiscard]] virtual QCoro::Task<void> do_assignment_effect_coro(const domain *upper_scope, context &ctx) const override
 	{
-		for (const domain *neighbor_country : upper_scope->get_game_data()->get_neighbor_countries()) {
+		const std::vector<const domain *> neighbor_countries = upper_scope->get_game_data()->get_neighbor_countries();
+		for (const domain *neighbor_country : neighbor_countries) {
 			if (!this->conditions.check(neighbor_country, ctx)) {
 				continue;
 			}

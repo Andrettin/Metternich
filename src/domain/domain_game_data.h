@@ -449,7 +449,7 @@ public:
 	}
 
 	const std::vector<const metternich::domain *> &get_neighbor_countries() const;
-	void update_neighbor_countries();
+	void update_neighbor_countries(const bool update_others);
 
 	const std::vector<const metternich::domain *> &get_neighbor_and_holding_countries() const;
 	void update_neighbor_and_holding_countries();

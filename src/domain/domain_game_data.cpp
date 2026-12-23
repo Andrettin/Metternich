@@ -1317,7 +1317,9 @@ QCoro::Task<void> domain_game_data::add_province(const province *province)
 		}
 	}
 
-	this->update_neighbor_countries();
+	if (game::get()->is_running()) {
+		this->update_neighbor_countries(true);
+	}
 
 	if (game::get()->is_loaded()) {
 		this->calculate_territory_rect();
@@ -1377,7 +1379,9 @@ QCoro::Task<void> domain_game_data::remove_province(const province *province)
 		}
 	}
 
-	this->update_neighbor_countries();
+	if (game::get()->is_running()) {
+		this->update_neighbor_countries(true);
+	}
 
 	if (game::get()->is_loaded()) {
 		this->calculate_territory_rect();
@@ -1570,7 +1574,9 @@ QCoro::Task<void> domain_game_data::add_site(const site *site)
 		}
 	}
 
-	this->update_neighbor_and_holding_countries();
+	if (game::get()->is_running()) {
+		this->update_neighbor_and_holding_countries();
+	}
 
 	if (game::get()->is_running()) {
 		emit sites_changed();
@@ -1623,7 +1629,9 @@ QCoro::Task<void> domain_game_data::remove_site(const site *site)
 		}
 	}
 
-	this->update_neighbor_and_holding_countries();
+	if (game::get()->is_running()) {
+		this->update_neighbor_and_holding_countries();
+	}
 
 	if (!this->is_alive()) {
 		co_await game::get()->remove_domain(this->domain);
@@ -2339,8 +2347,10 @@ const std::vector<const metternich::domain *> &domain_game_data::get_neighbor_co
 	return this->neighbor_countries;
 }
 
-void domain_game_data::update_neighbor_countries()
+void domain_game_data::update_neighbor_countries(const bool update_others)
 {
+	const std::vector<const metternich::domain *> old_neighbor_countries = update_others ? this->get_neighbor_countries() : std::vector<const metternich::domain *>();
+
 	std::vector<const metternich::domain *> neighbor_countries;
 
 	for (const province *province : this->get_border_provinces()) {
@@ -2365,6 +2375,13 @@ void domain_game_data::update_neighbor_countries()
 	this->neighbor_countries = std::move(neighbor_countries);
 
 	this->update_neighbor_and_holding_countries();
+
+	if (update_others) {
+		const std::vector<const metternich::domain *> neighbor_countries_to_update = vector::symmetric_difference(old_neighbor_countries, this->get_neighbor_countries());
+		for (const metternich::domain *neighbor_country : neighbor_countries_to_update) {
+			neighbor_country->get_game_data()->update_neighbor_countries(false);
+		}
+	}
 }
 
 const std::vector<const metternich::domain *> &domain_game_data::get_neighbor_and_holding_countries() const
@@ -2380,6 +2397,10 @@ void domain_game_data::update_neighbor_and_holding_countries()
 		const metternich::domain *province_owner = province->get_game_data()->get_owner();
 
 		if (province_owner == this->domain) {
+			continue;
+		}
+
+		if (province_owner == nullptr) {
 			continue;
 		}
 

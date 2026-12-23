@@ -2063,6 +2063,12 @@ QCoro::Task<void> site_game_data::on_holding_built(const int multiplier)
 				this->change_base_commodity_output(commodity, decimillesimal_int(bonus) * multiplier);
 			}
 		}
+
+		if (this->get_owner() != this->get_province()->get_game_data()->get_owner()) {
+			if (game::get()->is_running()) {
+				this->get_owner()->get_game_data()->update_neighbor_and_holding_countries();
+			}
+		}
 	}
 }
 
