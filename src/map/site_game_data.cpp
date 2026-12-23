@@ -2073,10 +2073,12 @@ QCoro::Task<void> site_game_data::on_holding_built(const int multiplier)
 				this->change_base_commodity_output(commodity, decimillesimal_int(bonus) * multiplier);
 			}
 
-			if (this->get_owner() != this->get_province()->get_game_data()->get_owner()) {
-				if (game::get()->is_running()) {
-					this->get_owner()->get_economy()->update_tradeable_domains();
+			for (const metternich::domain *holding_domain : this->get_province()->get_game_data()->get_holding_domains()) {
+				if (holding_domain == this->get_owner()) {
+					continue;
 				}
+
+				holding_domain->get_economy()->update_tradeable_domains();
 			}
 		}
 	}
