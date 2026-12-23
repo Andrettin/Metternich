@@ -195,16 +195,14 @@ QCoro::Task<void> domain_diplomacy::set_overlord(const metternich::domain *overl
 		co_await this->set_subject_type(nullptr);
 	}
 
-	if (this->get_game_data()->is_coastal()) {
+	if (game::get()->is_running()) {
 		if (old_overlord != nullptr) {
 			old_overlord->get_game_data()->update_naval_range_domains();
 		}
 		if (overlord != nullptr) {
 			overlord->get_game_data()->update_naval_range_domains();
 		}
-	}
 
-	if (game::get()->is_running()) {
 		for (const province *province : this->get_game_data()->get_provinces()) {
 			emit province->get_game_data()->map_image_changed();
 		}

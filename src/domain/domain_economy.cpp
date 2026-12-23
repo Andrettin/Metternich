@@ -1309,7 +1309,7 @@ bool domain_economy::can_trade_with(const metternich::domain *other_domain) cons
 		return true;
 	}
 
-	if (this->get_game_data()->is_coastal() && vector::contains(this->get_game_data()->get_naval_range_domains(), other_domain)) {
+	if (vector::contains(this->get_game_data()->get_naval_range_domains(), other_domain)) {
 		//allow trading by sea if within naval range
 		return true;
 	}
