@@ -2377,7 +2377,7 @@ void domain_game_data::update_neighbor_countries(const bool update_others)
 	this->update_neighbor_and_holding_countries();
 
 	if (update_others) {
-		const std::vector<const metternich::domain *> neighbor_countries_to_update = vector::symmetric_difference(old_neighbor_countries, this->get_neighbor_countries());
+		const std::vector<const metternich::domain *> neighbor_countries_to_update = vector::non_intersected(old_neighbor_countries, this->get_neighbor_countries());
 		for (const metternich::domain *neighbor_country : neighbor_countries_to_update) {
 			neighbor_country->get_game_data()->update_neighbor_countries(false);
 		}
