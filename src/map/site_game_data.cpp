@@ -709,13 +709,7 @@ QCoro::Task<void> site_game_data::set_owner(const domain *owner)
 	}
 
 	if (game::get()->is_running()) {
-		for (const metternich::domain *holding_domain : this->get_province()->get_game_data()->get_holding_domains()) {
-			if (holding_domain == this->get_owner()) {
-				continue;
-			}
-
-			holding_domain->get_economy()->update_tradeable_domains();
-		}
+		this->update_tradeable_domains();
 	}
 
 	const int old_owner_new_province_naval_range = old_owner != nullptr ? old_owner->get_game_data()->calculate_naval_range_for_coastal_province(this->get_province()) : 0;
@@ -2072,13 +2066,7 @@ QCoro::Task<void> site_game_data::on_holding_built(const int multiplier)
 			if (game::get()->is_running()) {
 				this->get_owner()->get_economy()->update_tradeable_domains();
 
-				for (const metternich::domain *holding_domain : this->get_province()->get_game_data()->get_holding_domains()) {
-					if (holding_domain == this->get_owner()) {
-						continue;
-					}
-
-					holding_domain->get_economy()->update_tradeable_domains();
-				}
+				this->update_tradeable_domains();
 			}
 		}
 	}
@@ -3296,6 +3284,45 @@ bool site_game_data::can_generate_character_of_class(const character_class *char
 	}
 
 	return true;
+}
+
+void site_game_data::update_tradeable_domains()
+{
+	std::vector<const domain *> domains_to_update;
+
+	for (const metternich::domain *holding_domain : this->get_province()->get_game_data()->get_holding_domains()) {
+		if (holding_domain == this->get_owner()) {
+			continue;
+		}
+
+		domains_to_update.push_back(holding_domain);
+	}
+
+	for (const route *route : this->get_province()->get_game_data()->get_active_routes()) {
+		if (!route->is_trade_route()) {
+			continue;
+		}
+
+		for (const metternich::province *route_province : route->get_path_provinces()) {
+			if (route_province == this->get_province()) {
+				continue;
+			}
+
+			for (const metternich::domain *holding_domain : route_province->get_game_data()->get_holding_domains()) {
+				if (holding_domain == this->get_owner()) {
+					continue;
+				}
+
+				if (!vector::contains(domains_to_update, holding_domain)) {
+					domains_to_update.push_back(holding_domain);
+				}
+			}
+		}
+	}
+
+	for (const domain *domain : domains_to_update) {
+		domain->get_economy()->update_tradeable_domains();
+	}
 }
 
 }

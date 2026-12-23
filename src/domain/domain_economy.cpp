@@ -1309,8 +1309,6 @@ bool domain_economy::can_trade_with(const metternich::domain *other_domain) cons
 		return true;
 	}
 
-	//FIXME: allow domains to trade with any other domain that they share an active trade route with
-
 	if (this->get_game_data()->is_coastal()) {
 		//FIXME: only allow trading if within naval range
 		return true;
@@ -1343,12 +1341,35 @@ void domain_economy::update_tradeable_domains()
 
 	for (const province *province : this->get_game_data()->get_holding_provinces()) {
 		for (const metternich::domain *holding_domain : province->get_game_data()->get_holding_domains()) {
-			if (holding_domain == this->domain || holding_domain == nullptr) {
+			if (holding_domain == this->domain) {
 				continue;
 			}
 
 			if (!vector::contains(tradeable_domains, holding_domain)) {
 				tradeable_domains.push_back(holding_domain);
+			}
+		}
+
+		//allow domains to trade with any other domain that they share an active trade route with
+		for (const route *route : province->get_game_data()->get_active_routes()) {
+			if (!route->is_trade_route()) {
+				continue;
+			}
+
+			for (const metternich::province *route_province : route->get_path_provinces()) {
+				if (route_province == province) {
+					continue;
+				}
+
+				for (const metternich::domain *holding_domain : route_province->get_game_data()->get_holding_domains()) {
+					if (holding_domain == this->domain) {
+						continue;
+					}
+
+					if (!vector::contains(tradeable_domains, holding_domain)) {
+						tradeable_domains.push_back(holding_domain);
+					}
+				}
 			}
 		}
 	}

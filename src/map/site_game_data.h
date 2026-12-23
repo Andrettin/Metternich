@@ -608,6 +608,8 @@ public:
 
 	bool can_generate_character_of_class(const character_class *character_class) const;
 
+	void update_tradeable_domains();
+
 signals:
 	void title_name_changed();
 	void titled_name_changed();
