@@ -3353,7 +3353,7 @@ void site_game_data::update_naval_range_domains()
 
 	//overlords need to be processed after their vassals, since their naval range domains depend on their vassals'
 	std::stable_sort(domains_to_update.begin(), domains_to_update.end(), [](const domain *lhs, const domain *rhs) {
-		return lhs->get_diplomacy()->get_vassalage_depth() < rhs->get_diplomacy()->get_vassalage_depth();
+		return lhs->get_diplomacy()->get_vassalage_depth() > rhs->get_diplomacy()->get_vassalage_depth();
 	});
 
 	for (const domain *domain : domains_to_update) {
