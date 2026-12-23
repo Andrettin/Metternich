@@ -313,6 +313,15 @@ makassar_strait = {
 	}
 }
 
+manzanilla_bay = {
+	name = "Manzanilla Bay"
+	color = { 46 202 252 }
+	bay = true
+	regions = {
+		pacific_ocean
+	}
+}
+
 molucca_sea = {
 	name = "Molucca Sea"
 	color = { 154 238 158 }

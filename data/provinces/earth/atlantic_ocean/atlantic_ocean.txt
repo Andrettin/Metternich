@@ -655,6 +655,15 @@ straits_of_florida = {
 	}
 }
 
+tampico_bay = {
+	name = "Tampico Bay"
+	color = { 4 252 252 }
+	bay = true
+	regions = {
+		atlantic_ocean
+	}
+}
+
 uruguayan_shelf = {
 	name = "Uruguayan Shelf"
 	color = { 101 15 49 }
