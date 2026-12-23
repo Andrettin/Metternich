@@ -546,16 +546,6 @@ QCoro::Task<void> province_game_data::set_owner(const domain *domain)
 		}
 	}
 
-	if (game::get()->is_running()) {
-		for (const metternich::domain *holding_domain : this->get_holding_domains()) {
-			if (holding_domain == this->get_owner()) {
-				continue;
-			}
-
-			holding_domain->get_game_data()->update_neighbor_and_holding_countries();
-		}
-	}
-
 	//update province taxation, since the owner change might have resulted in a changed taxation efficiency
 	this->update_province_level_taxation();
 

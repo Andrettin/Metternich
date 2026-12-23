@@ -182,8 +182,6 @@ void domain_game_data::process_gsml_scope(const gsml_data &scope)
 
 	if (tag == "neighbor_countries") {
 		scope.to_vector(this->neighbor_countries);
-	} else if (tag == "neighbor_and_holding_countries") {
-		scope.to_vector(this->neighbor_and_holding_countries);
 	} else if (tag == "attributes") {
 		scope.to_map(this->attribute_values);
 	} else if (tag == "attribute_check_chances") {
@@ -292,10 +290,6 @@ gsml_data domain_game_data::to_gsml_data() const
 
 	if (!this->neighbor_countries.empty()) {
 		data.add_child(gsml_data::from_container(this->neighbor_countries, "neighbor_countries"));
-	}
-
-	if (!this->neighbor_and_holding_countries.empty()) {
-		data.add_child(gsml_data::from_container(this->neighbor_and_holding_countries, "neighbor_and_holding_countries"));
 	}
 
 	if (!this->attribute_values.empty()) {
@@ -1575,7 +1569,7 @@ QCoro::Task<void> domain_game_data::add_site(const site *site)
 	}
 
 	if (game::get()->is_running()) {
-		this->update_neighbor_and_holding_countries();
+		this->get_economy()->update_tradeable_domains();
 	}
 
 	if (game::get()->is_running()) {
@@ -1630,7 +1624,7 @@ QCoro::Task<void> domain_game_data::remove_site(const site *site)
 	}
 
 	if (game::get()->is_running()) {
-		this->update_neighbor_and_holding_countries();
+		this->get_economy()->update_tradeable_domains();
 	}
 
 	if (!this->is_alive()) {
@@ -2374,7 +2368,7 @@ void domain_game_data::update_neighbor_countries(const bool update_others)
 
 	this->neighbor_countries = std::move(neighbor_countries);
 
-	this->update_neighbor_and_holding_countries();
+	this->get_economy()->update_tradeable_domains();
 
 	if (update_others) {
 		const std::vector<const metternich::domain *> neighbor_countries_to_update = vector::non_intersected(old_neighbor_countries, this->get_neighbor_countries());
@@ -2382,36 +2376,6 @@ void domain_game_data::update_neighbor_countries(const bool update_others)
 			neighbor_country->get_game_data()->update_neighbor_countries(false);
 		}
 	}
-}
-
-const std::vector<const metternich::domain *> &domain_game_data::get_neighbor_and_holding_countries() const
-{
-	return this->neighbor_and_holding_countries;
-}
-
-void domain_game_data::update_neighbor_and_holding_countries()
-{
-	std::vector<const metternich::domain *> countries = this->get_neighbor_countries();
-
-	for (const province *province : this->get_holding_provinces()) {
-		const metternich::domain *province_owner = province->get_game_data()->get_owner();
-
-		if (province_owner == this->domain) {
-			continue;
-		}
-
-		if (province_owner == nullptr) {
-			continue;
-		}
-
-		if (vector::contains(countries, province_owner)) {
-			continue;
-		}
-
-		countries.push_back(province_owner);
-	}
-
-	this->neighbor_and_holding_countries = std::move(countries);
 }
 
 QVariantList domain_game_data::get_attribute_values_qvariant_list() const

@@ -122,6 +122,8 @@ void domain_economy::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->min_commodity_storages);
 	} else if (tag == "max_commodity_storages") {
 		scope.to_map(this->max_commodity_storages);
+	} else if (tag == "tradeable_domains") {
+		scope.to_vector(this->tradeable_domains);
 	} else if (tag == "population_strata_tax_rates") {
 		scope.to_map(this->population_strata_tax_rates);
 	} else if (tag == "vassal_commodity_tribute_rates") {
@@ -187,6 +189,10 @@ gsml_data domain_economy::to_gsml_data() const
 
 	if (!this->max_commodity_storages.empty()) {
 		data.add_child(gsml_data::from_map(this->max_commodity_storages, "max_commodity_storages"));
+	}
+
+	if (!this->tradeable_domains.empty()) {
+		data.add_child(gsml_data::from_container(this->tradeable_domains, "tradeable_domains"));
 	}
 
 	if (!this->population_strata_tax_rates.empty()) {
@@ -1299,7 +1305,7 @@ bool domain_economy::can_trade_with(const metternich::domain *other_domain) cons
 		return true;
 	}
 
-	if (vector::contains(this->get_game_data()->get_neighbor_and_holding_countries(), other_domain)) {
+	if (vector::contains(this->get_tradeable_domains(), other_domain)) {
 		return true;
 	}
 
@@ -1311,6 +1317,43 @@ bool domain_economy::can_trade_with(const metternich::domain *other_domain) cons
 	}
 
 	return false;
+}
+
+const std::vector<const domain *> &domain_economy::get_tradeable_domains() const
+{
+	return this->tradeable_domains;
+}
+
+void domain_economy::update_tradeable_domains()
+{
+	std::vector<const metternich::domain *> tradeable_domains;
+
+	for (const province *border_province : this->get_game_data()->get_border_provinces()) {
+		for (const metternich::province *neighbor_province : border_province->get_game_data()->get_neighbor_provinces()) {
+			const metternich::province_game_data *neighbor_province_game_data = neighbor_province->get_game_data();
+			if (neighbor_province_game_data->get_owner() == this->domain || neighbor_province_game_data->get_owner() == nullptr) {
+				continue;
+			}
+
+			if (!vector::contains(tradeable_domains, neighbor_province_game_data->get_owner())) {
+				tradeable_domains.push_back(neighbor_province_game_data->get_owner());
+			}
+		}
+	}
+
+	for (const province *province : this->get_game_data()->get_holding_provinces()) {
+		for (const metternich::domain *holding_domain : province->get_game_data()->get_holding_domains()) {
+			if (holding_domain == this->domain || holding_domain == nullptr) {
+				continue;
+			}
+
+			if (!vector::contains(tradeable_domains, holding_domain)) {
+				tradeable_domains.push_back(holding_domain);
+			}
+		}
+	}
+
+	this->tradeable_domains = std::move(tradeable_domains);
 }
 
 std::vector<const domain *> domain_economy::get_trade_domains_by_priority() const

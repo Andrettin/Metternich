@@ -407,6 +407,8 @@ public:
 	}
 
 	bool can_trade_with(const metternich::domain *other_domain) const;
+	const std::vector<const domain *> &get_tradeable_domains() const;
+	void update_tradeable_domains();
 	std::vector<const domain *> get_trade_domains_by_priority() const;
 	void do_sale(const metternich::domain *other_domain, const commodity *commodity, const decimillesimal_int &sold_quantity, const bool state_purchase, const bool is_bid);
 
@@ -584,6 +586,7 @@ private:
 	commodity_map<int64_t> max_commodity_storages; //if storage is above this, export the commodity
 	commodity_map<decimillesimal_int> bids;
 	commodity_map<decimillesimal_int> offers;
+	std::vector<const metternich::domain *> tradeable_domains;
 	commodity_map<int> commodity_needs;
 	std::map<population_strata, int> population_strata_tax_rates;
 	government_type_map<commodity_map<int>> vassal_commodity_tribute_rates; //the tribute exacted from vassals

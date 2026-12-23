@@ -708,6 +708,16 @@ QCoro::Task<void> site_game_data::set_owner(const domain *owner)
 		}
 	}
 
+	if (game::get()->is_running()) {
+		for (const metternich::domain *holding_domain : this->get_province()->get_game_data()->get_holding_domains()) {
+			if (holding_domain == this->get_owner()) {
+				continue;
+			}
+
+			holding_domain->get_economy()->update_tradeable_domains();
+		}
+	}
+
 	const int old_owner_new_province_naval_range = old_owner != nullptr ? old_owner->get_game_data()->calculate_naval_range_for_coastal_province(this->get_province()) : 0;
 	const int new_owner_new_province_naval_range = owner != nullptr ? owner->get_game_data()->calculate_naval_range_for_coastal_province(this->get_province()) : 0;
 	if (old_owner != nullptr && old_owner_new_province_naval_range != old_owner_old_province_naval_range) {
@@ -2065,7 +2075,7 @@ QCoro::Task<void> site_game_data::on_holding_built(const int multiplier)
 
 			if (this->get_owner() != this->get_province()->get_game_data()->get_owner()) {
 				if (game::get()->is_running()) {
-					this->get_owner()->get_game_data()->update_neighbor_and_holding_countries();
+					this->get_owner()->get_economy()->update_tradeable_domains();
 				}
 			}
 		}

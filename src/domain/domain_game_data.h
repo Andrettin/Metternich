@@ -451,9 +451,6 @@ public:
 	const std::vector<const metternich::domain *> &get_neighbor_countries() const;
 	void update_neighbor_countries(const bool update_others);
 
-	const std::vector<const metternich::domain *> &get_neighbor_and_holding_countries() const;
-	void update_neighbor_and_holding_countries();
-
 	const data_entry_map<domain_attribute, decimillesimal_int> &get_attribute_values() const
 	{
 		return this->attribute_values;
@@ -897,7 +894,6 @@ private:
 	QRect main_realm_contiguous_territory_rect;
 	QRect realm_text_rect;
 	std::vector<const metternich::domain *> neighbor_countries;
-	std::vector<const metternich::domain *> neighbor_and_holding_countries; //countries neighboring this one, or in which this domain has holdings
 	terrain_type_map<int> tile_terrain_counts;
 	data_entry_map<domain_attribute, decimillesimal_int> attribute_values;
 	data_entry_map<domain_attribute, int> attribute_check_chances;
