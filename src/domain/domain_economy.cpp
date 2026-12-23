@@ -1309,11 +1309,6 @@ bool domain_economy::can_trade_with(const metternich::domain *other_domain) cons
 		return true;
 	}
 
-	if (this->get_game_data()->is_coastal() && vector::contains(this->get_game_data()->get_naval_range_domains(), other_domain)) {
-		//allow trading by sea if within naval range
-		return true;
-	}
-
 	return false;
 }
 
@@ -1369,6 +1364,21 @@ void domain_economy::update_tradeable_domains()
 					if (!vector::contains(tradeable_domains, holding_domain)) {
 						tradeable_domains.push_back(holding_domain);
 					}
+				}
+			}
+		}
+	}
+
+	if (this->get_game_data()->is_coastal()) {
+		//allow trading by sea if within naval range
+		for (const province *province : this->get_game_data()->get_naval_range_coastal_provinces()) {
+			for (const metternich::domain *holding_domain : province->get_game_data()->get_holding_domains()) {
+				if (holding_domain == this->domain) {
+					continue;
+				}
+
+				if (!vector::contains(tradeable_domains, holding_domain)) {
+					tradeable_domains.push_back(holding_domain);
 				}
 			}
 		}

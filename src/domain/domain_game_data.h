@@ -762,8 +762,8 @@ public:
 	int calculate_naval_range_for_coastal_province(const province *province) const;
 	void spread_naval_range_from(const std::vector<const province *> &coastal_provinces);
 	void on_coastal_province_naval_range_changed(const province *province, const int change);
-	const std::vector<const metternich::domain *> &get_naval_range_domains() const;
-	void update_naval_range_domains(const bool update_overlord);
+	const std::vector<const province *> &get_naval_range_coastal_provinces() const;
+	void update_naval_range_coastal_provinces();
 
 	const std::vector<const journal_entry *> &get_active_journal_entries() const
 	{
@@ -924,7 +924,7 @@ private:
 	province_set explored_provinces;
 	point_set prospected_tiles;
 	province_map<int> naval_ranges_by_province; //stores the naval ranges for coastal land and sea zone provinces
-	std::vector<const metternich::domain *> naval_range_domains;
+	std::vector<const province *> naval_range_coastal_provinces; //coastal provinces in naval range
 	std::vector<const journal_entry *> active_journal_entries;
 	std::vector<const journal_entry *> inactive_journal_entries;
 	std::vector<const journal_entry *> finished_journal_entries;
