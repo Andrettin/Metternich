@@ -710,6 +710,7 @@ QCoro::Task<void> site_game_data::set_owner(const domain *owner)
 
 	if (game::get()->is_running()) {
 		this->update_tradeable_domains();
+		this->update_naval_range_domains();
 	}
 
 	const int old_owner_new_province_naval_range = old_owner != nullptr ? old_owner->get_game_data()->calculate_naval_range_for_coastal_province(this->get_province()) : 0;
@@ -2067,6 +2068,7 @@ QCoro::Task<void> site_game_data::on_holding_built(const int multiplier)
 				this->get_owner()->get_economy()->update_tradeable_domains();
 
 				this->update_tradeable_domains();
+				this->update_naval_range_domains();
 			}
 		}
 	}
@@ -3322,6 +3324,26 @@ void site_game_data::update_tradeable_domains()
 
 	for (const domain *domain : domains_to_update) {
 		domain->get_economy()->update_tradeable_domains();
+	}
+}
+
+void site_game_data::update_naval_range_domains()
+{
+	std::vector<const domain *> domains_to_update;
+
+	for (const domain *domain : game::get()->get_domains()) {
+		if (domain == this->get_owner()) {
+			continue;
+		}
+
+		//-1 means that a coastal water zone adjacent to this province is within naval range
+		if (domain->get_game_data()->get_effective_naval_range_for_province(this->get_province()) >= -1) {
+			domains_to_update.push_back(domain);
+		}
+	}
+
+	for (const domain *domain : domains_to_update) {
+		domain->get_game_data()->update_naval_range_domains();
 	}
 }
 
