@@ -11,6 +11,7 @@
 #include "database/gsml_data.h"
 #include "database/gsml_property.h"
 #include "domain/domain.h"
+#include "domain/domain_diplomacy.h"
 #include "domain/domain_economy.h"
 #include "domain/domain_game_data.h"
 #include "domain/domain_government.h"
@@ -3332,18 +3333,30 @@ void site_game_data::update_naval_range_domains()
 	std::vector<const domain *> domains_to_update;
 
 	for (const domain *domain : game::get()->get_domains()) {
-		if (domain == this->get_owner()) {
+		//-1 means that a coastal water zone adjacent to this province is within naval range
+		if (domain->get_game_data()->get_effective_naval_range_for_province(this->get_province()) < -1) {
 			continue;
 		}
 
-		//-1 means that a coastal water zone adjacent to this province is within naval range
-		if (domain->get_game_data()->get_effective_naval_range_for_province(this->get_province()) >= -1) {
+		if (!vector::contains(domains_to_update, domain)) {
 			domains_to_update.push_back(domain);
+		}
+
+		const metternich::domain *overlord = domain->get_diplomacy()->get_overlord();
+		while (overlord != nullptr) {
+			if (!vector::contains(domains_to_update, overlord)) {
+				domains_to_update.push_back(overlord);
+			}
+			overlord = overlord->get_diplomacy()->get_overlord();
 		}
 	}
 
 	for (const domain *domain : domains_to_update) {
-		domain->get_game_data()->update_naval_range_domains();
+		if (domain == this->get_owner()) {
+			continue;
+		}
+
+		domain->get_game_data()->update_naval_range_domains(false);
 	}
 }
 

@@ -3765,7 +3765,7 @@ void domain_game_data::spread_naval_range_from(const std::vector<const province 
 	}
 
 	if (game::get()->is_running()) {
-		this->update_naval_range_domains();
+		this->update_naval_range_domains(true);
 	}
 }
 
@@ -3789,7 +3789,7 @@ const std::vector<const domain *> &domain_game_data::get_naval_range_domains() c
 	return this->naval_range_domains;
 }
 
-void domain_game_data::update_naval_range_domains()
+void domain_game_data::update_naval_range_domains(const bool update_overlord)
 {
 	std::vector<const metternich::domain *> naval_range_domains;
 
@@ -3821,8 +3821,8 @@ void domain_game_data::update_naval_range_domains()
 
 	this->naval_range_domains = std::move(naval_range_domains);
 
-	if (this->get_diplomacy()->get_overlord() != nullptr) {
-		this->get_diplomacy()->get_overlord()->get_game_data()->update_naval_range_domains();
+	if (this->get_diplomacy()->get_overlord() != nullptr && update_overlord) {
+		this->get_diplomacy()->get_overlord()->get_game_data()->update_naval_range_domains(update_overlord);
 	}
 }
 

@@ -763,7 +763,7 @@ public:
 	void spread_naval_range_from(const std::vector<const province *> &coastal_provinces);
 	void on_coastal_province_naval_range_changed(const province *province, const int change);
 	const std::vector<const metternich::domain *> &get_naval_range_domains() const;
-	void update_naval_range_domains();
+	void update_naval_range_domains(const bool update_overlord);
 
 	const std::vector<const journal_entry *> &get_active_journal_entries() const
 	{
