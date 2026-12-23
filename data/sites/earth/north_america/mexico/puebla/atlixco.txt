@@ -11,7 +11,7 @@ atlixco = {
 	
 	history = {
 		1708.4.17 = {
-			tier = duchy #created as the duchy of Atrisco on 1708.4.17; Source: Ampelio Alonso de Cadenas y López, "Heraldica de los Titulos Nobiliarios con Grandeza de España Concedidos en Indias", Hidalguía, no. 182, 1984, p. 35.
+			tier = duchy #created as the duchy of Atrisco on 1708.4.17; Source: Ampelio Alonso de Cadenas y López, "Heráldica de los Títulos Nobiliarios con Grandeza de España concedidos en Indias", Hidalguía, no. 182, 1984, p. 35.
 		}
 	}
 }
