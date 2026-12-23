@@ -223,8 +223,8 @@ void domain_game_data::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->building_class_cost_efficiency_modifiers);
 	} else if (tag == "naval_ranges_by_province") {
 		scope.to_map(this->naval_ranges_by_province);
-	} else if (tag == "naval_range_coastal_provinces") {
-		scope.to_vector(this->naval_range_coastal_provinces);
+	} else if (tag == "naval_range_domains") {
+		scope.to_vector(this->naval_range_domains);
 	} else if (tag == "free_building_class_counts") {
 		scope.to_map(this->free_building_class_counts);
 	} else if (tag == "flags") {
@@ -381,8 +381,8 @@ gsml_data domain_game_data::to_gsml_data() const
 		data.add_child(gsml_data::from_map(this->naval_ranges_by_province, "naval_ranges_by_province"));
 	}
 
-	if (!this->naval_range_coastal_provinces.empty()) {
-		data.add_child(gsml_data::from_container(this->naval_range_coastal_provinces, "naval_range_coastal_provinces"));
+	if (!this->naval_range_domains.empty()) {
+		data.add_child(gsml_data::from_container(this->naval_range_domains, "naval_range_domains"));
 	}
 
 	if (!this->free_building_class_counts.empty()) {
@@ -3754,7 +3754,7 @@ void domain_game_data::spread_naval_range_from(const std::vector<const province 
 	}
 
 	if (game::get()->is_running()) {
-		this->update_naval_range_coastal_provinces();
+		this->update_naval_range_domains(true);
 	}
 }
 
@@ -3773,37 +3773,45 @@ void domain_game_data::on_coastal_province_naval_range_changed(const province *p
 	}
 }
 
-const std::vector<const province *> &domain_game_data::get_naval_range_coastal_provinces() const
+const std::vector<const domain *> &domain_game_data::get_naval_range_domains() const
 {
-	return this->naval_range_coastal_provinces;
+	return this->naval_range_domains;
 }
 
-void domain_game_data::update_naval_range_coastal_provinces()
+void domain_game_data::update_naval_range_domains(const bool update_overlord)
 {
-	std::vector<const province *> naval_range_coastal_provinces;
+	std::vector<const metternich::domain *> naval_range_domains;
 
 	for (const metternich::domain *vassal : this->get_diplomacy()->get_vassals()) {
-		for (const province *naval_range_province : vassal->get_game_data()->get_naval_range_coastal_provinces()) {
-			if (!vector::contains(naval_range_coastal_provinces, naval_range_province)) {
-				naval_range_coastal_provinces.push_back(naval_range_province);
+		for (const metternich::domain *naval_range_domain : vassal->get_game_data()->get_naval_range_domains()) {
+			if (naval_range_domain == this->domain) {
+				continue;
+			}
+
+			if (!vector::contains(naval_range_domains, naval_range_domain)) {
+				naval_range_domains.push_back(naval_range_domain);
 			}
 		}
 	}
 
 	for (const auto &[province, naval_range] : this->get_naval_ranges_by_province()) {
 		if (!province->is_water_zone()) {
-			if (!vector::contains(naval_range_coastal_provinces, province)) {
-				naval_range_coastal_provinces.push_back(province);
+			for (const metternich::domain *holding_domain : province->get_game_data()->get_holding_domains()) {
+				if (holding_domain == this->domain) {
+					continue;
+				}
+
+				if (!vector::contains(naval_range_domains, holding_domain)) {
+					naval_range_domains.push_back(holding_domain);
+				}
 			}
 		}
 	}
 
-	this->naval_range_coastal_provinces = std::move(naval_range_coastal_provinces);
+	this->naval_range_domains = std::move(naval_range_domains);
 
-	this->get_economy()->update_tradeable_domains();
-
-	if (this->get_diplomacy()->get_overlord() != nullptr) {
-		this->get_diplomacy()->get_overlord()->get_game_data()->update_naval_range_coastal_provinces();
+	if (this->get_diplomacy()->get_overlord() != nullptr && update_overlord) {
+		this->get_diplomacy()->get_overlord()->get_game_data()->update_naval_range_domains(update_overlord);
 	}
 }
 
