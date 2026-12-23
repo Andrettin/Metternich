@@ -223,6 +223,8 @@ void domain_game_data::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->building_class_cost_efficiency_modifiers);
 	} else if (tag == "naval_ranges_by_province") {
 		scope.to_map(this->naval_ranges_by_province);
+	} else if (tag == "naval_range_domains") {
+		scope.to_vector(this->naval_range_domains);
 	} else if (tag == "free_building_class_counts") {
 		scope.to_map(this->free_building_class_counts);
 	} else if (tag == "flags") {
@@ -377,6 +379,10 @@ gsml_data domain_game_data::to_gsml_data() const
 
 	if (!this->naval_ranges_by_province.empty()) {
 		data.add_child(gsml_data::from_map(this->naval_ranges_by_province, "naval_ranges_by_province"));
+	}
+
+	if (!this->naval_range_domains.empty()) {
+		data.add_child(gsml_data::from_container(this->naval_range_domains, "naval_range_domains"));
 	}
 
 	if (!this->free_building_class_counts.empty()) {
@@ -3633,6 +3639,11 @@ void domain_game_data::reset_tile_prospection(const QPoint &tile_pos)
 	}
 }
 
+const province_map<int> &domain_game_data::get_naval_ranges_by_province() const
+{
+	return this->naval_ranges_by_province;
+}
+
 int domain_game_data::get_naval_range_for_province(const province *province) const
 {
 	//a negative value means that the province cannot be reached by naval range
@@ -3726,16 +3737,24 @@ void domain_game_data::spread_naval_range_from(const std::vector<const province 
 
 		//spread naval range to adjacent water zones
 		for (const metternich::province *neighbor_province : province->get_map_data()->get_neighbor_provinces()) {
-			if (!neighbor_province->is_water_zone()) {
+			//non-water zones can only have naval range spread to them as a measure of whether they are reachable by water
+			if (!neighbor_province->is_water_zone() && spread_naval_range < -1) {
 				continue;
 			}
 
 			const int neighbor_naval_range = this->get_naval_range_for_province(neighbor_province);
 			if (spread_naval_range > neighbor_naval_range) {
 				this->naval_ranges_by_province[neighbor_province] = spread_naval_range;
-				queue.emplace(spread_naval_range, neighbor_province);
+
+				if (neighbor_province->is_water_zone()) {
+					queue.emplace(spread_naval_range, neighbor_province);
+				}
 			}
 		}
+	}
+
+	if (game::get()->is_running()) {
+		this->update_naval_range_domains(true);
 	}
 }
 
@@ -3751,6 +3770,48 @@ void domain_game_data::on_coastal_province_naval_range_changed(const province *p
 	} else {
 		//if the naval range is decreasing, then we do need to recalculate the naval range entirely
 		this->calculate_naval_range();
+	}
+}
+
+const std::vector<const domain *> &domain_game_data::get_naval_range_domains() const
+{
+	return this->naval_range_domains;
+}
+
+void domain_game_data::update_naval_range_domains(const bool update_overlord)
+{
+	std::vector<const metternich::domain *> naval_range_domains;
+
+	for (const metternich::domain *vassal : this->get_diplomacy()->get_vassals()) {
+		for (const metternich::domain *naval_range_domain : vassal->get_game_data()->get_naval_range_domains()) {
+			if (naval_range_domain == this->domain) {
+				continue;
+			}
+
+			if (!vector::contains(naval_range_domains, naval_range_domain)) {
+				naval_range_domains.push_back(naval_range_domain);
+			}
+		}
+	}
+
+	for (const auto &[province, naval_range] : this->get_naval_ranges_by_province()) {
+		if (!province->is_water_zone()) {
+			for (const metternich::domain *holding_domain : province->get_game_data()->get_holding_domains()) {
+				if (holding_domain == this->domain) {
+					continue;
+				}
+
+				if (!vector::contains(naval_range_domains, holding_domain)) {
+					naval_range_domains.push_back(holding_domain);
+				}
+			}
+		}
+	}
+
+	this->naval_range_domains = std::move(naval_range_domains);
+
+	if (this->get_diplomacy()->get_overlord() != nullptr && update_overlord) {
+		this->get_diplomacy()->get_overlord()->get_game_data()->update_naval_range_domains(update_overlord);
 	}
 }
 
