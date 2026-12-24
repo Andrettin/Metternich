@@ -12,6 +12,7 @@ castille = {
 		castille
 		andalusia
 		asturias_de_oviedo
+		asturias_de_santillana
 		badajoz
 		galicia
 		granada

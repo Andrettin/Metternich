@@ -1,0 +1,8 @@
+camargo = {
+	name = "Camargo"
+	world = earth
+	geocoordinate = { -3.8552777777778 43.426666666667 } #Real Valle de Camargo
+	type = holding
+	holding_type = castle
+	province = asturias_de_santillana
+}

@@ -1,7 +1,8 @@
-cantabria = {
-	name = "Cantabria"
-	color = { 82 47 191 }
-	default_provincial_capital = santander
+asturias_de_santillana = {
+	name = "Asturias de Santillana"
+	color = { 168 36 77 }
+	terrain = plains
+	default_provincial_capital = santillana_del_mar
 	regions = {
 		northern_iberia
 		spain
@@ -16,10 +17,6 @@ cantabria = {
 			owner = cantabria #territory of the Cantabri in the 264-17 BC period; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 34-35.
 			culture = cantabrian
 			religion = iberic
-		}
-		
-		526 = {
-			owner = visigothia #part of the Kingdom of the West Goths in 526; Source: William R. Shepherd, "Historical Atlas", 1911, p. 52.
 		}
 		
 		814 = {

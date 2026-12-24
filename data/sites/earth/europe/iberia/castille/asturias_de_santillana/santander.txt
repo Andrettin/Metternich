@@ -3,8 +3,9 @@ santander = {
 	world = earth
 	geocoordinate = { -3.79998539368 43.38046449690 } #from Natural Earth
 	type = holding
+	holding_type = guild
 	#resource = fish
-	province = cantabria
+	province = asturias_de_santillana
 	
 	history = {
 		1360 = {

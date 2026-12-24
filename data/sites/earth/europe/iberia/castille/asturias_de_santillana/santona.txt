@@ -1,0 +1,8 @@
+santona = {
+	name = "Santona" #"Santoña"
+	world = earth
+	geocoordinate = { -3.455833333 43.44488889 }
+	type = holding
+	holding_type = castle
+	province = asturias_de_santillana
+}

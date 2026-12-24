@@ -1,0 +1,8 @@
+santillana_del_mar = {
+	name = "Santillana del Mar"
+	world = earth
+	geocoordinate = { -4.10844 43.38903 }
+	type = holding
+	holding_type = castle
+	province = asturias_de_santillana
+}

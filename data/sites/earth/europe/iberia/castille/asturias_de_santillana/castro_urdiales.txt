@@ -1,0 +1,8 @@
+castro_urdiales = {
+	name = "Castro Urdiales"
+	world = earth
+	geocoordinate = { -3.217666667 43.38375 }
+	type = holding
+	holding_type = castle
+	province = asturias_de_santillana
+}

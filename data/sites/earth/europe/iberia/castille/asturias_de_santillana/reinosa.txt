@@ -1,0 +1,8 @@
+reinosa = {
+	name = "Reinosa"
+	world = earth
+	geocoordinate = { -4.137972222 43.00105556 }
+	type = holding
+	holding_type = castle
+	province = asturias_de_santillana
+}

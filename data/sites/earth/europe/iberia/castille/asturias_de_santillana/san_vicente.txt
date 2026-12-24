@@ -1,0 +1,8 @@
+san_vicente = {
+	name = "San Vicente"
+	world = earth
+	geocoordinate = { -4.401666667 43.38413889 } #San Vicente de la Barquera
+	type = holding
+	holding_type = castle
+	province = asturias_de_santillana
+}
