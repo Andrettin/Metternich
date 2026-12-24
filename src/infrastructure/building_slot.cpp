@@ -526,20 +526,7 @@ QVariantList building_slot::get_item_slots_qvariant_list() const
 		item_slots_vector.push_back(item_slot.get());
 	}
 
-	const std::map<item_key, std::vector<building_item_slot *>> item_slot_map = building_item_slot::item_slots_to_map(item_slots_vector);
-
-	QVariantList qvariant_list;
-
-	for (const auto &[item_key, item_slots] : item_slot_map) {
-		QVariantMap qvariant_map;
-
-		qvariant_map["key"] = item_key.to_qvariant_map();
-		qvariant_map["value"] = container::to_qvariant_list(item_slots);
-
-		qvariant_list.push_back(std::move(qvariant_map));
-	}
-
-	return qvariant_list;
+	return building_item_slot::item_slots_to_qvariant_list(item_slots_vector);
 }
 
 QVariantList building_slot::get_filled_item_slots_qvariant_list() const

@@ -13,6 +13,7 @@
 #include "map/site.h"
 #include "map/site_game_data.h"
 #include "util/assert_util.h"
+#include "util/container_util.h"
 #include "util/dice.h"
 #include "util/random.h"
 
@@ -31,6 +32,24 @@ std::map<item_key, std::vector<building_item_slot *>> building_item_slot::item_s
 	}
 
 	return item_slot_map;
+}
+
+QVariantList building_item_slot::item_slots_to_qvariant_list(const std::vector<building_item_slot *> &item_slots)
+{
+	const std::map<item_key, std::vector<building_item_slot *>> item_slot_map = building_item_slot::item_slots_to_map(item_slots);
+
+	QVariantList qvariant_list;
+
+	for (const auto &[item_key, item_slots] : item_slot_map) {
+		QVariantMap qvariant_map;
+
+		qvariant_map["key"] = item_key.to_qvariant_map();
+		qvariant_map["value"] = container::to_qvariant_list(item_slots);
+
+		qvariant_list.push_back(std::move(qvariant_map));
+	}
+
+	return qvariant_list;
 }
 
 building_item_slot::building_item_slot(const metternich::item_creation_type *item_creation_type, const metternich::building_slot *building_slot)

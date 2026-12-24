@@ -28,6 +28,7 @@ class building_item_slot final : public QObject
 
 public:
 	static std::map<item_key, std::vector<building_item_slot *>> item_slots_to_map(const std::vector<building_item_slot *> &item_slots);
+	static QVariantList item_slots_to_qvariant_list(const std::vector<building_item_slot *> &item_slots);
 
 	explicit building_item_slot(const item_creation_type *item_creation_type, const building_slot *building_slot);
 	explicit building_item_slot(const gsml_data &scope, const building_slot *building_slot);

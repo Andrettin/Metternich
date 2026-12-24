@@ -2139,20 +2139,7 @@ std::vector<building_item_slot *> site_game_data::get_item_slots() const
 
 QVariantList site_game_data::get_item_slots_qvariant_list() const
 {
-	const std::map<item_key, std::vector<building_item_slot *>> item_slot_map = building_item_slot::item_slots_to_map(this->get_item_slots());
-
-	QVariantList qvariant_list;
-
-	for (const auto &[item_key, item_slots] : item_slot_map) {
-		QVariantMap qvariant_map;
-
-		qvariant_map["key"] = item_key.to_qvariant_map();
-		qvariant_map["value"] = container::to_qvariant_list(item_slots);
-
-		qvariant_list.push_back(std::move(qvariant_map));
-	}
-
-	return qvariant_list;
+	return building_item_slot::item_slots_to_qvariant_list(this->get_item_slots());
 }
 
 bool site_game_data::has_technology(const technology *technology) const
