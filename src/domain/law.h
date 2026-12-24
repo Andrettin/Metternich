@@ -99,6 +99,11 @@ public:
 	virtual std::string get_modifier_string(const domain *domain, const bool single_line) const override;
 	Q_INVOKABLE QString get_modifier_qstring(const metternich::domain *domain) const;
 
+	virtual bool has_definite_article() const override
+	{
+		return false;
+	}
+
 signals:
 	void changed();
 

@@ -641,6 +641,12 @@ QCoro::Task<void> domain_government::check_ideas()
 	for (const auto &[idea_slot, idea] : appointed_ideas) {
 		if (this->can_gain_idea(idea)) {
 			co_await this->gain_idea(idea);
+		} else {
+			if (this->domain == game::get()->get_player_domain()) {
+				const portrait *interior_minister_portrait = this->get_interior_minister_portrait();
+
+				engine_interface::get()->add_notification(std::format("{} Unavailable", idea->get_name()), interior_minister_portrait, std::format("{}, {}{} has unfortunately become unavailable for us.", this->get_game_data()->get_form_of_address(), idea->has_definite_article() ? "the " : "", idea->get_name()));
+			}
 		}
 
 		this->set_appointed_idea(idea_slot, nullptr);
@@ -965,7 +971,6 @@ QCoro::Task<void> domain_government::set_office_holder(const office *office, con
 
 		if (this->domain == game::get()->get_player_domain() && character != nullptr) {
 			const portrait *interior_minister_portrait = this->get_interior_minister_portrait();
-
 
 			if (game::get()->get_current_combat() != nullptr) {
 				engine_interface::get()->add_combat_notification(std::format("New {}", office->get_name()), interior_minister_portrait, std::format("{} has become our new {}!\n\n{}", character->get_game_data()->get_full_name(), string::lowered(office->get_name()), character->get_game_data()->get_office_modifier_string(this->domain, office)));

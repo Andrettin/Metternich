@@ -81,6 +81,11 @@ protected:
 public:
 	virtual decimillesimal_int calculate_ai_chance(const domain *domain) const;
 
+	virtual bool has_definite_article() const
+	{
+		return true;
+	}
+
 private:
 	const technology *required_technology = nullptr;
 	std::unique_ptr<const and_condition<domain>> conditions;
