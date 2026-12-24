@@ -3607,7 +3607,7 @@ QCoro::Task<void> domain_game_data::do_exploration_spread()
 	province_set religion_explored_provinces;
 
 	for (const metternich::domain *known_domain : this->get_diplomacy()->get_known_domains()) {
-		if (known_domain->get_game_data()->get_religion() == this->get_religion()) {
+		if (this->get_religion() != nullptr && known_domain->get_game_data()->get_religion() == this->get_religion()) {
 			set::merge(religion_explored_provinces, known_domain->get_game_data()->get_explored_provinces());
 		}
 	}
@@ -3624,7 +3624,7 @@ QCoro::Task<void> domain_game_data::do_exploration_spread()
 		if (religion_discovery_spread_mtth <= 1) {
 			should_spread = true;
 		} else {
-			const int64_t spread_chance = (decimillesimal_int(1) / religion_discovery_spread_mtth).get_value();
+			const int64_t spread_chance = std::max((decimillesimal_int(1) / religion_discovery_spread_mtth).get_value(), 1ll);
 			assert_throw(spread_chance > 0);
 			should_spread = random::get()->generate(10000ll) < spread_chance;
 		}
