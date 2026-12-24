@@ -408,11 +408,11 @@ QCoro::Task<void> domain_government::set_institution(const institution_type *ins
 {
 	assert_throw(institution_type != nullptr);
 
-	if (institution == this->get_institution(institution_type)) {
+	const metternich::institution *old_institution = this->get_institution(institution_type);
+	if (institution == old_institution) {
 		co_return;
 	}
 
-	const metternich::institution *old_institution = this->get_institution(institution_type);
 	if (old_institution != nullptr) {
 		co_await old_institution->apply_modifier(this->domain, -1);
 	}
@@ -423,9 +423,12 @@ QCoro::Task<void> domain_government::set_institution(const institution_type *ins
 		assert_throw(institution->get_type() == institution_type);
 
 		co_await institution->apply_modifier(this->domain, 1);
+	}
 
-		if (this->domain == game::get()->get_player_domain()) {
-			const portrait *interior_minister_portrait = this->get_interior_minister_portrait();
+	if (this->domain == game::get()->get_player_domain()) {
+		const portrait *interior_minister_portrait = this->get_interior_minister_portrait();
+
+		if (institution != nullptr) {
 			const std::string modifier_string = institution->get_modifier_string(this->domain, false);
 
 			if (institution->get_type() == defines::get()->get_ruling_party_institution_type()) {
@@ -433,6 +436,8 @@ QCoro::Task<void> domain_government::set_institution(const institution_type *ins
 			} else {
 				engine_interface::get()->add_notification(std::format("The {} Becomes Influential", institution->get_name()), interior_minister_portrait, std::format("{}, the {} has become influential with our government!{}{}", this->get_game_data()->get_form_of_address(), institution->get_name(), !modifier_string.empty() ? "\n\n" : "", modifier_string));
 			}
+		} else if (old_institution != nullptr) {
+			engine_interface::get()->add_notification(std::format("{} Abolished", old_institution->get_name()), interior_minister_portrait, std::format("{}, despite a long and proud history in our nation, the {} has lost its ability to function, and has been abolished.", this->get_game_data()->get_form_of_address(), old_institution->get_name()));
 		}
 	}
 
