@@ -65,6 +65,7 @@
 #include "ui/portrait.h"
 #include "unit/army.h"
 #include "util/assert_util.h"
+#include "util/container_util.h"
 #include "util/log_util.h"
 #include "util/map_util.h"
 #include "util/number_util.h"
