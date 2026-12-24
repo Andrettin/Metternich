@@ -44,6 +44,42 @@ chukchi_sea = {
 	}
 }
 
+coast_of_northeast_greenland = {
+	name = "Coast of Northeast Greenland"
+	color = { 199 8 184 }
+	sea = true
+	regions = {
+		arctic_ocean
+	}
+}
+
+coast_of_nunavut = {
+	name = "Coast of Nunavut"
+	color = { 194 129 140 }
+	sea = true
+	regions = {
+		arctic_ocean
+	}
+}
+
+coast_of_siberia = {
+	name = "Coast of Siberia"
+	color = { 194 114 203 }
+	sea = true
+	regions = {
+		arctic_ocean
+	}
+}
+
+coast_of_svalbard = {
+	name = "Coast of Svalbard"
+	color = { 160 248 234 }
+	sea = true
+	regions = {
+		arctic_ocean
+	}
+}
+
 east_siberian_sea = {
 	name = "East Siberian Sea"
 	color = { 193 235 79 }
