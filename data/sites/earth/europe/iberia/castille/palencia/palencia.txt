@@ -3,6 +3,7 @@ palencia = {
 	world = earth
 	geocoordinate = { -4.5333333333333 42.016666666667 }
 	type = holding
+	holding_type = castle
 	province = palencia
 	features = {
 		academic #historical university

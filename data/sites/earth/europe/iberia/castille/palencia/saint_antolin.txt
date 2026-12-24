@@ -1,0 +1,8 @@
+saint_antolin = {
+	name = "Saint Antolin"
+	world = earth
+	geocoordinate = { -4.53694444 42.01111111 } #Palencia Cathedral
+	type = holding
+	holding_type = temple
+	province = palencia
+}
