@@ -3624,7 +3624,7 @@ QCoro::Task<void> domain_game_data::do_exploration_spread()
 		if (religion_discovery_spread_mtth <= 1) {
 			should_spread = true;
 		} else {
-			const int64_t spread_chance = std::max((decimillesimal_int(1) / religion_discovery_spread_mtth).get_value(), 1ll);
+			const int64_t spread_chance = std::max<int64_t>((decimillesimal_int(1) / religion_discovery_spread_mtth).get_value(), 1);
 			assert_throw(spread_chance > 0);
 			should_spread = random::get()->generate(10000ll) < spread_chance;
 		}
