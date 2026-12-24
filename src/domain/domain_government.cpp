@@ -233,6 +233,13 @@ QCoro::Task<void> domain_government::set_law(const law_group *law_group, const l
 		if (law->get_province_taxation_type() != province_taxation_type::none) {
 			this->get_game_data()->get_economy()->set_province_taxation_type(law->get_province_taxation_type());
 		}
+
+		if (this->domain == game::get()->get_player_domain()) {
+			const portrait *interior_minister_portrait = this->get_interior_minister_portrait();
+			const std::string modifier_string = law->get_modifier_string(this->domain, false);
+
+			engine_interface::get()->add_notification(std::format("{} Enacted", law->get_name()), interior_minister_portrait, std::format("{}, the {} law has come into effect!{}{}", this->get_game_data()->get_form_of_address(), law->get_name(), !modifier_string.empty() ? "\n\n" : "", modifier_string));
+		}
 	}
 
 	co_await this->get_game_data()->check_government_type();
@@ -416,6 +423,17 @@ QCoro::Task<void> domain_government::set_institution(const institution_type *ins
 		assert_throw(institution->get_type() == institution_type);
 
 		co_await institution->apply_modifier(this->domain, 1);
+
+		if (this->domain == game::get()->get_player_domain()) {
+			const portrait *interior_minister_portrait = this->get_interior_minister_portrait();
+			const std::string modifier_string = institution->get_modifier_string(this->domain, false);
+
+			if (institution->get_type() == defines::get()->get_ruling_party_institution_type()) {
+				engine_interface::get()->add_notification(std::format("The {} Rises to Power", institution->get_name()), interior_minister_portrait, std::format("{}, the {} has become our ruling party!{}{}", this->get_game_data()->get_form_of_address(), institution->get_name(), !modifier_string.empty() ? "\n\n" : "", modifier_string));
+			} else {
+				engine_interface::get()->add_notification(std::format("The {} Becomes Influential", institution->get_name()), interior_minister_portrait, std::format("{}, the {} has become influential with our government!{}{}", this->get_game_data()->get_form_of_address(), institution->get_name(), !modifier_string.empty() ? "\n\n" : "", modifier_string));
+			}
+		}
 	}
 
 	if (game::get()->is_running()) {

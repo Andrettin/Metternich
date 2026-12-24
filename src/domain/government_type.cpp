@@ -437,13 +437,20 @@ const law *government_type::get_default_law(const law_group *group) const
 	return archimedes::map::get_or_default(this->default_laws, group);
 }
 
-QString government_type::get_modifier_string(const metternich::domain *domain) const
+std::string government_type::get_modifier_string(const domain *domain, const bool single_line) const
 {
-	if (this->get_modifier() == nullptr) {
-		return QString();
+	std::string str;
+
+	if (this->get_modifier() != nullptr) {
+		str += single_line ? this->get_modifier()->get_single_line_string(domain) : this->get_modifier()->get_string(domain);
 	}
 
-	return QString::fromStdString(this->get_modifier()->get_single_line_string(domain));
+	return str;
+}
+
+QString government_type::get_modifier_string(const metternich::domain *domain) const
+{
+	return QString::fromStdString(this->get_modifier_string(domain, true));
 }
 
 }

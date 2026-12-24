@@ -135,6 +135,7 @@ public:
 		return this->modifier.get();
 	}
 
+	std::string get_modifier_string(const domain *domain, const bool single_line) const;
 	Q_INVOKABLE QString get_modifier_string(const metternich::domain *domain) const;
 
 	const std::vector<const monster_type *> &get_ruler_monster_types() const
