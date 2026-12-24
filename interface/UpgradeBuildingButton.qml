@@ -4,7 +4,7 @@ import QtQuick.Controls
 IconButton {
 	id: upgrade_building_button
 	icon_identifier: (building_slot && building_slot.under_construction_building) ? "skull" : "cog"
-	visible: building_slot && (building_slot.under_construction_building || buildable_building !== null)
+	visible: building_slot && (building_slot.under_construction_building || buildable_building !== null) && building_slot.domain === metternich.game.player_domain
 	enabled: building_slot && (building_slot.under_construction_building || can_build_building)
 	tooltip: enabled ? "" : small_text(unbuildable_reason)
 	
