@@ -40,11 +40,11 @@ QVariantList building_item_slot::item_slots_to_qvariant_list(const std::vector<b
 
 	QVariantList qvariant_list;
 
-	for (const auto &[item_key, item_slots] : item_slot_map) {
+	for (const auto &[item_key, keyed_item_slots] : item_slot_map) {
 		QVariantMap qvariant_map;
 
 		qvariant_map["key"] = item_key.to_qvariant_map();
-		qvariant_map["value"] = container::to_qvariant_list(item_slots);
+		qvariant_map["value"] = container::to_qvariant_list(keyed_item_slots);
 
 		qvariant_list.push_back(std::move(qvariant_map));
 	}
