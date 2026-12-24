@@ -78,6 +78,16 @@ std::string commodity::costs_to_string(const commodity_map<decimillesimal_int> &
 	return str;
 }
 
+QVariantList commodity::costs_to_qvariant_list(const commodity_map<decimillesimal_int> &costs)
+{
+	commodity_map<std::string> cost_strings;
+	for (const auto &[commodity, cost] : costs) {
+		cost_strings[commodity] = commodity->value_to_string(cost, false);
+	}
+
+	return archimedes::map::to_qvariant_list(cost_strings);
+}
+
 commodity::commodity(const std::string &identifier)
 	: named_data_entry(identifier), food_type(food_type::none)
 {

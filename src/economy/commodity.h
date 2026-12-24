@@ -78,6 +78,7 @@ public:
 	static commodity_map<decimillesimal_int> weights_to_costs(const decimillesimal_int &wealth_cost, const commodity_map<int> &commodity_cost_weights);
 
 	static std::string costs_to_string(const commodity_map<decimillesimal_int> &costs, const std::string_view separator);
+	static QVariantList costs_to_qvariant_list(const commodity_map<decimillesimal_int> &costs);
 
 private:
 	static inline std::map<food_type, std::vector<const commodity *>> food_type_commodities;

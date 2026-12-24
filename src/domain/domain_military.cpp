@@ -401,13 +401,7 @@ commodity_map<decimillesimal_int> domain_military::get_military_unit_type_commod
 QVariantList domain_military::get_military_unit_type_commodity_costs_qvariant_list(const military_unit_type *military_unit_type, const int quantity) const
 {
 	const commodity_map<decimillesimal_int> costs = this->get_military_unit_type_commodity_costs(military_unit_type, quantity);
-
-	commodity_map<std::string> cost_strings;
-	for (const auto &[commodity, cost] : costs) {
-		cost_strings[commodity] = commodity->value_to_string(cost, false);
-	}
-
-	return archimedes::map::to_qvariant_list(cost_strings);
+	return commodity::costs_to_qvariant_list(costs);
 }
 
 const military_unit_type *domain_military::get_best_military_unit_category_type(const military_unit_category category, const culture *culture) const
