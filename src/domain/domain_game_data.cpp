@@ -3608,17 +3608,17 @@ QCoro::Task<void> domain_game_data::do_exploration_spread()
 
 	for (const metternich::domain *known_domain : this->get_diplomacy()->get_known_domains()) {
 		if (this->get_religion() != nullptr && known_domain->get_game_data()->get_religion() == this->get_religion()) {
-			set::merge(religion_explored_provinces, known_domain->get_game_data()->get_explored_provinces());
+			for (const province *province : known_domain->get_game_data()->get_explored_provinces()) {
+				if (!this->is_province_explored(province)) {
+					religion_explored_provinces.insert(province);
+				}
+			}
 		}
 	}
 
 	const decimillesimal_int religion_discovery_spread_mtth = decimillesimal_int(defines::get()->get_exploration_spread_mtth().count()) / game::get()->get_current_months_per_turn();
 
 	for (const province *province : religion_explored_provinces) {
-		if (this->is_province_explored(province)) {
-			continue;
-		}
-
 		bool should_spread = false;
 
 		if (religion_discovery_spread_mtth <= 1) {
