@@ -1,0 +1,8 @@
+benavente = {
+	name = "Benavente"
+	world = earth
+	geocoordinate = { -5.6756156 42.0048668 }
+	type = holding
+	holding_type = temple
+	province = zamora
+}

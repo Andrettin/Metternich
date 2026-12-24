@@ -1,0 +1,8 @@
+corrales = {
+	name = "Corrales"
+	world = earth
+	geocoordinate = { -5.72518719 41.35782006 } #Corrales del Vino
+	type = holding
+	holding_type = castle
+	province = zamora
+}

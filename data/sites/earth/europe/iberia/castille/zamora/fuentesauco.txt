@@ -1,0 +1,8 @@
+fuentesauco = {
+	name = "Fuentesauco" #"Fuentesaúco"
+	world = earth
+	geocoordinate = { -5.49562873 41.23135382 }
+	type = holding
+	holding_type = castle
+	province = zamora
+}

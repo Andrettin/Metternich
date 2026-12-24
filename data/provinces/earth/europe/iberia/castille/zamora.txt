@@ -1,6 +1,7 @@
 zamora = {
 	name = "Zamora"
-	color = { 140 80 36 }
+	color = { 42 147 223 }
+	terrain = plains
 	default_provincial_capital = zamora
 	regions = {
 		northern_iberia

@@ -1,0 +1,8 @@
+polvorosa = {
+	name = "Polvorosa"
+	world = earth
+	geocoordinate = { -5.7131944444444 41.999888888889 } #Santa Cristina de la Polvorosa
+	type = holding
+	holding_type = castle
+	province = zamora
+}

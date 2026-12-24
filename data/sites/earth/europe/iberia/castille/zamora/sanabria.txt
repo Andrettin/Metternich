@@ -1,0 +1,8 @@
+sanabria = {
+	name = "Sanabria"
+	world = earth
+	geocoordinate = { -6.6336111111111 42.055277777778 } #Puebla de Sanabria
+	type = holding
+	holding_type = temple
+	province = zamora
+}

@@ -3,6 +3,7 @@ zamora = {
 	world = earth
 	geocoordinate = { -5.7555555555556 41.503333333333 }
 	type = holding
+	holding_type = castle
 	province = zamora
 	cultural_names = {
 		roman = "Ocelum Duri"

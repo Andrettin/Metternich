@@ -1,0 +1,8 @@
+toro = {
+	name = "Toro"
+	world = earth
+	geocoordinate = { -5.394722222222223 41.52 }
+	type = holding
+	holding_type = guild
+	province = zamora
+}
