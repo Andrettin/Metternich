@@ -10,13 +10,13 @@ castille = {
 	default_capital = madrid
 	core_provinces = {
 		castille
-		leon
-		asturias_de_oviedo
-		extremadura
-		galicia
 		andalusia
-		murcia
+		asturias_de_oviedo
+		badajoz
+		galicia
 		granada
+		leon
+		murcia
 		navarre
 	}
 	

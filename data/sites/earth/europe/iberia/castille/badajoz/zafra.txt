@@ -1,0 +1,8 @@
+zafra = {
+	name = "Zafra"
+	world = earth
+	geocoordinate = { -6.4193056 38.42617898 }
+	type = holding
+	holding_type = castle
+	province = badajoz
+}

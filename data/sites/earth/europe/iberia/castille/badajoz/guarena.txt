@@ -1,0 +1,8 @@
+guarena = {
+	name = "Guarena" #"Guareña"
+	world = earth
+	geocoordinate = { -6.0999444 38.8593997 }
+	type = holding
+	holding_type = castle
+	province = badajoz
+}

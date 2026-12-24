@@ -11,15 +11,15 @@ spain = {
 	max_tier = empire
 	core_provinces = {
 		castille
-		leon
-		asturias_de_oviedo
-		extremadura
-		galicia
 		andalusia
-		murcia
-		granada
-		navarre
+		asturias_de_oviedo
+		badajoz
 		catalonia
+		galicia
+		granada
+		leon
+		murcia
+		navarre
 		valencia
 		zaragoza
 	}

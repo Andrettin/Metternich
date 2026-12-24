@@ -1,0 +1,11 @@
+almendralejo = {
+	name = "Almendralejo"
+	world = earth
+	geocoordinate = { -6.40778009 38.68445279 }
+	type = holding
+	holding_type = castle
+	province = badajoz
+	features = {
+		prime_sheep_land
+	}
+}

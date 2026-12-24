@@ -1,0 +1,8 @@
+villalba_de_los_barros = {
+	name = "Villalba de los Barros"
+	world = earth
+	geocoordinate = { -6.50930221 38.61320353 }
+	type = holding
+	holding_type = guild
+	province = badajoz
+}

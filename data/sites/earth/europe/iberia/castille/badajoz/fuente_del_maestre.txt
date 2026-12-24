@@ -1,0 +1,8 @@
+fuente_del_maestre = {
+	name = "Fuente del Maestre"
+	world = earth
+	geocoordinate = { -6.44944794 38.52863453 }
+	type = holding
+	holding_type = castle
+	province = badajoz
+}

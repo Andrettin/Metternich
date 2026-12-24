@@ -2,9 +2,12 @@ badajoz = {
 	name = "Badajoz"
 	world = earth
 	geocoordinate = { -6.96997277976 38.88042909650 } #from Natural Earth
-	type = resource
-	resource = sheep
-	province = extremadura
+	type = holding
+	holding_type = castle
+	province = badajoz
+	features = {
+		prime_sheep_land
+	}
 	
 	history = {
 		1360 = {

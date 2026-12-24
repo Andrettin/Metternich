@@ -1,7 +1,8 @@
-extremadura = {
-	name = "Extremadura"
-	color = { 80 48 192 }
-	default_provincial_capital = merida
+badajoz = {
+	name = "Badajoz"
+	color = { 168 126 92 }
+	terrain = hills
+	default_provincial_capital = badajoz
 	regions = {
 		southern_iberia
 		spain
