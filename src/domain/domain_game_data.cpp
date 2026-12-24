@@ -561,6 +561,7 @@ QCoro::Task<void> domain_game_data::do_turn()
 		co_await this->get_military()->do_military_unit_recruitment();
 		co_await this->get_technology()->do_research();
 		co_await this->get_technology()->do_technology_spread();
+		co_await this->do_exploration_spread();
 		co_await this->do_population_growth();
 		this->do_population_literacy_change();
 		co_await this->do_population_cultural_change();
@@ -3594,6 +3595,43 @@ QCoro::Task<void> domain_game_data::on_province_explored(const province *provinc
 
 	if (game::get()->is_running()) {
 		emit explored_provinces_changed();
+	}
+}
+
+QCoro::Task<void> domain_game_data::do_exploration_spread()
+{
+	if (!defines::get()->is_exploration_enabled()) {
+		co_return;
+	}
+
+	province_set religion_explored_provinces;
+
+	for (const metternich::domain *known_domain : this->get_diplomacy()->get_known_domains()) {
+		if (known_domain->get_game_data()->get_religion() == this->get_religion()) {
+			set::merge(religion_explored_provinces, known_domain->get_game_data()->get_explored_provinces());
+		}
+	}
+
+	const decimillesimal_int religion_discovery_spread_mtth = decimillesimal_int(defines::get()->get_exploration_spread_mtth().count()) / game::get()->get_current_months_per_turn();
+
+	for (const province *province : religion_explored_provinces) {
+		if (this->is_province_explored(province)) {
+			continue;
+		}
+
+		bool should_spread = false;
+
+		if (religion_discovery_spread_mtth <= 1) {
+			should_spread = true;
+		} else {
+			const int64_t spread_chance = (decimillesimal_int(1) / religion_discovery_spread_mtth).get_value();
+			assert_throw(spread_chance > 0);
+			should_spread = random::get()->generate(10000ll) < spread_chance;
+		}
+
+		if (should_spread) {
+			co_await this->on_province_explored(province);
+		}
 	}
 }
 

@@ -100,6 +100,7 @@ public:
 		return "defines.txt";
 	}
 
+	virtual void process_gsml_property(const gsml_property &property) override;
 	virtual void process_gsml_scope(const gsml_data &scope) override;
 	virtual void initialize() override;
 	virtual void check() const override;
@@ -216,6 +217,11 @@ public:
 	const icon *get_exploration_icon() const
 	{
 		return this->exploration_icon;
+	}
+
+	const std::chrono::months &get_exploration_spread_mtth() const
+	{
+		return this->exploration_spread_mtth;
 	}
 
 	const commodity_map<int> &get_holding_commodity_bonuses() const
@@ -434,6 +440,7 @@ private:
 	bool exploration_enabled = true;
 	const skill *exploration_skill = nullptr;
 	const icon *exploration_icon = nullptr;
+	std::chrono::months exploration_spread_mtth{};
 	commodity_map<int> holding_commodity_bonuses;
 	commodity_map<int> river_holding_commodity_bonuses;
 	const commodity *wealth_commodity = nullptr;

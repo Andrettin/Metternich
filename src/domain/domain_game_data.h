@@ -737,6 +737,7 @@ public:
 	bool can_explore_province(const province *province, const bool check_available_builder, std::string *unexplorable_reason = nullptr) const;
 	void explore_province(const province *province);
 	[[nodiscard]] QCoro::Task<void> on_province_explored(const province *province);
+	[[nodiscard]] QCoro::Task<void> do_exploration_spread();
 
 	const point_set &get_prospected_tiles() const
 	{

@@ -9,6 +9,7 @@ default_space_terrain = space
 exploration_enabled = true
 exploration_skill = survival
 exploration_icon = compass
+exploration_spread_mtth = 100y
 
 default_scenario = margraviate_of_austria
 default_months_per_turn = 3

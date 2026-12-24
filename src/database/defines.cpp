@@ -31,6 +31,18 @@ defines::~defines()
 {
 }
 
+void defines::process_gsml_property(const gsml_property &property)
+{
+	const std::string &key = property.get_key();
+	const std::string &value = property.get_value();
+
+	if (key == "exploration_spread_mtth") {
+		this->exploration_spread_mtth = std::chrono::duration_cast<std::chrono::months>(string::to_duration(value));
+	} else {
+		defines_base::process_gsml_property(property);
+	}
+}
+
 void defines::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
