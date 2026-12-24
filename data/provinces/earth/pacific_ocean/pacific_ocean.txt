@@ -313,8 +313,8 @@ makassar_strait = {
 	}
 }
 
-manzanilla_bay = {
-	name = "Manzanilla Bay"
+manzanillo_bay = {
+	name = "Manzanillo Bay"
 	color = { 46 202 252 }
 	bay = true
 	regions = {
