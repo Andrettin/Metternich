@@ -1,6 +1,7 @@
-georgia_caucasus = {
-	name = "Georgia"
-	color = { 161 34 243 }
+tbilisi = {
+	name = "Tbilisi" #also known as Tiflis
+	color = { 168 120 167 }
+	terrain = mountains
 	default_provincial_capital = tbilisi
 	regions = {
 		georgia

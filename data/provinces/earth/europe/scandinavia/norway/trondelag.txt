@@ -1,4 +1,4 @@
-trondelag = {
+trondelag = { #Nidaros/Trondheim
 	name = "Trondelag" #"Trøndelag"
 	color = { 0 186 165 }
 	terrain = mountains

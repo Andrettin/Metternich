@@ -8,6 +8,6 @@ georgia = {
 	default_government_type = monarchy
 	default_capital = tbilisi
 	core_provinces = {
-		georgia_caucasus
+		tbilisi
 	}
 }

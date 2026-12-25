@@ -1,0 +1,8 @@
+narikala = {
+	name = "Narikala"
+	world = earth
+	geocoordinate = { 44.80861111 41.68777778 }
+	type = holding
+	holding_type = castle
+	province = tbilisi
+}

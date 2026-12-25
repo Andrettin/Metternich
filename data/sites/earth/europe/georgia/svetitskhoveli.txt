@@ -1,0 +1,8 @@
+svetitskhoveli = {
+	name = "Svetitskhoveli"
+	world = earth
+	geocoordinate = { 44.72105 41.84228 } #Svetitskhoveli Cathedral
+	type = holding
+	holding_type = temple
+	province = tbilisi
+}
