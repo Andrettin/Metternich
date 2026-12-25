@@ -1,3 +1,54 @@
 eastern = {
 	name = "Eastern"
+	
+	history = {
+		explored_regions += europe
+		explored_regions += middle_east
+		explored_regions += north_africa
+		explored_regions += sudan
+		explored_regions += baltic_sea
+		explored_regions += mediterranean_sea
+		explored_regions += north_sea
+		explored_regions += red_sea
+		explored_provinces += lake_ladoga
+		explored_provinces += lake_onega
+		explored_provinces += lake_vanern
+		explored_provinces += bay_of_biscay
+		explored_provinces += bristol_channel
+		explored_provinces += english_channel
+		explored_provinces += inner_seas
+		explored_provinces += irish_sea
+		explored_provinces += coast_of_andalusia
+		explored_provinces += coast_of_cornwall
+		explored_provinces += coast_of_galicia
+		explored_provinces += coast_of_ireland
+		explored_provinces += coast_of_morocco
+		explored_provinces += coast_of_portugal
+		explored_provinces += coast_of_scotland
+		explored_provinces += coast_of_the_faroes
+		explored_provinces += norwegian_sea
+		explored_provinces += persian_gulf
+		
+		1480 = {
+			#by 1480 there were printing presses in 100+ European towns; Source: Henry Kamen, "Early Modern European Society", 2021, p. 286.
+			technologies += printing_press
+		}
+		
+		1543 = {
+			#the Polish astronomer Nicolaus Copernicus published his "De Revolutionibus Orbium Coelestium" in 1543, in which he described the heliocentric model; Source: Isaac Asimov, "Cronologia das Ciências e das Descobertas", 1993, pp. 209-211.
+			technologies += astronomy
+		}
+		
+		1800 = {
+			explored_regions += america
+			explored_regions += asia
+			explored_regions += atlantic_ocean
+			explored_regions += indian_ocean
+			explored_regions += pacific_ocean
+		}
+		
+		1900 = {
+			explored_regions += africa
+		}
+	}
 }
