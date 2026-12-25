@@ -1,7 +1,7 @@
 scramble_for_africa = {
 	name = "Scramble for Africa"
 	start_date = 1885
-	map_template = africa
+	map_template = atlantic
 	hidden = true
 	default_domains = {
 		france

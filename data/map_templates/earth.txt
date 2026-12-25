@@ -26,16 +26,6 @@ earth = {
 #	pole_flattening = 100
 #}
 
-africa = {
-	name = "Africa"
-	size = { 3328 3584 }
-	world = earth
-	main_map_template = earth
-	map_start_pos = { 6848 4192 }
-	minimap_tile_scale = 0.125
-	diplomatic_map_tile_scale = 0.5
-}
-
 atlantic = {
 	name = "Atlantic"
 	size = { 13312 6400 }
@@ -48,18 +38,5 @@ atlantic = {
 		kyushu
 		mindanao
 		qeqqata
-	}
-}
-
-south_america = {
-	name = "South America"
-	size = { 2304 3584 }
-	world = earth
-	main_map_template = earth
-	map_start_pos = { 3936 5408 }
-	minimap_tile_scale = 0.125
-	diplomatic_map_tile_scale = 0.5
-	ignored_provinces = {
-		south_atlantic_ocean #it was being split in two in the map by other sea zones
 	}
 }
