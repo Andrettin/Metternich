@@ -1,7 +1,11 @@
 fez = {
 	name = "Fez"
-	color = { 56 243 51 }
+	color = { 0 177 20 }
+	terrain = mountains
 	default_provincial_capital = fez
+	resource_counts = {
+		fabric = 1
+	}
 	regions = {
 		morocco
 	}

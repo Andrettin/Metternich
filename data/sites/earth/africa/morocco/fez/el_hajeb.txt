@@ -1,0 +1,8 @@
+el_hajeb = {
+	name = "El Hajeb"
+	world = earth
+	geocoordinate = { -5.3711111111111 33.692777777778 }
+	type = holding
+	holding_type = castle
+	province = fez #El Hajeb Province
+}

@@ -1,0 +1,8 @@
+enjil = {
+	name = "Enjil"
+	world = earth
+	geocoordinate = { -4.55 33.18333333 }
+	type = holding
+	holding_type = guild
+	province = fez #Boulemane Province
+}

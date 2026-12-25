@@ -1,0 +1,8 @@
+bouanane = {
+	name = "Bouanane"
+	world = earth
+	geocoordinate = { -3.03972222 32.0275 }
+	type = holding
+	holding_type = castle
+	province = fez #Figuig Province
+}

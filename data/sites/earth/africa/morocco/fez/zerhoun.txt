@@ -1,0 +1,8 @@
+zerhoun = {
+	name = "Zerhoun"
+	world = earth
+	geocoordinate = { -5.51832 34.05594 } #Moulay Idriss Zerhoun
+	type = holding
+	holding_type = temple
+	province = fez #Meknes
+}

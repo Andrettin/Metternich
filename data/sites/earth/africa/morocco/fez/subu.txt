@@ -1,0 +1,8 @@
+subu = {
+	name = "Subu" #"Súbú"
+	world = earth
+	geocoordinate = { -4.53186 33.73626 } #Aïn Sebou
+	type = holding
+	holding_type = guild
+	province = fez #Sefrou Province
+}
