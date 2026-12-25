@@ -25,10 +25,10 @@ Grid {
 	}
 	
 	StatItem {
-		name: "Consumption"
+		name: "Maintenance"
 		icon_identifier: "dungeon"
-		text: domain && domain.game_data ? number_string(domain.game_data.consumption) : ""
-		visible: domain && domain.game_data && domain.game_data.consumption > 0
+		text: domain && domain.game_data ? number_string(domain.game_data.maintenance) : ""
+		visible: domain && domain.game_data && domain.game_data.maintenance > 0
 	}
 	
 	StatItem {

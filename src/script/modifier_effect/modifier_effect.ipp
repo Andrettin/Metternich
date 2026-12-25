@@ -28,7 +28,6 @@
 #include "script/modifier_effect/commodity_output_modifier_effect.h"
 #include "script/modifier_effect/commodity_throughput_modifier_effect.h"
 #include "script/modifier_effect/construction_level_modifier_effect.h"
-#include "script/modifier_effect/consumption_modifier_effect.h"
 #include "script/modifier_effect/craft_modifier_effect.h"
 #include "script/modifier_effect/damage_bonus_modifier_effect.h"
 #include "script/modifier_effect/damage_reduction_modifier_effect.h"
@@ -59,6 +58,7 @@
 #include "script/modifier_effect/law_cost_modifier_effect.h"
 #include "script/modifier_effect/leader_cost_modifier_effect.h"
 #include "script/modifier_effect/level_adjustment_modifier_effect.h"
+#include "script/modifier_effect/maintenance_modifier_effect.h"
 #include "script/modifier_effect/max_current_researches_modifier_effect.h"
 #include "script/modifier_effect/max_level_modifier_effect.h"
 #include "script/modifier_effect/merchant_ship_stat_modifier_effect.h"
@@ -191,8 +191,6 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<building_cost_efficiency_modifier_effect>(value);
 		} else if (key == "cavalry_cost_modifier") {
 			return std::make_unique<cavalry_cost_modifier_effect>(value);
-		} else if (key == "consumption") {
-			return std::make_unique<consumption_modifier_effect>(value);
 		} else if (key == "deployment_limit") {
 			return std::make_unique<deployment_limit_modifier_effect>(value);
 		} else if (key == "diplomatic_penalty_for_expansion_modifier") {
@@ -219,6 +217,8 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<law_cost_modifier_effect>(value);
 		} else if (key == "leader_cost_modifier") {
 			return std::make_unique<leader_cost_modifier_effect>(value);
+		} else if (key == "maintenance") {
+			return std::make_unique<maintenance_modifier_effect>(value);
 		} else if (key == "max_current_researches") {
 			return std::make_unique<max_current_researches_modifier_effect>(value);
 		} else if (key == "monthly_inflation_change") {

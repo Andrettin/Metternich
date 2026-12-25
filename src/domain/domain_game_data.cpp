@@ -123,7 +123,7 @@ domain_game_data::domain_game_data(metternich::domain *domain)
 	connect(this, &domain_game_data::provinces_changed, this, &domain_game_data::maintenance_cost_changed);
 	connect(this, &domain_game_data::sites_changed, this, &domain_game_data::maintenance_cost_changed);
 	connect(this->get_military(), &domain_military::military_units_changed, this, &domain_game_data::maintenance_cost_changed);
-	connect(this, &domain_game_data::consumption_changed, this, &domain_game_data::maintenance_cost_changed);
+	connect(this, &domain_game_data::maintenance_changed, this, &domain_game_data::maintenance_cost_changed);
 }
 
 domain_game_data::~domain_game_data()
@@ -147,8 +147,8 @@ void domain_game_data::process_gsml_property(const gsml_property &property)
 		this->capital = site::get(value);
 	} else if (key == "holding_count") {
 		this->holding_count = std::stoi(value);
-	} else if (key == "consumption") {
-		this->consumption = centesimal_int(value);
+	} else if (key == "maintenance") {
+		this->maintenance = centesimal_int(value);
 	} else if (key == "unrest") {
 		this->unrest = std::stoi(value);
 	} else if (key == "score") {
@@ -272,7 +272,7 @@ gsml_data domain_game_data::to_gsml_data() const
 	}
 
 	data.add_property("holding_count", std::to_string(this->get_holding_count()));
-	data.add_property("consumption", this->get_consumption().to_string());
+	data.add_property("maintenance", this->get_maintenance().to_string());
 	data.add_property("unrest", std::to_string(this->get_unrest()));
 	data.add_property("score", std::to_string(this->score));
 
@@ -2601,15 +2601,15 @@ QCoro::Task<void> domain_game_data::change_site_attribute_value(const site_attri
 	}
 }
 
-void domain_game_data::set_consumption(const centesimal_int &consumption)
+void domain_game_data::set_maintenance(const centesimal_int &maintenance)
 {
-	if (consumption == this->get_consumption()) {
+	if (maintenance == this->get_maintenance()) {
 		return;
 	}
 
-	this->consumption = consumption;
+	this->maintenance = maintenance;
 
-	emit consumption_changed();
+	emit maintenance_changed();
 }
 
 QCoro::Task<void> domain_game_data::set_unrest(const int unrest)
@@ -2791,7 +2791,7 @@ void domain_game_data::change_domain_size(const int change)
 	const centesimal_int new_domain_maintenance_cost(this->get_domain_maintenance_cost());
 
 	if (new_domain_maintenance_cost != old_domain_maintenance_cost) {
-		this->change_consumption((new_domain_maintenance_cost - old_domain_maintenance_cost) / defines::get()->get_domain_income_unit_value());
+		this->change_maintenance((new_domain_maintenance_cost - old_domain_maintenance_cost) / defines::get()->get_domain_income_unit_value());
 	}
 
 	if (game::get()->is_running()) {
@@ -4107,7 +4107,8 @@ decimillesimal_int domain_game_data::get_domain_maintenance_cost() const
 
 decimillesimal_int domain_game_data::get_maintenance_cost() const
 {
-	decimillesimal_int maintenance_cost;
+	const int effective_maintenance = std::max(this->get_maintenance_int(), 0);
+	decimillesimal_int maintenance_cost = effective_maintenance * defines::get()->get_domain_income_unit_value();
 
 	for (const qunique_ptr<military_unit> &military_unit : this->get_military()->get_military_units()) {
 		const auto find_iterator = military_unit->get_type()->get_maintenance_commodity_costs().find(defines::get()->get_wealth_commodity());
@@ -4115,10 +4116,6 @@ decimillesimal_int domain_game_data::get_maintenance_cost() const
 			maintenance_cost += find_iterator->second;
 		}
 	}
-
-	const int effective_consumption = std::max(this->get_consumption_int(), 0);
-	const decimillesimal_int consumption_cost = effective_consumption * defines::get()->get_domain_income_unit_value();
-	maintenance_cost += consumption_cost;
 
 	return maintenance_cost;
 }

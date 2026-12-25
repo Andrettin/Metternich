@@ -13,8 +13,8 @@ namespace metternich {
 QString expense_transaction::get_name() const
 {
 	switch (this->get_type()) {
-		case expense_transaction_type::consumption:
-			return "Consumption";
+		case expense_transaction_type::maintenance:
+			return "Maintenance";
 		case expense_transaction_type::military_maintenance:
 			return "Military Maintenance";
 		case expense_transaction_type::tribute:
@@ -27,7 +27,7 @@ QString expense_transaction::get_name() const
 const icon *expense_transaction::get_icon() const
 {
 	switch (this->get_type()) {
-		case expense_transaction_type::consumption:
+		case expense_transaction_type::maintenance:
 		case expense_transaction_type::military_maintenance:
 			return defines::get()->get_wealth_commodity()->get_icon();
 		case expense_transaction_type::tribute:
@@ -47,8 +47,8 @@ QString expense_transaction::get_description() const
 		case expense_transaction_type::purchase:
 			str = std::format("Bought {} {} from {}{} for {}", std::get<const commodity *>(this->get_object())->value_to_string(this->get_object_quantity(), false), this->get_object_name(), this->get_domain()->get_game_data()->has_definite_article() ? "the " : "", this->get_domain()->get_game_data()->get_name(), amount_str);
 			break;
-		case expense_transaction_type::consumption:
-			str = std::format("Paid {} in consumption", amount_str);
+		case expense_transaction_type::maintenance:
+			str = std::format("Paid {} in maintenance", amount_str);
 			break;
 		case expense_transaction_type::military_maintenance:
 		{

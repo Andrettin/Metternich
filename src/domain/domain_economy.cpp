@@ -321,32 +321,32 @@ QCoro::Task<void> domain_economy::do_production()
 
 QCoro::Task<void> domain_economy::pay_maintenance()
 {
-	const int effective_consumption = std::max(this->get_game_data()->get_consumption_int(), 0);
-	const decimillesimal_int base_consumption_cost = decimillesimal_int(effective_consumption) * defines::get()->get_domain_income_unit_value();
-	const decimillesimal_int consumption_cost = this->get_inflated_value(base_consumption_cost);
-	const decimillesimal_int paid_consumption_cost = decimillesimal_int::min(consumption_cost, this->get_stored_commodity(defines::get()->get_wealth_commodity()));
-	if (paid_consumption_cost != 0) {
-		this->change_stored_commodity(defines::get()->get_wealth_commodity(), -paid_consumption_cost);
+	const int effective_maintenance = std::max(this->get_game_data()->get_maintenance_int(), 0);
+	const decimillesimal_int base_maintenance_cost = decimillesimal_int(effective_maintenance) * defines::get()->get_domain_income_unit_value();
+	const decimillesimal_int maintenance_cost = this->get_inflated_value(base_maintenance_cost);
+	const decimillesimal_int paid_maintenance_cost = decimillesimal_int::min(maintenance_cost, this->get_stored_commodity(defines::get()->get_wealth_commodity()));
+	if (paid_maintenance_cost != 0) {
+		this->change_stored_commodity(defines::get()->get_wealth_commodity(), -paid_maintenance_cost);
 
-		this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::consumption, paid_consumption_cost, nullptr, decimillesimal_int(0), this->domain);
+		this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::maintenance, paid_maintenance_cost, nullptr, decimillesimal_int(0), this->domain);
 	}
 
 	std::vector<military_unit *> military_units_to_disband;
 
-	if (paid_consumption_cost < consumption_cost) {
-		//increase unrest if the domain cannot pay for its consumption
+	if (paid_maintenance_cost < maintenance_cost) {
+		//increase unrest if the domain cannot pay for its maintenance
 		//increase unrest by decreasing province loyalty
 		co_await this->get_game_data()->change_province_loyalty(-2);
 
-		decimillesimal_int remaining_unpaid_consumption_cost = this->get_deinflated_value(consumption_cost - paid_consumption_cost) / defines::get()->get_domain_income_unit_value();
+		decimillesimal_int remaining_unpaid_maintenance_cost = this->get_deinflated_value(maintenance_cost - paid_maintenance_cost) / defines::get()->get_domain_income_unit_value();
 
 		for (auto iterator = this->domain->get_military()->get_military_units().rbegin(); iterator != this->domain->get_military()->get_military_units().rend(); ++iterator) {
 			const qunique_ptr<military_unit> &military_unit = *iterator;
-			if (military_unit->get_type()->get_consumption() > 0) {
+			if (military_unit->get_type()->get_maintenance() > 0) {
 				military_units_to_disband.push_back(military_unit.get());
-				remaining_unpaid_consumption_cost -= decimillesimal_int(military_unit->get_type()->get_consumption());
+				remaining_unpaid_maintenance_cost -= decimillesimal_int(military_unit->get_type()->get_maintenance());
 
-				if (remaining_unpaid_consumption_cost <= 0) {
+				if (remaining_unpaid_maintenance_cost <= 0) {
 					break;
 				}
 			}
@@ -358,15 +358,15 @@ QCoro::Task<void> domain_economy::pay_maintenance()
 			continue;
 		}
 
-		for (const auto &[commodity, base_maintenance_cost] : military_unit->get_type()->get_maintenance_commodity_costs()) {
-			const decimillesimal_int maintenance_cost = commodity->is_wealth() ? this->get_inflated_value(base_maintenance_cost) : base_maintenance_cost;
-			if (this->get_stored_commodity(commodity) >= maintenance_cost) {
-				this->change_stored_commodity(commodity, -maintenance_cost);
+		for (const auto &[commodity, base_maintenance_commodity_cost] : military_unit->get_type()->get_maintenance_commodity_costs()) {
+			const decimillesimal_int maintenance_commodity_cost = commodity->is_wealth() ? this->get_inflated_value(base_maintenance_commodity_cost) : base_maintenance_commodity_cost;
+			if (this->get_stored_commodity(commodity) >= maintenance_commodity_cost) {
+				this->change_stored_commodity(commodity, -maintenance_commodity_cost);
 
 				if (commodity == defines::get()->get_wealth_commodity()) {
-					this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::military_maintenance, maintenance_cost, nullptr, decimillesimal_int(0), this->domain);
+					this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::military_maintenance, maintenance_commodity_cost, nullptr, decimillesimal_int(0), this->domain);
 				} else {
-					this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::military_maintenance, decimillesimal_int(0), commodity, maintenance_cost, this->domain);
+					this->domain->get_turn_data()->add_expense_transaction(expense_transaction_type::military_maintenance, decimillesimal_int(0), commodity, maintenance_commodity_cost, this->domain);
 				}
 			} else {
 				military_units_to_disband.push_back(military_unit.get());

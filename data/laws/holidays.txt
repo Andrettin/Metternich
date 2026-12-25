@@ -19,7 +19,7 @@ no_holidays = {
 	}
 	modifier = {
 		loyalty = 1
-		consumption = 1
+		maintenance = 1
 	}
 }
 
@@ -32,7 +32,7 @@ no_holidays = {
 	}
 	modifier = {
 		loyalty = 2
-		consumption = 2
+		maintenance = 2
 	}
 }
 
@@ -45,7 +45,7 @@ no_holidays = {
 	}
 	modifier = {
 		loyalty = 3
-		consumption = 4
+		maintenance = 4
 	}
 }
 
@@ -58,6 +58,6 @@ no_holidays = {
 	}
 	modifier = {
 		loyalty = 4
-		consumption = 8
+		maintenance = 8
 	}
 }

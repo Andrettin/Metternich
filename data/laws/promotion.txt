@@ -19,7 +19,7 @@ token_promotion = {
 	}
 	modifier = {
 		stability = 1
-		consumption = 1
+		maintenance = 1
 	}
 }
 
@@ -32,7 +32,7 @@ standard_promotion = {
 	}
 	modifier = {
 		stability = 2
-		consumption = 2
+		maintenance = 2
 	}
 }
 
@@ -45,7 +45,7 @@ aggressive_promotion = {
 	}
 	modifier = {
 		stability = 3
-		consumption = 4
+		maintenance = 4
 	}
 }
 
@@ -58,6 +58,6 @@ expansionist_promotion = {
 	}
 	modifier = {
 		stability = 4
-		consumption = 8
+		maintenance = 8
 	}
 }

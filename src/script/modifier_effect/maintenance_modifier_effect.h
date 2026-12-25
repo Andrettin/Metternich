@@ -6,29 +6,29 @@
 
 namespace metternich {
 
-class consumption_modifier_effect final : public modifier_effect<const domain>
+class maintenance_modifier_effect final : public modifier_effect<const domain>
 {
 public:
-	explicit consumption_modifier_effect(const std::string &value) : modifier_effect(value)
+	explicit maintenance_modifier_effect(const std::string &value) : modifier_effect(value)
 	{
 	}
 
 	virtual const std::string &get_identifier() const override
 	{
-		static const std::string identifier = "consumption";
+		static const std::string identifier = "maintenance";
 		return identifier;
 	}
 
 	virtual void apply(const domain *scope, const decimillesimal_int &multiplier) const override
 	{
-		scope->get_game_data()->change_consumption(centesimal_int(this->value * multiplier));
+		scope->get_game_data()->change_maintenance(centesimal_int(this->value * multiplier));
 	}
 
 	virtual std::string get_base_string(const domain *scope) const override
 	{
 		Q_UNUSED(scope);
 
-		return "Consumption";
+		return "Maintenance";
 	}
 
 	virtual bool is_negative(const decimillesimal_int &value) const override

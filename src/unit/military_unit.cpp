@@ -69,7 +69,7 @@ QCoro::Task<qunique_ptr<military_unit>> military_unit::create(const military_uni
 	assert_throw(military_unit->get_phenotype() != nullptr);
 
 	if (military_unit->get_owner() != nullptr) {
-		military_unit->get_owner()->get_game_data()->change_consumption(type->get_consumption());
+		military_unit->get_owner()->get_game_data()->change_maintenance(type->get_maintenance());
 		military_unit->get_owner()->get_game_data()->change_military_score(military_unit->get_score());
 
 		for (int i = 0; i < static_cast<int>(military_unit_stat::count); ++i) {
@@ -367,8 +367,8 @@ QCoro::Task<void> military_unit::set_type(const military_unit_type *type)
 			emit this->get_owner()->get_game_data()->maintenance_cost_changed();
 		}
 
-		if (type->get_consumption() != old_type->get_consumption()) {
-			this->get_owner()->get_game_data()->change_consumption(type->get_consumption() - old_type->get_consumption());
+		if (type->get_maintenance() != old_type->get_maintenance()) {
+			this->get_owner()->get_game_data()->change_maintenance(type->get_maintenance() - old_type->get_maintenance());
 		}
 	}
 }
@@ -1069,7 +1069,7 @@ QCoro::Task<void> military_unit::disband(const bool dead)
 
 	if (this->get_owner() != nullptr) {
 		this->get_owner()->get_game_data()->change_military_score(-this->get_score());
-		this->get_owner()->get_game_data()->change_consumption(-this->get_type()->get_consumption());
+		this->get_owner()->get_game_data()->change_maintenance(-this->get_type()->get_maintenance());
 		co_await this->get_owner()->get_military()->remove_military_unit(this);
 	}
 }

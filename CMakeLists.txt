@@ -936,7 +936,6 @@ set(script_modifier_effect_HDRS
 	src/script/modifier_effect/commodity_output_modifier_effect.h
 	src/script/modifier_effect/commodity_throughput_modifier_effect.h
 	src/script/modifier_effect/construction_level_modifier_effect.h
-	src/script/modifier_effect/consumption_modifier_effect.h
 	src/script/modifier_effect/craft_modifier_effect.h
 	src/script/modifier_effect/damage_bonus_modifier_effect.h
 	src/script/modifier_effect/damage_reduction_modifier_effect.h
@@ -967,6 +966,7 @@ set(script_modifier_effect_HDRS
 	src/script/modifier_effect/law_cost_modifier_effect.h
 	src/script/modifier_effect/leader_cost_modifier_effect.h
 	src/script/modifier_effect/level_adjustment_modifier_effect.h
+	src/script/modifier_effect/maintenance_modifier_effect.h
 	src/script/modifier_effect/max_current_researches_modifier_effect.h
 	src/script/modifier_effect/max_level_modifier_effect.h
 	src/script/modifier_effect/merchant_ship_stat_modifier_effect.h

@@ -122,7 +122,7 @@ class domain_game_data final :
 	Q_PROPERTY(QVariantList tile_terrain_counts READ get_tile_terrain_counts_qvariant_list NOTIFY provinces_changed)
 	Q_PROPERTY(QVariantList attribute_values READ get_attribute_values_qvariant_list NOTIFY attribute_values_changed)
 	Q_PROPERTY(QVariantList site_attribute_values READ get_site_attribute_values_qvariant_list NOTIFY site_attribute_values_changed)
-	Q_PROPERTY(int consumption READ get_consumption_int NOTIFY consumption_changed)
+	Q_PROPERTY(int maintenance READ get_maintenance_int NOTIFY maintenance_changed)
 	Q_PROPERTY(int unrest READ get_effective_unrest NOTIFY unrest_changed)
 	Q_PROPERTY(int score READ get_score NOTIFY score_changed)
 	Q_PROPERTY(int score_rank READ get_score_rank NOTIFY score_rank_changed)
@@ -477,21 +477,21 @@ public:
 	const decimillesimal_int &get_site_attribute_value(const site_attribute *attribute) const;
 	[[nodiscard]] QCoro::Task<void> change_site_attribute_value(const site_attribute *attribute, const decimillesimal_int &change);
 
-	const centesimal_int &get_consumption() const
+	const centesimal_int &get_maintenance() const
 	{
-		return this->consumption;
+		return this->maintenance;
 	}
 
-	int get_consumption_int() const
+	int get_maintenance_int() const
 	{
-		return this->get_consumption().to_int();
+		return this->get_maintenance().to_int();
 	}
 
-	void set_consumption(const centesimal_int &consumption);
+	void set_maintenance(const centesimal_int &maintenance);
 
-	void change_consumption(const centesimal_int &change)
+	void change_maintenance(const centesimal_int &change)
 	{
-		this->set_consumption(this->get_consumption() + change);
+		this->set_maintenance(this->get_maintenance() + change);
 	}
 
 	int get_unrest() const
@@ -853,7 +853,7 @@ signals:
 	void holding_count_changed();
 	void attribute_values_changed();
 	void site_attribute_values_changed();
-	void consumption_changed();
+	void maintenance_changed();
 	void unrest_changed();
 	void score_changed();
 	void score_rank_changed();
@@ -903,7 +903,7 @@ private:
 	data_entry_map<domain_attribute, decimillesimal_int> attribute_values;
 	data_entry_map<domain_attribute, int> attribute_check_chances;
 	data_entry_map<site_attribute, decimillesimal_int> site_attribute_values;
-	centesimal_int consumption;
+	centesimal_int maintenance;
 	int unrest = 0;
 	int score = 0;
 	const domain_rank *rank = nullptr;
