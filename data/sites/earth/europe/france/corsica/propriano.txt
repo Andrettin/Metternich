@@ -1,0 +1,8 @@
+propriano = {
+	name = "Propriano"
+	world = earth
+	geocoordinate = { 8.9041666666667 41.675 }
+	type = holding
+	holding_type = castle
+	province = corsica
+}

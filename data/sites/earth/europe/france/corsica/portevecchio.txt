@@ -1,0 +1,8 @@
+portevecchio = {
+	name = "Portevecchio"
+	world = earth
+	geocoordinate = { 9.2797222222222 41.590833333333 } #Porto-Vecchio
+	type = holding
+	holding_type = castle
+	province = corsica
+}

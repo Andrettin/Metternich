@@ -1,0 +1,8 @@
+filitosa = {
+	name = "Filitosa"
+	world = earth
+	geocoordinate = { 8.8713888888889 41.747222222222 }
+	type = holding
+	holding_type = castle
+	province = corsica
+}

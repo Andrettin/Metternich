@@ -1,8 +1,9 @@
-corsica = {
+corsica = { #Cinarca
 	name = "Corsica"
-	color = { 239 64 32 }
+	color = { 1 114 0 }
+	terrain = mountains
 	default_provincial_capital = ajaccio
-	resource_counts = {
+	resource_counts = { #for Corsica
 		prime_cattle_land = 1
 		prime_grain_land = 1
 	}
@@ -41,7 +42,7 @@ corsica = {
 		}
 		
 		1836 = {
-			population_groups = {
+			population_groups = { #for Corsica
 				bureaucrats.french.catholic = 400
 				clergymen.french.catholic = 2000
 				officers.french.catholic = 200

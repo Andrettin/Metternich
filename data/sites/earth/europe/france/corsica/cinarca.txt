@@ -1,0 +1,8 @@
+cinarca = {
+	name = "Cinarca"
+	world = earth
+	geocoordinate = { 8.79558 42.0603 } #La Cinarca
+	type = holding
+	holding_type = castle
+	province = corsica
+}

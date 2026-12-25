@@ -1,0 +1,8 @@
+sartene = {
+	name = "Sartene" #"Sartène"
+	world = earth
+	geocoordinate = { 8.9736111111111 41.620833333333 }
+	type = holding
+	holding_type = guild
+	province = corsica
+}
