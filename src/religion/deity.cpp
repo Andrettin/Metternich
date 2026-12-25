@@ -148,7 +148,7 @@ void deity::check() const
 	}
 
 	if (this->get_modifier() == nullptr) {
-		throw std::runtime_error(std::format("Deity \"{}\" has no modifier.", this->get_identifier()));
+		log::log_error(std::format("Deity \"{}\" has no modifier.", this->get_identifier()));
 	}
 
 	idea::check();
