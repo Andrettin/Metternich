@@ -1197,7 +1197,7 @@ QCoro::Task<void> domain_game_data::set_government_type(const metternich::govern
 
 	this->domain->get_turn_data()->set_diplomatic_map_mode_dirty(diplomatic_map_mode::government_type);
 
-	if (this->domain == game::get()->get_player_domain() && government_type != nullptr) {
+	if (this->domain == game::get()->get_player_domain() && government_type != nullptr && game::get()->is_running()) {
 		const portrait *interior_minister_portrait = this->domain->get_government()->get_interior_minister_portrait();
 		const std::string modifier_string = government_type->get_modifier_string(this->domain, false);
 
