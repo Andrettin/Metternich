@@ -1,0 +1,8 @@
+borgund = {
+	name = "Borgund"
+	world = earth
+	geocoordinate = { 6.2336111111111 62.466111111111 }
+	type = holding
+	holding_type = temple
+	province = hordaland #Møre og Romsdal
+}

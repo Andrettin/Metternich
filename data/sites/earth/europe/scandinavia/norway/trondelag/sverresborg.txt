@@ -1,0 +1,8 @@
+sverresborg = {
+	name = "Sverresborg"
+	world = earth
+	geocoordinate = { 10.3570325738 63.4195072856 }
+	type = holding
+	holding_type = castle
+	province = trondelag
+}

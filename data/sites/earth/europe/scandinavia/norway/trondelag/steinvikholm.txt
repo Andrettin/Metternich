@@ -1,0 +1,8 @@
+steinvikholm = {
+	name = "Steinvikholm"
+	world = earth
+	geocoordinate = { 10.81320556 63.54378056 } #Steinvikholm Castle
+	type = holding
+	holding_type = castle
+	province = trondelag
+}

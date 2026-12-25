@@ -1,0 +1,8 @@
+austratt = {
+	name = "Austratt"
+	world = earth
+	geocoordinate = { 9.743056 63.703889 }
+	type = holding
+	holding_type = castle
+	province = trondelag
+}

@@ -1,0 +1,8 @@
+nidaros = {
+	name = "Nidaros"
+	world = earth
+	geocoordinate = { 10.3970962616 63.4268705941 } #Nidaros Cathedral
+	type = holding
+	holding_type = temple
+	province = trondelag
+}

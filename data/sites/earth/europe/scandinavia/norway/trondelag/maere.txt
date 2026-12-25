@@ -1,0 +1,8 @@
+maere = {
+	name = "Maere" #"Mære"
+	world = earth
+	geocoordinate = { 11.423888888889 63.937222222222 }
+	type = holding
+	holding_type = temple
+	province = trondelag
+}

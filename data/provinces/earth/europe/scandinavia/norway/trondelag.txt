@@ -1,15 +1,16 @@
 trondelag = {
 	name = "Trondelag" #"Trøndelag"
-	color = { 192 64 192 }
+	color = { 0 186 165 }
+	terrain = mountains
 	default_provincial_capital = trondheim
+	cultural_names = {
+		norse = "Nidaros"
+	}
 	regions = {
 		norway
 	}
 	
 	history = {
-		culture = norse
-		religion = asatru
-		
 		1524 = {
 			owner = norway #part of Norway in the 1524-1658 period; Source: William R. Shepherd, "Historical Atlas", 1911, p. 120.
 			culture = norwegian
