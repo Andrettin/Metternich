@@ -73,7 +73,7 @@ Item {
 		id: balance_book_view
 		anchors.top: top_bar.bottom
 		anchors.bottom: status_bar.top
-		anchors.left: court_infopanel.right
+		anchors.left: balance_book_infopanel.right
 		anchors.right: button_panel.left
 		visible: domestic_view_mode === DomesticView.Mode.BalanceBook
 	}
