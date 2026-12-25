@@ -3625,33 +3625,22 @@ QCoro::Task<void> domain_game_data::do_exploration_spread()
 		}
 	}
 
-	const decimillesimal_int religion_discovery_spread_mtth = decimillesimal_int(defines::get()->get_exploration_spread_religion_mtth().count()) / game::get()->get_current_months_per_turn();
+	const decimillesimal_int religion_exploration_spread_mtth = decimillesimal_int(defines::get()->get_exploration_spread_religion_mtth().count()) / game::get()->get_current_months_per_turn();
+	co_await this->do_exploration_spread(religion_explored_provinces, religion_exploration_spread_mtth);
 
-	for (const province *province : religion_explored_provinces) {
+	const decimillesimal_int technology_group_exploration_spread_mtth = decimillesimal_int(defines::get()->get_exploration_spread_technology_group_mtth().count()) / game::get()->get_current_months_per_turn();
+	co_await this->do_exploration_spread(technology_group_explored_provinces, technology_group_exploration_spread_mtth);
+}
+
+QCoro::Task<void> domain_game_data::do_exploration_spread(const province_set &provinces, const decimillesimal_int &exploration_spread_mtth)
+{
+	for (const province *province : provinces) {
 		bool should_spread = false;
 
-		if (religion_discovery_spread_mtth <= 1) {
+		if (exploration_spread_mtth <= 1) {
 			should_spread = true;
 		} else {
-			const int64_t spread_chance = std::max<int64_t>((decimillesimal_int(1) / religion_discovery_spread_mtth).get_value(), 1);
-			assert_throw(spread_chance > 0);
-			should_spread = random::get()->generate(10000ll) < spread_chance;
-		}
-
-		if (should_spread) {
-			co_await this->on_province_explored(province);
-		}
-	}
-
-	const decimillesimal_int technology_group_discovery_spread_mtth = decimillesimal_int(defines::get()->get_exploration_spread_technology_group_mtth().count()) / game::get()->get_current_months_per_turn();
-
-	for (const province *province : technology_group_explored_provinces) {
-		bool should_spread = false;
-
-		if (technology_group_discovery_spread_mtth <= 1) {
-			should_spread = true;
-		} else {
-			const int64_t spread_chance = std::max<int64_t>((decimillesimal_int(1) / technology_group_discovery_spread_mtth).get_value(), 1);
+			const int64_t spread_chance = std::max<int64_t>((decimillesimal_int(1) / exploration_spread_mtth).get_value(), 1);
 			assert_throw(spread_chance > 0);
 			should_spread = random::get()->generate(10000ll) < spread_chance;
 		}

@@ -738,6 +738,7 @@ public:
 	void explore_province(const province *province);
 	[[nodiscard]] QCoro::Task<void> on_province_explored(const province *province);
 	[[nodiscard]] QCoro::Task<void> do_exploration_spread();
+	[[nodiscard]] QCoro::Task<void> do_exploration_spread(const province_set &provinces, const decimillesimal_int &exploration_spread_mtth);
 
 	const point_set &get_prospected_tiles() const
 	{
