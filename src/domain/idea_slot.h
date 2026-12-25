@@ -30,6 +30,8 @@ public:
 	[[nodiscard]] virtual QCoro::Task<void> on_idea_changed_for_domain(const domain *domain, const idea *old_idea, const idea *new_idea) const
 	{
 		Q_UNUSED(domain);
+		Q_UNUSED(old_idea);
+		Q_UNUSED(new_idea);
 
 		co_return;
 	}

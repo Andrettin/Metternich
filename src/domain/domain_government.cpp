@@ -486,7 +486,11 @@ QCoro::Task<void> domain_government::set_idea(const idea_slot *idea_slot, const 
 		co_await old_idea->apply_modifier(this->domain, -1);
 	}
 
-	this->ideas[idea_slot] = idea;
+	if (idea == nullptr) {
+		this->ideas.erase(idea_slot);
+	} else {
+		this->ideas[idea_slot] = idea;
+	}
 
 	if (idea != nullptr) {
 		assert_throw(idea->get_idea_slot() == idea_slot);

@@ -141,6 +141,11 @@ public:
 
 	virtual decimillesimal_int calculate_ai_chance(const domain *domain) const override;
 
+	virtual bool has_definite_article() const override
+	{
+		return false;
+	}
+
 signals:
 	void changed();
 
