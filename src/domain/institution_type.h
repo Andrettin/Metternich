@@ -56,6 +56,8 @@ public:
 	QVariantList get_institutions_qvariant_list() const;
 	void add_institution(const institution *institution);
 
+	[[nodiscard]] virtual QCoro::Task<void> on_idea_changed_for_domain(const domain *domain, const idea *old_idea, const idea *new_idea) const override;
+
 signals:
 	void changed();
 

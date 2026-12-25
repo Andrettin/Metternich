@@ -175,7 +175,7 @@ void domain_ai::appoint_institutions()
 		}
 
 		const metternich::institution *current_appointed_institution = dynamic_cast<const metternich::institution *>(this->domain->get_government()->get_appointed_idea(institution->get_type()));
-		const metternich::institution *current_institution = current_appointed_institution != nullptr ? current_appointed_institution : this->domain->get_government()->get_institution(institution->get_type());
+		const metternich::institution *current_institution = current_appointed_institution != nullptr ? current_appointed_institution : static_cast<const metternich::institution *>(this->domain->get_government()->get_idea(institution->get_type()));
 		if (current_institution != nullptr && this->domain->get_government()->can_appoint_institution(current_institution)) {
 			const decimillesimal_int current_institution_ai_chance = current_institution->calculate_ai_chance(this->domain);
 			if (ai_chance <= current_institution_ai_chance) {
@@ -309,7 +309,7 @@ void domain_ai::enact_laws()
 		}
 
 		const metternich::law *current_appointed_law = dynamic_cast<const metternich::law *>(this->domain->get_government()->get_appointed_idea(law->get_group()));
-		const metternich::law *current_law = current_appointed_law != nullptr ? current_appointed_law : this->domain->get_government()->get_law(law->get_group());
+		const metternich::law *current_law = current_appointed_law != nullptr ? current_appointed_law : static_cast<const metternich::law *>(this->domain->get_government()->get_idea(law->get_group()));
 		if (current_law != nullptr && this->domain->get_government()->can_gain_law(current_law)) {
 			const decimillesimal_int current_law_ai_chance = current_law->calculate_ai_chance(this->domain);
 			if (ai_chance <= current_law_ai_chance) {

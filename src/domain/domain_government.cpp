@@ -32,6 +32,7 @@
 #include "map/province_game_data.h"
 #include "map/site.h"
 #include "map/site_game_data.h"
+#include "religion/deity.h"
 #include "script/condition/and_condition.h"
 #include "script/effect/effect_list.h"
 #include "ui/portrait.h"
@@ -78,13 +79,26 @@ void domain_government::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
 
-	if (tag == "laws") {
-		scope.to_map(this->laws);
-	} else if (tag == "institutions") {
-		scope.to_map(this->institutions);
+	if (tag == "ideas") {
+		scope.for_each_property([this](const gsml_property &property) {
+			const idea *idea = deity::try_get(property.get_value());
+			if (idea == nullptr) {
+				idea = institution::try_get(property.get_value());
+			}
+			if (idea == nullptr) {
+				idea = law::get(property.get_value());
+			}
+
+			assert_throw(idea->get_idea_slot()->get_identifier() == property.get_key());
+
+			this->ideas[idea->get_idea_slot()] = idea;
+		});
 	} else if (tag == "appointed_ideas") {
 		scope.for_each_property([this](const gsml_property &property) {
-			const idea *idea = institution::try_get(property.get_value());
+			const idea *idea = deity::try_get(property.get_value());
+			if (idea == nullptr) {
+				idea = institution::try_get(property.get_value());
+			}
 			if (idea == nullptr) {
 				idea = law::get(property.get_value());
 			}
@@ -120,12 +134,12 @@ gsml_data domain_government::to_gsml_data() const
 		data.add_property("succession_gender_type", std::string(magic_enum::enum_name(this->get_succession_gender_type())));
 	}
 
-	if (!this->laws.empty()) {
-		data.add_child(gsml_data::from_map(this->laws, "laws"));
-	}
-
-	if (!this->institutions.empty()) {
-		data.add_child(gsml_data::from_map(this->institutions, "institutions"));
+	if (!this->ideas.empty()) {
+		gsml_data ideas_data("ideas");
+		for (const auto &[idea_slot, idea] : this->ideas) {
+			ideas_data.add_property(idea_slot->get_identifier(), idea->get_identifier());
+		}
+		data.add_child(std::move(ideas_data));
 	}
 
 	if (!this->appointed_ideas.empty()) {
@@ -194,66 +208,22 @@ const std::string &domain_government::get_office_title_name(const office *office
 
 QVariantList domain_government::get_laws_qvariant_list() const
 {
-	return archimedes::map::to_qvariant_list(this->get_laws());
-}
+	law_group_map<const law *> laws;
 
-const law *domain_government::get_law(const law_group *law_group) const
-{
-	return archimedes::map::get_or_default(this->get_laws(), law_group);
-}
+	for (const auto &[idea_slot, idea] : this->get_ideas()) {
+		const law *law = dynamic_cast<const metternich::law *>(idea);
+		if (law != nullptr) {
 
-QCoro::Task<void> domain_government::set_law(const law_group *law_group, const law *law)
-{
-	assert_throw(law_group != nullptr);
-
-	if (law == this->get_law(law_group)) {
-		co_return;
+		}
+		laws[static_cast<const law_group *>(idea_slot)] = law;
 	}
 
-	const metternich::law *old_law = this->get_law(law_group);
-	if (old_law != nullptr) {
-		co_await old_law->apply_modifier(this->domain, -1);
-	}
-
-	this->laws[law_group] = law;
-
-	if (law != nullptr) {
-		assert_throw(law->get_group() == law_group);
-
-		co_await law->apply_modifier(this->domain, 1);
-
-		if (law->get_succession_type() != succession_type::none) {
-			co_await this->set_succession_type(law->get_succession_type());
-		}
-
-		if (law->get_succession_gender_type() != succession_gender_type::none) {
-			co_await this->set_succession_gender_type(law->get_succession_gender_type());
-		}
-
-		if (law->get_province_taxation_type() != province_taxation_type::none) {
-			this->get_game_data()->get_economy()->set_province_taxation_type(law->get_province_taxation_type());
-		}
-
-		if (this->domain == game::get()->get_player_domain()) {
-			const portrait *interior_minister_portrait = this->get_interior_minister_portrait();
-			const std::string modifier_string = law->get_modifier_string(this->domain, false);
-
-			engine_interface::get()->add_notification(std::format("{} Enacted", law->get_name()), interior_minister_portrait, std::format("{}, the {} law has come into effect!{}{}", this->get_game_data()->get_form_of_address(), law->get_name(), !modifier_string.empty() ? "\n\n" : "", modifier_string));
-		}
-	}
-
-	co_await this->get_game_data()->check_government_type();
-
-	if (game::get()->is_running()) {
-		co_await this->check_institutions();
-
-		emit laws_changed();
-	}
+	return archimedes::map::to_qvariant_list(laws);
 }
 
 bool domain_government::has_law(const law *law) const
 {
-	return this->get_law(law->get_group()) == law;
+	return this->get_idea(law->get_group()) == law;
 }
 
 bool domain_government::can_have_law(const metternich::law *law) const
@@ -309,7 +279,7 @@ bool domain_government::can_enact_law(const metternich::law *law) const
 		return false;
 	}
 
-	if (law == this->get_law(law->get_group())) {
+	if (law == this->get_idea(law->get_group())) {
 		return false;
 	}
 
@@ -328,7 +298,7 @@ bool domain_government::can_enact_law(const metternich::law *law) const
 
 void domain_government::enact_law(const law *law)
 {
-	if (law == this->get_law(law->get_group())) {
+	if (law == this->get_idea(law->get_group())) {
 		this->set_appointed_idea(law->get_group(), nullptr);
 	} else {
 		this->set_appointed_idea(law->get_group(), law);
@@ -343,24 +313,24 @@ int domain_government::get_total_law_cost_modifier() const
 QCoro::Task<void> domain_government::check_laws()
 {
 	for (const law_group *law_group : law_group::get_all()) {
-		if (this->get_law(law_group) != nullptr && !this->can_have_law(this->get_law(law_group))) {
-			co_await this->set_law(law_group, nullptr);
+		if (this->get_idea(law_group) != nullptr && !this->can_have_law(static_cast<const law *>(this->get_idea(law_group)))) {
+			co_await this->set_idea(law_group, nullptr);
 		}
 
-		if (this->get_law(law_group) == nullptr) {
+		if (this->get_idea(law_group) == nullptr) {
 			const law *government_type_default_law = this->get_game_data()->get_government_type()->get_default_law(law_group);
 			if (government_type_default_law != nullptr && this->can_have_law(government_type_default_law)) {
-				co_await this->set_law(law_group, government_type_default_law);
+				co_await this->set_idea(law_group, government_type_default_law);
 			}
 		}
 
-		if (this->get_law(law_group) == nullptr) {
+		if (this->get_idea(law_group) == nullptr) {
 			if (this->can_have_law(law_group->get_default_law())) {
-				co_await this->set_law(law_group, law_group->get_default_law());
+				co_await this->set_idea(law_group, law_group->get_default_law());
 			}
 		}
 
-		if (this->get_law(law_group) == nullptr) {
+		if (this->get_idea(law_group) == nullptr) {
 			std::vector<const law *> potential_laws;
 			for (const metternich::law *group_law : law_group->get_laws()) {
 				if (this->can_have_law(group_law)) {
@@ -368,15 +338,10 @@ QCoro::Task<void> domain_government::check_laws()
 				}
 			}
 			if (!potential_laws.empty()) {
-				co_await this->set_law(law_group, vector::get_random(potential_laws));
+				co_await this->set_idea(law_group, vector::get_random(potential_laws));
 			}
 		}
 	}
-}
-
-QVariantList domain_government::get_institutions_qvariant_list() const
-{
-	return archimedes::map::to_qvariant_list(this->get_institutions());
 }
 
 std::vector<const institution *> domain_government::get_appointable_institutions(const institution_type *institution_type) const
@@ -399,56 +364,9 @@ QVariantList domain_government::get_appointable_institutions_qvariant_list(const
 	return container::to_qvariant_list(this->get_appointable_institutions(institution_type));
 }
 
-const institution *domain_government::get_institution(const institution_type *institution_type) const
-{
-	return archimedes::map::get_or_default(this->get_institutions(), institution_type);
-}
-
-QCoro::Task<void> domain_government::set_institution(const institution_type *institution_type, const institution *institution)
-{
-	assert_throw(institution_type != nullptr);
-
-	const metternich::institution *old_institution = this->get_institution(institution_type);
-	if (institution == old_institution) {
-		co_return;
-	}
-
-	if (old_institution != nullptr) {
-		co_await old_institution->apply_modifier(this->domain, -1);
-	}
-
-	this->institutions[institution_type] = institution;
-
-	if (institution != nullptr) {
-		assert_throw(institution->get_type() == institution_type);
-
-		co_await institution->apply_modifier(this->domain, 1);
-	}
-
-	if (this->domain == game::get()->get_player_domain()) {
-		const portrait *interior_minister_portrait = this->get_interior_minister_portrait();
-
-		if (institution != nullptr) {
-			const std::string modifier_string = institution->get_modifier_string(this->domain, false);
-
-			if (institution->get_type() == defines::get()->get_ruling_party_institution_type()) {
-				engine_interface::get()->add_notification(std::format("The {} Rises to Power", institution->get_name()), interior_minister_portrait, std::format("{}, the {} has become our ruling party!{}{}", this->get_game_data()->get_form_of_address(), institution->get_name(), !modifier_string.empty() ? "\n\n" : "", modifier_string));
-			} else {
-				engine_interface::get()->add_notification(std::format("The {} Becomes Influential", institution->get_name()), interior_minister_portrait, std::format("{}, the {} has become influential with our government!{}{}", this->get_game_data()->get_form_of_address(), institution->get_name(), !modifier_string.empty() ? "\n\n" : "", modifier_string));
-			}
-		} else if (old_institution != nullptr) {
-			engine_interface::get()->add_notification(std::format("{} Abolished", old_institution->get_name()), interior_minister_portrait, std::format("{}, despite a long and proud history in our nation, the {} has lost its ability to function, and has been abolished.", this->get_game_data()->get_form_of_address(), old_institution->get_name()));
-		}
-	}
-
-	if (game::get()->is_running()) {
-		emit institutions_changed();
-	}
-}
-
 bool domain_government::has_institution(const institution *institution) const
 {
-	return this->get_institution(institution->get_type()) == institution;
+	return this->get_idea(institution->get_type()) == institution;
 }
 
 bool domain_government::can_have_institution(const institution *institution) const
@@ -493,7 +411,7 @@ bool domain_government::can_appoint_institution(const institution *institution) 
 
 void domain_government::appoint_institution(const institution *institution)
 {
-	if (institution == this->get_institution(institution->get_type())) {
+	if (institution == this->get_idea(institution->get_type())) {
 		this->set_appointed_idea(institution->get_type(), nullptr);
 	} else {
 		this->set_appointed_idea(institution->get_type(), institution);
@@ -503,11 +421,11 @@ void domain_government::appoint_institution(const institution *institution)
 QCoro::Task<void> domain_government::check_institutions()
 {
 	for (const institution_type *institution_type : institution_type::get_all()) {
-		if (this->get_institution(institution_type) != nullptr && !this->can_have_institution(this->get_institution(institution_type))) {
-			co_await this->set_institution(institution_type, nullptr);
+		if (this->get_idea(institution_type) != nullptr && !this->can_have_institution(static_cast<const institution *>(this->get_idea(institution_type)))) {
+			co_await this->set_idea(institution_type, nullptr);
 		}
 
-		if (this->get_institution(institution_type) == nullptr) {
+		if (this->get_idea(institution_type) == nullptr) {
 			std::vector<const institution *> potential_institutions;
 			for (const metternich::institution *type_institution : institution_type->get_institutions()) {
 				if (this->can_have_institution(type_institution)) {
@@ -515,7 +433,7 @@ QCoro::Task<void> domain_government::check_institutions()
 				}
 			}
 			if (!potential_institutions.empty()) {
-				co_await this->set_institution(institution_type, vector::get_random(potential_institutions));
+				co_await this->set_idea(institution_type, vector::get_random(potential_institutions));
 			}
 		}
 	}
@@ -523,7 +441,7 @@ QCoro::Task<void> domain_government::check_institutions()
 
 const institution *domain_government::get_ruling_party() const
 {
-	return this->get_institution(defines::get()->get_ruling_party_institution_type());
+	return static_cast<const institution *>(this->get_idea(defines::get()->get_ruling_party_institution_type()));
 }
 
 const ideology *domain_government::get_ruling_party_ideology() const
@@ -536,26 +454,52 @@ const ideology *domain_government::get_ruling_party_ideology() const
 	return ruling_party->get_ideology();
 }
 
+QVariantList domain_government::get_ideas_qvariant_list() const
+{
+	std::map<const QObject *, const QObject *> ideas;
+
+	for (const auto &[idea_slot, idea] : this->get_ideas()) {
+		ideas[dynamic_cast<const QObject *>(idea_slot)] = dynamic_cast<const QObject *>(idea);
+	}
+
+	return archimedes::map::to_qvariant_list(ideas);
+}
+
 const idea *domain_government::get_idea(const idea_slot *idea_slot) const
 {
-	if (const institution_type *institution_type = dynamic_cast<const metternich::institution_type *>(idea_slot)) {
-		return this->get_institution(institution_type);
-	} else if (const law_group *law_group = dynamic_cast<const metternich::law_group *>(idea_slot)) {
-		return this->get_law(law_group);
-	} else {
-		assert_throw(false);
-		return nullptr;
-	}
+	return archimedes::map::get_or_default(this->ideas, idea_slot);
+}
+
+const QObject *domain_government::get_idea_qobject(const QObject *idea_slot) const
+{
+	return dynamic_cast<const QObject *>(this->get_idea(dynamic_cast<const metternich::idea_slot *>(idea_slot)));
 }
 
 QCoro::Task<void> domain_government::set_idea(const idea_slot *idea_slot, const idea *idea)
 {
-	if (const institution_type *institution_type = dynamic_cast<const metternich::institution_type *>(idea_slot)) {
-		co_await this->set_institution(institution_type, dynamic_cast<const institution *>(idea));
-	} else if (const law_group *law_group = dynamic_cast<const metternich::law_group *>(idea_slot)) {
-		co_await this->set_law(law_group, dynamic_cast<const law *>(idea));
-	} else {
-		assert_throw(false);
+	assert_throw(idea_slot != nullptr);
+
+	const metternich::idea *old_idea = this->get_idea(idea_slot);
+	if (idea == old_idea) {
+		co_return;
+	}
+
+	if (old_idea != nullptr) {
+		co_await old_idea->apply_modifier(this->domain, -1);
+	}
+
+	this->ideas[idea_slot] = idea;
+
+	if (idea != nullptr) {
+		assert_throw(idea->get_idea_slot() == idea_slot);
+
+		co_await idea->apply_modifier(this->domain, 1);
+	}
+
+	co_await idea_slot->on_idea_changed_for_domain(this->domain, old_idea, idea);
+
+	if (game::get()->is_running()) {
+		emit ideas_changed();
 	}
 }
 

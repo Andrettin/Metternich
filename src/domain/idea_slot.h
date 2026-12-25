@@ -2,6 +2,7 @@
 
 namespace metternich {
 
+class domain;
 class idea;
 
 class idea_slot
@@ -23,6 +24,14 @@ protected:
 	void add_idea(const idea *idea)
 	{
 		this->ideas.push_back(idea);
+	}
+
+public:
+	[[nodiscard]] virtual QCoro::Task<void> on_idea_changed_for_domain(const domain *domain, const idea *old_idea, const idea *new_idea) const
+	{
+		Q_UNUSED(domain);
+
+		co_return;
 	}
 
 private:

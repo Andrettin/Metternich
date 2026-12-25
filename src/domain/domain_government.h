@@ -31,8 +31,8 @@ class domain_government final :
 {
 	Q_OBJECT
 
-	Q_PROPERTY(QVariantList laws READ get_laws_qvariant_list NOTIFY laws_changed)
-	Q_PROPERTY(QVariantList institutions READ get_institutions_qvariant_list NOTIFY institutions_changed)
+	Q_PROPERTY(QVariantList laws READ get_laws_qvariant_list NOTIFY ideas_changed)
+	Q_PROPERTY(QVariantList ideas READ get_ideas_qvariant_list NOTIFY ideas_changed)
 	Q_PROPERTY(QVariantList appointed_ideas READ get_appointed_ideas_qvariant_list NOTIFY appointed_ideas_changed)
 	Q_PROPERTY(const metternich::character* ruler READ get_ruler NOTIFY ruler_changed)
 	Q_PROPERTY(const metternich::character* heir READ get_heir NOTIFY heir_changed)
@@ -63,14 +63,7 @@ public:
 		return QString::fromStdString(this->get_office_title_name(office));
 	}
 
-	const law_group_map<const law *> &get_laws() const
-	{
-		return this->laws;
-	}
-
 	QVariantList get_laws_qvariant_list() const;
-	Q_INVOKABLE const metternich::law *get_law(const metternich::law_group *law_group) const;
-	[[nodiscard]] QCoro::Task<void> set_law(const law_group *law_group, const law *law);
 	bool has_law(const law *law) const;
 	Q_INVOKABLE bool can_have_law(const metternich::law *law) const;
 	bool can_gain_law(const law *law, std::string *ungainable_reason = nullptr) const;
@@ -81,27 +74,25 @@ public:
 	Q_INVOKABLE int get_total_law_cost_modifier() const;
 	[[nodiscard]] QCoro::Task<void> check_laws();
 
-	const data_entry_map<institution_type, const institution *> &get_institutions() const
-	{
-		return this->institutions;
-	}
-
-	QVariantList get_institutions_qvariant_list() const;
 	std::vector<const institution *> get_appointable_institutions(const institution_type *institution_type) const;
 	Q_INVOKABLE QVariantList get_appointable_institutions_qvariant_list(const metternich::institution_type *institution_type) const;
-	Q_INVOKABLE const metternich::institution *get_institution(const metternich::institution_type *institution_type) const;
-	[[nodiscard]] QCoro::Task<void> set_institution(const institution_type *institution_type, const institution *institution);
 	bool has_institution(const institution *institution) const;
 	Q_INVOKABLE bool can_have_institution(const metternich::institution *institution) const;
 	Q_INVOKABLE bool can_appoint_institution(const metternich::institution *institution) const;
 	Q_INVOKABLE void appoint_institution(const metternich::institution *institution);
-
 	[[nodiscard]] QCoro::Task<void> check_institutions();
 
 	const institution *get_ruling_party() const;
 	const ideology *get_ruling_party_ideology() const;
 
+	const idea_slot_map<const idea *> &get_ideas() const
+	{
+		return this->ideas;
+	}
+
+	QVariantList get_ideas_qvariant_list() const;
 	const idea *get_idea(const idea_slot *idea_slot) const;
+	Q_INVOKABLE const QObject *get_idea_qobject(const QObject *idea_slot) const;
 	[[nodiscard]] QCoro::Task<void> set_idea(const idea_slot *idea_slot, const idea *idea);
 	bool can_gain_idea(const idea *idea) const;
 	[[nodiscard]] QCoro::Task<void> gain_idea(const idea *idea);
@@ -195,8 +186,7 @@ public:
 
 signals:
 	void office_title_names_changed();
-	void laws_changed();
-	void institutions_changed();
+	void ideas_changed();
 	void appointed_ideas_changed();
 	void ruler_changed();
 	void heir_changed();
@@ -206,8 +196,7 @@ signals:
 
 private:
 	const metternich::domain *domain = nullptr;
-	law_group_map<const law *> laws;
-	data_entry_map<institution_type, const institution *> institutions;
+	idea_slot_map<const idea *> ideas;
 	idea_slot_map<const idea *> appointed_ideas;
 	metternich::succession_type succession_type {};
 	metternich::succession_gender_type succession_gender_type {};

@@ -6,7 +6,7 @@ PortraitGridItem {
 	portrait_identifier: appointed_institution ? (appointed_institution.portrait.identifier + "/grayscale") : (institution !== null ? institution.portrait.identifier : "no_character")
 	
 	property var institution_type: null
-	readonly property var institution: institution_type !== null && domain_government.institutions.length > 0 ? domain_government.get_institution(institution_type) : null
+	readonly property var institution: institution_type !== null && domain_government.ideas.length > 0 ? domain_government.get_idea_qobject(institution_type) : null
 	readonly property var appointed_institution: institution_type !== null && domain_government.appointed_ideas.length > 0 ? domain_government.get_appointed_idea_qobject(institution_type) : null //the check here is for the sake of property binding
 	
 	onClicked: {

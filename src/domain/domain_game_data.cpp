@@ -27,6 +27,7 @@
 #include "domain/government_type.h"
 #include "domain/journal_entry.h"
 #include "domain/law.h"
+#include "domain/law_group.h"
 #include "domain/office.h"
 #include "domain/subject_type.h"
 #include "economy/commodity.h"
@@ -473,7 +474,7 @@ QCoro::Task<void> domain_game_data::apply_history(const QDate &start_date)
 	}
 
 	for (const auto &[law_group, law] : domain_history->get_laws()) {
-		co_await domain_government->set_law(law_group, law);
+		co_await domain_government->set_idea(law_group, law);
 
 		if (law->get_required_technology() != nullptr) {
 			co_await domain_technology->add_technology_with_prerequisites(law->get_required_technology());
