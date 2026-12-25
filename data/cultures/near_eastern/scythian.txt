@@ -2,6 +2,7 @@ scythian = {
 	name = "Scythian"
 	group = near_eastern
 	color = { 183 204 102 }
+	language = scythian
 	technology_group = scythian
 	species = {
 		human
