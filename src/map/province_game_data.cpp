@@ -582,14 +582,21 @@ void province_game_data::set_culture(const metternich::culture *culture)
 		return;
 	}
 
+	const technology_group *old_technology_group = this->get_culture() != nullptr ? this->get_culture() ->get_technology_group()  : nullptr;
+
 	this->culture = culture;
+
+	const technology_group *technology_group = this->get_culture() != nullptr ? this->get_culture()->get_technology_group() : nullptr;
 
 	if (game::get()->is_running()) {
 		emit map_mode_image_changed(QString::fromUtf8(magic_enum::enum_name(province_map_mode::cultural)));
 
 		if (this->get_owner() != nullptr) {
 			this->get_owner()->get_turn_data()->set_diplomatic_map_mode_dirty(diplomatic_map_mode::cultural);
-			this->get_owner()->get_turn_data()->set_diplomatic_map_mode_dirty(diplomatic_map_mode::technology_group);
+
+			if (technology_group != old_technology_group) {
+				this->get_owner()->get_turn_data()->set_diplomatic_map_mode_dirty(diplomatic_map_mode::technology_group);
+			}
 		}
 	}
 
