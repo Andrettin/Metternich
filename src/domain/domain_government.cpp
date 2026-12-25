@@ -22,7 +22,6 @@
 #include "domain/succession_gender_type.h"
 #include "domain/succession_type.h"
 #include "economy/commodity.h"
-#include "economy/province_taxation_type.h"
 #include "engine_interface.h"
 #include "game/domain_event.h"
 #include "game/event_trigger.h"
@@ -213,9 +212,8 @@ QVariantList domain_government::get_laws_qvariant_list() const
 	for (const auto &[idea_slot, idea] : this->get_ideas()) {
 		const law *law = dynamic_cast<const metternich::law *>(idea);
 		if (law != nullptr) {
-
+			laws[static_cast<const law_group *>(idea_slot)] = law;
 		}
-		laws[static_cast<const law_group *>(idea_slot)] = law;
 	}
 
 	return archimedes::map::to_qvariant_list(laws);
