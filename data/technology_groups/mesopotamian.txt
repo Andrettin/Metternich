@@ -1,3 +1,4 @@
 mesopotamian = {
 	name = "Mesopotamian"
+	color = { 127 38 0 } #as the Chaldean religion
 }

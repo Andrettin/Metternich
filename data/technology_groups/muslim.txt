@@ -1,3 +1,4 @@
 muslim = {
 	name = "Muslim"
+	color = { 0 204 0 }
 }

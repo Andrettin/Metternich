@@ -1,3 +1,4 @@
 egyptian = {
 	name = "Egyptian"
+	color = { 178 160 0 } #as the Egyptian culture
 }

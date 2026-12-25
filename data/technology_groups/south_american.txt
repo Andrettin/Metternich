@@ -1,3 +1,4 @@
 south_american = {
 	name = "South American"
+	color = { 0 102 0 }
 }

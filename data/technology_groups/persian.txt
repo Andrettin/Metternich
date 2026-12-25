@@ -1,3 +1,4 @@
 persian = {
 	name = "Persian"
+	color = { 144 88 81 } #as the Persian culture
 }

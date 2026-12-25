@@ -1,0 +1,9 @@
+scythian = {
+	name = "Scythian"
+	group = near_eastern
+	color = { 183 204 102 }
+	technology_group = scythian
+	species = {
+		human
+	}
+}

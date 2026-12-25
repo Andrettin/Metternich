@@ -1,3 +1,4 @@
 mesoamerican = {
 	name = "Mesoamerican"
+	color = { 128 0 0 }
 }

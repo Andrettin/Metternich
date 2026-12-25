@@ -1,3 +1,4 @@
 andean = {
 	name = "Andean"
+	color = { 140 76 140 }
 }

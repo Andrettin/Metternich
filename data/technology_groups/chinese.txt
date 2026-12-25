@@ -1,3 +1,4 @@
 chinese = {
 	name = "Chinese"
+	color = { 204 76 0 }
 }

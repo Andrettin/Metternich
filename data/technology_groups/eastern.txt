@@ -1,5 +1,6 @@
 eastern = {
 	name = "Eastern"
+	color = { 179 128 0 }
 	
 	history = {
 		explored_regions += europe

@@ -1,3 +1,4 @@
 turkish = {
 	name = "Turkish"
+	color = { 126 203 120 }
 }

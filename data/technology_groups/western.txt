@@ -1,5 +1,6 @@
 western = {
 	name = "Western"
+	color = { 204 192 0 }
 	
 	history = {
 		explored_regions += europe

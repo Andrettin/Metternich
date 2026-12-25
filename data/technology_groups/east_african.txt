@@ -1,3 +1,4 @@
 east_african = {
 	name = "East African"
+	color = { 249 140 15 }
 }

@@ -1,3 +1,4 @@
 germanic = {
 	name = "Germanic"
+	color = { 76 39 22 } #as the Tuistic religion
 }

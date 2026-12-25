@@ -1,3 +1,4 @@
 celtic = {
 	name = "Celtic"
+	color = { 44 102 30 } #as the Druidic religion
 }

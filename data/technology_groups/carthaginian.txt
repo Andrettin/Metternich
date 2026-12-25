@@ -1,3 +1,4 @@
 carthaginian = {
 	name = "Carthaginian"
+	color = { 74 174 85 } #as the Carthaginian culture
 }

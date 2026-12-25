@@ -1,3 +1,4 @@
 nomadic = {
 	name = "Nomadic"
+	color = { 102 38 0 }
 }

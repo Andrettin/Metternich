@@ -1,3 +1,4 @@
 north_american = {
 	name = "North American"
+	color = { 217 140 140 }
 }

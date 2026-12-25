@@ -1,3 +1,4 @@
 indian = {
 	name = "Indian"
+	color = { 0 153 204 }
 }
