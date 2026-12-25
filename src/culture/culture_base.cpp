@@ -318,6 +318,19 @@ bool culture_base::is_part_of_group(const cultural_group *group) const
 	return this->get_group()->is_part_of_group(group);
 }
 
+const metternich::technology_group *culture_base::get_technology_group() const
+{
+	if (this->technology_group != nullptr) {
+		return this->technology_group;
+	}
+
+	if (this->get_group() != nullptr) {
+		return this->get_group()->get_technology_group();
+	}
+
+	return this->technology_group;
+}
+
 const std::string &culture_base::get_title_name(const government_type *government_type, const domain_tier tier) const
 {
 	auto government_find_iterator = this->title_names.find(government_type);

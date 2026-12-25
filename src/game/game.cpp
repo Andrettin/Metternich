@@ -72,6 +72,8 @@
 #include "script/effect/delayed_effect_instance.h"
 #include "script/scope_traits.h"
 #include "technology/technology.h"
+#include "technology/technology_group.h"
+#include "technology/technology_group_history.h"
 #include "time/calendar.h"
 #include "ui/portrait.h"
 #include "unit/army.h"
@@ -663,6 +665,11 @@ QCoro::Task<void> game::apply_history(const QDate &start_date)
 
 				const culture *culture = province_game_data->get_culture();
 				if (culture != nullptr) {
+					if (culture->get_technology_group() != nullptr) {
+						const technology_group_history *technology_group_history = culture->get_technology_group()->get_history();
+						co_await technology_group_history->apply_to_province(province);
+					}
+
 					const culture_history *culture_history = culture->get_history();
 					co_await culture_history->apply_to_province(province);
 
@@ -705,6 +712,18 @@ QCoro::Task<void> game::apply_history(const QDate &start_date)
 		for (const domain *domain : this->get_domains()) {
 			//diplomatic history has to be applied after main domain history application, so that tiers are correct when setting vassalage relationships
 			co_await domain->get_diplomacy()->apply_diplomatic_history();
+		}
+
+		for (const technology_group *technology_group : technology_group::get_all()) {
+			const technology_group_history *technology_group_history = technology_group->get_history();
+
+			for (const domain *domain : this->get_domains()) {
+				if (domain->get_game_data()->get_culture()->get_technology_group() != technology_group) {
+					continue;
+				}
+
+				co_await technology_group_history->apply_to_domain(domain);
+			}
 		}
 
 		for (const cultural_group *cultural_group : cultural_group::get_all()) {

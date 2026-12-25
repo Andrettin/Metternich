@@ -12,6 +12,7 @@
 
 Q_MOC_INCLUDE("culture/cultural_group.h")
 Q_MOC_INCLUDE("species/phenotype.h")
+Q_MOC_INCLUDE("technology/technology_group.h")
 
 namespace archimedes {
 	class gendered_name_generator;
@@ -32,6 +33,7 @@ class military_unit_type;
 class office;
 class phenotype;
 class population_type;
+class technology_group;
 enum class domain_tier;
 
 class culture_base : public named_data_entry
@@ -41,6 +43,7 @@ class culture_base : public named_data_entry
 	Q_PROPERTY(metternich::cultural_group* group MEMBER group WRITE set_group NOTIFY changed)
 	Q_PROPERTY(metternich::cultural_group* upper_group MEMBER group WRITE set_group NOTIFY changed)
 	Q_PROPERTY(bool fauna MEMBER fauna READ is_fauna)
+	Q_PROPERTY(const metternich::technology_group* technology_group MEMBER technology_group READ get_technology_group NOTIFY changed)
 	Q_PROPERTY(metternich::phenotype* default_phenotype MEMBER default_phenotype)
 
 public:
@@ -93,6 +96,8 @@ public:
 	{
 		return nullptr;
 	}
+
+	const metternich::technology_group *get_technology_group() const;
 
 	const std::map<gender, std::string> get_patronyms() const
 	{
@@ -158,6 +163,7 @@ signals:
 private:
 	cultural_group *group = nullptr;
 	bool fauna = false;
+	const metternich::technology_group *technology_group = nullptr;
 	std::map<gender, std::string> patronyms;
 	phenotype *default_phenotype = nullptr;
 	title_name_map title_names;

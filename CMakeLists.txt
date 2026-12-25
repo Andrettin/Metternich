@@ -325,6 +325,8 @@ set(technology_SRCS
 	src/technology/technology.cpp
 	src/technology/technology_category.cpp
 	src/technology/technology_container.cpp
+	src/technology/technology_group.cpp
+	src/technology/technology_group_history.cpp
 	src/technology/technology_model.cpp
 	src/technology/technology_subcategory.cpp
 )
@@ -1054,6 +1056,8 @@ set(technology_HDRS
 	src/technology/technology.h
 	src/technology/technology_category.h
 	src/technology/technology_container.h
+	src/technology/technology_group.h
+	src/technology/technology_group_history.h
 	src/technology/technology_model.h
 	src/technology/technology_subcategory.h
 )

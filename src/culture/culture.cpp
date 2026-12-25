@@ -91,8 +91,14 @@ void culture::check() const
 		throw std::runtime_error(std::format("Culture \"{}\" has no phenotype weights.", this->get_identifier()));
 	}
 
-	if (this->get_language() == nullptr && !this->is_fauna()) {
-		log::log_error(std::format("Sapient culture \"{}\" has no language.", this->get_identifier()));
+	if (!this->is_fauna()) {
+		if (this->get_language() == nullptr) {
+			log::log_error(std::format("Sapient culture \"{}\" has no language.", this->get_identifier()));
+		}
+
+		if (this->get_technology_group() == nullptr) {
+			log::log_error(std::format("Sapient culture \"{}\" has no technology group.", this->get_identifier()));
+		}
 	}
 
 	for (const metternich::species *species : this->get_species()) {
