@@ -582,7 +582,7 @@ void province_game_data::set_culture(const metternich::culture *culture)
 		return;
 	}
 
-	const technology_group *old_technology_group = this->get_culture() != nullptr ? this->get_culture() ->get_technology_group()  : nullptr;
+	const technology_group *old_technology_group = this->get_culture() != nullptr ? this->get_culture() ->get_technology_group() : nullptr;
 
 	this->culture = culture;
 
