@@ -243,6 +243,7 @@ source_group(population FILES ${population_SRCS})
 
 set(religion_SRCS
 	src/religion/deity.cpp
+	src/religion/deity_slot.cpp
 	src/religion/divine_domain.cpp
 	src/religion/pantheon.cpp
 	src/religion/religion.cpp
@@ -663,6 +664,7 @@ source_group(population FILES ${population_HDRS})
 
 set(religion_HDRS
 	src/religion/deity.h
+	src/religion/deity_slot.h
 	src/religion/divine_domain.h
 	src/religion/divine_rank.h
 	src/religion/pantheon.h

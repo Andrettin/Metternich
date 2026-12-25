@@ -12,6 +12,7 @@
 #include "culture/culture.h"
 #include "database/data_entry_container.h"
 #include "domain/domain.h"
+#include "religion/deity_slot.h"
 #include "religion/divine_domain.h"
 #include "religion/divine_rank.h"
 #include "religion/pantheon.h"
@@ -61,7 +62,7 @@ void deity::process_gsml_property(const gsml_property &property)
 		assert_throw(property.get_operator() == gsml_operator::assignment);
 		const divine_rank rank = string::to_enum<divine_rank>(value);
 		this->divine_level = character_defines::get()->get_divine_rank_level(rank);
-	} else {
+	} else if (!idea::process_gsml_property(property)) {
 		named_data_entry::process_gsml_property(property);
 	}
 }
@@ -101,7 +102,7 @@ void deity::process_gsml_scope(const gsml_data &scope)
 		this->worshiper_conditions = std::move(conditions);
 	} else if (tag == "character") {
 		this->character->process_gsml_data(scope);
-	} else {
+	} else if (!idea::process_gsml_scope(scope)) {
 		named_data_entry::process_gsml_scope(scope);
 	}
 }
@@ -111,6 +112,12 @@ void deity::initialize()
 	std::sort(this->major_domains.begin(), this->major_domains.end(), data_entry_compare<divine_domain>());
 	std::sort(this->minor_domains.begin(), this->minor_domains.end(), data_entry_compare<divine_domain>());
 
+	if (this->slot != nullptr) {
+		this->slot->add_deity(this);
+	}
+
+	idea::initialize();
+
 	named_data_entry::initialize();
 }
 
@@ -118,6 +125,10 @@ void deity::check() const
 {
 	if (this->get_pantheon() == nullptr) {
 		throw std::runtime_error(std::format("Deity \"{}\" has no pantheon.", this->get_identifier()));
+	}
+
+	if (this->get_slot() == nullptr) {
+		log::log_error(std::format("Deity \"{}\" has no deity slot.", this->get_identifier()));
 	}
 
 	if (this->get_religions().empty()) {
@@ -136,6 +147,12 @@ void deity::check() const
 		log::log_error(std::format("Deity \"{}\" has less major domains than the base number of deity major domains ({}).", this->get_identifier(), deity::base_deity_major_domains));
 	}
 
+	if (this->get_modifier() == nullptr) {
+		throw std::runtime_error(std::format("Deity \"{}\" has no modifier.", this->get_identifier()));
+	}
+
+	idea::check();
+
 	named_data_entry::check();
 }
 
@@ -153,6 +170,11 @@ const std::string &deity::get_cultural_name(const culture_base *culture) const
 	}
 
 	return this->get_name();
+}
+
+const idea_slot *deity::get_idea_slot() const
+{
+	return this->get_slot();
 }
 
 const portrait *deity::get_portrait() const
@@ -183,6 +205,30 @@ bool deity::can_grant_spell(const spell *spell) const
 	}
 
 	return false;
+}
+
+QCoro::Task<void> deity::apply_modifier(const domain *domain, const int multiplier) const
+{
+	co_await idea::apply_modifier(domain, multiplier);
+
+	//FIXME: add support for deity traits to apply domain modifiers
+}
+
+std::string deity::get_modifier_string(const domain *domain, const bool single_line) const
+{
+	return idea::get_modifier_string(domain, single_line);
+}
+
+QString deity::get_modifier_qstring(const metternich::domain *domain, const bool single_line) const
+{
+	return QString::fromStdString(this->get_modifier_string(domain, single_line));
+}
+
+decimillesimal_int deity::calculate_ai_chance(const domain *domain) const
+{
+	decimillesimal_int ai_chance = idea::calculate_ai_chance(domain);
+
+	return ai_chance;
 }
 
 }

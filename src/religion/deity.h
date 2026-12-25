@@ -3,15 +3,18 @@
 #include "database/data_entry_container.h"
 #include "database/named_data_entry.h"
 #include "database/data_type.h"
+#include "domain/idea.h"
 
 Q_MOC_INCLUDE("character/character.h")
 Q_MOC_INCLUDE("character/trait.h")
+Q_MOC_INCLUDE("religion/deity_slot.h")
 Q_MOC_INCLUDE("religion/pantheon.h")
 
 namespace metternich {
 
 class character;
 class culture_base;
+class deity_slot;
 class divine_domain;
 class domain;
 class pantheon;
@@ -23,11 +26,12 @@ enum class divine_rank;
 template <typename scope_type>
 class and_condition;
 
-class deity final : public named_data_entry, public data_type<deity>
+class deity final : public named_data_entry, public idea, public data_type<deity>
 {
 	Q_OBJECT
 
 	Q_PROPERTY(const metternich::pantheon* pantheon MEMBER pantheon READ get_pantheon NOTIFY changed)
+	Q_PROPERTY(metternich::deity_slot* slot MEMBER slot NOTIFY changed)
 	Q_PROPERTY(int divine_level MEMBER divine_level READ get_divine_level NOTIFY changed)
 	Q_PROPERTY(bool apotheosis MEMBER apotheosis READ is_apotheotic NOTIFY changed)
 	Q_PROPERTY(const metternich::character* character READ get_character CONSTANT)
@@ -50,14 +54,36 @@ public:
 	virtual void initialize() override;
 	virtual void check() const override;
 
-	const std::string &get_cultural_name(const culture_base *culture) const;
+	virtual std::string_view get_idea_type_name() const override
+	{
+		return "Deity";
+	}
 
-	const portrait *get_portrait() const;
+	virtual const std::string &get_identifier() const override
+	{
+		return named_data_entry::get_identifier();
+	}
+
+	virtual const std::string &get_name() const override
+	{
+		return named_data_entry::get_name();
+	}
+
+	const std::string &get_cultural_name(const culture_base *culture) const;
 
 	const metternich::pantheon *get_pantheon() const
 	{
 		return this->pantheon;
 	}
+
+	const portrait *get_portrait() const;
+
+	const deity_slot *get_slot() const
+	{
+		return this->slot;
+	}
+
+	virtual const idea_slot *get_idea_slot() const override;
 
 	int get_divine_level() const
 	{
@@ -109,11 +135,18 @@ public:
 
 	bool can_grant_spell(const spell *spell) const;
 
+	[[nodiscard]] virtual QCoro::Task<void> apply_modifier(const domain *domain, const int multiplier) const override;
+	virtual std::string get_modifier_string(const domain *domain, const bool single_line) const override;
+	Q_INVOKABLE QString get_modifier_qstring(const metternich::domain *domain, const bool single_line) const;
+
+	virtual decimillesimal_int calculate_ai_chance(const domain *domain) const override;
+
 signals:
 	void changed();
 
 private:
 	const metternich::pantheon *pantheon = nullptr;
+	deity_slot *slot = nullptr;
 	int divine_level = 0;
 	bool apotheosis = false;
 	std::vector<const religion *> religions;
