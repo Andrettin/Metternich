@@ -1,4 +1,4 @@
 greek = {
 	name = "Greek"
-	color = { 153 25 25 } #as the Hellenic religion
+	color = { 122 180 210 } #as the Greek culture
 }
