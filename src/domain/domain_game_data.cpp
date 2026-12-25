@@ -3514,6 +3514,11 @@ bool domain_game_data::can_explore_province(const province *province, const bool
 		return false;
 	}
 
+	if (!this->is_province_accessible(province)) {
+		//cannot explore provinces where the domain or any of its vassals don't have holdings
+		return false;
+	}
+
 	//at least one adjacent province must be unexplored
 	bool adjacent_unexplored = false;
 	for (const metternich::province *neighbor_province : province->get_map_data()->get_neighbor_provinces()) {
