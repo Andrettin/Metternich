@@ -36,8 +36,10 @@ void defines::process_gsml_property(const gsml_property &property)
 	const std::string &key = property.get_key();
 	const std::string &value = property.get_value();
 
-	if (key == "exploration_spread_mtth") {
-		this->exploration_spread_mtth = std::chrono::duration_cast<std::chrono::months>(string::to_duration(value));
+	if (key == "exploration_spread_religion_mtth") {
+		this->exploration_spread_religion_mtth = std::chrono::duration_cast<std::chrono::months>(string::to_duration(value));
+	} else if (key == "exploration_spread_technology_group_mtth") {
+		this->exploration_spread_technology_group_mtth = std::chrono::duration_cast<std::chrono::months>(string::to_duration(value));
 	} else {
 		defines_base::process_gsml_property(property);
 	}
@@ -172,8 +174,12 @@ void defines::check() const
 		throw std::runtime_error("Exploration is enabled, but no exploration icon has been defined.");
 	}
 
-	if (this->is_exploration_enabled() && this->get_exploration_spread_mtth().count() == 0) {
-		throw std::runtime_error("Exploration is enabled, but no exploration spread MTTH has been defined.");
+	if (this->is_exploration_enabled() && this->get_exploration_spread_religion_mtth().count() == 0) {
+		throw std::runtime_error("Exploration is enabled, but no exploration spread religion MTTH has been defined.");
+	}
+
+	if (this->is_exploration_enabled() && this->get_exploration_spread_technology_group_mtth().count() == 0) {
+		throw std::runtime_error("Exploration is enabled, but no exploration spread technology group MTTH has been defined.");
 	}
 
 	if (this->get_domain_income_unit() == nullptr) {

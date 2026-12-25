@@ -219,9 +219,14 @@ public:
 		return this->exploration_icon;
 	}
 
-	const std::chrono::months &get_exploration_spread_mtth() const
+	const std::chrono::months &get_exploration_spread_religion_mtth() const
 	{
-		return this->exploration_spread_mtth;
+		return this->exploration_spread_religion_mtth;
+	}
+
+	const std::chrono::months &get_exploration_spread_technology_group_mtth() const
+	{
+		return this->exploration_spread_technology_group_mtth;
 	}
 
 	const commodity_map<int> &get_holding_commodity_bonuses() const
@@ -440,7 +445,8 @@ private:
 	bool exploration_enabled = true;
 	const skill *exploration_skill = nullptr;
 	const icon *exploration_icon = nullptr;
-	std::chrono::months exploration_spread_mtth{};
+	std::chrono::months exploration_spread_religion_mtth{};
+	std::chrono::months exploration_spread_technology_group_mtth{};
 	commodity_map<int> holding_commodity_bonuses;
 	commodity_map<int> river_holding_commodity_bonuses;
 	const commodity *wealth_commodity = nullptr;

@@ -3605,6 +3605,7 @@ QCoro::Task<void> domain_game_data::do_exploration_spread()
 	}
 
 	province_set religion_explored_provinces;
+	province_set technology_group_explored_provinces;
 
 	for (const metternich::domain *known_domain : this->get_diplomacy()->get_known_domains()) {
 		if (this->get_religion() != nullptr && known_domain->get_game_data()->get_religion() == this->get_religion()) {
@@ -3614,9 +3615,17 @@ QCoro::Task<void> domain_game_data::do_exploration_spread()
 				}
 			}
 		}
+
+		if (this->get_culture() != nullptr && this->get_culture()->get_technology_group() != nullptr && known_domain->get_game_data()->get_culture() != nullptr && known_domain->get_game_data()->get_culture()->get_technology_group() == this->get_culture()->get_technology_group()) {
+			for (const province *province : known_domain->get_game_data()->get_explored_provinces()) {
+				if (!this->is_province_explored(province)) {
+					technology_group_explored_provinces.insert(province);
+				}
+			}
+		}
 	}
 
-	const decimillesimal_int religion_discovery_spread_mtth = decimillesimal_int(defines::get()->get_exploration_spread_mtth().count()) / game::get()->get_current_months_per_turn();
+	const decimillesimal_int religion_discovery_spread_mtth = decimillesimal_int(defines::get()->get_exploration_spread_religion_mtth().count()) / game::get()->get_current_months_per_turn();
 
 	for (const province *province : religion_explored_provinces) {
 		bool should_spread = false;
@@ -3625,6 +3634,24 @@ QCoro::Task<void> domain_game_data::do_exploration_spread()
 			should_spread = true;
 		} else {
 			const int64_t spread_chance = std::max<int64_t>((decimillesimal_int(1) / religion_discovery_spread_mtth).get_value(), 1);
+			assert_throw(spread_chance > 0);
+			should_spread = random::get()->generate(10000ll) < spread_chance;
+		}
+
+		if (should_spread) {
+			co_await this->on_province_explored(province);
+		}
+	}
+
+	const decimillesimal_int technology_group_discovery_spread_mtth = decimillesimal_int(defines::get()->get_exploration_spread_technology_group_mtth().count()) / game::get()->get_current_months_per_turn();
+
+	for (const province *province : technology_group_explored_provinces) {
+		bool should_spread = false;
+
+		if (technology_group_discovery_spread_mtth <= 1) {
+			should_spread = true;
+		} else {
+			const int64_t spread_chance = std::max<int64_t>((decimillesimal_int(1) / technology_group_discovery_spread_mtth).get_value(), 1);
 			assert_throw(spread_chance > 0);
 			should_spread = random::get()->generate(10000ll) < spread_chance;
 		}
