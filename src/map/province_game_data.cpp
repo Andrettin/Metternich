@@ -589,6 +589,7 @@ void province_game_data::set_culture(const metternich::culture *culture)
 
 		if (this->get_owner() != nullptr) {
 			this->get_owner()->get_turn_data()->set_diplomatic_map_mode_dirty(diplomatic_map_mode::cultural);
+			this->get_owner()->get_turn_data()->set_diplomatic_map_mode_dirty(diplomatic_map_mode::technology_group);
 		}
 	}
 

@@ -26,6 +26,7 @@
 #include "religion/religion.h"
 #include "script/modifier.h"
 #include "script/opinion_modifier.h"
+#include "technology/technology_group.h"
 #include "util/assert_util.h"
 #include "util/centesimal_int.h"
 #include "util/image_xbrz_util.h"
@@ -799,6 +800,7 @@ void domain_diplomacy::create_diplomatic_map_image()
 	this->create_diplomatic_map_mode_image(diplomatic_map_mode::terrain);
 	this->create_diplomatic_map_mode_image(diplomatic_map_mode::cultural);
 	this->create_diplomatic_map_mode_image(diplomatic_map_mode::religious);
+	this->create_diplomatic_map_mode_image(diplomatic_map_mode::technology_group);
 	this->create_diplomatic_map_mode_image(diplomatic_map_mode::trade_zone);
 	this->create_diplomatic_map_mode_image(diplomatic_map_mode::temple);
 	this->create_diplomatic_map_mode_image(diplomatic_map_mode::cultural_society);
@@ -954,6 +956,16 @@ void domain_diplomacy::create_diplomatic_map_mode_image(const diplomatic_map_mod
 
 					if (religion != nullptr) {
 						color = &religion->get_color();
+					} else {
+						color = &defines::get()->get_map_blank_color();
+					}
+					break;
+				}
+				case diplomatic_map_mode::technology_group: {
+					const metternich::culture *culture = tile->get_province()->get_game_data()->get_culture();
+
+					if (culture != nullptr && culture->get_technology_group() != nullptr) {
+						color = &culture->get_technology_group()->get_color();
 					} else {
 						color = &defines::get()->get_map_blank_color();
 					}

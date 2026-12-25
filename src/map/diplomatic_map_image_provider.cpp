@@ -66,6 +66,8 @@ QImage diplomatic_map_image_provider::requestImage(const QString &id, QSize *siz
 			image = domain_diplomacy->get_diplomatic_map_mode_image_promise(diplomatic_map_mode::cultural)->future().result();
 		} else if (mode_identifier == "religious") {
 			image = domain_diplomacy->get_diplomatic_map_mode_image_promise(diplomatic_map_mode::religious)->future().result();
+		} else if (mode_identifier == "technology_group") {
+			image = domain_diplomacy->get_diplomatic_map_mode_image_promise(diplomatic_map_mode::technology_group)->future().result();
 		} else if (mode_identifier == "trade_zone") {
 			image = domain_diplomacy->get_diplomatic_map_mode_image_promise(diplomatic_map_mode::trade_zone)->future().result();
 		} else if (mode_identifier == "temple") {

@@ -7,6 +7,7 @@ enum class diplomatic_map_mode {
 	terrain,
 	cultural,
 	religious,
+	technology_group,
 	trade_zone,
 	temple,
 	cultural_society,

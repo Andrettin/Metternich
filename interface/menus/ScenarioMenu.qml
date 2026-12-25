@@ -228,6 +228,25 @@ MenuBase {
 		}
 		
 		IconButton {
+			id: technology_group_map_mode_button
+			icon_identifier: "cog"
+			enabled: !loading_scenario
+			highlighted: diplomatic_map.mode === DiplomaticMap.Mode.TechnologyGroup
+			
+			onClicked: {
+				diplomatic_map.mode = DiplomaticMap.Mode.TechnologyGroup
+			}
+			
+			onHoveredChanged: {
+				if (hovered) {
+					status_text = "Technology Group Map"
+				} else {
+					status_text = ""
+				}
+			}
+		}
+		
+		IconButton {
 			id: trade_zone_map_mode_button
 			icon_identifier: "chest"
 			enabled: !loading_scenario

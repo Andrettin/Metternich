@@ -15,6 +15,7 @@ Flickable {
 		Terrain,
 		Cultural,
 		Religious,
+		TechnologyGroup,
 		TradeZone,
 		Temple,
 		CulturalSociety,
@@ -278,6 +279,8 @@ Flickable {
 				return "/cultural"
 			case DiplomaticMap.Mode.Religious:
 				return "/religious"
+			case DiplomaticMap.Mode.TechnologyGroup:
+				return "/technology_group"
 			case DiplomaticMap.Mode.TradeZone:
 				return "/trade_zone"
 			case DiplomaticMap.Mode.Temple:
@@ -320,6 +323,11 @@ Flickable {
 			case DiplomaticMap.Mode.Religious:
 				if (province.game_data.religion !== null) {
 					return province.game_data.religion.name
+				}
+				break
+			case DiplomaticMap.Mode.TechnologyGroup:
+				if (province.game_data.culture !== null && province.game_data.culture.technology_group !== null) {
+					return province.game_data.culture.technology_group.name
 				}
 				break
 			case DiplomaticMap.Mode.TradeZone:
