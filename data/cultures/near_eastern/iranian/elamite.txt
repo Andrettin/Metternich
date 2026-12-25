@@ -1,6 +1,7 @@
 elamite = {
 	name = "Elamite"
 	group = iranian
+	technology_group = persian
 	primary_domain = elam
 	species = {
 		human

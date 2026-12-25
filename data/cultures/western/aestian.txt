@@ -2,6 +2,7 @@ aestian = {
 	name = "Aestian"
 	group = veneti
 	color = { 107 178 178 }
+	technology_group = scythian
 	species = {
 		human
 	}

@@ -2,5 +2,6 @@ east_asian = {
 	name = "East Asian"
 	rank = group
 	upper_group = asian
+	technology_group = chinese
 	default_phenotype = east_asian
 }

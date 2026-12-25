@@ -3,6 +3,7 @@ serbian = {
 	group = south_slavic
 	color = { 150 65 80 }
 	language = serbo_croat
+	technology_group = eastern
 	primary_domain = serbia
 	species = {
 		human

@@ -2,6 +2,7 @@ apache = {
 	name = "Apache"
 	group = amerindian
 	color = { 195 174 134 }
+	technology_group = north_american
 	species = {
 		human
 	}

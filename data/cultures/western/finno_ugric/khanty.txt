@@ -2,6 +2,7 @@ khanty = {
 	name = "Khanty"
 	group = finno_ugric
 	color = { 102 165 51 }
+	technology_group = nomadic
 	species = {
 		human
 	}

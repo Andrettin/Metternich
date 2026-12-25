@@ -3,6 +3,7 @@ irish = {
 	group = gaelic
 	color = { 35 140 50 }
 	language = irish
+	technology_group = western
 	species = {
 		human
 	}

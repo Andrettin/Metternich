@@ -1,0 +1,3 @@
+central_african = {
+	name = "Central African"
+}

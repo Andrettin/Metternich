@@ -1,6 +1,7 @@
 cyclops = {
 	name = "Cyclops"
 	group = giant
+	technology_group = greek
 	species = {
 		cyclops
 	}

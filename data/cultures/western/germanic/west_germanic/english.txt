@@ -3,6 +3,7 @@ english = {
 	group = british
 	color = { 206 8 8 }
 	language = english
+	technology_group = western
 	primary_domain = england
 	species = {
 		human

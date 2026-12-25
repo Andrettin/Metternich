@@ -2,4 +2,5 @@ andean = {
 	name = "Andean"
 	rank = group
 	upper_group = amerindian
+	technology_group = andean
 }

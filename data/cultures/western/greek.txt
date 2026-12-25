@@ -3,6 +3,7 @@ greek = {
 	group = hellenic
 	color = { 122 180 210 }
 	language = greek
+	technology_group = greek
 	species = {
 		human
 	}

@@ -3,6 +3,7 @@ icelandic = {
 	group = nordic
 	color = { 80 20 150 }
 	language = icelandic
+	technology_group = western
 	species = {
 		human
 	}

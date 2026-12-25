@@ -3,6 +3,7 @@ brigantic = {
 	group = brythonic
 	color = { 160 20 245 }
 	language = british
+	technology_group = celtic
 	primary_domain = brigantia
 	species = {
 		human

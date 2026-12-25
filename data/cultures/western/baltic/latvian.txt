@@ -3,6 +3,7 @@ latvian = {
 	group = baltic
 	color = { 162 17 48 }
 	language = latvian
+	technology_group = western
 	species = {
 		human
 	}

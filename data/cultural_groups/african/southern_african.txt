@@ -2,4 +2,5 @@ southern_african = {
 	name = "Southern African"
 	rank = group
 	upper_group = african
+	technology_group = central_african
 }

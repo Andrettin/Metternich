@@ -2,6 +2,7 @@ pamphylian = {
 	name = "Pamphylian"
 	group = anatolian
 	color = { 40 117 173 }
+	technology_group = greek
 	species = {
 		human
 	}

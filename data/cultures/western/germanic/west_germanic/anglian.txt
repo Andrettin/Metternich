@@ -3,6 +3,7 @@ anglian = {
 	group = west_germanic
 	color = { 140 37 40 }
 	language = old_english
+	technology_group = germanic
 	primary_domain = anglia
 	species = {
 		human

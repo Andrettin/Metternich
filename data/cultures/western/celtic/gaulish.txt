@@ -3,6 +3,7 @@ gaulish = {
 	group = gallic
 	color = { 44 102 30 }
 	language = gaulish
+	technology_group = celtic
 	species = {
 		human
 	}

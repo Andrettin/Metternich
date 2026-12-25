@@ -3,6 +3,7 @@ frankish = {
 	group = central_germanic
 	color = { 76 76 127 }
 	language = old_frankish
+	technology_group = germanic
 	primary_domain = francia
 	species = {
 		human

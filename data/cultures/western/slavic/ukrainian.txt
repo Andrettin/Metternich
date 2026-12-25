@@ -3,6 +3,7 @@ ukrainian = {
 	group = east_slavic
 	color = { 160 160 60 }
 	language = ukrainian
+	technology_group = eastern
 	species = {
 		human
 	}

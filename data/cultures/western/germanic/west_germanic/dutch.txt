@@ -3,6 +3,7 @@ dutch = {
 	group = west_germanic
 	color = { 255 90 8 }
 	language = dutch
+	technology_group = western
 	primary_domain = netherlands
 	species = {
 		human

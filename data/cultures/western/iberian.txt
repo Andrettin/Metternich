@@ -3,6 +3,7 @@ iberian = {
 	group = iberian
 	color = { 255 106 0 }
 	language = iberian
+	technology_group = iberian
 	species = {
 		human
 	}

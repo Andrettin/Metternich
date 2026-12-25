@@ -2,4 +2,5 @@ mesopotamian = {
 	name = "Mesopotamian"
 	rank = subgroup
 	upper_group = semitic
+	technology_group = mesopotamian
 }

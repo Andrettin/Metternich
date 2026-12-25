@@ -3,6 +3,7 @@ breton = {
 	group = brythonic
 	color = { 76 127 102 }
 	language = breton
+	technology_group = western
 	species = {
 		human
 	}

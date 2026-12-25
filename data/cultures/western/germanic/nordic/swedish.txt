@@ -3,6 +3,7 @@ swedish = {
 	group = nordic
 	color = { 0 173 198 }
 	language = swedish
+	technology_group = western
 	primary_domain = sweden
 	species = {
 		human

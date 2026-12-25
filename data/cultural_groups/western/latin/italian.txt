@@ -2,5 +2,6 @@ italian = {
 	name = "Italian"
 	rank = subgroup
 	upper_group = latin
+	technology_group = western
 	cultural_union = italy
 }

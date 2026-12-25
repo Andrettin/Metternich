@@ -3,6 +3,7 @@ suebi = {
 	group = central_germanic
 	color = { 178 178 178 }
 	language = proto_germanic
+	technology_group = germanic
 	species = {
 		human
 		half_elf

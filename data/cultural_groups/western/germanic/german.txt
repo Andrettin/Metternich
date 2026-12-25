@@ -2,6 +2,7 @@ german = {
 	name = "German"
 	rank = microgroup
 	upper_group = central_germanic
+	technology_group = western
 	cultural_union = germany
 	
 	history = {

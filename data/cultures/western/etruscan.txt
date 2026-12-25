@@ -3,6 +3,7 @@ etruscan = {
 	group = latin
 	color = { 48 30 180 }
 	language = etruscan
+	technology_group = roman
 	primary_domain = etruria
 	species = {
 		human

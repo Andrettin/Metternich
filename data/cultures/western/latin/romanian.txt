@@ -3,6 +3,7 @@ romanian = {
 	group = latin
 	color = { 240 240 140 }
 	language = romanian
+	technology_group = eastern
 	primary_domain = romania
 	species = {
 		human

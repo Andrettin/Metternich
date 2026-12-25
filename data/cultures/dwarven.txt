@@ -2,6 +2,7 @@ dwarven = {
 	name = "Dwarven"
 	color = { 178 114 25 }
 	language = dwarvish
+	technology_group = germanic
 	species = {
 		dwarf
 		#hill_dwarf

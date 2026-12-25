@@ -2,6 +2,7 @@ azerbaijani = {
 	name = "Azerbaijani"
 	group = turkic
 	color = { 47 44 107 }
+	technology_group = turkish
 	default_phenotype = near_eastern
 	species = {
 		human

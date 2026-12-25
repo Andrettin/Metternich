@@ -3,6 +3,7 @@ welsh = {
 	group = brythonic
 	color = { 76 204 153 }
 	language = welsh
+	technology_group = western
 	species = {
 		human
 	}

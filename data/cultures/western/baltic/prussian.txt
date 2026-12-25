@@ -3,6 +3,7 @@ prussian = {
 	group = baltic
 	color = { 142 140 102 }
 	language = old_prussian
+	technology_group = western
 	species = {
 		human
 	}

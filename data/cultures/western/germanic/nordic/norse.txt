@@ -3,6 +3,7 @@ norse = {
 	group = nordic
 	color = { 76 140 204 }
 	language = old_norse
+	technology_group = germanic
 	species = {
 		human
 		half_elf

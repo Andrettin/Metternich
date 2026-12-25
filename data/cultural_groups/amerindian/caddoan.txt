@@ -2,4 +2,5 @@ caddoan = {
 	name = "Caddoan"
 	rank = group
 	upper_group = amerindian
+	technology_group = north_american
 }

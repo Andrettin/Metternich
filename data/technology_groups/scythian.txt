@@ -1,0 +1,3 @@
+scythian = {
+	name = "Scythian"
+}

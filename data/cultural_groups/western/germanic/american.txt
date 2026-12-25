@@ -2,5 +2,6 @@ american = {
 	name = "American"
 	rank = microgroup
 	upper_group = anglo_saxon
+	technology_group = western
 	cultural_union = united_states
 }

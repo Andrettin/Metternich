@@ -3,6 +3,7 @@ troll = {
 	group = giant
 	color = { 102 229 51 }
 	language = troll
+	technology_group = germanic
 	species = {
 		troll
 	}

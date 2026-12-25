@@ -3,6 +3,7 @@ salluvian = {
 	group = gallic
 	color = { 199 93 77 }
 	language = gaulish
+	technology_group = celtic
 	species = {
 		human
 	}

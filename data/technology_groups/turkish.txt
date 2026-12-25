@@ -1,0 +1,3 @@
+turkish = {
+	name = "Turkish"
+}

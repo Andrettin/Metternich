@@ -3,6 +3,7 @@ lombard = {
 	group = central_germanic
 	color = { 153 153 204 }
 	language = lombardic
+	technology_group = germanic
 	species = {
 		human
 		half_elf

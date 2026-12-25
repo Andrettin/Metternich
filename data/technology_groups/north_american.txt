@@ -1,0 +1,3 @@
+north_american = {
+	name = "North American"
+}

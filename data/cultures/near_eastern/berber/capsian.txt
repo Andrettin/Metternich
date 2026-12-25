@@ -2,6 +2,7 @@ capsian = {
 	name = "Capsian"
 	group = berber
 	color = { 102 178 255 }
+	technology_group = west_african
 	primary_domain = capsa
 	species = {
 		human

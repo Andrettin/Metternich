@@ -3,6 +3,7 @@ polish = {
 	group = west_slavic
 	color = { 255 120 120 }
 	language = polish
+	technology_group = eastern
 	primary_domain = poland
 	species = {
 		human

@@ -3,6 +3,7 @@ bulgarian = {
 	group = south_slavic
 	color = { 65 150 100 }
 	language = bulgarian
+	technology_group = eastern
 	primary_domain = bulgaria
 	species = {
 		human

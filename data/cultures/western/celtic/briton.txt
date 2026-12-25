@@ -3,6 +3,7 @@ briton = {
 	group = brythonic
 	color = { 102 98 30 }
 	language = british
+	technology_group = celtic
 	species = {
 		human
 	}

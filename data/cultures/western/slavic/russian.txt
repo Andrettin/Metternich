@@ -3,6 +3,7 @@ russian = {
 	group = east_slavic
 	color = { 111 177 210 }
 	language = russian
+	technology_group = eastern
 	primary_domain = russia
 	species = {
 		human

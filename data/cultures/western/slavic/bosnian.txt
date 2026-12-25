@@ -3,6 +3,7 @@ bosnian = {
 	group = south_slavic
 	color = { 30 200 200 }
 	language = serbo_croat
+	technology_group = eastern
 	primary_domain = bosnia
 	species = {
 		human

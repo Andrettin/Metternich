@@ -3,6 +3,7 @@ highlander = {
 	group = gaelic
 	color = { 76 178 178 }
 	language = scottish
+	technology_group = western
 	species = {
 		human
 	}

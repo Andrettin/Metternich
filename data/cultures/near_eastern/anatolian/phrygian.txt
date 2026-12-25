@@ -3,6 +3,7 @@ phrygian = {
 	group = anatolian
 	color = { 29 97 36 }
 	language = phrygian
+	technology_group = greek
 	primary_domain = phrygia
 	species = {
 		human

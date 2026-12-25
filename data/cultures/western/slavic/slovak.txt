@@ -2,6 +2,7 @@ slovak = {
 	name = "Slovak"
 	group = czechoslovak
 	color = { 120 255 255 }
+	technology_group = eastern
 	species = {
 		human
 	}

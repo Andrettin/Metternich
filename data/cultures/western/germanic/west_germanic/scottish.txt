@@ -3,6 +3,7 @@ scottish = {
 	group = british
 	color = { 72 79 127 }
 	language = english
+	technology_group = western
 	primary_domain = scotland
 	species = {
 		human

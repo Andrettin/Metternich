@@ -2,6 +2,7 @@ natufian = {
 	name = "Natufian"
 	group = near_eastern
 	color = { 255 255 102 }
+	technology_group = mesopotamian
 	primary_domain = natuf
 	species = {
 		human

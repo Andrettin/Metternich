@@ -2,6 +2,7 @@ mordvin = {
 	name = "Mordvin"
 	group = finno_ugric
 	color = { 114 89 204 }
+	technology_group = nomadic
 	primary_domain = mordovia
 	species = {
 		human

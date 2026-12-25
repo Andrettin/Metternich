@@ -3,6 +3,7 @@ frisian = {
 	group = west_germanic
 	color = { 178 76 0 }
 	language = old_frisian
+	technology_group = germanic
 	species = {
 		human
 		half_elf

@@ -3,6 +3,7 @@ czech = {
 	group = czechoslovak
 	color = { 120 120 255 }
 	language = czech
+	technology_group = western
 	species = {
 		human
 	}

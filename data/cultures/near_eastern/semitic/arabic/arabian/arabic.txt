@@ -3,6 +3,7 @@ arabic = {
 	group = arabian
 	color = { 24 103 22 }
 	language = arabic
+	technology_group = muslim
 	species = {
 		human
 	}

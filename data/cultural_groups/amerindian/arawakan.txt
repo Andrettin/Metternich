@@ -2,4 +2,5 @@ arawakan = {
 	name = "Arawakan"
 	rank = group
 	upper_group = amerindian
+	technology_group = south_american
 }

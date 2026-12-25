@@ -3,6 +3,7 @@ pictish = {
 	group = brythonic
 	color = { 51 153 153 }
 	language = british
+	technology_group = celtic
 	species = {
 		human
 	}

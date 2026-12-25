@@ -1,0 +1,3 @@
+persian = {
+	name = "Persian"
+}

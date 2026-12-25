@@ -3,6 +3,7 @@ andalusian = {
 	group = arabic
 	color = { 102 153 25 }
 	language = arabic
+	technology_group = muslim
 	primary_domain = cordoba #should be Al-Andalus instead if that is added as a domain later
 	species = {
 		human

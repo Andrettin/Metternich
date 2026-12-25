@@ -2,6 +2,7 @@ centaur = {
 	name = "Centaur"
 	group = sylvan
 	language = centaur
+	technology_group = greek
 	species = {
 		centaur
 	}

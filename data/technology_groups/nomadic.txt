@@ -1,0 +1,3 @@
+nomadic = {
+	name = "Nomadic"
+}

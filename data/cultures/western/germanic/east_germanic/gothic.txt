@@ -3,6 +3,7 @@ gothic = {
 	group = east_germanic
 	color = { 204 102 204 }
 	language = gothic
+	technology_group = germanic
 	species = {
 		human
 		half_elf

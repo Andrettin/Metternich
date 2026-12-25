@@ -2,6 +2,7 @@ elven = {
 	name = "Elven"
 	color = { 76 242 76 }
 	language = elvish
+	technology_group = germanic
 	species = {
 		elf
 		#high_elf

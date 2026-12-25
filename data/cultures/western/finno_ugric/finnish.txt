@@ -3,6 +3,7 @@ finnish = {
 	group = finnic
 	color = { 220 220 220 }
 	language = finnish
+	technology_group = western
 	primary_domain = finland
 	species = {
 		human

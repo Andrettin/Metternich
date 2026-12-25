@@ -3,6 +3,7 @@ aramaic = {
 	group = levantine
 	color = { 127 38 0 }
 	language = aramaic
+	technology_group = mesopotamian
 	species = {
 		human
 	}

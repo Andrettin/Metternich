@@ -2,6 +2,7 @@ lydian = {
 	name = "Lydian"
 	group = anatolian
 	color = { 200 100 0 }
+	technology_group = greek
 	primary_domain = lydia
 	species = {
 		human

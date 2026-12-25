@@ -3,6 +3,7 @@ croatian = {
 	group = south_slavic
 	color = { 140 140 190 }
 	language = serbo_croat
+	technology_group = eastern
 	primary_domain = croatia
 	species = {
 		human

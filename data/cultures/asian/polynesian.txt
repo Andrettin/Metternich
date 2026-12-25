@@ -2,6 +2,7 @@ polynesian = {
 	name = "Polynesian"
 	group = oceanic
 	color = { 89 35 168 }
+	technology_group = polynesian
 	species = {
 		human
 	}

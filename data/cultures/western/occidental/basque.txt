@@ -3,6 +3,7 @@ basque = {
 	group = occidental
 	color = { 220 170 30 }
 	language = basque
+	technology_group = iberian
 	species = {
 		human
 	}

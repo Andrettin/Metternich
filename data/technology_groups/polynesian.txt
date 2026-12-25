@@ -1,0 +1,3 @@
+polynesian = {
+	name = "Polynesian"
+}

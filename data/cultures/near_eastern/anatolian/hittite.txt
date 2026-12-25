@@ -3,6 +3,7 @@ hittite = {
 	group = anatolian
 	color = { 18 137 154 }
 	language = hittite
+	technology_group = mesopotamian
 	primary_domain = hittite_empire
 	species = {
 		human

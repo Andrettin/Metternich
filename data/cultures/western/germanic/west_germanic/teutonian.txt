@@ -3,6 +3,7 @@ teutonian = {
 	group = west_germanic
 	color = { 175 175 90 }
 	language = old_saxon
+	technology_group = germanic
 	primary_domain = teutonia
 	species = {
 		human

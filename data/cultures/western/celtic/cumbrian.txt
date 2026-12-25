@@ -3,6 +3,7 @@ cumbrian = {
 	group = brythonic
 	color = { 73 91 183 }
 	language = british
+	technology_group = celtic
 	species = {
 		human
 	}

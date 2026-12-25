@@ -2,6 +2,7 @@ vandal = {
 	name = "Vandal"
 	group = east_germanic
 	color = { 21 190 219 }
+	technology_group = germanic
 	primary_domain = vandalia
 	species = {
 		human

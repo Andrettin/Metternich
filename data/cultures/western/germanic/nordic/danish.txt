@@ -3,6 +3,7 @@ danish = {
 	group = nordic
 	color = { 220 40 40 }
 	language = danish
+	technology_group = western
 	primary_domain = denmark
 	species = {
 		human
