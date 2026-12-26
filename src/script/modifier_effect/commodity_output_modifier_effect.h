@@ -16,6 +16,11 @@ public:
 	explicit commodity_output_modifier_effect(const metternich::commodity *commodity, const std::string &value)
 		: modifier_effect<scope_type>(value), commodity(commodity)
 	{
+		if constexpr (!std::is_same_v<scope_type, const domain>) {
+			if (commodity->is_manpower()) {
+				throw std::runtime_error("Manpower recovery modifiers are only available for domains.");
+			}
+		}
 	}
 
 	virtual const std::string &get_identifier() const override
