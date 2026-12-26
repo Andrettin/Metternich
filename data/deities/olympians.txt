@@ -97,9 +97,6 @@ artemis = { #Source: Jenny March, "Dictionary of Classical Mythology", 2014, pp.
 	religions = {
 		hellenic
 	}
-	#traits = {
-	#	goddess_of_the_hunt
-	#}
 	major_domains = {
 		animal
 		elemental
@@ -116,6 +113,7 @@ artemis = { #Source: Jenny March, "Dictionary of Classical Mythology", 2014, pp.
 		divine_weapon_focus_bows
 		#divine_weapon_specialization_bows
 		extra_divine_domain_sun
+		#goddess_of_the_hunt
 	}
 	character = {
 		monster_type = trumpet_archon

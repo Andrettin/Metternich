@@ -1,3 +1,23 @@
+goddess_of_the_hunt = {
+	name = "Goddess of the Hunt"
+	icon = bow
+	variant_names = {
+		male = "God of the Hunt"
+	}
+	types = {
+		divine_trait
+		patron_deity_trait
+	}
+	conditions = {
+		major_divine_domain = animal
+		trait = divine_weapon_focus_bows
+		game_rule = additional_commodities
+	}
+	patron_deity_modifier = {
+		wild_game_bonus_for_holding_threshold = 1
+	}
+}
+
 sun_god = {
 	name = "Sun God"
 	icon = research
