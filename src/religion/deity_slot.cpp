@@ -2,6 +2,7 @@
 
 #include "religion/deity_slot.h"
 
+#include "culture/culture.h"
 #include "domain/domain.h"
 #include "domain/domain_game_data.h"
 #include "domain/domain_government.h"
@@ -10,6 +11,7 @@
 #include "religion/deity.h"
 #include "ui/portrait.h"
 #include "util/container_util.h"
+#include "util/string_util.h"
 
 namespace metternich {
 
@@ -45,11 +47,16 @@ QCoro::Task<void> deity_slot::on_idea_changed_for_domain(const domain *domain, c
 		const metternich::portrait *interior_minister_portrait = domain->get_government()->get_interior_minister_portrait();
 
 		if (new_idea != nullptr) {
+			const deity *new_deity = static_cast<const deity *>(new_idea);
+			const std::string &deity_name = new_deity->get_cultural_name(domain->get_game_data()->get_culture());
 			const std::string modifier_string = new_idea->get_modifier_string(domain, false);
 
-			engine_interface::get()->add_notification(std::format("{} Becomes Patron Deity", new_idea->get_name()), interior_minister_portrait, std::format("{}, {} has become a patron deity of our nation!{}{}", domain->get_game_data()->get_form_of_address(), new_idea->get_name(), !modifier_string.empty() ? "\n\n" : "", modifier_string));
+			engine_interface::get()->add_notification(std::format("{} Becomes Patron {}", deity_name, new_idea->get_idea_type_name(domain)), interior_minister_portrait, std::format("{}, {} has become a patron {} of our nation!{}{}", domain->get_game_data()->get_form_of_address(), deity_name, string::lowered(new_idea->get_idea_type_name(domain)), !modifier_string.empty() ? "\n\n" : "", modifier_string));
 		} else if (old_idea != nullptr) {
-			engine_interface::get()->add_notification(std::format("{} No Longer Patron Deity", old_idea->get_name()), interior_minister_portrait, std::format("{}, despite a long and proud history of being worshiped in our nation, the cult of {} has lost favor amongst our people, and declined to nothingness.", domain->get_game_data()->get_form_of_address(), old_idea->get_name()));
+			const deity *old_deity = static_cast<const deity *>(old_idea);
+			const std::string &deity_name = old_deity->get_cultural_name(domain->get_game_data()->get_culture());
+
+			engine_interface::get()->add_notification(std::format("{} No Longer Patron {}", deity_name, old_idea->get_idea_type_name(domain)), interior_minister_portrait, std::format("{}, despite a long and proud history of being worshiped in our nation, the cult of {} has lost favor amongst our people, and declined to nothingness.", domain->get_game_data()->get_form_of_address(), deity_name));
 		}
 	}
 
