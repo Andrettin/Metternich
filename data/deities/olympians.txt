@@ -26,6 +26,7 @@ apollo = {
 	name = "Apollo"
 	pantheon = olympian
 	divine_level = 15
+	slot = war_deity
 	religions = {
 		hellenic
 	}
@@ -43,6 +44,7 @@ apollo = {
 		divine_weapon_focus_bows
 		#extra_divine_domain_healing
 		extra_divine_domain_knowledge
+		sun_god #seems reasonable
 	}
 	character = {
 		monster_type = trumpet_archon

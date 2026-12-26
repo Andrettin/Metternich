@@ -43,9 +43,12 @@ helios = { #Source: Jenny March, "Dictionary of Classical Mythology", 2014, pp. 
 	religions = {
 		hellenic
 	}
-	#traits = {
-	#	sun_god
-	#}
+	major_domains = {
+		sun #seems reasonable, given the meaning of the deity's name
+	}
+	traits = {
+		#sun_god #seems reasonable, given the meaning of the deity's name
+	}
 	character = {
 		monster_type = titan
 		culture = abyssal #Titan
