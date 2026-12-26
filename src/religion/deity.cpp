@@ -12,6 +12,7 @@
 #include "culture/culture.h"
 #include "database/data_entry_container.h"
 #include "domain/domain.h"
+#include "economy/employment_type.h"
 #include "religion/deity_slot.h"
 #include "religion/divine_domain.h"
 #include "religion/divine_rank.h"
@@ -29,6 +30,8 @@ namespace metternich {
 const std::set<std::string> deity::database_dependencies = {
 	//characters need the character class rank levels to be defined first
 	character_class::class_identifier,
+	//needed so that the automatically-created employment capacity types are present
+	employment_type::class_identifier,
 	//characters need the mythic path rank tiers to be defined first
 	mythic_path::class_identifier
 };

@@ -11,9 +11,12 @@
 namespace metternich {
 
 const std::set<std::string> construction_type::database_dependencies = {
-	commodity::class_identifier, //needed for the suffixes for holding commodity costs
-	employment_capacity_type::class_identifier, //needed so that employment capacity multipliers can work as expected
-	employment_type::class_identifier //needed so that the automatically-created employment capacity types are present
+	//needed for the suffixes for holding commodity costs
+	commodity::class_identifier,
+	//needed so that employment capacity multipliers can work as expected
+	employment_capacity_type::class_identifier,
+	//needed so that the automatically-created employment capacity types are present
+	employment_type::class_identifier
 };
 
 
