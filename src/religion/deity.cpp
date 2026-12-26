@@ -92,10 +92,6 @@ void deity::process_gsml_scope(const gsml_data &scope)
 		});
 	} else if (tag == "traits") {
 		scope.to_vector(this->traits);
-	} else if (tag == "domain_conditions") {
-		auto conditions = std::make_unique<and_condition<metternich::domain>>();
-		conditions->process_gsml_data(scope);
-		this->domain_conditions = std::move(conditions);
 	} else if (tag == "worshiper_conditions") {
 		auto conditions = std::make_unique<and_condition<metternich::character>>();
 		conditions->process_gsml_data(scope);

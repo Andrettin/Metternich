@@ -32,6 +32,7 @@
 #include "map/site.h"
 #include "map/site_game_data.h"
 #include "religion/deity.h"
+#include "religion/deity_slot.h"
 #include "script/condition/and_condition.h"
 #include "script/effect/effect_list.h"
 #include "ui/portrait.h"
@@ -402,6 +403,43 @@ const ideology *domain_government::get_ruling_party_ideology() const
 	return ruling_party->get_ideology();
 }
 
+std::vector<const deity *> domain_government::get_available_deities(const deity_slot *deity_slot) const
+{
+	std::vector<const deity *> potential_deities;
+
+	for (const deity *deity : deity_slot->get_deities()) {
+		if (!this->can_have_deity(deity)) {
+			continue;
+		}
+
+		potential_deities.push_back(deity);
+	}
+
+	return potential_deities;
+}
+
+QVariantList domain_government::get_available_deities_qvariant_list(const metternich::deity_slot *deity_slot) const
+{
+	return container::to_qvariant_list(this->get_available_deities(deity_slot));
+}
+
+bool domain_government::can_have_deity(const deity *deity) const
+{
+	if (!vector::contains(deity->get_religions(), this->get_game_data()->get_religion())) {
+		return false;
+	}
+
+	if (deity->get_required_technology() != nullptr && !this->domain->get_technology()->has_technology(deity->get_required_technology())) {
+		return false;
+	}
+
+	if (deity->get_conditions() != nullptr && !deity->get_conditions()->check(this->domain)) {
+		return false;
+	}
+
+	return true;
+}
+
 QVariantList domain_government::get_ideas_qvariant_list() const
 {
 	std::map<const QObject *, const QObject *> ideas;
@@ -457,7 +495,9 @@ QCoro::Task<void> domain_government::set_idea(const idea_slot *idea_slot, const 
 
 bool domain_government::can_gain_idea(const idea *idea) const
 {
-	if (const institution *institution = dynamic_cast<const metternich::institution *>(idea)) {
+	if (const deity *deity = dynamic_cast<const metternich::deity *>(idea)) {
+		return this->can_have_deity(deity);
+	} else if (const institution *institution = dynamic_cast<const metternich::institution *>(idea)) {
 		return this->can_have_institution(institution);
 	} else if (const law *law = dynamic_cast<const metternich::law *>(idea)) {
 		return this->can_gain_law(law);

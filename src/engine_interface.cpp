@@ -32,6 +32,7 @@
 #include "map/site_game_data.h"
 #include "map/tile.h"
 #include "map/world.h"
+#include "religion/deity_slot.h"
 #include "sound/media_player.h"
 #include "technology/technology.h"
 #include "technology/technology_category.h"
@@ -150,6 +151,11 @@ QVariantList engine_interface::get_scenarios() const
 QVariantList engine_interface::get_top_level_scenarios() const
 {
 	return container::to_qvariant_list(scenario::get_top_level_scenarios());
+}
+
+QVariantList engine_interface::get_deity_slots() const
+{
+	return container::to_qvariant_list(deity_slot::get_all());
 }
 
 QVariantList engine_interface::get_eras() const

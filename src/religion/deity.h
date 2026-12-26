@@ -9,6 +9,7 @@ Q_MOC_INCLUDE("character/character.h")
 Q_MOC_INCLUDE("character/trait.h")
 Q_MOC_INCLUDE("religion/deity_slot.h")
 Q_MOC_INCLUDE("religion/pantheon.h")
+Q_MOC_INCLUDE("ui/portrait.h")
 
 namespace metternich {
 
@@ -32,6 +33,7 @@ class deity final : public named_data_entry, public idea, public data_type<deity
 
 	Q_PROPERTY(const metternich::pantheon* pantheon MEMBER pantheon READ get_pantheon NOTIFY changed)
 	Q_PROPERTY(metternich::deity_slot* slot MEMBER slot NOTIFY changed)
+	Q_PROPERTY(const metternich::portrait* portrait READ get_portrait NOTIFY changed)
 	Q_PROPERTY(int divine_level MEMBER divine_level READ get_divine_level NOTIFY changed)
 	Q_PROPERTY(bool apotheosis MEMBER apotheosis READ is_apotheotic NOTIFY changed)
 	Q_PROPERTY(const metternich::character* character READ get_character CONSTANT)
@@ -123,11 +125,6 @@ public:
 		return this->traits;
 	}
 
-	const and_condition<domain> *get_domain_conditions() const
-	{
-		return this->domain_conditions.get();
-	}
-
 	const and_condition<character> *get_worshiper_conditions() const
 	{
 		return this->worshiper_conditions.get();
@@ -160,7 +157,6 @@ private:
 	std::vector<const divine_domain *> minor_domains;
 	data_entry_map<culture_base, std::string> cultural_names;
 	std::vector<const trait *> traits;
-	std::unique_ptr<const and_condition<metternich::domain>> domain_conditions; //conditions for this deity to be the patron of a domain
 	std::unique_ptr<const and_condition<metternich::character>> worshiper_conditions;
 };
 

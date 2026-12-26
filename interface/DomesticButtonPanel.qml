@@ -70,7 +70,6 @@ Rectangle {
 			id: religion_button
 			icon_identifier: "wooden_cross"
 			highlighted: domestic_view_mode === DomesticView.Mode.Religion
-			visible: false
 			
 			onClicked: {
 				domestic_view_mode = DomesticView.Mode.Religion

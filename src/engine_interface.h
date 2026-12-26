@@ -104,6 +104,7 @@ public:
 	Q_INVOKABLE const world *get_world(const QString &identifier) const;
 	Q_INVOKABLE QVariantList get_scenarios() const;
 	Q_INVOKABLE QVariantList get_top_level_scenarios() const;
+	Q_INVOKABLE QVariantList get_deity_slots() const;
 	Q_INVOKABLE QVariantList get_eras() const;
 	Q_INVOKABLE const institution_type *get_institution_type(const QString &identifier) const;
 	Q_INVOKABLE QVariantList get_institution_types() const;

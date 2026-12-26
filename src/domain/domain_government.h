@@ -15,6 +15,8 @@ Q_MOC_INCLUDE("ui/portrait.h")
 namespace metternich {
 
 class character;
+class deity;
+class deity_slot;
 class domain;
 class domain_game_data;
 class idea;
@@ -80,6 +82,10 @@ public:
 
 	const institution *get_ruling_party() const;
 	const ideology *get_ruling_party_ideology() const;
+
+	std::vector<const deity *> get_available_deities(const deity_slot *deity_slot) const;
+	Q_INVOKABLE QVariantList get_available_deities_qvariant_list(const metternich::deity_slot *deity_slot) const;
+	bool can_have_deity(const deity *deity) const;
 
 	const idea_slot_map<const idea *> &get_ideas() const
 	{
