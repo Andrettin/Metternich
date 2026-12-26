@@ -341,6 +341,9 @@ svarog = {
 		law
 		sun
 	}
+	traits = {
+		sun_god #Slavic light-god; Source: "Germans, Avars and Slavs", p. 125.
+	}
 	character = {
 		species = human
 		character_class = aristocrat
@@ -349,8 +352,6 @@ svarog = {
 		gender = male
 		start_date = -2000
 	}
-	
-	#Slavic light-god; Source: "Germans, Avars and Slavs", p. 125.
 }
 
 svarozic = {

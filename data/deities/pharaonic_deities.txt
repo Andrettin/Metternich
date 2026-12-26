@@ -351,6 +351,9 @@ ra = { #Source: Claude Traunecker, "Os Deuses do Egito", 1992, pp. 41, 104.
 	minor_domains = {
 		weather
 	}
+	traits = {
+		sun_god #mighty sun god
+	}
 	character = {
 		species = human
 		character_class = aristocrat
@@ -360,7 +363,6 @@ ra = { #Source: Claude Traunecker, "Os Deuses do Egito", 1992, pp. 41, 104.
 		birth_date = -4000
 	}
 	
-	#mighty sun god
 	#son of Neith
 }
 
