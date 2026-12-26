@@ -84,10 +84,12 @@
 #include "script/condition/law_condition.h"
 #include "script/condition/level_condition.h"
 #include "script/condition/literacy_rate_condition.h"
+#include "script/condition/major_divine_domain_condition.h"
 #include "script/condition/militancy_condition.h"
 #include "script/condition/military_unit_category_condition.h"
 #include "script/condition/military_unit_domain_condition.h"
 #include "script/condition/military_unit_type_condition.h"
+#include "script/condition/minor_divine_domain_condition.h"
 #include "script/condition/month_condition.h"
 #include "script/condition/mythic_path_condition.h"
 #include "script/condition/near_water_condition.h"
@@ -180,6 +182,10 @@ std::unique_ptr<const condition_base<scope_type, read_only_context>> condition<s
 			return std::make_unique<immortal_condition>(value, condition_operator);
 		} else if (key == "level") {
 			return std::make_unique<level_condition>(value, condition_operator);
+		} else if (key == "major_divine_domain") {
+			return std::make_unique<major_divine_domain_condition>(value, condition_operator);
+		} else if (key == "minor_divine_domain") {
+			return std::make_unique<minor_divine_domain_condition>(value, condition_operator);
 		} else if (key == "mythic_path") {
 			return std::make_unique<mythic_path_condition>(value, condition_operator);
 		} else if (key == "office") {

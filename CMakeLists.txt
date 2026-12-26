@@ -776,10 +776,12 @@ set(script_condition_HDRS
 	src/script/condition/law_condition.h
 	src/script/condition/level_condition.h
 	src/script/condition/literacy_rate_condition.h
+	src/script/condition/major_divine_domain_condition.h
 	src/script/condition/militancy_condition.h
 	src/script/condition/military_unit_category_condition.h
 	src/script/condition/military_unit_domain_condition.h
 	src/script/condition/military_unit_type_condition.h
+	src/script/condition/minor_divine_domain_condition.h
 	src/script/condition/month_condition.h
 	src/script/condition/mythic_path_condition.h
 	src/script/condition/near_water_condition.h
