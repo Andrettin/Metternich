@@ -1652,6 +1652,8 @@ QCoro::Task<void> domain_game_data::on_site_gained(const site *site, const int m
 {
 	const site_game_data *site_game_data = site->get_game_data();
 
+	site->get_game_data()->change_population_capacity_modifier(this->get_population_capacity_modifier() * multiplier);
+
 	if (site->is_holding() && site_game_data->is_built()) {
 		co_await this->change_holding_count(1 * multiplier);
 		this->change_score((site_game_data->get_holding_level() * 100).to_int() * multiplier);
