@@ -10,6 +10,7 @@
 #include "domain/domain_game_data.h"
 #include "domain/domain_government.h"
 #include "domain/domain_military.h"
+#include "domain/idea.h"
 #include "domain/institution.h"
 #include "domain/journal_entry.h"
 #include "domain/law.h"
