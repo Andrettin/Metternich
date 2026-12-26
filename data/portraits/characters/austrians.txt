@@ -51,6 +51,7 @@ franz_i_of_austria = {
 			}
 		}
 		age_category >= old
+		birth_year >= 1500
 	}
 }
 

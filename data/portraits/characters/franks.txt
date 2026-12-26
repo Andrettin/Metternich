@@ -46,19 +46,6 @@ sigibert = {
 			species = triton
 			species = water_elemental
 		}
-		or = {
-			age_category < old
-			immortal = true
-			#no older portrait for these classes
-			character_class = {
-				character_class = blacksmith
-				type = base_class
-			}
-			character_class = {
-				character_class = ranger
-				type = base_class
-			}
-		}
 		birth_year < 1500
 	}
 }
