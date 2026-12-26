@@ -58,6 +58,11 @@ public:
 
 	const std::string &get_deity_name() const;
 
+	Q_INVOKABLE QString get_deity_name_qstring() const
+	{
+		return QString::fromStdString(this->get_deity_name());
+	}
+
 	const std::vector<const divine_domain *> &get_major_divine_domains() const
 	{
 		return this->major_divine_domains;

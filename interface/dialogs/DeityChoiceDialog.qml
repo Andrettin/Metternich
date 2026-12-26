@@ -22,7 +22,7 @@ DialogBase {
 		anchors.leftMargin: 8 * scale_factor
 		anchors.right: parent.right
 		anchors.rightMargin: 8 * scale_factor
-		text: "Which deity shall we appoint as our " + deity_slot_name.toLowerCase() + "?"
+		text: "Which " + metternich.game.player_domain.game_data.religion.get_deity_name_qstring().toLowerCase() + " shall we appoint as our " + deity_slot_name.toLowerCase() + "?"
 		wrapMode: Text.WordWrap
 	}
 	
