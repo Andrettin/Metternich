@@ -20,10 +20,13 @@
 #include "religion/pantheon.h"
 #include "religion/religion.h"
 #include "script/condition/and_condition.h"
+#include "script/modifier.h"
+#include "species/species.h"
 #include "spell/spell.h"
 #include "util/assert_util.h"
 #include "util/log_util.h"
 #include "util/string_conversion_util.h"
+#include "util/string_util.h"
 #include "util/vector_util.h"
 
 namespace metternich {
@@ -147,8 +150,16 @@ void deity::check() const
 		log::log_error(std::format("Deity \"{}\" has less major domains than the base number of deity major domains ({}).", this->get_identifier(), deity::base_deity_major_domains));
 	}
 
-	if (this->get_modifier() == nullptr) {
-		log::log_error(std::format("Deity \"{}\" has no modifier.", this->get_identifier()));
+	bool has_patron_deity_modifier_trait = false;
+	for (const trait *trait : this->get_traits()) {
+		if (trait->get_patron_deity_modifier() != nullptr) {
+			has_patron_deity_modifier_trait = true;
+			break;
+		}
+	}
+
+	if (this->get_modifier() == nullptr && !has_patron_deity_modifier_trait) {
+		log::log_error(std::format("Deity \"{}\" has neither a modifier nor traits with a patron deity modifier.", this->get_identifier()));
 	}
 
 	idea::check();
@@ -234,12 +245,40 @@ QCoro::Task<void> deity::apply_modifier(const domain *domain, const int multipli
 {
 	co_await idea::apply_modifier(domain, multiplier);
 
-	//FIXME: add support for deity traits to apply domain modifiers
+	for (const auto &[trait, count] : this->get_character()->get_game_data()->get_trait_counts()) {
+		if (trait->get_patron_deity_modifier() != nullptr) {
+			co_await trait->get_patron_deity_modifier()->apply(domain, multiplier);
+		}
+	}
 }
 
 std::string deity::get_modifier_string(const domain *domain, const bool single_line) const
 {
-	return idea::get_modifier_string(domain, single_line);
+	std::string str = idea::get_modifier_string(domain, single_line);
+
+	for (const auto &[trait, count] : this->get_character()->get_game_data()->get_trait_counts()) {
+		if (!single_line) {
+			if (!str.empty()) {
+				str += "\n\n";
+			}
+
+			str += string::highlight(trait->get_name(this->get_character()->get_species(), this->get_character()->get_gender()));
+		}
+
+		if (trait->get_modifier() != nullptr) {
+			if (single_line) {
+				if (!str.empty()) {
+					str += ", ";
+				}
+			} else {
+				str += "\n";
+			}
+
+			str += single_line ? trait->get_patron_deity_modifier()->get_single_line_string(domain) : trait->get_patron_deity_modifier()->get_string(domain, 1, 1);
+		}
+	}
+
+	return str;
 }
 
 QString deity::get_modifier_qstring(const metternich::domain *domain, const bool single_line) const

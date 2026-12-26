@@ -103,6 +103,10 @@ void trait::process_gsml_scope(const gsml_data &scope)
 			modifier->process_gsml_data(child_scope);
 			this->scaled_office_modifiers[office] = std::move(modifier);
 		});
+	} else if (tag == "patron_deity_modifier") {
+		auto modifier = std::make_unique<metternich::modifier<const domain>>();
+		modifier->process_gsml_data(scope);
+		this->patron_deity_modifier = std::move(modifier);
 	} else if (tag == "military_unit_modifier") {
 		auto modifier = std::make_unique<metternich::modifier<military_unit>>();
 		modifier->process_gsml_data(scope);
