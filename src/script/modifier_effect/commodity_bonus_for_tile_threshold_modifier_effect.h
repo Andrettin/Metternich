@@ -33,9 +33,9 @@ public:
 		}
 
 		if constexpr (std::is_same_v<scope_type, const domain>) {
-			scope->get_economy()->change_commodity_bonus_for_tile_threshold(this->commodity, (this->value * multiplier).to_int(), this->threshold);
+			scope->get_economy()->change_commodity_bonus_for_tile_threshold(this->commodity, this->threshold, (this->value * multiplier).to_int());
 		} else {
-			scope->get_game_data()->change_commodity_bonus_for_tile_threshold(this->commodity, (this->value * multiplier).to_int(), this->threshold);
+			scope->get_game_data()->change_commodity_bonus_for_tile_threshold(this->commodity, this->threshold, (this->value * multiplier).to_int());
 		}
 	}
 
