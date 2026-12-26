@@ -1,6 +1,9 @@
 sun_god = {
 	name = "Sun God"
 	icon = research
+	variant_names = {
+		female = "Sun Goddess"
+	}
 	types = {
 		divine_trait
 		patron_deity_trait
