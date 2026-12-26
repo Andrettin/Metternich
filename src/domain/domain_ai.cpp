@@ -11,10 +11,8 @@
 #include "domain/domain_government.h"
 #include "domain/domain_military.h"
 #include "domain/institution.h"
-#include "domain/institution_type.h"
 #include "domain/journal_entry.h"
 #include "domain/law.h"
-#include "domain/law_group.h"
 #include "domain/office.h"
 #include "game/decision.h"
 #include "infrastructure/building_slot.h"
@@ -187,7 +185,7 @@ void domain_ai::check_idea_appointment(const idea *idea)
 	const metternich::idea *current_appointed_idea = domain_government->get_appointed_idea(idea->get_idea_slot());
 	const metternich::idea *current_idea = current_appointed_idea != nullptr ? current_appointed_idea : domain_government->get_idea(idea->get_idea_slot());
 
-	if (current_idea != nullptr && domain_government->can_appoint_idea(current_idea)) {
+	if (current_idea != nullptr && domain_government->can_gain_idea(current_idea)) {
 		const decimillesimal_int current_idea_ai_chance = current_idea->calculate_ai_chance(this->domain);
 		if (ai_chance <= current_idea_ai_chance) {
 			//do not enact an idea if the AI chance for it is not greater than the AI chance for the current idea, if the current idea would still be a selectable option for the domain even if it were not already enacted
