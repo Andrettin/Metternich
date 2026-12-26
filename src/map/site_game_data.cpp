@@ -2319,11 +2319,11 @@ void site_game_data::set_population_capacity_level(const decimillesimal_int &cap
 		return;
 	}
 
-	this->change_population_capacity(-(this->get_population_capacity_level() * population_defines::get()->get_base_population_size()).to_int64());
+	this->change_base_population_capacity(-(this->get_population_capacity_level() * population_defines::get()->get_base_population_size()).to_int64());
 
 	this->population_capacity_level = capacity_level;
 
-	this->change_population_capacity((this->get_population_capacity_level() * population_defines::get()->get_base_population_size()).to_int64());
+	this->change_base_population_capacity((this->get_population_capacity_level() * population_defines::get()->get_base_population_size()).to_int64());
 }
 
 void site_game_data::set_base_population_capacity(const int64_t capacity)
