@@ -1,6 +1,7 @@
 #pragma once
 
 #include "character/character.h"
+#include "religion/deity.h"
 #include "religion/divine_domain.h"
 #include "script/condition/condition.h"
 #include "util/vector_util.h"

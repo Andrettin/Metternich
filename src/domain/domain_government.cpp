@@ -220,11 +220,6 @@ QVariantList domain_government::get_laws_qvariant_list() const
 	return archimedes::map::to_qvariant_list(laws);
 }
 
-bool domain_government::has_law(const law *law) const
-{
-	return this->get_idea(law->get_group()) == law;
-}
-
 bool domain_government::can_have_law(const metternich::law *law, const bool check_technology) const
 {
 	if (check_technology && law->get_required_technology() != nullptr && !this->domain->get_technology()->has_technology(law->get_required_technology())) {
@@ -329,11 +324,6 @@ std::vector<const institution *> domain_government::get_available_institutions(c
 QVariantList domain_government::get_available_institutions_qvariant_list(const metternich::institution_type *institution_type) const
 {
 	return container::to_qvariant_list(this->get_available_institutions(institution_type));
-}
-
-bool domain_government::has_institution(const institution *institution) const
-{
-	return this->get_idea(institution->get_type()) == institution;
 }
 
 bool domain_government::can_have_institution(const institution *institution, const bool check_technology) const
@@ -514,6 +504,11 @@ QCoro::Task<void> domain_government::set_idea(const idea_slot *idea_slot, const 
 	if (game::get()->is_running()) {
 		emit ideas_changed();
 	}
+}
+
+bool domain_government::has_idea(const idea *idea) const
+{
+	return this->get_idea(idea->get_idea_slot()) == idea;
 }
 
 bool domain_government::can_have_idea(const idea *idea, const bool check_technology) const
