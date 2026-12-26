@@ -340,6 +340,7 @@ hermes = { #Source: Jenny March, "Dictionary of Classical Mythology", 2014, pp. 
 	name = "Hermes"
 	pantheon = olympian
 	divine_level = 15
+	slot = economy_deity
 	religions = {
 		hellenic
 	}
@@ -361,6 +362,9 @@ hermes = { #Source: Jenny March, "Dictionary of Classical Mythology", 2014, pp. 
 	traits = {
 		extra_divine_domain_good
 		extra_divine_domain_luck
+	}
+	modifier = {
+		trade_efficiency = 15
 	}
 	character = {
 		monster_type = trumpet_archon

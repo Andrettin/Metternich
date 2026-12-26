@@ -285,6 +285,7 @@ shamash = {
 	name = "Shamash"
 	pantheon = mesopotamian
 	divine_rank = intermediate_deity
+	slot = economy_deity
 	religions = {
 		chaldean
 	}
@@ -302,6 +303,9 @@ shamash = {
 			#traveler
 		}
 	}
+	modifier = {
+		trade_efficiency = 15
+	}
 	character = {
 		species = human
 		character_class = aristocrat
@@ -316,6 +320,7 @@ sin = {
 	name = "Sin"
 	pantheon = mesopotamian
 	divine_rank = intermediate_deity
+	slot = fertility_deity
 	religions = {
 		chaldean
 	}
@@ -333,6 +338,9 @@ sin = {
 			character_class = mage #defensive magic
 			#oracle
 		}
+	}
+	modifier = {
+		population_capacity_modifier = 10
 	}
 	character = {
 		species = human

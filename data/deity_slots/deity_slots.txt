@@ -2,6 +2,10 @@ major_deity = {
 	name = "Major Deity"
 }
 
+culture_deity = {
+	name = "Culture Deity"
+}
+
 economy_deity = {
 	name = "Economy Deity"
 }

@@ -214,6 +214,7 @@ kotar = {
 	name = "Kotar" #also known as Kotar-wa-Khasis
 	pantheon = canaanite
 	divine_rank = lesser_deity
+	slot = culture_deity
 	religions = {
 		canaanite
 	}
@@ -228,6 +229,9 @@ kotar = {
 			character_class = cleric #so that this deity can have clerics
 			character_class = warrior
 		}
+	}
+	modifier = {
+		research_speed_modifier = 5
 	}
 	character = {
 		species = human
