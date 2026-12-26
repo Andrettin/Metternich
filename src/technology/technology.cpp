@@ -877,7 +877,7 @@ std::string technology::get_effects_string(const domain *domain) const
 			str += "\n";
 		}
 
-		str += std::format("Enables {} {}", idea->get_name(), string::lowered(idea->get_idea_type_name(domain)));
+		str += std::format("Enables {} {}", idea->get_name_for_domain(domain), string::lowered(idea->get_idea_type_name(domain)));
 	}
 
 	const std::vector<const institution *> disabled_institutions = this->get_disabled_institutions_for_domain(domain);
