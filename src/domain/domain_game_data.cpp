@@ -1486,9 +1486,9 @@ QCoro::Task<void> domain_game_data::on_province_gained(const province *province,
 
 	this->change_tile_terrain_count(province_game_data->get_terrain(), static_cast<int>(province->get_map_data()->get_tile_indices().size() - province->get_map_data()->get_sites().size()) * multiplier);
 
-	for (const auto &[commodity, threshold_map] : this->get_economy()->get_commodity_bonuses_for_tile_thresholds()) {
+	for (const auto &[commodity, threshold_map] : this->get_economy()->get_commodity_bonuses_for_holding_thresholds()) {
 		for (const auto &[threshold, value] : threshold_map) {
-			province_game_data->change_commodity_bonus_for_tile_threshold(commodity, threshold, value * multiplier);
+			province_game_data->change_commodity_bonus_for_holding_threshold(commodity, threshold, value * multiplier);
 		}
 	}
 }

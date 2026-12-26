@@ -21,7 +21,7 @@
 #include "script/modifier_effect/challenge_rating_modifier_effect.h"
 #include "script/modifier_effect/character_stat_modifier_effect.h"
 #include "script/modifier_effect/commodity_bonus_modifier_effect.h"
-#include "script/modifier_effect/commodity_bonus_for_tile_threshold_modifier_effect.h"
+#include "script/modifier_effect/commodity_bonus_for_holding_threshold_modifier_effect.h"
 #include "script/modifier_effect/commodity_bonus_per_building_modifier_effect.h"
 #include "script/modifier_effect/commodity_bonus_per_holding_modifier_effect.h"
 #include "script/modifier_effect/commodity_bonus_per_population_modifier_effect.h"
@@ -319,7 +319,7 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 	}
 
 	if constexpr (std::is_same_v<scope_type, const domain> || std::is_same_v<scope_type, const province>) {
-		static const std::string commodity_bonus_for_tile_threshold_suffix = "_bonus_for_tile_threshold";
+		static const std::string commodity_bonus_for_holding_threshold_suffix = "_bonus_for_holding_threshold";
 
 		if (key == "administrative_efficiency") {
 			return std::make_unique<administrative_efficiency_modifier_effect<scope_type>>(value);
@@ -329,11 +329,11 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<taxation_efficiency_modifier_effect<scope_type>>(value);
 		} else if (key == "technology_spread_modifier") {
 			return std::make_unique<technology_spread_modifier_effect<scope_type>>(value);
-		} else if (key.ends_with(commodity_bonus_for_tile_threshold_suffix)) {
-			const size_t commodity_identifier_size = key.size() - commodity_bonus_for_tile_threshold_suffix.size();
+		} else if (key.ends_with(commodity_bonus_for_holding_threshold_suffix)) {
+			const size_t commodity_identifier_size = key.size() - commodity_bonus_for_holding_threshold_suffix.size();
 			const commodity *commodity = commodity::get(key.substr(0, commodity_identifier_size));
 
-			return std::make_unique<commodity_bonus_for_tile_threshold_modifier_effect<scope_type>>(commodity, value);
+			return std::make_unique<commodity_bonus_for_holding_threshold_modifier_effect<scope_type>>(commodity, value);
 		} else if (key.ends_with(bonus_suffix) && population_type::try_get(key.substr(0, key.size() - bonus_suffix.size())) != nullptr) {
 			const population_type *population_type = population_type::get(key.substr(0, key.size() - bonus_suffix.size()));
 

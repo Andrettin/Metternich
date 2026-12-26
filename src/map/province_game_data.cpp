@@ -178,8 +178,8 @@ void province_game_data::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->military_unit_recruitment_counts);
 	} else if (tag == "local_commodity_outputs") {
 		scope.to_map(this->local_commodity_outputs);
-	} else if (tag == "commodity_bonuses_for_tile_thresholds") {
-		scope.to_map(this->commodity_bonuses_for_tile_thresholds);
+	} else if (tag == "commodity_bonuses_for_holding_thresholds") {
+		scope.to_map(this->commodity_bonuses_for_holding_thresholds);
 	} else if (tag == "taxes_by_holding") {
 		scope.to_map(this->taxes_by_holding);
 	} else if (tag == "technology_category_spread_modifiers") {
@@ -310,8 +310,8 @@ gsml_data province_game_data::to_gsml_data() const
 		data.add_child(gsml_data::from_map(this->local_commodity_outputs, "local_commodity_outputs"));
 	}
 
-	if (!this->commodity_bonuses_for_tile_thresholds.empty()) {
-		data.add_child(gsml_data::from_map(this->commodity_bonuses_for_tile_thresholds, "commodity_bonuses_for_tile_thresholds"));
+	if (!this->commodity_bonuses_for_holding_thresholds.empty()) {
+		data.add_child(gsml_data::from_map(this->commodity_bonuses_for_holding_thresholds, "commodity_bonuses_for_holding_thresholds"));
 	}
 
 	if (!this->taxes_by_holding.empty()) {
@@ -2843,34 +2843,34 @@ void province_game_data::on_commodity_throughput_modifier_changed(const commodit
 	this->calculate_site_commodity_output(commodity);
 }
 
-const std::map<int, int> &province_game_data::get_commodity_bonus_for_tile_threshold_map(const commodity *commodity) const
+const std::map<int, int> &province_game_data::get_commodity_bonus_for_holding_threshold_map(const commodity *commodity) const
 {
 	static const std::map<int, int> empty_map;
-	return archimedes::map::get_or_default(this->commodity_bonuses_for_tile_thresholds, commodity, empty_map);
+	return archimedes::map::get_or_default(this->commodity_bonuses_for_holding_thresholds, commodity, empty_map);
 }
 
-int province_game_data::get_commodity_bonus_for_tile_threshold(const commodity *commodity, const int threshold) const
+int province_game_data::get_commodity_bonus_for_holding_threshold(const commodity *commodity, const int threshold) const
 {
-	const std::map<int, int> &threshold_map = this->get_commodity_bonus_for_tile_threshold_map(commodity);
+	const std::map<int, int> &threshold_map = this->get_commodity_bonus_for_holding_threshold_map(commodity);
 	return archimedes::map::get_or_default(threshold_map, threshold);
 }
 
-void province_game_data::set_commodity_bonus_for_tile_threshold(const commodity *commodity, const int threshold, const int value)
+void province_game_data::set_commodity_bonus_for_holding_threshold(const commodity *commodity, const int threshold, const int value)
 {
-	const int old_value = this->get_commodity_bonus_for_tile_threshold(commodity, threshold);
+	const int old_value = this->get_commodity_bonus_for_holding_threshold(commodity, threshold);
 
 	if (value == old_value) {
 		return;
 	}
 
 	if (value == 0) {
-		this->commodity_bonuses_for_tile_thresholds[commodity].erase(threshold);
+		this->commodity_bonuses_for_holding_thresholds[commodity].erase(threshold);
 
-		if (this->commodity_bonuses_for_tile_thresholds[commodity].empty()) {
-			this->commodity_bonuses_for_tile_thresholds.erase(commodity);
+		if (this->commodity_bonuses_for_holding_thresholds[commodity].empty()) {
+			this->commodity_bonuses_for_holding_thresholds.erase(commodity);
 		}
 	} else {
-		this->commodity_bonuses_for_tile_thresholds[commodity][threshold] = value;
+		this->commodity_bonuses_for_holding_thresholds[commodity][threshold] = value;
 	}
 
 	this->calculate_site_commodity_output(commodity);

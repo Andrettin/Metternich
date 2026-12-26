@@ -134,8 +134,8 @@ void domain_economy::process_gsml_scope(const gsml_data &scope)
 		scope.to_map(this->capital_commodity_output_modifiers);
 	} else if (tag == "building_commodity_bonuses") {
 		scope.to_map(this->building_commodity_bonuses);
-	} else if (tag == "commodity_bonuses_for_tile_thresholds") {
-		scope.to_map(this->commodity_bonuses_for_tile_thresholds);
+	} else if (tag == "commodity_bonuses_for_holding_thresholds") {
+		scope.to_map(this->commodity_bonuses_for_holding_thresholds);
 	} else if (tag == "commodity_bonuses_per_population") {
 		scope.to_map(this->commodity_bonuses_per_population);
 	} else if (tag == "holding_commodity_bonuses") {
@@ -219,8 +219,8 @@ gsml_data domain_economy::to_gsml_data() const
 		data.add_child(gsml_data::from_map(this->building_commodity_bonuses, "building_commodity_bonuses"));
 	}
 
-	if (!this->commodity_bonuses_for_tile_thresholds.empty()) {
-		data.add_child(gsml_data::from_map(this->commodity_bonuses_for_tile_thresholds, "commodity_bonuses_for_tile_thresholds"));
+	if (!this->commodity_bonuses_for_holding_thresholds.empty()) {
+		data.add_child(gsml_data::from_map(this->commodity_bonuses_for_holding_thresholds, "commodity_bonuses_for_holding_thresholds"));
 	}
 
 	if (!this->commodity_bonuses_per_population.empty()) {
@@ -1673,37 +1673,37 @@ void domain_economy::change_building_commodity_bonus(const building_type *buildi
 	}
 }
 
-int domain_economy::get_commodity_bonus_for_tile_threshold(const commodity *commodity, const int threshold) const
+int domain_economy::get_commodity_bonus_for_holding_threshold(const commodity *commodity, const int threshold) const
 {
-	const auto find_iterator = this->commodity_bonuses_for_tile_thresholds.find(commodity);
+	const auto find_iterator = this->commodity_bonuses_for_holding_thresholds.find(commodity);
 
-	if (find_iterator != this->commodity_bonuses_for_tile_thresholds.end()) {
+	if (find_iterator != this->commodity_bonuses_for_holding_thresholds.end()) {
 		return archimedes::map::get_or_default(find_iterator->second, threshold);
 	}
 
 	return 0;
 }
 
-void domain_economy::set_commodity_bonus_for_tile_threshold(const commodity *commodity, const int threshold, const int value)
+void domain_economy::set_commodity_bonus_for_holding_threshold(const commodity *commodity, const int threshold, const int value)
 {
-	const int old_value = this->get_commodity_bonus_for_tile_threshold(commodity, threshold);
+	const int old_value = this->get_commodity_bonus_for_holding_threshold(commodity, threshold);
 
 	if (value == old_value) {
 		return;
 	}
 
 	if (value == 0) {
-		this->commodity_bonuses_for_tile_thresholds[commodity].erase(threshold);
+		this->commodity_bonuses_for_holding_thresholds[commodity].erase(threshold);
 
-		if (this->commodity_bonuses_for_tile_thresholds[commodity].empty()) {
-			this->commodity_bonuses_for_tile_thresholds.erase(commodity);
+		if (this->commodity_bonuses_for_holding_thresholds[commodity].empty()) {
+			this->commodity_bonuses_for_holding_thresholds.erase(commodity);
 		}
 	} else {
-		this->commodity_bonuses_for_tile_thresholds[commodity][threshold] = value;
+		this->commodity_bonuses_for_holding_thresholds[commodity][threshold] = value;
 	}
 
 	for (const province *province : this->get_game_data()->get_provinces()) {
-		province->get_game_data()->change_commodity_bonus_for_tile_threshold(commodity, threshold, value - old_value);
+		province->get_game_data()->change_commodity_bonus_for_holding_threshold(commodity, threshold, value - old_value);
 	}
 }
 

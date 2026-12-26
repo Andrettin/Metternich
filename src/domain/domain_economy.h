@@ -496,17 +496,17 @@ public:
 	int get_building_commodity_bonus(const commodity *commodity, const building_type *building) const;
 	void change_building_commodity_bonus(const building_type *building, const commodity *commodity, const int change);
 
-	const commodity_map<std::map<int, int>> &get_commodity_bonuses_for_tile_thresholds() const
+	const commodity_map<std::map<int, int>> &get_commodity_bonuses_for_holding_thresholds() const
 	{
-		return this->commodity_bonuses_for_tile_thresholds;
+		return this->commodity_bonuses_for_holding_thresholds;
 	}
 
-	int get_commodity_bonus_for_tile_threshold(const commodity *commodity, const int threshold) const;
-	void set_commodity_bonus_for_tile_threshold(const commodity *commodity, const int threshold, const int value);
+	int get_commodity_bonus_for_holding_threshold(const commodity *commodity, const int threshold) const;
+	void set_commodity_bonus_for_holding_threshold(const commodity *commodity, const int threshold, const int value);
 
-	void change_commodity_bonus_for_tile_threshold(const commodity *commodity, const int threshold, const int value)
+	void change_commodity_bonus_for_holding_threshold(const commodity *commodity, const int threshold, const int value)
 	{
-		this->set_commodity_bonus_for_tile_threshold(commodity, threshold, this->get_commodity_bonus_for_tile_threshold(commodity, threshold) + value);
+		this->set_commodity_bonus_for_holding_threshold(commodity, threshold, this->get_commodity_bonus_for_holding_threshold(commodity, threshold) + value);
 	}
 
 	const commodity_map<centesimal_int> &get_commodity_bonuses_per_population() const
@@ -594,7 +594,7 @@ private:
 	int toll_rate = 0;
 	commodity_map<centesimal_int> capital_commodity_output_modifiers;
 	building_type_map<commodity_map<int>> building_commodity_bonuses;
-	commodity_map<std::map<int, int>> commodity_bonuses_for_tile_thresholds;
+	commodity_map<std::map<int, int>> commodity_bonuses_for_holding_thresholds;
 	commodity_map<centesimal_int> commodity_bonuses_per_population;
 	commodity_map<centesimal_int> holding_commodity_bonuses;
 	commodity_map<centesimal_int> capital_commodity_bonuses;

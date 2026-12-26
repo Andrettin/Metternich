@@ -10,10 +10,10 @@
 namespace metternich {
 
 template <typename scope_type>
-class commodity_bonus_for_tile_threshold_modifier_effect final : public modifier_effect<scope_type>
+class commodity_bonus_for_holding_threshold_modifier_effect final : public modifier_effect<scope_type>
 {
 public:
-	explicit commodity_bonus_for_tile_threshold_modifier_effect(const metternich::commodity *commodity, const std::string &value)
+	explicit commodity_bonus_for_holding_threshold_modifier_effect(const metternich::commodity *commodity, const std::string &value)
 		: commodity(commodity)
 	{
 		this->threshold = std::stoi(value);
@@ -22,7 +22,7 @@ public:
 
 	virtual const std::string &get_identifier() const override
 	{
-		static const std::string identifier = "commodity_bonus_for_tile_threshold";
+		static const std::string identifier = "commodity_bonus_for_holding_threshold";
 		return identifier;
 	}
 
@@ -33,9 +33,9 @@ public:
 		}
 
 		if constexpr (std::is_same_v<scope_type, const domain>) {
-			scope->get_economy()->change_commodity_bonus_for_tile_threshold(this->commodity, this->threshold, (this->value * multiplier).to_int());
+			scope->get_economy()->change_commodity_bonus_for_holding_threshold(this->commodity, this->threshold, (this->value * multiplier).to_int());
 		} else {
-			scope->get_game_data()->change_commodity_bonus_for_tile_threshold(this->commodity, this->threshold, (this->value * multiplier).to_int());
+			scope->get_game_data()->change_commodity_bonus_for_holding_threshold(this->commodity, this->threshold, (this->value * multiplier).to_int());
 		}
 	}
 

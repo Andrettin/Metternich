@@ -2928,7 +2928,7 @@ void site_game_data::calculate_commodity_outputs()
 	const province *province = this->get_province();
 	if (province != nullptr) {
 		for (auto &[commodity, output] : outputs) {
-			for (const auto &[threshold, bonus] : province->get_game_data()->get_commodity_bonus_for_tile_threshold_map(commodity)) {
+			for (const auto &[threshold, bonus] : province->get_game_data()->get_commodity_bonus_for_holding_threshold_map(commodity)) {
 				if (output >= threshold) {
 					output += bonus;
 				}

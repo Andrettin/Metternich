@@ -12,7 +12,7 @@ sun_god = {
 		major_divine_domain = sun
 	}
 	patron_deity_modifier = {
-		fruit_bonus_for_tile_threshold = 1 #bananas/citrus
-		grain_bonus_for_tile_threshold = 1 #wheat
+		fruit_bonus_for_holding_threshold = 1 #bananas/citrus
+		grain_bonus_for_holding_threshold = 1 #wheat
 	}
 }

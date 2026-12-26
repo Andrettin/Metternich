@@ -12,6 +12,6 @@ colossus = {
 		}
 	}
 	province_modifier = {
-		trade_bonus_for_tile_threshold = 1
+		trade_bonus_for_holding_threshold = 1
 	}
 }

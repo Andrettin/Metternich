@@ -501,18 +501,18 @@ public:
 	virtual void on_throughput_modifier_changed() override;
 	virtual void on_commodity_throughput_modifier_changed(const commodity *commodity) override;
 
-	const commodity_map<std::map<int, int>> &get_commodity_bonuses_for_tile_thresholds() const
+	const commodity_map<std::map<int, int>> &get_commodity_bonuses_for_holding_thresholds() const
 	{
-		return this->commodity_bonuses_for_tile_thresholds;
+		return this->commodity_bonuses_for_holding_thresholds;
 	}
 
-	const std::map<int, int> &get_commodity_bonus_for_tile_threshold_map(const commodity *commodity) const;
-	int get_commodity_bonus_for_tile_threshold(const commodity *commodity, const int threshold) const;
-	void set_commodity_bonus_for_tile_threshold(const commodity *commodity, const int threshold, const int value);
+	const std::map<int, int> &get_commodity_bonus_for_holding_threshold_map(const commodity *commodity) const;
+	int get_commodity_bonus_for_holding_threshold(const commodity *commodity, const int threshold) const;
+	void set_commodity_bonus_for_holding_threshold(const commodity *commodity, const int threshold, const int value);
 
-	void change_commodity_bonus_for_tile_threshold(const commodity *commodity, const int threshold, const int value)
+	void change_commodity_bonus_for_holding_threshold(const commodity *commodity, const int threshold, const int value)
 	{
-		this->set_commodity_bonus_for_tile_threshold(commodity, threshold, this->get_commodity_bonus_for_tile_threshold(commodity, threshold) + value);
+		this->set_commodity_bonus_for_holding_threshold(commodity, threshold, this->get_commodity_bonus_for_holding_threshold(commodity, threshold) + value);
 	}
 
 	int get_administrative_efficiency() const;
@@ -674,7 +674,7 @@ private:
 	military_unit_type_map<int> military_unit_recruitment_counts;
 	std::vector<civilian_unit *> civilian_units;
 	commodity_map<decimillesimal_int> local_commodity_outputs;
-	commodity_map<std::map<int, int>> commodity_bonuses_for_tile_thresholds;
+	commodity_map<std::map<int, int>> commodity_bonuses_for_holding_thresholds;
 	decimillesimal_int province_level_taxation; //taxation from the province level
 	site_map<decimillesimal_int> taxes_by_holding; //taxes paid to different holdings in the province
 	decimillesimal_int tolls; //tolls paid to the province's owner
