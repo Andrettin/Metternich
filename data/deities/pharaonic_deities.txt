@@ -338,6 +338,7 @@ ra = { #Source: Claude Traunecker, "Os Deuses do Egito", 1992, pp. 41, 104.
 	name = "Ra"
 	pantheon = pharaonic
 	divine_rank = greater_deity
+	slot = major_deity
 	religions = {
 		kemetic
 	}
