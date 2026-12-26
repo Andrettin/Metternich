@@ -11,7 +11,7 @@ DialogBase {
 	readonly property int content_height: cancel_button.y + cancel_button.height + 8 * scale_factor
 	
 	property var deity_slot: null
-	readonly property string deity_slot_name: deity_slot ? deity_slot.name : ""
+	readonly property string deity_slot_name: deity_slot ? deity_slot.get_slot_name_qstring(metternich.game.player_domain) : ""
 	readonly property var deities: deity_slot ? metternich.game.player_domain.game_data.government.get_available_deities_qvariant_list(deity_slot) : []
 	
 	SmallText {

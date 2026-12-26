@@ -9,6 +9,7 @@
 #include "engine_interface.h"
 #include "game/game.h"
 #include "religion/deity.h"
+#include "religion/religion.h"
 #include "ui/portrait.h"
 #include "util/container_util.h"
 #include "util/string_util.h"
@@ -22,6 +23,15 @@ void deity_slot::check() const
 	}
 
 	named_data_entry::check();
+}
+
+std::string deity_slot::get_slot_name(const domain *domain) const
+{
+	std::string slot_name = this->get_name();
+	if (domain != nullptr && domain->get_game_data()->get_religion() != nullptr) {
+		string::replace(slot_name, "Deity", domain->get_game_data()->get_religion()->get_deity_name());
+	}
+	return slot_name;
 }
 
 const std::vector<const deity *> &deity_slot::get_deities() const

@@ -35,6 +35,13 @@ public:
 		return named_data_entry::get_identifier();
 	}
 
+	std::string get_slot_name(const domain *domain) const;
+
+	Q_INVOKABLE QString get_slot_name_qstring(const metternich::domain *domain) const
+	{
+		return QString::fromStdString(this->get_slot_name(domain));
+	}
+
 	const std::vector<const deity *> &get_deities() const;
 	QVariantList get_deities_qvariant_list() const;
 	void add_deity(const deity *deity);
