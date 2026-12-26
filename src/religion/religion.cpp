@@ -63,6 +63,15 @@ void religion::check() const
 	assert_throw(this->get_color().isValid());
 }
 
+const std::string &religion::get_deity_name() const
+{
+	if (!religion_base::get_deity_name().empty()) {
+		return religion_base::get_deity_name();
+	}
+
+	return this->get_group()->get_deity_name();
+}
+
 bool religion::can_grant_spell(const spell *spell) const
 {
 	assert_throw(spell->get_level() != -1);

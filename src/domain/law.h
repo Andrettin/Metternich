@@ -40,8 +40,10 @@ public:
 	virtual void initialize() override;
 	virtual void check() const override;
 
-	virtual std::string_view get_idea_type_name() const override
+	virtual std::string_view get_idea_type_name(const domain *domain) const override
 	{
+		Q_UNUSED(domain);
+
 		return "Law";
 	}
 

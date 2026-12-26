@@ -613,8 +613,8 @@ void technology::add_enabled_idea(const idea *idea)
 	this->enabled_ideas.push_back(idea);
 
 	std::sort(this->enabled_ideas.begin(), this->enabled_ideas.end(), [](const metternich::idea *lhs, const metternich::idea *rhs) {
-		if (lhs->get_idea_type_name() != rhs->get_idea_type_name()) {
-			return lhs->get_idea_type_name() < rhs->get_idea_type_name();
+		if (lhs->get_idea_type_name(nullptr) != rhs->get_idea_type_name(nullptr)) {
+			return lhs->get_idea_type_name(nullptr) < rhs->get_idea_type_name(nullptr);
 		}
 
 		return lhs->get_identifier() < rhs->get_identifier();
@@ -877,7 +877,7 @@ std::string technology::get_effects_string(const domain *domain) const
 			str += "\n";
 		}
 
-		str += std::format("Enables {} {}", idea->get_name(), string::lowered(idea->get_idea_type_name()));
+		str += std::format("Enables {} {}", idea->get_name(), string::lowered(idea->get_idea_type_name(domain)));
 	}
 
 	const std::vector<const institution *> disabled_institutions = this->get_disabled_institutions_for_domain(domain);

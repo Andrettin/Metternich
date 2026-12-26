@@ -12,6 +12,7 @@
 #include "culture/culture.h"
 #include "database/data_entry_container.h"
 #include "domain/domain.h"
+#include "domain/domain_game_data.h"
 #include "economy/employment_type.h"
 #include "religion/deity_slot.h"
 #include "religion/divine_domain.h"
@@ -153,6 +154,15 @@ void deity::check() const
 	idea::check();
 
 	named_data_entry::check();
+}
+
+std::string_view deity::get_idea_type_name(const domain *domain) const
+{
+	if (domain != nullptr && domain->get_game_data()->get_religion() != nullptr) {
+		return domain->get_game_data()->get_religion()->get_deity_name();
+	}
+
+	return "Deity";
 }
 
 const std::string &deity::get_cultural_name(const culture_base *culture) const

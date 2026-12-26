@@ -19,6 +19,7 @@ class religion_base : public named_data_entry
 	Q_OBJECT
 
 	Q_PROPERTY(bool monotheistic READ is_monotheistic WRITE set_monotheistic NOTIFY changed)
+	Q_PROPERTY(std::string deity_name MEMBER deity_name NOTIFY changed)
 
 public:
 	using government_variant = std::variant<const government_type *, const government_group *>;
@@ -41,6 +42,11 @@ public:
 		this->monotheistic = value;
 	}
 
+	const std::string &get_deity_name() const
+	{
+		return this->deity_name;
+	}
+
 	const std::string &get_title_name(const government_type *government_type, const domain_tier tier) const;
 	const std::string &get_office_title_name(const office *office, const government_type *government_type, const domain_tier tier, const gender gender) const;
 
@@ -48,7 +54,8 @@ signals:
 	void changed();
 
 private:
-	bool monotheistic = false; //monotheistic religions call deities with a lower rank than overdeity saints instead
+	bool monotheistic = false;
+	std::string deity_name; //name for deities with a lower rank than overdeity (e.g. saints)
 	title_name_map title_names;
 	office_title_name_map office_title_names;
 };

@@ -37,7 +37,7 @@ public:
 	void initialize();
 	void check() const;
 
-	virtual std::string_view get_idea_type_name() const = 0;
+	virtual std::string_view get_idea_type_name(const domain *domain) const = 0;
 
 	virtual const std::string &get_identifier() const = 0;
 	virtual const std::string &get_name() const = 0;

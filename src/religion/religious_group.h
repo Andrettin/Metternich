@@ -17,6 +17,16 @@ public:
 	explicit religious_group(const std::string &identifier) : religion_base(identifier)
 	{
 	}
+
+	const std::string &get_deity_name() const
+	{
+		if (!religion_base::get_deity_name().empty()) {
+			return religion_base::get_deity_name();
+		}
+
+		static const std::string deity_name = "Deity";
+		return deity_name;
+	}
 };
 
 }

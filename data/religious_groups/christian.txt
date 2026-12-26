@@ -1,6 +1,7 @@
 christian = {
 	name = "Christian"
 	monotheistic = true
+	deity_name = "Saint"
 	title_names = {
 		theocracy = {
 			barony = "Parish"

@@ -56,6 +56,8 @@ public:
 		return this->icon;
 	}
 
+	const std::string &get_deity_name() const;
+
 	const std::vector<const divine_domain *> &get_major_divine_domains() const
 	{
 		return this->major_divine_domains;

@@ -1,4 +1,5 @@
 muslim = {
 	name = "Muslim"
 	monotheistic = true
+	deity_name = "Saint"
 }

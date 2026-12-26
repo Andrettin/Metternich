@@ -57,10 +57,7 @@ public:
 	virtual void initialize() override;
 	virtual void check() const override;
 
-	virtual std::string_view get_idea_type_name() const override
-	{
-		return "Deity";
-	}
+	virtual std::string_view get_idea_type_name(const domain *domain) const override;
 
 	virtual const std::string &get_identifier() const override
 	{
