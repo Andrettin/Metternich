@@ -280,7 +280,7 @@ QCoro::Task<void> domain_economy::do_production()
 			assert_throw(commodity->is_storable());
 
 			const decimillesimal_int monthly_recovery = decimillesimal_int(storage_capacity) * (100 + this->get_commodity_output_modifier(commodity)) / 100 / 120;
-			const int64_t recovery_per_turn = std::max<int64_t>((monthly_recovery * game::get()->get_current_months_per_turn()).to_int64(), 1);
+			const int64_t recovery_per_turn = std::max<int64_t>((monthly_recovery * game::get()->get_current_months_per_turn()).to_rounded_int64(), 1);
 			this->change_stored_commodity(commodity, decimillesimal_int(recovery_per_turn));
 		}
 
