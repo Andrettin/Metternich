@@ -149,7 +149,7 @@ Item {
 								text: law.name
 								tristate: true
 								checkState: law === current_law ? Qt.Checked : (law === appointed_law ? Qt.PartiallyChecked : Qt.Unchecked)
-								visible: domain_government.laws.length > 0 && domain_government.can_have_law(law)
+								visible: domain_government.laws.length > 0 && domain_government.can_have_law(law, true)
 								nextCheckState: function() {
 									if (law === current_law) {
 										return Qt.Checked

@@ -67,7 +67,7 @@ public:
 
 	QVariantList get_laws_qvariant_list() const;
 	bool has_law(const law *law) const;
-	Q_INVOKABLE bool can_have_law(const metternich::law *law) const;
+	Q_INVOKABLE bool can_have_law(const metternich::law *law, const bool check_technology) const;
 	bool can_gain_law(const law *law, std::string *ungainable_reason = nullptr) const;
 	Q_INVOKABLE QString can_gain_law_qstring(const metternich::law *law) const;
 
@@ -77,7 +77,7 @@ public:
 	std::vector<const institution *> get_available_institutions(const institution_type *institution_type) const;
 	Q_INVOKABLE QVariantList get_available_institutions_qvariant_list(const metternich::institution_type *institution_type) const;
 	bool has_institution(const institution *institution) const;
-	bool can_have_institution(const metternich::institution *institution) const;
+	bool can_have_institution(const metternich::institution *institution, const bool check_technology) const;
 	[[nodiscard]] QCoro::Task<void> check_institutions();
 
 	const institution *get_ruling_party() const;
@@ -85,7 +85,7 @@ public:
 
 	std::vector<const deity *> get_available_deities(const deity_slot *deity_slot) const;
 	Q_INVOKABLE QVariantList get_available_deities_qvariant_list(const metternich::deity_slot *deity_slot) const;
-	bool can_have_deity(const deity *deity) const;
+	bool can_have_deity(const deity *deity, const bool check_technology) const;
 	[[nodiscard]] QCoro::Task<void> check_deities();
 
 	const idea_slot_map<const idea *> &get_ideas() const
@@ -97,6 +97,7 @@ public:
 	const idea *get_idea(const idea_slot *idea_slot) const;
 	Q_INVOKABLE const QObject *get_idea_qobject(const QObject *idea_slot) const;
 	[[nodiscard]] QCoro::Task<void> set_idea(const idea_slot *idea_slot, const idea *idea);
+	bool can_have_idea(const idea *idea, const bool check_technology) const;
 	bool can_gain_idea(const idea *idea) const;
 	[[nodiscard]] QCoro::Task<void> gain_idea(const idea *idea);
 

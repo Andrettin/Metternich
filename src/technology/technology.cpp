@@ -8,6 +8,7 @@
 #include "domain/domain.h"
 #include "domain/domain_economy.h"
 #include "domain/domain_game_data.h"
+#include "domain/domain_government.h"
 #include "domain/domain_technology.h"
 #include "domain/government_type.h"
 #include "domain/idea.h"
@@ -625,7 +626,7 @@ std::vector<const idea *> technology::get_enabled_ideas_for_domain(const domain 
 	std::vector<const idea *> ideas;
 
 	for (const idea *idea : this->get_enabled_ideas()) {
-		if (idea->get_conditions() != nullptr && !idea->get_conditions()->check(domain)) {
+		if (!domain->get_government()->can_have_idea(idea, false)) {
 			continue;
 		}
 
@@ -649,7 +650,7 @@ std::vector<const institution *> technology::get_disabled_institutions_for_domai
 	std::vector<const institution *> institutions;
 
 	for (const institution *institution : this->get_disabled_institutions()) {
-		if (institution->get_conditions() != nullptr && !institution->get_conditions()->check(domain)) {
+		if (!domain->get_government()->can_have_idea(institution, false)) {
 			continue;
 		}
 

@@ -225,9 +225,9 @@ bool domain_government::has_law(const law *law) const
 	return this->get_idea(law->get_group()) == law;
 }
 
-bool domain_government::can_have_law(const metternich::law *law) const
+bool domain_government::can_have_law(const metternich::law *law, const bool check_technology) const
 {
-	if (law->get_required_technology() != nullptr && !this->domain->get_technology()->has_technology(law->get_required_technology())) {
+	if (check_technology && law->get_required_technology() != nullptr && !this->domain->get_technology()->has_technology(law->get_required_technology())) {
 		return false;
 	}
 
@@ -240,7 +240,7 @@ bool domain_government::can_have_law(const metternich::law *law) const
 
 bool domain_government::can_gain_law(const law *law, std::string *ungainable_reason) const
 {
-	if (!this->can_have_law(law)) {
+	if (!this->can_have_law(law, true)) {
 		return false;
 	}
 
@@ -280,19 +280,19 @@ int domain_government::get_total_law_cost_modifier() const
 QCoro::Task<void> domain_government::check_laws()
 {
 	for (const law_group *law_group : law_group::get_all()) {
-		if (this->get_idea(law_group) != nullptr && !this->can_have_law(static_cast<const law *>(this->get_idea(law_group)))) {
+		if (this->get_idea(law_group) != nullptr && !this->can_have_law(static_cast<const law *>(this->get_idea(law_group)), true)) {
 			co_await this->set_idea(law_group, nullptr);
 		}
 
 		if (this->get_idea(law_group) == nullptr) {
 			const law *government_type_default_law = this->get_game_data()->get_government_type()->get_default_law(law_group);
-			if (government_type_default_law != nullptr && this->can_have_law(government_type_default_law)) {
+			if (government_type_default_law != nullptr && this->can_have_law(government_type_default_law, true)) {
 				co_await this->set_idea(law_group, government_type_default_law);
 			}
 		}
 
 		if (this->get_idea(law_group) == nullptr) {
-			if (this->can_have_law(law_group->get_default_law())) {
+			if (this->can_have_law(law_group->get_default_law(), true)) {
 				co_await this->set_idea(law_group, law_group->get_default_law());
 			}
 		}
@@ -300,7 +300,7 @@ QCoro::Task<void> domain_government::check_laws()
 		if (this->get_idea(law_group) == nullptr) {
 			std::vector<const law *> potential_laws;
 			for (const metternich::law *group_law : law_group->get_laws()) {
-				if (this->can_have_law(group_law)) {
+				if (this->can_have_law(group_law, true)) {
 					potential_laws.push_back(group_law);
 				}
 			}
@@ -316,7 +316,7 @@ std::vector<const institution *> domain_government::get_available_institutions(c
 	std::vector<const institution *> potential_institutions;
 
 	for (const institution *institution : institution_type->get_institutions()) {
-		if (!this->can_have_institution(institution)) {
+		if (!this->can_have_institution(institution, true)) {
 			continue;
 		}
 
@@ -336,18 +336,20 @@ bool domain_government::has_institution(const institution *institution) const
 	return this->get_idea(institution->get_type()) == institution;
 }
 
-bool domain_government::can_have_institution(const institution *institution) const
+bool domain_government::can_have_institution(const institution *institution, const bool check_technology) const
 {
-	if (institution->get_required_technology() != nullptr && !this->domain->get_technology()->has_technology(institution->get_required_technology())) {
-		return false;
-	}
+	if (check_technology) {
+		if (institution->get_required_technology() != nullptr && !this->domain->get_technology()->has_technology(institution->get_required_technology())) {
+			return false;
+		}
 
-	if (institution->get_obsolescence_technology() != nullptr && this->domain->get_technology()->has_technology(institution->get_obsolescence_technology())) {
-		return false;
-	}
+		if (institution->get_obsolescence_technology() != nullptr && this->domain->get_technology()->has_technology(institution->get_obsolescence_technology())) {
+			return false;
+		}
 
-	if (institution->get_ideology() != nullptr && institution->get_ideology()->get_required_technology() != nullptr && !this->domain->get_technology()->has_technology(institution->get_ideology()->get_required_technology())) {
-		return false;
+		if (institution->get_ideology() != nullptr && institution->get_ideology()->get_required_technology() != nullptr && !this->domain->get_technology()->has_technology(institution->get_ideology()->get_required_technology())) {
+			return false;
+		}
 	}
 
 	if (institution->get_conditions() != nullptr && !institution->get_conditions()->check(this->domain)) {
@@ -355,7 +357,7 @@ bool domain_government::can_have_institution(const institution *institution) con
 	}
 
 	for (const institution_trait *trait : institution->get_traits()) {
-		if (trait->get_required_technology() != nullptr && !this->domain->get_technology()->has_technology(trait->get_required_technology())) {
+		if (check_technology && trait->get_required_technology() != nullptr && !this->domain->get_technology()->has_technology(trait->get_required_technology())) {
 			return false;
 		}
 
@@ -370,14 +372,14 @@ bool domain_government::can_have_institution(const institution *institution) con
 QCoro::Task<void> domain_government::check_institutions()
 {
 	for (const institution_type *institution_type : institution_type::get_all()) {
-		if (this->get_idea(institution_type) != nullptr && !this->can_have_institution(static_cast<const institution *>(this->get_idea(institution_type)))) {
+		if (this->get_idea(institution_type) != nullptr && !this->can_have_institution(static_cast<const institution *>(this->get_idea(institution_type)), true)) {
 			co_await this->set_idea(institution_type, nullptr);
 		}
 
 		if (this->get_idea(institution_type) == nullptr) {
 			std::vector<const institution *> potential_institutions;
 			for (const metternich::institution *type_institution : institution_type->get_institutions()) {
-				if (this->can_have_institution(type_institution)) {
+				if (this->can_have_institution(type_institution, true)) {
 					potential_institutions.push_back(type_institution);
 				}
 			}
@@ -408,7 +410,7 @@ std::vector<const deity *> domain_government::get_available_deities(const deity_
 	std::vector<const deity *> potential_deities;
 
 	for (const deity *deity : deity_slot->get_deities()) {
-		if (!this->can_have_deity(deity)) {
+		if (!this->can_have_deity(deity, true)) {
 			continue;
 		}
 
@@ -423,13 +425,13 @@ QVariantList domain_government::get_available_deities_qvariant_list(const metter
 	return container::to_qvariant_list(this->get_available_deities(deity_slot));
 }
 
-bool domain_government::can_have_deity(const deity *deity) const
+bool domain_government::can_have_deity(const deity *deity, const bool check_technology) const
 {
 	if (!vector::contains(deity->get_religions(), this->get_game_data()->get_religion())) {
 		return false;
 	}
 
-	if (deity->get_required_technology() != nullptr && !this->domain->get_technology()->has_technology(deity->get_required_technology())) {
+	if (check_technology && deity->get_required_technology() != nullptr && !this->domain->get_technology()->has_technology(deity->get_required_technology())) {
 		return false;
 	}
 
@@ -443,14 +445,14 @@ bool domain_government::can_have_deity(const deity *deity) const
 QCoro::Task<void> domain_government::check_deities()
 {
 	for (const deity_slot *deity_slot : deity_slot::get_all()) {
-		if (this->get_idea(deity_slot) != nullptr && !this->can_have_deity(static_cast<const deity *>(this->get_idea(deity_slot)))) {
+		if (this->get_idea(deity_slot) != nullptr && !this->can_have_deity(static_cast<const deity *>(this->get_idea(deity_slot)), true)) {
 			co_await this->set_idea(deity_slot, nullptr);
 		}
 
 		if (this->get_idea(deity_slot) == nullptr) {
 			std::vector<const deity *> potential_deities;
 			for (const metternich::deity *slot_deity : deity_slot->get_deities()) {
-				if (this->can_have_deity(slot_deity)) {
+				if (this->can_have_deity(slot_deity, true)) {
 					potential_deities.push_back(slot_deity);
 				}
 			}
@@ -514,17 +516,26 @@ QCoro::Task<void> domain_government::set_idea(const idea_slot *idea_slot, const 
 	}
 }
 
-bool domain_government::can_gain_idea(const idea *idea) const
+bool domain_government::can_have_idea(const idea *idea, const bool check_technology) const
 {
 	if (const deity *deity = dynamic_cast<const metternich::deity *>(idea)) {
-		return this->can_have_deity(deity);
+		return this->can_have_deity(deity, check_technology);
 	} else if (const institution *institution = dynamic_cast<const metternich::institution *>(idea)) {
-		return this->can_have_institution(institution);
+		return this->can_have_institution(institution, check_technology);
 	} else if (const law *law = dynamic_cast<const metternich::law *>(idea)) {
-		return this->can_gain_law(law);
+		return this->can_have_law(law, check_technology);
 	} else {
 		assert_throw(false);
 		return false;
+	}
+}
+
+bool domain_government::can_gain_idea(const idea *idea) const
+{
+	if (const law *law = dynamic_cast<const metternich::law *>(idea)) {
+		return this->can_gain_law(law);
+	} else {
+		return this->can_have_idea(idea, true);
 	}
 }
 
