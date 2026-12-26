@@ -46,6 +46,17 @@ bool employment_capacity_type::is_mining() const
 	return false;
 }
 
+bool employment_capacity_type::is_soldiering() const
+{
+	for (const employment_type *employment_type : this->get_employment_types()) {
+		if (employment_type->get_output_commodity() != nullptr && employment_type->get_output_commodity()->is_army_manpower()) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
 }
 
 #include "moc_employment_capacity_type.cpp"

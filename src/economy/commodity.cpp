@@ -125,6 +125,10 @@ void commodity::initialize()
 		this->required_technology->add_enabled_commodity(this);
 	}
 
+	if (this->is_army_manpower()) {
+		this->manpower = true;
+	}
+
 	if (this->is_provincial()) {
 		this->local = true;
 	}

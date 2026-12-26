@@ -33,6 +33,7 @@ public:
 
 	bool is_agricultural() const;
 	bool is_mining() const;
+	bool is_soldiering() const;
 
 signals:
 	void changed();

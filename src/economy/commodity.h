@@ -37,6 +37,7 @@ class commodity final : public named_data_entry, public data_type<commodity>
 	Q_PROPERTY(metternich::luxury_type luxury_type MEMBER luxury_type READ get_luxury_type NOTIFY changed)
 	Q_PROPERTY(bool abstract MEMBER abstract READ is_abstract NOTIFY changed)
 	Q_PROPERTY(bool manpower MEMBER manpower READ is_manpower NOTIFY changed)
+	Q_PROPERTY(bool army_manpower MEMBER army_manpower READ is_army_manpower NOTIFY changed)
 	Q_PROPERTY(bool agricultural MEMBER agricultural READ is_agricultural NOTIFY changed)
 	Q_PROPERTY(bool mineral MEMBER mineral READ is_mineral NOTIFY changed)
 	Q_PROPERTY(bool industrial MEMBER industrial READ is_industrial NOTIFY changed)
@@ -128,6 +129,11 @@ public:
 	bool is_manpower() const
 	{
 		return this->manpower;
+	}
+
+	bool is_army_manpower() const
+	{
+		return this->army_manpower;
 	}
 
 	bool is_agricultural() const
@@ -239,6 +245,7 @@ private:
 	metternich::luxury_type luxury_type{};
 	bool abstract = false;
 	bool manpower = false; //whether this is some form of manpower, used for recruiting units
+	bool army_manpower = false;
 	bool agricultural = false; //benefits from farming efficiency gains
 	bool mineral = false; //benefits from mining efficiency gains
 	bool industrial = false; //benefits from industrial efficiency gains

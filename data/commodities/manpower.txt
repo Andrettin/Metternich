@@ -4,7 +4,7 @@ light_infantry = {
 	icon = saber
 	tiny_icon = alliance
 	abstract = true
-	manpower = true
+	army_manpower = true
 	special_storage_capacity = true
 }
 
@@ -14,7 +14,7 @@ heavy_infantry = {
 	icon = heater_shield
 	tiny_icon = alliance
 	abstract = true
-	manpower = true
+	army_manpower = true
 	special_storage_capacity = true
 }
 
@@ -24,7 +24,7 @@ pikemen = {
 	icon = heater_shield
 	tiny_icon = alliance
 	abstract = true
-	manpower = true
+	army_manpower = true
 	special_storage_capacity = true
 }
 
@@ -34,7 +34,7 @@ archers = {
 	icon = bow
 	tiny_icon = alliance
 	abstract = true
-	manpower = true
+	army_manpower = true
 	special_storage_capacity = true
 }
 
@@ -44,7 +44,7 @@ light_cavalry = {
 	icon = saber
 	tiny_icon = alliance
 	abstract = true
-	manpower = true
+	army_manpower = true
 	special_storage_capacity = true
 }
 
@@ -54,7 +54,7 @@ heavy_cavalry = {
 	icon = heater_shield
 	tiny_icon = alliance
 	abstract = true
-	manpower = true
+	army_manpower = true
 	special_storage_capacity = true
 }
 
@@ -64,7 +64,7 @@ manpower = {
 	icon = labor
 	tiny_icon = alliance
 	abstract = true
-	manpower = true
+	army_manpower = true
 	special_storage_capacity = true
 }
 

@@ -48,6 +48,7 @@ freyja = { #Source: Peter Buchholz, "Perspectives for Historical Research in Ger
 		extra_divine_domain_charm
 	}
 	modifier = {
+		soldiering_employment_capacity_modifier = 10
 		taxation_efficiency = 10
 	}
 	character = {

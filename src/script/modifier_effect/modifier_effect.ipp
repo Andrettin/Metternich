@@ -89,6 +89,7 @@
 #include "script/modifier_effect/ship_stat_modifier_effect.h"
 #include "script/modifier_effect/site_attribute_modifier_effect.h"
 #include "script/modifier_effect/skill_training_modifier_effect.h"
+#include "script/modifier_effect/soldiering_employment_capacity_modifier_effect.h"
 #include "script/modifier_effect/species_armor_class_bonus_modifier_effect.h"
 #include "script/modifier_effect/spell_modifier_effect.h"
 #include "script/modifier_effect/storage_capacity_modifier_effect.h"
@@ -362,6 +363,8 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<population_capacity_modifier_modifier_effect<scope_type>>(value);
 		} else if (key == "resource_output_modifier") {
 			return std::make_unique<resource_output_modifier_effect<scope_type>>(value);
+		} else if (key == "soldiering_employment_capacity_modifier") {
+			return std::make_unique<soldiering_employment_capacity_modifier_effect<scope_type>>(value);
 		} else if (key == "throughput_modifier") {
 			return std::make_unique<throughput_modifier_effect<scope_type>>(value);
 		} else if (key == "trade_efficiency") {
