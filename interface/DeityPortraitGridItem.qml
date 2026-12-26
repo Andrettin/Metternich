@@ -21,18 +21,18 @@ PortraitGridItem {
 	onEntered: {
 		if (appointed_deity !== null) {
 			status_text = "Appointing " + appointed_deity.get_cultural_name_qstring(metternich.game.player_domain.game_data.culture) + " as " + deity_slot.get_slot_name_qstring(metternich.game.player_domain)
-			right_status_text = appointed_deity.get_modifier_qstring(domain, true)
+			middle_right_status_text = appointed_deity.get_modifier_qstring(domain, true)
 		} else if (deity !== null) {
 			status_text = deity_slot.get_slot_name_qstring(metternich.game.player_domain) + ": " + deity.get_cultural_name_qstring(metternich.game.player_domain.game_data.culture)
-			right_status_text = deity.get_modifier_qstring(domain, true)
+			middle_right_status_text = deity.get_modifier_qstring(domain, true)
 		} else {
 			status_text = deity_slot.get_slot_name_qstring(metternich.game.player_domain) + " Slot"
-			right_status_text = ""
+			middle_right_status_text = ""
 		}
 	}
 	
 	onExited: {
 		status_text = ""
-		right_status_text = ""
+		middle_right_status_text = ""
 	}
 }

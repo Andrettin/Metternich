@@ -48,6 +48,14 @@ Rectangle {
 	}
 	
 	SmallText {
+		id: middle_right_status_label
+		text: (typeof middle_right_status_text !== 'undefined') ? middle_right_status_text : ""
+		anchors.bottom: left_status_label.bottom
+		anchors.left: left_status_label.left
+		anchors.leftMargin: 240 * scale_factor + 8 * scale_factor
+	}
+	
+	SmallText {
 		id: right_status_label
 		text: right_status_text ? right_status_text : ""
 		anchors.bottom: left_status_label.bottom

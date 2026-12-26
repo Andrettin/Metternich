@@ -21,6 +21,7 @@ Item {
 	readonly property var ruler: domain_government ? domain_government.ruler : null
 	property string status_text: ""
 	property string middle_status_text: ""
+	property string middle_right_status_text: ""
 	property string right_status_text: ""
 	property bool show_buttons: true
 	
