@@ -44,7 +44,7 @@ public:
 		Q_UNUSED(scope);
 
 		if (this->threshold > 1) {
-			return std::format("{} per {}+ {}-Producing Holding {}", this->commodity->get_name(), this->threshold, this->commodity->get_name());
+			return std::format("{} per {}+ {}-Producing Holding", this->commodity->get_name(), this->threshold, this->commodity->get_name());
 		} else {
 			return std::format("{} per {}-Producing Holding", this->commodity->get_name(), this->commodity->get_name());
 		}
