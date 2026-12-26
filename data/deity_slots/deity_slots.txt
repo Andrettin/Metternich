@@ -13,3 +13,7 @@ economy_deity = {
 fertility_deity = {
 	name = "Fertility Deity"
 }
+
+war_deity = {
+	name = "War Deity"
+}

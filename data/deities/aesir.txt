@@ -309,6 +309,7 @@ tyr = { #Source: Kevin Crossley-Holland, "The Norse Myths", 1980, pp. 34-36, 251
 	name = "Tyr" #"Týr"; Old Norse name of the god; Source: Peter Buchholz, "Perspectives for Historical Research in Germanic Religion", 1968, p. 115.
 	pantheon = aesir
 	divine_level = 15
+	slot = war_deity
 	religions = {
 		asatru
 	}
@@ -326,6 +327,9 @@ tyr = { #Source: Kevin Crossley-Holland, "The Norse Myths", 1980, pp. 34-36, 251
 	traits = {
 		divine_weapon_focus_heavy_blades
 		#divine_weapon_specialization_heavy_blades
+	}
+	modifier = {
+		sailors_output_modifier = 10
 	}
 	character = {
 		species = human
