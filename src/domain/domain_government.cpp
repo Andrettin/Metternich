@@ -656,7 +656,7 @@ QCoro::Task<void> domain_government::check_ideas(const bool process_appointments
 				if (this->domain == game::get()->get_player_domain()) {
 					const portrait *interior_minister_portrait = this->get_interior_minister_portrait();
 
-					engine_interface::get()->add_notification(std::format("{} Unavailable", idea->get_name()), interior_minister_portrait, std::format("{}, {}{} has unfortunately become unavailable for us.", this->get_game_data()->get_form_of_address(), idea->has_definite_article() ? "the " : "", idea->get_name()));
+					engine_interface::get()->add_notification(std::format("{} Unavailable", idea->get_name_for_domain(this->domain)), interior_minister_portrait, std::format("{}, {}{} has unfortunately become unavailable for us.", this->get_game_data()->get_form_of_address(), idea->has_definite_article() ? "the " : "", idea->get_name_for_domain(this->domain)));
 				}
 			}
 

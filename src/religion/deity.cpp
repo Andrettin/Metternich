@@ -132,7 +132,7 @@ void deity::check() const
 	}
 
 	if (this->get_religions().empty()) {
-		throw std::runtime_error(std::format("Deity \"{}\" is not worshiped by any religions.", this->get_identifier()));
+		throw std::runtime_error(std::format("Deity \"{}\" is not worshiped by any religion.", this->get_identifier()));
 	}
 
 	if (this->get_divine_level() == 0) {
@@ -184,6 +184,15 @@ const std::string &deity::get_cultural_name(const culture_base *culture) const
 QString deity::get_cultural_name_qstring(const culture *culture) const
 {
 	return QString::fromStdString(this->get_cultural_name(culture));
+}
+
+const std::string &deity::get_name_for_domain(const domain *domain) const
+{
+	if (domain != nullptr && domain->get_game_data()->get_culture() != nullptr) {
+		return this->get_cultural_name(domain->get_game_data()->get_culture());
+	}
+
+	return this->get_name();
 }
 
 divine_rank deity::get_divine_rank() const

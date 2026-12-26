@@ -71,6 +71,7 @@ public:
 
 	const std::string &get_cultural_name(const culture_base *culture) const;
 	Q_INVOKABLE QString get_cultural_name_qstring(const metternich::culture *culture) const;
+	const std::string &get_name_for_domain(const domain *domain) const override;
 
 	const metternich::pantheon *get_pantheon() const
 	{
