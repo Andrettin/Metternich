@@ -1805,6 +1805,7 @@ QCoro::Task<void> game::on_setup_finished()
 		co_await domain_game_data->check_tier();
 		co_await domain_game_data->check_culture();
 		co_await domain_game_data->check_religion();
+		co_await domain_government->check_deities();
 
 		for (const province *province : domain_game_data->get_provinces()) {
 			for (const site *site : province->get_game_data()->get_holding_sites()) {

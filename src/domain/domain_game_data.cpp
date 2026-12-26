@@ -1073,6 +1073,8 @@ QCoro::Task<void> domain_game_data::set_religion(const metternich::religion *rel
 	}
 
 	if (game::get()->is_running()) {
+		co_await this->get_government()->check_deities();
+
 		emit religion_changed();
 	}
 }
