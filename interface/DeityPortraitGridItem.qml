@@ -20,10 +20,10 @@ PortraitGridItem {
 	
 	onEntered: {
 		if (appointed_deity !== null) {
-			status_text = "Appointing " + appointed_deity.name + " as " + deity_slot.name
+			status_text = "Appointing " + appointed_deity.get_cultural_name_qstring(metternich.game.player_domain.game_data.culture) + " as " + deity_slot.name
 			right_status_text = appointed_deity.get_modifier_qstring(domain, true)
 		} else if (deity !== null) {
-			status_text = deity_slot.name + ": " + deity.name
+			status_text = deity_slot.name + ": " + deity.get_cultural_name_qstring(metternich.game.player_domain.game_data.culture)
 			right_status_text = deity.get_modifier_qstring(domain, true)
 		} else {
 			status_text = deity_slot.name + " Slot"
