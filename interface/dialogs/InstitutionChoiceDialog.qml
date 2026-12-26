@@ -49,7 +49,7 @@ DialogBase {
 				readonly property string tooltip_string: modifier_string
 				
 				onClicked: {
-					if (metternich.game.player_domain.game_data.government.can_appoint_idea_qobject(institution)) {
+					if (metternich.game.player_domain.game_data.government.can_appoint_idea_qobject(institution) || institution === metternich.game.player_domain.game_data.government.get_idea_qobject(institution_type)) {
 						metternich.game.player_domain.game_data.government.appoint_idea_qobject(institution)
 						dialog.close()
 					} else {
