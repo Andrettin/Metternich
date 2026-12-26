@@ -293,7 +293,7 @@ void character_data_model::reset_model()
 			}
 
 			if (character_game_data->get_patron_deity() != nullptr) {
-				auto row = std::make_unique<character_data_row>(std::format("Patron {}:", this->character->get_religion()->get_deity_name()), character_game_data->get_patron_deity()->get_name());
+				auto row = std::make_unique<character_data_row>(std::format("Patron {}:", this->character->get_religion()->get_deity_name()), character_game_data->get_patron_deity()->get_cultural_name(this->character->get_culture()));
 
 				std::string tooltip = "Divine Domains: ";
 				bool first = true;
