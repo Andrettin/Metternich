@@ -3441,7 +3441,7 @@ QCoro::Task<void> character_game_data::on_trait_gained(const trait *trait, const
 		assert_throw(vector::contains(this->character->get_deity()->get_major_domains(), trait->get_divine_domain()));
 	}
 
-	if (trait->get_patron_deity_modifier() != nullptr && this->character->get_deity() != nullptr) {
+	if (trait->get_patron_deity_modifier() != nullptr && this->character->get_deity() != nullptr && this->character->get_deity()->get_slot() != nullptr) {
 		for (const metternich::domain *domain : game::get()->get_domains()) {
 			if (domain->get_government()->has_idea(this->character->get_deity())) {
 				co_await trait->get_patron_deity_modifier()->apply(domain, multiplier);

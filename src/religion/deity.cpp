@@ -247,7 +247,7 @@ QCoro::Task<void> deity::apply_modifier(const domain *domain, const int multipli
 
 	for (const auto &[trait, count] : this->get_character()->get_game_data()->get_trait_counts()) {
 		if (trait->get_patron_deity_modifier() != nullptr) {
-			co_await trait->get_patron_deity_modifier()->apply(domain, multiplier);
+			co_await trait->get_patron_deity_modifier()->apply(domain, multiplier * (trait->is_unlimited() ? count : 1));
 		}
 	}
 }
