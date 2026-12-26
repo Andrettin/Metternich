@@ -30,7 +30,6 @@
 #include "map/site.h"
 #include "map/site_game_data.h"
 #include "map/terrain_type.h"
-#include "religion/deity.h"
 #include "religion/religion.h"
 #include "religion/religious_group.h"
 #include "script/condition/and_condition.h"
@@ -352,7 +351,6 @@ void technology::check() const
 		&& this->get_enabled_buildings().empty()
 		&& this->get_enabled_civilian_units().empty()
 		&& this->get_enabled_commodities().empty()
-		&& this->get_enabled_deities().empty()
 		&& this->get_enabled_employment_types().empty()
 		&& this->get_enabled_government_types().empty()
 		&& this->get_enabled_ideas().empty()
@@ -670,36 +668,6 @@ void technology::add_enabled_institution_trait(const institution_trait *trait)
 	});
 }
 
-std::vector<const deity *> technology::get_enabled_deities_for_domain(const domain *domain) const
-{
-	std::vector<const deity *> deities;
-
-	for (const deity *deity : this->get_enabled_deities()) {
-		if (deity->get_conditions() != nullptr && !deity->get_conditions()->check(domain)) {
-			continue;
-		}
-
-		deities.push_back(deity);
-	}
-
-	return deities;
-}
-
-std::vector<const deity *> technology::get_disabled_deities_for_domain(const domain *domain) const
-{
-	std::vector<const deity *> deities;
-
-	for (const deity *deity : this->get_disabled_deities()) {
-		if (deity->get_conditions() != nullptr && !deity->get_conditions()->check(domain)) {
-			continue;
-		}
-
-		deities.push_back(deity);
-	}
-
-	return deities;
-}
-
 commodity_map<decimillesimal_int> technology::get_shared_commodities_for_domain(const domain *domain) const
 {
 	commodity_map<decimillesimal_int> commodities = this->get_shared_commodities();
@@ -927,24 +895,6 @@ std::string technology::get_effects_string(const domain *domain) const
 		}
 
 		str += std::format("Enables {} {}", trait->get_name(), trait->get_policy() != nullptr ? "policy" : "institutions");
-	}
-
-	const std::vector<const deity *> enabled_deities = this->get_enabled_deities_for_domain(domain);
-	for (const deity *deity : enabled_deities) {
-		if (!str.empty()) {
-			str += "\n";
-		}
-
-		str += std::format("Enables {} deity", deity->get_name());
-	}
-
-	const std::vector<const deity *> disabled_deities = this->get_disabled_deities_for_domain(domain);
-	for (const deity *deity : disabled_deities) {
-		if (!str.empty()) {
-			str += "\n";
-		}
-
-		str += std::format("Obsoletes {} deity", deity->get_name());
 	}
 
 	const std::vector<const employment_type *> &enabled_employment_types = this->get_enabled_employment_types();

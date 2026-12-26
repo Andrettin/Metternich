@@ -25,7 +25,6 @@ class civilian_unit_type;
 class commodity;
 class cultural_group;
 class culture;
-class deity;
 class domain;
 class employment_type;
 class government_type;
@@ -405,30 +404,6 @@ public:
 
 	void add_enabled_institution_trait(const institution_trait *trait);
 
-	const std::vector<const deity *> &get_enabled_deities() const
-	{
-		return this->enabled_deities;
-	}
-
-	std::vector<const deity *> get_enabled_deities_for_domain(const domain *domain) const;
-
-	void add_enabled_deity(const deity *deity)
-	{
-		this->enabled_deities.push_back(deity);
-	}
-
-	const std::vector<const deity *> &get_disabled_deities() const
-	{
-		return this->disabled_deities;
-	}
-
-	std::vector<const deity *> get_disabled_deities_for_domain(const domain *domain) const;
-
-	void add_disabled_deity(const deity *deity)
-	{
-		this->disabled_deities.push_back(deity);
-	}
-
 	const std::vector<const employment_type *> &get_enabled_employment_types() const
 	{
 		return this->enabled_employment_types;
@@ -590,8 +565,6 @@ private:
 	std::vector<const idea *> enabled_ideas;
 	std::vector<const institution *> disabled_institutions;
 	std::vector<const institution_trait *> enabled_institution_traits;
-	std::vector<const deity *> enabled_deities; //FIXME: either remove this, or add a required technology field for deities
-	std::vector<const deity *> disabled_deities; //FIXME: either remove this, or add an obsolescence technology field for deities
 	std::vector<const employment_type *> enabled_employment_types;
 	std::vector<const item_type *> enabled_item_types;
 	std::vector<const spell *> enabled_spells;
