@@ -718,23 +718,7 @@ QCoro::Task<void> character_game_data::apply_species_and_class(const int level, 
 	}
 
 	if (this->is_deity()) {
-		for (int i = 1; i <= this->character->get_deity()->get_divine_level(); ++i) {
-			co_await this->on_divine_rank_gained(i, 1);
-		}
-
-		int base_major_divine_domain_count = static_cast<int>(this->character->get_deity()->get_major_domains().size());
-
-		for (const auto &[trait, count] : this->get_trait_counts()) {
-			if (trait->get_divine_domain() != nullptr) {
-				assert_throw(vector::contains(this->character->get_deity()->get_major_domains(), trait->get_divine_domain()));
-				--base_major_divine_domain_count;
-			}
-		}
-
-		if (base_major_divine_domain_count > deity::base_deity_major_domains) {
-			const int major_domain_count = static_cast<int>(this->character->get_deity()->get_major_domains().size());
-			throw std::runtime_error(std::format("Deity \"{}\" has {} major domains, but its base major domains and traits only provide access to {} of them.", this->character->get_deity()->get_identifier(), major_domain_count, major_domain_count - (base_major_divine_domain_count - deity::base_deity_major_domains)));
-		}
+		co_await this->apply_divinity();
 	}
 
 	if (character_class != nullptr) {
@@ -1104,9 +1088,6 @@ QCoro::Task<void> character_game_data::apply_history(const QDate &start_date)
 	co_await this->set_character_class(this->character->get_character_class());
 
 	this->set_target_traits(character_history->get_traits());
-	if (this->is_deity()) {
-		vector::merge(this->target_traits, this->character->get_deity()->get_traits());
-	}
 
 	const int level = std::max(character_history->get_level(), 1);
 	co_await this->apply_species_and_class(level, true);
@@ -1453,9 +1434,7 @@ QCoro::Task<void> character_game_data::die()
 	}
 
 	if (this->is_deity() && this->character->get_deity()->is_apotheotic()) {
-		for (int i = 1; i <= this->character->get_deity()->get_divine_level(); ++i) {
-			co_await this->on_divine_rank_gained(i, 1);
-		}
+		co_await this->apply_divinity();
 	}
 }
 
@@ -2199,6 +2178,31 @@ bool character_game_data::is_deity() const
 		return this->is_dead();
 	} else {
 		return true;
+	}
+}
+
+QCoro::Task<void> character_game_data::apply_divinity()
+{
+	assert_throw(this->is_deity());
+
+	vector::merge(this->target_traits, this->character->get_deity()->get_traits());
+
+	for (int i = 1; i <= this->character->get_deity()->get_divine_level(); ++i) {
+		co_await this->on_divine_rank_gained(i, 1);
+	}
+
+	int base_major_divine_domain_count = static_cast<int>(this->character->get_deity()->get_major_domains().size());
+
+	for (const auto &[trait, count] : this->get_trait_counts()) {
+		if (trait->get_divine_domain() != nullptr) {
+			assert_throw(vector::contains(this->character->get_deity()->get_major_domains(), trait->get_divine_domain()));
+			--base_major_divine_domain_count;
+		}
+	}
+
+	if (base_major_divine_domain_count > deity::base_deity_major_domains) {
+		const int major_domain_count = static_cast<int>(this->character->get_deity()->get_major_domains().size());
+		throw std::runtime_error(std::format("Deity \"{}\" has {} major domains, but its base major domains and traits only provide access to {} of them.", this->character->get_deity()->get_identifier(), major_domain_count, major_domain_count - (base_major_divine_domain_count - deity::base_deity_major_domains)));
 	}
 }
 

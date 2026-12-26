@@ -326,6 +326,7 @@ public:
 
 	[[nodiscard]] QCoro::Task<void> on_mythic_tier_gained(const int affected_tier, const int multiplier);
 	bool is_deity() const;
+	[[nodiscard]] QCoro::Task<void> apply_divinity();
 	[[nodiscard]] QCoro::Task<void> on_divine_rank_gained(const int affected_rank, const int multiplier);
 
 	const metternich::bloodline *get_bloodline() const
