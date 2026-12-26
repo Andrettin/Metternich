@@ -277,7 +277,8 @@ std::string deity::get_modifier_string(const domain *domain, const bool single_l
 			str += "\n";
 		}
 
-		str += single_line ? trait->get_patron_deity_modifier()->get_single_line_string(domain) : trait->get_patron_deity_modifier()->get_string(domain, 1, 1);
+		const int multiplier = trait->is_unlimited() ? count : 1;
+		str += single_line ? trait->get_patron_deity_modifier()->get_single_line_string(domain, multiplier) : trait->get_patron_deity_modifier()->get_string(domain, multiplier, 1);
 	}
 
 	return str;
