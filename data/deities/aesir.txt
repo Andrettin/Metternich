@@ -329,7 +329,10 @@ tyr = { #Source: Kevin Crossley-Holland, "The Norse Myths", 1980, pp. 34-36, 251
 		#divine_weapon_specialization_heavy_blades
 	}
 	modifier = {
-		sailors_output_modifier = 10
+		employment_capacity_modifier = {
+			capacity_type = sailing
+			modifier = 10
+		}
 	}
 	character = {
 		species = human
