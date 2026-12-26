@@ -969,6 +969,7 @@ set(script_modifier_effect_HDRS
 	src/script/modifier_effect/leader_cost_modifier_effect.h
 	src/script/modifier_effect/level_adjustment_modifier_effect.h
 	src/script/modifier_effect/maintenance_modifier_effect.h
+	src/script/modifier_effect/manpower_recovery_modifier_effect.h
 	src/script/modifier_effect/max_current_researches_modifier_effect.h
 	src/script/modifier_effect/max_level_modifier_effect.h
 	src/script/modifier_effect/merchant_ship_stat_modifier_effect.h
