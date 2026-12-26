@@ -23,6 +23,8 @@
 #include "map/province_game_data.h"
 #include "map/site.h"
 #include "map/site_game_data.h"
+#include "religion/deity.h"
+#include "religion/religion.h"
 #include "script/factor.h"
 #include "technology/technology.h"
 #include "unit/military_unit.h"
@@ -163,6 +165,12 @@ void domain_ai::appoint_ideas()
 {
 	for (const institution *institution : institution::get_all()) {
 		this->check_idea_appointment(institution);
+	}
+
+	if (this->get_game_data()->get_religion() != nullptr) {
+		for (const deity *deity : this->get_game_data()->get_religion()->get_deities()) {
+			this->check_idea_appointment(deity);
+		}
 	}
 
 	for (const law *law : law::get_all()) {
