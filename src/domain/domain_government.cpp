@@ -429,6 +429,11 @@ bool domain_government::can_have_deity(const deity *deity, const bool check_tech
 		return false;
 	}
 
+	//check if e.g. the deity is an apotheotic character who has already gone through apotheosis
+	if (!deity->get_character()->get_game_data()->is_deity()) {
+		return false;
+	}
+
 	return true;
 }
 
