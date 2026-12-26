@@ -34,7 +34,7 @@ public:
 			return false;
 		}
 
-		return domain->get_government()->has_law(this->law);
+		return domain->get_government()->has_idea(this->law);
 	}
 
 	virtual std::string get_assignment_string(const size_t indent) const override
