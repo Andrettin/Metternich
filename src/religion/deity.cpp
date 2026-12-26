@@ -257,6 +257,10 @@ std::string deity::get_modifier_string(const domain *domain, const bool single_l
 	std::string str = idea::get_modifier_string(domain, single_line);
 
 	for (const auto &[trait, count] : this->get_character()->get_game_data()->get_trait_counts()) {
+		if (trait->get_patron_deity_modifier() == nullptr) {
+			continue;
+		}
+
 		if (!single_line) {
 			if (!str.empty()) {
 				str += "\n\n";
@@ -265,17 +269,15 @@ std::string deity::get_modifier_string(const domain *domain, const bool single_l
 			str += string::highlight(trait->get_name(this->get_character()->get_species(), this->get_character()->get_gender()));
 		}
 
-		if (trait->get_modifier() != nullptr) {
-			if (single_line) {
-				if (!str.empty()) {
-					str += ", ";
-				}
-			} else {
-				str += "\n";
+		if (single_line) {
+			if (!str.empty()) {
+				str += ", ";
 			}
-
-			str += single_line ? trait->get_patron_deity_modifier()->get_single_line_string(domain) : trait->get_patron_deity_modifier()->get_string(domain, 1, 1);
+		} else {
+			str += "\n";
 		}
+
+		str += single_line ? trait->get_patron_deity_modifier()->get_single_line_string(domain) : trait->get_patron_deity_modifier()->get_string(domain, 1, 1);
 	}
 
 	return str;
