@@ -169,6 +169,10 @@ void domain_ai::appoint_ideas()
 
 	if (this->get_game_data()->get_religion() != nullptr) {
 		for (const deity *deity : this->get_game_data()->get_religion()->get_deities()) {
+			if (deity->get_slot() == nullptr) {
+				continue;
+			}
+
 			this->check_idea_appointment(deity);
 		}
 	}
