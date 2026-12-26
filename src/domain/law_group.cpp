@@ -51,6 +51,8 @@ void law_group::add_law(const law *law)
 
 QCoro::Task<void> law_group::on_idea_changed_for_domain(const domain *domain, const idea *old_idea, const idea *new_idea) const
 {
+	Q_UNUSED(old_idea);
+
 	if (new_idea != nullptr) {
 		const law *new_law = static_cast<const law *>(new_idea);
 
