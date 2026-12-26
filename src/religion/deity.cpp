@@ -168,6 +168,11 @@ const std::string &deity::get_cultural_name(const culture_base *culture) const
 	return this->get_name();
 }
 
+QString deity::get_cultural_name_qstring(const culture *culture) const
+{
+	return QString::fromStdString(this->get_cultural_name(culture));
+}
+
 const idea_slot *deity::get_idea_slot() const
 {
 	return this->get_slot();

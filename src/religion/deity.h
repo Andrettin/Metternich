@@ -14,6 +14,7 @@ Q_MOC_INCLUDE("ui/portrait.h")
 namespace metternich {
 
 class character;
+class culture;
 class culture_base;
 class deity_slot;
 class divine_domain;
@@ -72,6 +73,7 @@ public:
 	}
 
 	const std::string &get_cultural_name(const culture_base *culture) const;
+	Q_INVOKABLE QString get_cultural_name_qstring(const metternich::culture *culture) const;
 
 	const metternich::pantheon *get_pantheon() const
 	{
