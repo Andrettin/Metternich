@@ -87,7 +87,7 @@ QCoro::Task<void> domain_ai::do_turn()
 	assert_throw(this->get_game_data()->is_ai());
 
 	this->appoint_office_holders();
-	this->appoint_institutions();
+	this->appoint_ideas();
 
 	for (const province *province : this->get_game_data()->get_provinces()) {
 		province->get_game_data()->do_ai_turn();
@@ -101,7 +101,6 @@ QCoro::Task<void> domain_ai::do_turn()
 	this->do_exploration();
 	this->assign_trade_orders();
 
-	this->enact_laws();
 	co_await this->do_decisions();
 }
 
@@ -161,34 +160,46 @@ void domain_ai::appoint_office_holders()
 	}
 }
 
-void domain_ai::appoint_institutions()
+void domain_ai::appoint_ideas()
 {
 	for (const institution *institution : institution::get_all()) {
-		if (!this->domain->get_government()->can_appoint_institution(institution)) {
-			continue;
-		}
-
-		const decimillesimal_int ai_chance = institution->calculate_ai_chance(this->domain);
-
-		if (ai_chance <= 0) {
-			continue;
-		}
-
-		const metternich::institution *current_appointed_institution = dynamic_cast<const metternich::institution *>(this->domain->get_government()->get_appointed_idea(institution->get_type()));
-		const metternich::institution *current_institution = current_appointed_institution != nullptr ? current_appointed_institution : static_cast<const metternich::institution *>(this->domain->get_government()->get_idea(institution->get_type()));
-		if (current_institution != nullptr && this->domain->get_government()->can_appoint_institution(current_institution)) {
-			const decimillesimal_int current_institution_ai_chance = current_institution->calculate_ai_chance(this->domain);
-			if (ai_chance <= current_institution_ai_chance) {
-				continue;
-			}
-		}
-
-		if (random::get()->generate(100ll * decimillesimal_int::divisor) >= ai_chance.get_value()) {
-			continue;
-		}
-
-		this->domain->get_government()->appoint_institution(institution);
+		this->check_idea_appointment(institution);
 	}
+
+	for (const law *law : law::get_all()) {
+		this->check_idea_appointment(law);
+	}
+}
+
+void domain_ai::check_idea_appointment(const idea *idea)
+{
+	domain_government *domain_government = this->domain->get_government();
+	if (!domain_government->can_appoint_idea(idea)) {
+		return;
+	}
+
+	const decimillesimal_int ai_chance = idea->calculate_ai_chance(this->domain);
+
+	if (ai_chance <= 0) {
+		return;
+	}
+
+	const metternich::idea *current_appointed_idea = domain_government->get_appointed_idea(idea->get_idea_slot());
+	const metternich::idea *current_idea = current_appointed_idea != nullptr ? current_appointed_idea : domain_government->get_idea(idea->get_idea_slot());
+
+	if (current_idea != nullptr && domain_government->can_appoint_idea(current_idea)) {
+		const decimillesimal_int current_idea_ai_chance = current_idea->calculate_ai_chance(this->domain);
+		if (ai_chance <= current_idea_ai_chance) {
+			//do not enact an idea if the AI chance for it is not greater than the AI chance for the current idea, if the current idea would still be a selectable option for the domain even if it were not already enacted
+			return;
+		}
+	}
+
+	if (random::get()->generate(100ll * decimillesimal_int::divisor) >= ai_chance.get_value()) {
+		return;
+	}
+
+	domain_government->appoint_idea(idea);
 }
 
 QCoro::Task<void> domain_ai::do_construction()
@@ -292,37 +303,6 @@ void domain_ai::assign_trade_orders()
 	for (const commodity *commodity : domain_economy->get_tradeable_commodities()) {
 		domain_economy->set_default_min_commodity_storage(commodity);
 		domain_economy->set_default_max_commodity_storage(commodity);
-	}
-}
-
-void domain_ai::enact_laws()
-{
-	for (const law *law : law::get_all()) {
-		if (!this->domain->get_government()->can_enact_law(law)) {
-			continue;
-		}
-
-		const decimillesimal_int ai_chance = law->calculate_ai_chance(this->domain);
-
-		if (ai_chance <= 0) {
-			continue;
-		}
-
-		const metternich::law *current_appointed_law = dynamic_cast<const metternich::law *>(this->domain->get_government()->get_appointed_idea(law->get_group()));
-		const metternich::law *current_law = current_appointed_law != nullptr ? current_appointed_law : static_cast<const metternich::law *>(this->domain->get_government()->get_idea(law->get_group()));
-		if (current_law != nullptr && this->domain->get_government()->can_gain_law(current_law)) {
-			const decimillesimal_int current_law_ai_chance = current_law->calculate_ai_chance(this->domain);
-			if (ai_chance <= current_law_ai_chance) {
-				//do not enact a law if the AI chance for it is not greater than the AI chance for the current law, if the current law would still be a selectable option for the domain even if it were not already enacted
-				continue;
-			}
-		}
-
-		if (random::get()->generate(100ll * decimillesimal_int::divisor) >= ai_chance.get_value()) {
-			continue;
-		}
-
-		this->domain->get_government()->enact_law(law);
 	}
 }
 

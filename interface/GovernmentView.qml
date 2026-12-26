@@ -104,7 +104,7 @@ Item {
 				
 				InstitutionPortraitGridItem {
 					institution_type: model.modelData
-					visible: institution_type !== metternich.defines.ruling_party_institution_type && domain_government.get_appointable_institutions_qvariant_list(institution_type).length > 0
+					visible: institution_type !== metternich.defines.ruling_party_institution_type && domain_government.get_available_institutions_qvariant_list(institution_type).length > 0
 				}
 			}
 		}
@@ -159,7 +159,7 @@ Item {
 										return Qt.Unchecked
 									}
 									
-									if (domain_government.can_enact_law(law)) {
+									if (domain_government.can_appoint_idea_qobject(law)) {
 										return Qt.PartiallyChecked
 									}
 									
@@ -172,9 +172,9 @@ Item {
 									}
 									
 									if (law === appointed_law && checkState === Qt.Unchecked) {
-										domain_government.enact_law(current_law)
+										domain_government.appoint_idea_qobject(current_law)
 									} else if (checkState === Qt.PartiallyChecked) {
-										domain_government.enact_law(law)
+										domain_government.appoint_idea_qobject(law)
 									}
 									
 									update_status_text()

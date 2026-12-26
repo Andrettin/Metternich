@@ -10,7 +10,7 @@ PortraitGridItem {
 	readonly property var appointed_institution: institution_type !== null && domain_government.appointed_ideas.length > 0 ? domain_government.get_appointed_idea_qobject(institution_type) : null //the check here is for the sake of property binding
 	
 	onClicked: {
-		if (domain_government.get_appointable_institutions_qvariant_list(institution_type).length > 0) {
+		if (domain_government.get_available_institutions_qvariant_list(institution_type).length > 0) {
 			institution_choice_dialog.institution_type = institution_type
 			institution_choice_dialog.open()
 		} else {

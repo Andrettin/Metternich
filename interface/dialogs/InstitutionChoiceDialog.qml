@@ -13,7 +13,7 @@ DialogBase {
 	property var institution_type: null
 	readonly property string institution_type_name: institution_type ? institution_type.name : ""
 	readonly property string institution_slot_name: institution_type ? institution_type.slot_name : ""
-	readonly property var institutions: institution_type ? metternich.game.player_domain.game_data.government.get_appointable_institutions_qvariant_list(institution_type) : []
+	readonly property var institutions: institution_type ? metternich.game.player_domain.game_data.government.get_available_institutions_qvariant_list(institution_type) : []
 	
 	SmallText {
 		id: text_label
@@ -49,8 +49,8 @@ DialogBase {
 				readonly property string tooltip_string: modifier_string
 				
 				onClicked: {
-					if (metternich.game.player_domain.game_data.government.can_appoint_institution(institution)) {
-						metternich.game.player_domain.game_data.government.appoint_institution(institution)
+					if (metternich.game.player_domain.game_data.government.can_appoint_idea_qobject(institution)) {
+						metternich.game.player_domain.game_data.government.appoint_idea_qobject(institution)
 						dialog.close()
 					} else {
 						metternich.defines.error_sound.play()

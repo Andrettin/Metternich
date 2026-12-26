@@ -271,38 +271,6 @@ QString domain_government::can_gain_law_qstring(const metternich::law *law) cons
 	return QString();
 }
 
-bool domain_government::can_enact_law(const metternich::law *law) const
-{
-	if (!this->can_gain_law(law)) {
-		return false;
-	}
-
-	if (law == this->get_idea(law->get_group())) {
-		return false;
-	}
-
-	const idea *appointee = this->get_appointed_idea(law->get_group());
-	commodity_map<decimillesimal_int> appointee_commodity_costs = appointee != nullptr ? appointee->get_commodity_costs_for_domain(this->domain) : commodity_map<decimillesimal_int>();
-
-	for (const auto &[commodity, cost] : law->get_commodity_costs_for_domain(this->domain)) {
-		const decimillesimal_int effective_cost = decimillesimal_int::max(cost - appointee_commodity_costs[commodity], decimillesimal_int(0));
-		if (this->domain->get_economy()->get_stored_commodity(commodity) < effective_cost) {
-			return false;
-		}
-	}
-
-	return true;
-}
-
-void domain_government::enact_law(const law *law)
-{
-	if (law == this->get_idea(law->get_group())) {
-		this->set_appointed_idea(law->get_group(), nullptr);
-	} else {
-		this->set_appointed_idea(law->get_group(), law);
-	}
-}
-
 int domain_government::get_total_law_cost_modifier() const
 {
 	return 100 + (this->get_game_data()->get_population_unit_count() - 1) + this->get_law_cost_modifier();
@@ -342,12 +310,12 @@ QCoro::Task<void> domain_government::check_laws()
 	}
 }
 
-std::vector<const institution *> domain_government::get_appointable_institutions(const institution_type *institution_type) const
+std::vector<const institution *> domain_government::get_available_institutions(const institution_type *institution_type) const
 {
 	std::vector<const institution *> potential_institutions;
 
 	for (const institution *institution : institution_type->get_institutions()) {
-		if (!this->can_appoint_institution(institution)) {
+		if (!this->can_have_institution(institution)) {
 			continue;
 		}
 
@@ -357,9 +325,9 @@ std::vector<const institution *> domain_government::get_appointable_institutions
 	return potential_institutions;
 }
 
-QVariantList domain_government::get_appointable_institutions_qvariant_list(const metternich::institution_type *institution_type) const
+QVariantList domain_government::get_available_institutions_qvariant_list(const metternich::institution_type *institution_type) const
 {
-	return container::to_qvariant_list(this->get_appointable_institutions(institution_type));
+	return container::to_qvariant_list(this->get_available_institutions(institution_type));
 }
 
 bool domain_government::has_institution(const institution *institution) const
@@ -396,24 +364,6 @@ bool domain_government::can_have_institution(const institution *institution) con
 	}
 
 	return true;
-}
-
-bool domain_government::can_appoint_institution(const institution *institution) const
-{
-	if (!this->can_have_institution(institution)) {
-		return false;
-	}
-
-	return true;
-}
-
-void domain_government::appoint_institution(const institution *institution)
-{
-	if (institution == this->get_idea(institution->get_type())) {
-		this->set_appointed_idea(institution->get_type(), nullptr);
-	} else {
-		this->set_appointed_idea(institution->get_type(), institution);
-	}
 }
 
 QCoro::Task<void> domain_government::check_institutions()
@@ -579,6 +529,48 @@ void domain_government::set_appointed_idea(const idea_slot *idea_slot, const ide
 	if (game::get()->is_running()) {
 		emit appointed_ideas_changed();
 	}
+}
+
+bool domain_government::can_appoint_idea(const idea *idea) const
+{
+	if (!this->can_gain_idea(idea)) {
+		return false;
+	}
+
+	if (idea == this->get_idea(idea->get_idea_slot())) {
+		return false;
+	}
+
+	const metternich::idea *appointee = this->get_appointed_idea(idea->get_idea_slot());
+	commodity_map<decimillesimal_int> appointee_commodity_costs = appointee != nullptr ? appointee->get_commodity_costs_for_domain(this->domain) : commodity_map<decimillesimal_int>();
+
+	for (const auto &[commodity, cost] : idea->get_commodity_costs_for_domain(this->domain)) {
+		const decimillesimal_int effective_cost = decimillesimal_int::max(cost - appointee_commodity_costs[commodity], decimillesimal_int(0));
+		if (this->domain->get_economy()->get_stored_commodity(commodity) < effective_cost) {
+			return false;
+		}
+	}
+
+	return true;
+}
+
+bool domain_government::can_appoint_idea_qobject(const QObject *idea) const
+{
+	return this->can_appoint_idea(dynamic_cast<const metternich::idea *>(idea));
+}
+
+void domain_government::appoint_idea(const idea *idea)
+{
+	if (idea == this->get_idea(idea->get_idea_slot())) {
+		this->set_appointed_idea(idea->get_idea_slot(), nullptr);
+	} else {
+		this->set_appointed_idea(idea->get_idea_slot(), idea);
+	}
+}
+
+void domain_government::appoint_idea_qobject(const QObject *idea)
+{
+	this->appoint_idea(dynamic_cast<const metternich::idea *>(idea));
 }
 
 QCoro::Task<void> domain_government::check_ideas()

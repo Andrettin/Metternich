@@ -68,18 +68,14 @@ public:
 	Q_INVOKABLE bool can_have_law(const metternich::law *law) const;
 	bool can_gain_law(const law *law, std::string *ungainable_reason = nullptr) const;
 	Q_INVOKABLE QString can_gain_law_qstring(const metternich::law *law) const;
-	Q_INVOKABLE bool can_enact_law(const metternich::law *law) const;
-	Q_INVOKABLE void enact_law(const metternich::law *law);
 
 	Q_INVOKABLE int get_total_law_cost_modifier() const;
 	[[nodiscard]] QCoro::Task<void> check_laws();
 
-	std::vector<const institution *> get_appointable_institutions(const institution_type *institution_type) const;
-	Q_INVOKABLE QVariantList get_appointable_institutions_qvariant_list(const metternich::institution_type *institution_type) const;
+	std::vector<const institution *> get_available_institutions(const institution_type *institution_type) const;
+	Q_INVOKABLE QVariantList get_available_institutions_qvariant_list(const metternich::institution_type *institution_type) const;
 	bool has_institution(const institution *institution) const;
-	Q_INVOKABLE bool can_have_institution(const metternich::institution *institution) const;
-	Q_INVOKABLE bool can_appoint_institution(const metternich::institution *institution) const;
-	Q_INVOKABLE void appoint_institution(const metternich::institution *institution);
+	bool can_have_institution(const metternich::institution *institution) const;
 	[[nodiscard]] QCoro::Task<void> check_institutions();
 
 	const institution *get_ruling_party() const;
@@ -106,6 +102,10 @@ public:
 	const idea *get_appointed_idea(const idea_slot *idea_slot) const;
 	Q_INVOKABLE const QObject *get_appointed_idea_qobject(const QObject *idea_slot) const;
 	void set_appointed_idea(const idea_slot *idea_slot, const idea *idea);
+	bool can_appoint_idea(const idea *idea) const;
+	Q_INVOKABLE bool can_appoint_idea_qobject(const QObject *idea) const;
+	void appoint_idea(const idea *idea);
+	Q_INVOKABLE void appoint_idea_qobject(const QObject *idea);
 	[[nodiscard]] QCoro::Task<void> check_ideas();
 
 	succession_type get_succession_type() const

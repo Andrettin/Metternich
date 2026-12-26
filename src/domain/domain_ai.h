@@ -13,6 +13,7 @@ namespace metternich {
 
 class domain;
 class domain_game_data;
+class idea;
 class technology;
 class technology_category;
 
@@ -36,11 +37,11 @@ public:
 	const technology *get_research_choice(const data_entry_map<technology_category, const technology *> &research_choice_map) const;
 
 	void appoint_office_holders();
-	void appoint_institutions();
+	void appoint_ideas();
+	void check_idea_appointment(const idea *idea);
 	[[nodiscard]] QCoro::Task<void> do_construction();
 	void do_exploration();
 	void assign_trade_orders();
-	void enact_laws();
 	[[nodiscard]] QCoro::Task<void> do_decisions();
 
 	int get_building_desire_modifier(const building_type *building) const;
