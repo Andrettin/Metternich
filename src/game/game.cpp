@@ -1794,10 +1794,9 @@ QCoro::Task<void> game::on_setup_finished()
 		domain_game_data->update_neighbor_countries(false); //this will also update the tradeable domains
 		domain_game_data->update_naval_range_domains(true);
 		co_await domain_game_data->check_government_type();
-		co_await domain_government->check_laws();
 		co_await domain_game_data->check_culture();
 		co_await domain_game_data->check_religion();
-		co_await domain_government->check_institutions();
+		co_await domain_government->check_ideas(false);
 
 		for (const office *office : office::get_all()) {
 			co_await domain_government->check_office_holder(office);

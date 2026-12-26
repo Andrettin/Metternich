@@ -440,6 +440,27 @@ bool domain_government::can_have_deity(const deity *deity) const
 	return true;
 }
 
+QCoro::Task<void> domain_government::check_deities()
+{
+	for (const deity_slot *deity_slot : deity_slot::get_all()) {
+		if (this->get_idea(deity_slot) != nullptr && !this->can_have_deity(static_cast<const deity *>(this->get_idea(deity_slot)))) {
+			co_await this->set_idea(deity_slot, nullptr);
+		}
+
+		if (this->get_idea(deity_slot) == nullptr) {
+			std::vector<const deity *> potential_deities;
+			for (const metternich::deity *slot_deity : deity_slot->get_deities()) {
+				if (this->can_have_deity(slot_deity)) {
+					potential_deities.push_back(slot_deity);
+				}
+			}
+			if (!potential_deities.empty()) {
+				co_await this->set_idea(deity_slot, vector::get_random(potential_deities));
+			}
+		}
+	}
+}
+
 QVariantList domain_government::get_ideas_qvariant_list() const
 {
 	std::map<const QObject *, const QObject *> ideas;
@@ -613,25 +634,28 @@ void domain_government::appoint_idea_qobject(const QObject *idea)
 	this->appoint_idea(dynamic_cast<const metternich::idea *>(idea));
 }
 
-QCoro::Task<void> domain_government::check_ideas()
+QCoro::Task<void> domain_government::check_ideas(const bool process_appointments)
 {
-	const idea_slot_map<const idea *> appointed_ideas = this->get_appointed_ideas();
-	for (const auto &[idea_slot, idea] : appointed_ideas) {
-		if (this->can_gain_idea(idea)) {
-			co_await this->gain_idea(idea);
-		} else {
-			if (this->domain == game::get()->get_player_domain()) {
-				const portrait *interior_minister_portrait = this->get_interior_minister_portrait();
+	if (process_appointments) {
+		const idea_slot_map<const idea *> appointed_ideas = this->get_appointed_ideas();
+		for (const auto &[idea_slot, idea] : appointed_ideas) {
+			if (this->can_gain_idea(idea)) {
+				co_await this->gain_idea(idea);
+			} else {
+				if (this->domain == game::get()->get_player_domain()) {
+					const portrait *interior_minister_portrait = this->get_interior_minister_portrait();
 
-				engine_interface::get()->add_notification(std::format("{} Unavailable", idea->get_name()), interior_minister_portrait, std::format("{}, {}{} has unfortunately become unavailable for us.", this->get_game_data()->get_form_of_address(), idea->has_definite_article() ? "the " : "", idea->get_name()));
+					engine_interface::get()->add_notification(std::format("{} Unavailable", idea->get_name()), interior_minister_portrait, std::format("{}, {}{} has unfortunately become unavailable for us.", this->get_game_data()->get_form_of_address(), idea->has_definite_article() ? "the " : "", idea->get_name()));
+				}
 			}
-		}
 
-		this->set_appointed_idea(idea_slot, nullptr);
+			this->set_appointed_idea(idea_slot, nullptr);
+		}
 	}
 
 	co_await this->check_laws();
 	co_await this->check_institutions();
+	co_await this->check_deities();
 }
 
 QCoro::Task<void> domain_government::set_succession_type(const metternich::succession_type succession_type)

@@ -86,6 +86,7 @@ public:
 	std::vector<const deity *> get_available_deities(const deity_slot *deity_slot) const;
 	Q_INVOKABLE QVariantList get_available_deities_qvariant_list(const metternich::deity_slot *deity_slot) const;
 	bool can_have_deity(const deity *deity) const;
+	[[nodiscard]] QCoro::Task<void> check_deities();
 
 	const idea_slot_map<const idea *> &get_ideas() const
 	{
@@ -112,7 +113,7 @@ public:
 	Q_INVOKABLE bool can_appoint_idea_qobject(const QObject *idea) const;
 	void appoint_idea(const idea *idea);
 	Q_INVOKABLE void appoint_idea_qobject(const QObject *idea);
-	[[nodiscard]] QCoro::Task<void> check_ideas();
+	[[nodiscard]] QCoro::Task<void> check_ideas(const bool process_appointments);
 
 	succession_type get_succession_type() const
 	{

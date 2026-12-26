@@ -607,7 +607,7 @@ QCoro::Task<void> domain_game_data::do_turn()
 		co_await this->check_journal_entries();
 
 		co_await this->check_government_type();
-		co_await this->get_government()->check_ideas();
+		co_await this->get_government()->check_ideas(true);
 		co_await this->check_characters();
 		co_await this->check_tier();
 		co_await this->check_culture();
