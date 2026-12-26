@@ -1,0 +1,15 @@
+sun_god = {
+	name = "Sun God"
+	icon = research
+	types = {
+		divine_trait
+		patron_deity_trait
+	}
+	conditions = {
+		major_divine_domain = sun
+	}
+	patron_deity_modifier = {
+		fruit_bonus_for_tile_threshold = 1 #bananas/citrus
+		grain_bonus_for_tile_threshold = 1 #wheat
+	}
+}
