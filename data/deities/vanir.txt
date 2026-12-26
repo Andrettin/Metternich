@@ -31,8 +31,8 @@ frey = { #Source: Kevin Crossley-Holland, "The Norse Myths", 1980, p. 242; Sourc
 freyja = { #Source: Peter Buchholz, "Perspectives for Historical Research in Germanic Religion", 1968, p. 135; Source: Carolyne Larrington, "The Norse Myths: A Guide to the Gods and Heroes", 2017, pp. 46-47.
 	name = "Freyja"
 	pantheon = vanir
-	slot = fertility_deity
 	divine_level = 15
+	slot = fertility_deity
 	religions = {
 		asatru
 	}
@@ -111,8 +111,8 @@ nerthus = { #Source: Carolyne Larrington, "The Norse Myths: A Guide to the Gods 
 njord = { #Source: Kevin Crossley-Holland, "The Norse Myths", 1980, p. 248; Source: Peter Buchholz, "Perspectives for Historical Research in Germanic Religion", 1968, p. 135; Source: Carolyne Larrington, "The Norse Myths: A Guide to the Gods and Heroes", 2017, p. 54.
 	name = "Njord"
 	pantheon = vanir
-	slot = economy_deity
 	divine_level = 11
+	slot = economy_deity
 	religions = {
 		asatru
 	}

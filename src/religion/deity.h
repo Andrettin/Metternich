@@ -80,7 +80,13 @@ public:
 		return this->pantheon;
 	}
 
-	const portrait *get_portrait() const;
+	int get_divine_level() const
+	{
+		return this->divine_level;
+	}
+
+	divine_rank get_divine_rank() const;
+	std::string_view get_divine_rank_name() const;
 
 	const deity_slot *get_slot() const
 	{
@@ -89,13 +95,7 @@ public:
 
 	virtual const idea_slot *get_idea_slot() const override;
 
-	int get_divine_level() const
-	{
-		return this->divine_level;
-	}
-
-	divine_rank get_divine_rank() const;
-	std::string_view get_divine_rank_name() const;
+	const portrait *get_portrait() const;
 
 	bool is_apotheotic() const
 	{
@@ -150,8 +150,8 @@ signals:
 
 private:
 	const metternich::pantheon *pantheon = nullptr;
-	deity_slot *slot = nullptr;
 	int divine_level = 0;
+	deity_slot *slot = nullptr;
 	bool apotheosis = false;
 	std::vector<const religion *> religions;
 	metternich::character *character = nullptr;

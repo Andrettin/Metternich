@@ -265,8 +265,8 @@ odin = { #known as Allfather, the Terrible One, One-eyed, Father of Battle; Sour
 thor = { #Sif's husband; known as the Thunder God and the Charioteer; Source: Kevin Crossley-Holland, "The Norse Myths", 1980, p. 251; Source: Peter Buchholz, "Perspectives for Historical Research in Germanic Religion", 1968, p. 129; Source: Frank Stenton, "Anglo-Saxon England", 1971, pp. 98-99.
 	name = "Thor"
 	pantheon = aesir
-	slot = major_deity
 	divine_level = 18
+	slot = major_deity
 	religions = {
 		asatru
 	}

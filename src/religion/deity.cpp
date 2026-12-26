@@ -173,16 +173,6 @@ QString deity::get_cultural_name_qstring(const culture *culture) const
 	return QString::fromStdString(this->get_cultural_name(culture));
 }
 
-const idea_slot *deity::get_idea_slot() const
-{
-	return this->get_slot();
-}
-
-const portrait *deity::get_portrait() const
-{
-	return this->get_character()->get_game_data()->get_portrait();
-}
-
 divine_rank deity::get_divine_rank() const
 {
 	return character_defines::get()->get_divine_level_rank(this->get_divine_level());
@@ -191,6 +181,16 @@ divine_rank deity::get_divine_rank() const
 std::string_view deity::get_divine_rank_name() const
 {
 	return this->get_pantheon()->get_divine_rank_name(this->get_divine_rank());
+}
+
+const idea_slot *deity::get_idea_slot() const
+{
+	return this->get_slot();
+}
+
+const portrait *deity::get_portrait() const
+{
+	return this->get_character()->get_game_data()->get_portrait();
 }
 
 bool deity::can_grant_spell(const spell *spell) const
