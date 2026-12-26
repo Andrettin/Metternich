@@ -13,6 +13,7 @@ Q_MOC_INCLUDE("domain/subject_type.h")
 Q_MOC_INCLUDE("economy/commodity.h")
 Q_MOC_INCLUDE("economy/commodity_unit.h")
 Q_MOC_INCLUDE("map/terrain_type.h")
+Q_MOC_INCLUDE("religion/deity_slot.h")
 Q_MOC_INCLUDE("sound/music.h")
 Q_MOC_INCLUDE("sound/sound.h")
 Q_MOC_INCLUDE("ui/icon.h")
@@ -28,6 +29,7 @@ namespace metternich {
 class building_class;
 class commodity;
 class commodity_unit;
+class deity_slot;
 class icon;
 class institution_type;
 class music;
@@ -76,6 +78,7 @@ class defines final : public defines_base, public singleton<defines>
 	Q_PROPERTY(const metternich::portrait* war_minister_portrait MEMBER war_minister_portrait READ get_war_minister_portrait NOTIFY changed)
 	Q_PROPERTY(const metternich::subject_type* default_unlanded_subject_type MEMBER default_unlanded_subject_type READ get_default_unlanded_subject_type NOTIFY changed)
 	Q_PROPERTY(const metternich::institution_type* ruling_party_institution_type MEMBER ruling_party_institution_type READ get_ruling_party_institution_type NOTIFY changed)
+	Q_PROPERTY(const metternich::deity_slot* major_deity_slot MEMBER major_deity_slot READ get_major_deity_slot NOTIFY changed)
 	Q_PROPERTY(QColor map_blank_color MEMBER map_blank_color READ get_map_blank_color NOTIFY changed)
 	Q_PROPERTY(QColor country_border_color MEMBER country_border_color READ get_country_border_color NOTIFY changed)
 	Q_PROPERTY(QColor selected_domain_color MEMBER selected_domain_color READ get_selected_domain_color NOTIFY changed)
@@ -324,6 +327,11 @@ public:
 		return this->ruling_party_institution_type;
 	}
 
+	const deity_slot *get_major_deity_slot() const
+	{
+		return this->major_deity_slot;
+	}
+
 	const QColor &get_map_blank_color() const
 	{
 		return this->map_blank_color;
@@ -466,6 +474,7 @@ private:
 	const portrait *war_minister_portrait = nullptr;
 	const subject_type *default_unlanded_subject_type = nullptr;
 	const institution_type *ruling_party_institution_type = nullptr;
+	const deity_slot *major_deity_slot = nullptr;
 	QColor map_blank_color;
 	QColor country_border_color;
 	QColor selected_domain_color;

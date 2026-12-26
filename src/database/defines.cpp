@@ -194,6 +194,10 @@ void defines::check() const
 		throw std::runtime_error("No ruling party institution type has been defined.");
 	}
 
+	if (this->get_major_deity_slot() == nullptr) {
+		throw std::runtime_error("No major deity slot has been defined.");
+	}
+
 	assert_throw(this->get_click_sound() != nullptr);
 	assert_throw(this->get_error_sound() != nullptr);
 }

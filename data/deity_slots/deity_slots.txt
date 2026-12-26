@@ -1,0 +1,11 @@
+major_deity = {
+	name = "Major Deity"
+}
+
+economy_deity = {
+	name = "Economy Deity"
+}
+
+fertility_deity = {
+	name = "Fertility Deity"
+}
