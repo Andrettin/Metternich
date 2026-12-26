@@ -48,4 +48,8 @@ Item {
 			}
 		}
 	}
+	
+	DeityChoiceDialog {
+		id: deity_choice_dialog
+	}
 }

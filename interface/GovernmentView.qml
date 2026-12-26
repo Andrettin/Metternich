@@ -220,10 +220,6 @@ Item {
 		}
 	}
 	
-	DeityChoiceDialog {
-		id: deity_choice_dialog
-	}
-	
 	InstitutionChoiceDialog {
 		id: institution_choice_dialog
 	}
