@@ -697,6 +697,8 @@ public:
 		}
 	}
 
+	virtual void on_population_capacity_modifier_changed(const centesimal_int &old_value, const centesimal_int &new_value) override;
+
 	Q_INVOKABLE const centesimal_int &get_population_type_modifier_multiplier(const population_type *type) const;
 	[[nodiscard]] QCoro::Task<void> set_population_type_modifier_multiplier(const population_type *type, const centesimal_int &value);
 

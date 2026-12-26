@@ -294,8 +294,6 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<naval_range_modifier_effect>(value);
 		} else if (key == "population_capacity") {
 			return std::make_unique<population_capacity_modifier_effect>(value);
-		} else if (key == "population_capacity_modifier") {
-			return std::make_unique<population_capacity_modifier_modifier_effect>(value);
 		} else if (key.starts_with(monthly_prefix) && key.ends_with(bonus_suffix) && commodity::try_get(key.substr(monthly_prefix.size(), key.size() - monthly_prefix.size() - bonus_suffix.size())) != nullptr) {
 			const commodity *commodity = commodity::get(key.substr(monthly_prefix.size(), key.size() - monthly_prefix.size() - bonus_suffix.size()));
 			return std::make_unique<monthly_commodity_bonus_modifier_effect>(commodity, value);
@@ -360,6 +358,8 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 			return std::make_unique<mining_employment_capacity_modifier_effect<scope_type>>(value);
 		} else if (key == "monthly_militancy") {
 			return std::make_unique<militancy_modifier_effect<scope_type>>(decimillesimal_int(value) * defines::get()->get_default_months_per_turn());
+		} else if (key == "population_capacity_modifier") {
+			return std::make_unique<population_capacity_modifier_modifier_effect<scope_type>>(value);
 		} else if (key == "resource_output_modifier") {
 			return std::make_unique<resource_output_modifier_effect<scope_type>>(value);
 		} else if (key == "throughput_modifier") {

@@ -6,11 +6,12 @@
 
 namespace metternich {
 
-class population_capacity_modifier_modifier_effect final : public modifier_effect<const site>
+template <typename scope_type>
+class population_capacity_modifier_modifier_effect final : public modifier_effect<scope_type>
 {
 public:
 	explicit population_capacity_modifier_modifier_effect(const std::string &value)
-		: modifier_effect<const site>(value)
+		: modifier_effect<scope_type>(value)
 	{
 	}
 
@@ -20,12 +21,12 @@ public:
 		return identifier;
 	}
 
-	virtual void apply(const site *scope, const decimillesimal_int &multiplier) const override
+	virtual void apply(scope_type *scope, const decimillesimal_int &multiplier) const override
 	{
 		scope->get_game_data()->change_population_capacity_modifier(centesimal_int(this->value * multiplier));
 	}
 
-	virtual std::string get_base_string(const site *scope) const override
+	virtual std::string get_base_string(const scope_type *scope) const override
 	{
 		Q_UNUSED(scope);
 

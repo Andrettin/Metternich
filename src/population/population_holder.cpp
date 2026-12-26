@@ -21,7 +21,9 @@ bool population_holder::process_gsml_property(const gsml_property &property)
 	const std::string &key = property.get_key();
 	const std::string &value = property.get_value();
 
-	if (key == "militancy_modifier") {
+	if (key == "population_capacity_modifier") {
+		this->population_capacity_modifier = centesimal_int(value);
+	} else if (key == "militancy_modifier") {
 		this->militancy_modifier = decimillesimal_int(value);
 	} else {
 		return false;
@@ -45,6 +47,10 @@ bool population_holder::process_gsml_scope(const gsml_data &scope)
 
 void population_holder::to_gsml_data(gsml_data &data) const
 {
+	if (this->get_population_capacity_modifier() != 0) {
+		data.add_property("population_capacity_modifier", this->get_population_capacity_modifier().to_string());
+	}
+
 	data.add_property("militancy_modifier", this->militancy_modifier.to_string());
 
 	if (!this->population_type_militancy_modifiers.empty()) {
@@ -80,6 +86,18 @@ QCoro::Task<void> population_holder::on_average_militancy_changed(const decimill
 	Q_UNUSED(old_average_militancy);
 	Q_UNUSED(new_average_militancy);
 	co_return;
+}
+
+void population_holder::set_population_capacity_modifier(const centesimal_int &modifier)
+{
+	const centesimal_int old_modifier = this->get_population_capacity_modifier();
+	if (modifier == old_modifier) {
+		return;
+	}
+
+	this->population_capacity_modifier = modifier;
+
+	this->on_population_capacity_modifier_changed(old_modifier, modifier);
 }
 
 const decimillesimal_int &population_holder::get_militancy_modifier() const

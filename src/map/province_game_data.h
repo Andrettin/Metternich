@@ -411,6 +411,8 @@ public:
 	[[nodiscard]] virtual QCoro::Task<void> on_population_type_size_changed(const population_type *population_type, const int64_t change) override;
 	[[nodiscard]] virtual QCoro::Task<void> on_average_militancy_changed(const decimillesimal_int &old_average_militancy, const decimillesimal_int &new_average_militancy) override;
 
+	virtual void on_population_capacity_modifier_changed(const centesimal_int &old_value, const centesimal_int &new_value) override;
+
 	const centesimal_int &get_population_type_modifier_multiplier(const population_type *population_type) const;
 	[[nodiscard]] QCoro::Task<void> set_population_type_modifier_multiplier(const population_type *population_type, const centesimal_int &value);
 

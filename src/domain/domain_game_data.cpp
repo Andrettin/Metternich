@@ -3390,6 +3390,15 @@ bool domain_game_data::can_gain_civilian_unit(const civilian_unit_type *civilian
 	return true;
 }
 
+void domain_game_data::on_population_capacity_modifier_changed(const centesimal_int &old_value, const centesimal_int &new_value)
+{
+	const centesimal_int change = new_value - old_value;
+
+	for (const site *site : this->get_sites()) {
+		site->get_game_data()->change_population_capacity_modifier(change);
+	}
+}
+
 const centesimal_int &domain_game_data::get_population_type_modifier_multiplier(const population_type *type) const
 {
 	static const centesimal_int one(1);

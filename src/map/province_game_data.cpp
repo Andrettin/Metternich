@@ -2379,6 +2379,15 @@ QCoro::Task<void> province_game_data::on_average_militancy_changed(const decimil
 	co_await this->change_province_loyalty(new_loyalty_modifier - old_loyalty_modifier);
 }
 
+void province_game_data::on_population_capacity_modifier_changed(const centesimal_int &old_value, const centesimal_int &new_value)
+{
+	const centesimal_int change = new_value - old_value;
+
+	for (const site *site : this->get_sites()) {
+		site->get_game_data()->change_population_capacity_modifier(change);
+	}
+}
+
 const centesimal_int &province_game_data::get_population_type_modifier_multiplier(const population_type *population_type) const
 {
 	static const centesimal_int one(1);

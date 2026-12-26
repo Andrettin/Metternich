@@ -413,17 +413,7 @@ public:
 		this->set_base_population_capacity(this->get_base_population_capacity() + change);
 	}
 
-	const centesimal_int &get_population_capacity_modifier() const
-	{
-		return this->population_capacity_modifier;
-	}
-
-	void set_population_capacity_modifier(const centesimal_int &modifier);
-
-	void change_population_capacity_modifier(const centesimal_int &change)
-	{
-		this->set_population_capacity_modifier(this->get_population_capacity_modifier() + change);
-	}
+	virtual void on_population_capacity_modifier_changed(const centesimal_int &old_value, const centesimal_int &new_value) override;
 
 	int64_t get_population_capacity() const
 	{
@@ -661,7 +651,6 @@ private:
 	std::vector<qunique_ptr<population_unit>> population_units;
 	decimillesimal_int population_capacity_level;
 	int64_t base_population_capacity = 0;
-	centesimal_int population_capacity_modifier;
 	int64_t population_capacity = 0;
 	decimillesimal_int free_food_consumption;
 	decimillesimal_int quarterly_population_growth_rate;

@@ -129,8 +129,6 @@ void site_game_data::process_gsml_property(const gsml_property &property)
 		this->population_capacity_level = decimillesimal_int(value);
 	} else if (key == "base_population_capacity") {
 		this->base_population_capacity = std::stoll(value);
-	} else if (key == "population_capacity_modifier") {
-		this->population_capacity_modifier = centesimal_int(value);
 	} else if (key == "population_capacity") {
 		this->population_capacity = std::stoll(value);
 	} else if (key == "free_food_consumption") {
@@ -298,10 +296,6 @@ gsml_data site_game_data::to_gsml_data() const
 
 	if (this->get_base_population_capacity() != 0) {
 		data.add_property("base_population_capacity", std::to_string(this->get_base_population_capacity()));
-	}
-
-	if (this->get_population_capacity_modifier() != 0) {
-		data.add_property("population_capacity_modifier", this->get_population_capacity_modifier().to_string());
 	}
 
 	if (this->get_population_capacity() != 0) {
@@ -2345,17 +2339,12 @@ void site_game_data::set_base_population_capacity(const int64_t capacity)
 	this->change_population_capacity((this->get_base_population_capacity() * (centesimal_int(100) + this->get_population_capacity_modifier()) / 100).to_int64());
 }
 
-void site_game_data::set_population_capacity_modifier(const centesimal_int &modifier)
+void site_game_data::on_population_capacity_modifier_changed(const centesimal_int &old_value, const centesimal_int &new_value)
 {
-	if (modifier == this->get_population_capacity_modifier()) {
-		return;
-	}
+	const int64_t old_population_capacity = (this->get_base_population_capacity() * (centesimal_int(100) + old_value) / 100).to_int64();
+	const int64_t new_population_capacity = (this->get_base_population_capacity() * (centesimal_int(100) + new_value) / 100).to_int64();
 
-	this->change_population_capacity(-(this->get_base_population_capacity() * (centesimal_int(100) + this->get_population_capacity_modifier()) / 100).to_int64());
-
-	this->population_capacity_modifier = modifier;
-
-	this->change_population_capacity((this->get_base_population_capacity() * (centesimal_int(100) + this->get_population_capacity_modifier()) / 100).to_int64());
+	this->change_population_capacity(new_population_capacity - old_population_capacity);
 }
 
 void site_game_data::set_population_capacity(const int64_t capacity)
