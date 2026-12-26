@@ -140,7 +140,7 @@ std::string law::get_modifier_string(const domain *domain, const bool single_lin
 		str += std::string(get_province_taxation_type_name(this->get_province_taxation_type()));
 	}
 
-	if (this->get_effects() != nullptr && !domain->get_government()->has_law(this)) {
+	if (this->get_effects() != nullptr && !domain->get_government()->has_idea(this)) {
 		if (!str.empty()) {
 			str += separator;
 		}

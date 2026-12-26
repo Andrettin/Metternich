@@ -1219,7 +1219,7 @@ bool domain_game_data::can_have_government_type(const metternich::government_typ
 	}
 
 	for (const law *forbidden_law : government_type->get_forbidden_laws()) {
-		if (this->get_government()->has_law(forbidden_law)) {
+		if (this->get_government()->has_idea(forbidden_law)) {
 			return false;
 		}
 	}
