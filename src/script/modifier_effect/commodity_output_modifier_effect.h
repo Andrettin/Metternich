@@ -41,7 +41,11 @@ public:
 	{
 		Q_UNUSED(scope);
 
-		return std::format("{} Output", this->commodity->get_name());
+		if (this->commodity->is_manpower()) {
+			return std::format("{} Recovery", this->commodity->get_name());
+		} else {
+			return std::format("{} Output", this->commodity->get_name());
+		}
 	}
 
 	virtual bool are_decimals_relevant() const override
