@@ -22,6 +22,7 @@ class employment_type final : public named_data_entry, public data_type<employme
 {
 	Q_OBJECT
 
+	Q_PROPERTY(bool soldiering MEMBER soldiering READ is_soldiering NOTIFY changed)
 	Q_PROPERTY(const metternich::commodity *output_commodity MEMBER output_commodity READ get_output_commodity NOTIFY changed)
 	Q_PROPERTY(archimedes::decimillesimal_int quarterly_output_value MEMBER quarterly_output_value READ get_quarterly_output_value NOTIFY changed)
 	Q_PROPERTY(qint64 base_employment_size MEMBER base_employment_size READ get_base_employment_size NOTIFY changed)
@@ -45,6 +46,11 @@ public:
 	const employment_capacity_type *get_capacity_type() const
 	{
 		return this->capacity_type;
+	}
+
+	bool is_soldiering() const
+	{
+		return this->soldiering;
 	}
 
 	const population_type_set &get_employee_types() const
@@ -102,6 +108,7 @@ signals:
 
 private:
 	const employment_capacity_type *capacity_type = nullptr;
+	bool soldiering = false;
 	population_type_set employee_types;
 	commodity_map<decimillesimal_int> input_commodities;
 	decimillesimal_int input_wealth_value;

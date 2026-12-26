@@ -1,5 +1,6 @@
 light_infantry = {
 	name = "Light Infantry"
+	soldiering = true
 	base_employment_size = 1
 	employee_types = {
 		soldiers
@@ -15,6 +16,7 @@ light_infantry = {
 
 heavy_infantry = {
 	name = "Heavy Infantry"
+	soldiering = true
 	base_employment_size = 1
 	employee_types = {
 		soldiers
@@ -30,6 +32,7 @@ heavy_infantry = {
 
 light_cavalry = {
 	name = "Light Cavalry"
+	soldiering = true
 	base_employment_size = 1
 	employee_types = {
 		soldiers
@@ -45,6 +48,7 @@ light_cavalry = {
 
 heavy_cavalry = {
 	name = "Heavy Cavalry"
+	soldiering = true
 	base_employment_size = 1
 	employee_types = {
 		soldiers
@@ -60,6 +64,7 @@ heavy_cavalry = {
 
 pikemen = {
 	name = "Pikemen"
+	soldiering = true
 	base_employment_size = 1
 	required_technology = pike
 	employee_types = {
@@ -75,6 +80,7 @@ pikemen = {
 
 archery = {
 	name = "Archery"
+	soldiering = true
 	base_employment_size = 1
 	required_technology = short_bow
 	employee_types = {
