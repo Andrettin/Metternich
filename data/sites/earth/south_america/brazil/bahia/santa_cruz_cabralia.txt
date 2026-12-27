@@ -3,7 +3,7 @@ santa_cruz_cabralia = {
 	world = earth
 	geocoordinate = { -39.029980 -16.280002 } #from Natural Earth
 	type = holding
-	holding_type = estate #duchy
+	holding_type = estate #county/marquisate
 	province = bahia
 	
 	history = {
