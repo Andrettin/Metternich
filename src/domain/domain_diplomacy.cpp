@@ -975,7 +975,7 @@ void domain_diplomacy::create_diplomatic_map_mode_image(const diplomatic_map_mod
 					const metternich::domain *trade_zone_domain = tile->get_province()->get_game_data()->get_trade_zone_domain();
 
 					if (trade_zone_domain != nullptr) {
-						color = &trade_zone_domain->get_diplomacy()->get_diplomatic_map_color();
+						color = &trade_zone_domain->get_color();
 					} else {
 						color = &defines::get()->get_map_blank_color();
 					}
@@ -985,7 +985,7 @@ void domain_diplomacy::create_diplomatic_map_mode_image(const diplomatic_map_mod
 					const metternich::domain *temple_domain = tile->get_province()->get_game_data()->get_temple_domain();
 
 					if (temple_domain != nullptr) {
-						color = &temple_domain->get_diplomacy()->get_diplomatic_map_color();
+						color = &temple_domain->get_color();
 					} else {
 						color = &defines::get()->get_map_blank_color();
 					}
@@ -995,7 +995,7 @@ void domain_diplomacy::create_diplomatic_map_mode_image(const diplomatic_map_mod
 					const metternich::domain *cultural_society_domain = tile->get_province()->get_game_data()->get_cultural_society_domain();
 
 					if (cultural_society_domain != nullptr) {
-						color = &cultural_society_domain->get_diplomacy()->get_diplomatic_map_color();
+						color = &cultural_society_domain->get_color();
 					} else {
 						color = &defines::get()->get_map_blank_color();
 					}
