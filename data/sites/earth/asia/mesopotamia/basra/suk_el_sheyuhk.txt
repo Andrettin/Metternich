@@ -1,0 +1,8 @@
+suk_el_sheyuhk = {
+	name = "Suk el Sheyuhk"
+	world = earth
+	geocoordinate = { 46.447777777778 30.896944444444 } #Souq al-Shuyukh
+	type = holding
+	holding_type = castle
+	province = basra #Dhi Qar
+}

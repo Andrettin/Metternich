@@ -3,7 +3,8 @@ basra = {
 	world = earth
 	geocoordinate = { 47.81355668010 30.51352378240 } #from Natural Earth
 	type = holding
-	province = chaldea
+	holding_type = guild
+	province = basra
 	features = {
 		prime_fruit_land
 	}

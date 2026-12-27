@@ -1,0 +1,8 @@
+mohammera = {
+	name = "Mohammera"
+	world = earth
+	geocoordinate = { 48.18416666666667 30.440833333333334 } #Khorramshahr
+	type = holding
+	holding_type = castle
+	province = arrajan #Khuzestan
+}

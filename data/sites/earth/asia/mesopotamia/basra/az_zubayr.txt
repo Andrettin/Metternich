@@ -1,0 +1,8 @@
+az_zubayr = {
+	name = "Az Zubayr"
+	world = earth
+	geocoordinate = { 47.707982 30.389164 } #from Natural Earth
+	type = holding
+	holding_type = temple
+	province = basra
+}

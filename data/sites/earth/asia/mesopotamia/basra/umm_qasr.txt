@@ -1,0 +1,8 @@
+umm_qasr = {
+	name = "Umm Qasr"
+	world = earth
+	geocoordinate = { 47.929444444444 30.034166666667 }
+	type = holding
+	holding_type = castle
+	province = basra
+}

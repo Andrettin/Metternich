@@ -1,6 +1,7 @@
-chaldea = {
-	name = "Chaldea"
-	color = { 155 16 90 }
+basra = {
+	name = "Basra"
+	color = { 168 30 152 }
+	terrain = desert
 	default_provincial_capital = basra
 	features = {
 		major_river #Euphrates River

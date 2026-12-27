@@ -1,0 +1,8 @@
+qurna = {
+	name = "Qurna"
+	world = earth
+	geocoordinate = { 47.430555555556 31.015833333333 }
+	type = holding
+	holding_type = castle
+	province = basra
+}

@@ -4,5 +4,5 @@ kuwait = {
 	geocoordinate = { 47.97830114620 29.36971763000 } #from Natural Earth
 	type = resource
 	resource = fruit
-	province = chaldea
+	province = basra
 }
