@@ -1,10 +1,10 @@
 parauna = {
 	name = "Parauna" #"Paraúna"
 	world = earth
-	geocoordinate = { -50.448888888889 -16.947777777778 }
+	geocoordinate = { -43.66261111111111 -18.667333333333332 } #Costa Sena (originally known as Paraúna)
 	type = holding
 	holding_type = estate #barony
-	province = goias
+	province = minas_gerais
 	
 	history = {
 		1889.7.6 = {

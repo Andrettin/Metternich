@@ -3,20 +3,12 @@ santa_cruz = {
 	world = earth
 	geocoordinate = { -43.685 -22.92027778 }
 	type = holding
-	holding_type = estate #county/marquisate/duchy
+	holding_type = estate #duchy
 	province = rio_de_janeiro
 	
 	history = {
 		1829.11.5 = {
 			tier = duchy #created as a duchy on 1829.11.5; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 413-414.
-		}
-		
-		1858.12.2 = {
-			tier = county #re-created as a county on 1858.12.2 (does this really refer to the same location?); Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 414-415.
-		}
-		
-		1860.3.14 = {
-			tier = marquisate #created as a marquisate on 1860.3.14; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 414-415.
 		}
 	}
 }
