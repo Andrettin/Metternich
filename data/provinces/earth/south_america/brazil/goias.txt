@@ -1,7 +1,7 @@
 goias = {
 	name = "Goias" #"Goiás"
 	color = { 174 212 82 }
-	default_provincial_capital = goiania
+	default_provincial_capital = parauna #goiania
 	regions = {
 		brazil
 	}

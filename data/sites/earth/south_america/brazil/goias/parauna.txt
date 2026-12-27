@@ -1,0 +1,14 @@
+parauna = {
+	name = "Parauna" #"Paraúna"
+	world = earth
+	geocoordinate = { -50.448888888889 -16.947777777778 }
+	type = holding
+	holding_type = estate #barony
+	province = goias
+	
+	history = {
+		1889.7.6 = {
+			tier = duchy #created as a barony on 1889.7.6; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 338.
+		}
+	}
+}
