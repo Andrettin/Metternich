@@ -84,6 +84,7 @@ The *_2x.png files are licensed under the same license as the corresponding file
 /graphics/flags/sweden.svg (from the Wikimedia Commons) (in the public domain)
 /graphics/flags/switzerland.svg (by Denelson83, from the Wikimedia Commons) (released to the public domain)
 /graphics/flags/thuringia.svg (by Madden, from the Wikimedia Commons) (in the public domain)
+/graphics/flags/tupinamba.svg (by Rachmat04, from the Wikimedia Commons) (licensed under the CC-BY-SA 3.0) (commons.wikimedia.org/wiki/File:Fictional_flag_of_Tupinambá.svg)
 /graphics/flags/tuscany.svg (by Euryrel, from the Wikimedia Commons) (licensed under the CC-BY-SA 4.0) (commons.wikimedia.org/wiki/File:Flag_of_the_Grand_Duchy_of_Tuscany_(Medici_period).svg)
 /graphics/flags/tuscany_habsburg.svg (by Euryrel, from the Wikimedia Commons) (licensed under the CC-BY-SA 4.0) (commons.wikimedia.org/wiki/File:Flag_of_the_Grand_Duchy_of_Tuscany_with_Great_Coat_of_arms.svg)
 /graphics/flags/venetia.svg (by F l a n k e r, from the Wikimedia Commons) (released to the public domain)

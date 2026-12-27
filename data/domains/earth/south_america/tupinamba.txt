@@ -2,6 +2,7 @@ tupinamba = {
 	name = "Tupinamba"
 	type = polity
 	color = { 157 209 192 }
+	flag = tupinamba
 	default_culture = tupinamba
 	default_religion = animist
 	default_tier = kingdom
