@@ -3,7 +3,7 @@ aristocracy = {
 	group = ruling_class
 	icon = crown_baronial
 	commodity_costs = {
-		statesmanship = 50
+		wealth = 1gb
 	}
 	conditions = {
 		game_rule = laws
@@ -19,7 +19,7 @@ plutocracy = {
 	group = ruling_class
 	icon = wealth
 	commodity_costs = {
-		statesmanship = 50
+		wealth = 1gb
 	}
 	conditions = {
 		game_rule = laws

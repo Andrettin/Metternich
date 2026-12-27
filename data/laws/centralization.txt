@@ -3,7 +3,7 @@ decentralization = {
 	group = centralization
 	icon = crown_baronial
 	commodity_costs = {
-		statesmanship = 50
+		wealth = 1gb
 	}
 	conditions = {
 		game_rule = laws
@@ -19,7 +19,7 @@ centralization = {
 	group = centralization
 	icon = crown_royal
 	commodity_costs = {
-		statesmanship = 50
+		wealth = 1gb
 	}
 	conditions = {
 		game_rule = laws

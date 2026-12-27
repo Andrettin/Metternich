@@ -4,7 +4,7 @@ state_press = {
 	icon = newspaper
 	required_technology = renaissance
 	commodity_costs = {
-		statesmanship = 50
+		wealth = 1gb
 	}
 	conditions = {
 		game_rule = laws
@@ -19,7 +19,7 @@ censored_press = {
 	icon = newspaper
 	required_technology = renaissance
 	commodity_costs = {
-		statesmanship = 50
+		wealth = 1gb
 	}
 	conditions = {
 		game_rule = laws
@@ -36,7 +36,7 @@ free_press = {
 	icon = newspaper
 	required_technology = renaissance
 	commodity_costs = {
-		statesmanship = 50
+		wealth = 1gb
 	}
 	conditions = {
 		game_rule = laws

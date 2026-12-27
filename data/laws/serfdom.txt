@@ -4,7 +4,7 @@ serfdom = {
 	icon = labor
 	required_technology = feudalism
 	commodity_costs = {
-		statesmanship = 50
+		wealth = 1gb
 	}
 	conditions = {
 		game_rule = laws
@@ -21,7 +21,7 @@ free_subjects = {
 	icon = labor
 	required_technology = feudalism
 	commodity_costs = {
-		statesmanship = 50
+		wealth = 1gb
 	}
 	conditions = {
 		game_rule = laws
