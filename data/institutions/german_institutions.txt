@@ -8,6 +8,9 @@ konservative_partei = {
 			domain = germany
 			cultural_group = german
 		}
+		not = {
+			government_group = republic
+		}
 	}
 	traits = {
 		interventionism
