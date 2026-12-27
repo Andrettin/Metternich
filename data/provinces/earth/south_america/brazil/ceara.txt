@@ -7,6 +7,14 @@ ceara = {
 	}
 	
 	history = {
+		before_present = {
+			-10800 = {
+				owner = potiguara #inhabited by the Fishtail cultural tradition in the 10800-10200 BP period; Source: Jacques Jaubert and Mélanie Marie, "Atlas de la Préhistoire", 2025, pp. 92-93.
+				culture = tupinamba
+				religion = animist
+			}
+		}
+		
 		1300 = {
 			owner = tupinamba #territory of the Tropical Forest cultural group (to which the Tupi belonged) in the 1300-1535 period; Source: "Atlas de História Mundial", 2001, pp. 148-149.
 			culture = tupinamba
