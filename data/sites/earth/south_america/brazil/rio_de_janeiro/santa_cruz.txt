@@ -12,7 +12,7 @@ santa_cruz = {
 		}
 		
 		1858.12.2 = {
-			tier = county #re-created as a county on 1858.12.2; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 414-415.
+			tier = county #re-created as a county on 1858.12.2 (does this really refer to the same location?); Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 414-415.
 		}
 		
 		1860.3.14 = {
