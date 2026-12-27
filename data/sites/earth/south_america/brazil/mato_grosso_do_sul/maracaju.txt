@@ -1,5 +1,5 @@
 maracaju = {
-	name = "Maracaju" #"Niterói"
+	name = "Maracaju"
 	world = earth
 	geocoordinate = { -55.180028 -21.610013 } #from Natural Earth
 	type = holding
