@@ -1,0 +1,30 @@
+caxias = {
+	name = "Caxias"
+	world = earth
+	geocoordinate = { -43.350026 -4.833001 } #from Natural Earth
+	type = holding
+	holding_type = estate #barony/viscounty/county/marquisate/duchy
+	province = maranhao
+	
+	history = {
+		1841.7.18 = {
+			tier = barony #created as a barony on 1841.7.18; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 126-128.
+		}
+		
+		1843.8.15 = {
+			tier = viscounty #created as a viscounty on 1843.8.15; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 126-128.
+		}
+		
+		1845.3.25 = {
+			tier = county #created as a county on 1845.3.25; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 126-128.
+		}
+		
+		1852.6.20 = {
+			tier = marquisate #created as a marquisate on 1852.6.20; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 126-128.
+		}
+		
+		1869.3.23 = {
+			tier = duchy #created as a duchy on 1869.3.23; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 126-128.
+		}
+	}
+}
