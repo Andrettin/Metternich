@@ -2,7 +2,7 @@ ur = {
 	name = "Ur"
 	world = earth
 	geocoordinate = { 46.104444 30.962222 }
-	type = holding
+	province = amarah #Dhi Qar
 	
 	history = {
 		-1450 = {

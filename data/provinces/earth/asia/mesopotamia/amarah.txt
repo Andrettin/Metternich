@@ -1,9 +1,10 @@
-sumer = {
-	name = "Sumer"
-	color = { 100 170 57 }
-	default_provincial_capital = ur
+amarah = {
+	name = "Amarah" #also known as Al Amarah
+	color = { 0 153 45 }
+	terrain = plains
+	default_provincial_capital = amarah
 	features = {
-		major_river #Euphrates River
+		major_river #Tigris River
 	}
 	regions = {
 		asia

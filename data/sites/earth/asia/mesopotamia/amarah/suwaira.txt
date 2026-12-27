@@ -1,0 +1,8 @@
+suwaira = {
+	name = "Suwaira"
+	world = earth
+	geocoordinate = { 44.775833333333 32.925555555556 } #Al-Suwaira
+	type = holding
+	holding_type = guild
+	province = amarah #Wasit
+}

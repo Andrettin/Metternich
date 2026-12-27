@@ -1,0 +1,11 @@
+kut_el_amara = {
+	name = "Kut-El-Amara" #also known as Kut
+	world = earth
+	geocoordinate = { 45.83037023800 32.49071575830 } #from Natural Earth
+	type = holding
+	holding_type = guild
+	province = amarah #Wasit
+	features = {
+		prime_grain_land
+	}
+}

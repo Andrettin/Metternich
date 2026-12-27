@@ -1,0 +1,8 @@
+azeeziaya = {
+	name = "Azeeziaya"
+	world = earth
+	geocoordinate = { 45.063611111111 32.909444444444 } #Al-Aziziyya
+	type = holding
+	holding_type = castle
+	province = amarah #Wasit
+}

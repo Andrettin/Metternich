@@ -1,0 +1,8 @@
+hai = {
+	name = "Hai"
+	world = earth
+	geocoordinate = { 46.043333333333 32.174166666667 } #Al-Hay
+	type = holding
+	holding_type = castle
+	province = amarah #Wasit
+}

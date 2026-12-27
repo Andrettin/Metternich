@@ -6,8 +6,5 @@ sumer = {
 	default_religion = chaldean
 	default_tier = kingdom
 	default_government_type = monarchy
-	default_capital = ur
-	core_provinces = {
-		sumer
-	}
+	default_capital = amarah #ur
 }

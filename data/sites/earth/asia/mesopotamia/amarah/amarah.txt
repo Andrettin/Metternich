@@ -1,0 +1,8 @@
+amarah = {
+	name = "Amarah" #also known as Al Amarah
+	world = earth
+	geocoordinate = { 47.151168 31.841608 } #from Natural Earth
+	type = holding
+	holding_type = castle
+	province = amarah
+}

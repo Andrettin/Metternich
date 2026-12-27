@@ -1,0 +1,8 @@
+badra = {
+	name = "Badra"
+	world = earth
+	geocoordinate = { 45.933333333333 33.115 }
+	type = holding
+	holding_type = castle
+	province = amarah #Wasit
+}

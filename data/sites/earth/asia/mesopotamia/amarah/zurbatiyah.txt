@@ -1,0 +1,8 @@
+zurbatiyah = {
+	name = "Zurbatiyah"
+	world = earth
+	geocoordinate = { 46.067991 33.156379 }
+	type = holding
+	holding_type = castle
+	province = amarah #Wasit
+}
