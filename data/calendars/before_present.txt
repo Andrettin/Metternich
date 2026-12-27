@@ -1,0 +1,6 @@
+before_present = {
+	name = "Before Present"
+	negative_year_label = "BP" #Before Present
+	year_label = "AP" #After Present
+	year_offset = 1950
+}

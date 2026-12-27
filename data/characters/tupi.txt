@@ -1,7 +1,7 @@
 cunhambebe = {
 	name = "Cunhambebe"
 	character_class = warrior
-	culture = tupi
+	culture = tupinamba
 	religion = animist
 	portrait = cunhambebe
 	home_site = santos #Ubatuba

@@ -7,12 +7,6 @@ minas_gerais = {
 	}
 	
 	history = {
-		1300 = {
-			owner = tupi
-			culture = tupi
-			religion = animist
-		}
-		
 		1716 = {
 			population_groups = {
 				slaves.african = 27909 #27,909 slaves lived in Minas Gerais in 1716; Source: "Linguagem, Domínio Senhorial e Identidade Étnica nas Minas Gerais de Meados do Século XVIII", p. 13.
@@ -73,7 +67,7 @@ minas_gerais = {
 		
 		1855 = {
 			population_groups = {
-				tribesmen.tupi.animist = 1000 #1,000 Indians lived in Minas Gerais in 1855; Source: "O Brasil Imperial - Volume I - 1808-1831", p. 194.
+				tribesmen.tupinamba.animist = 1000 #1,000 Indians lived in Minas Gerais in 1855; Source: "O Brasil Imperial - Volume I - 1808-1831", p. 194.
 			}
 		}
 	}

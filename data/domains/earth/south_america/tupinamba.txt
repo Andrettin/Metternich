@@ -1,0 +1,14 @@
+tupinamba = {
+	name = "Tupinamba"
+	type = polity
+	color = { 157 209 192 }
+	default_culture = tupinamba
+	default_religion = animist
+	default_tier = kingdom
+	default_government_type = tribal_despotism
+	default_capital = salvador
+	definite_article = true
+	short_names = {
+		tribe = "Tupinamba"
+	}
+}

@@ -1,0 +1,9 @@
+tupinamba = {
+	name = "Tupinamba"
+	group = tupi
+	color = { 43 212 67 }
+	primary_domain = tupinamba
+	species = {
+		human
+	}
+}
