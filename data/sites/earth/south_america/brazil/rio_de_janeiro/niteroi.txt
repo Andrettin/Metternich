@@ -8,7 +8,7 @@ niteroi = {
 	
 	history = {
 		1872.10.15 = {
-			tier = viscounty #created as a viscounty on 1829.11.5; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 310.
+			tier = viscounty #created as a viscounty on 1872.10.15; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 310.
 		}
 	}
 }
