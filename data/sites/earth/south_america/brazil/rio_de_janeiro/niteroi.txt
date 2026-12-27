@@ -1,0 +1,14 @@
+niteroi = {
+	name = "Niteroi" #"Niterói"
+	world = earth
+	geocoordinate = { -43.099990 -22.900012 } #from Natural Earth
+	type = holding
+	holding_type = estate #viscounty
+	province = rio_de_janeiro
+	
+	history = {
+		1872.10.15 = {
+			tier = viscounty #created as a viscounty on 1829.11.5; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 310.
+		}
+	}
+}
