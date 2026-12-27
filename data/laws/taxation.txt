@@ -6,6 +6,12 @@ no_taxation = {
 	commodity_costs = {
 		wealth = 1gb
 	}
+	gain_conditions = {
+		not = {
+			ruling_party_policy = state_capitalism
+			ruling_party_policy = planned_economy
+		}
+	}
 	modifier = {
 		loyalty = 1
 	}
@@ -18,6 +24,11 @@ light_taxation = {
 	province_taxation_type = light_taxation
 	commodity_costs = {
 		wealth = 1gb
+	}
+	gain_conditions = {
+		not = {
+			ruling_party_policy = planned_economy
+		}
 	}
 	modifier = {
 		population_tax_rate = 25
@@ -49,6 +60,11 @@ heavy_taxation = {
 	commodity_costs = {
 		wealth = 1gb
 	}
+	gain_conditions = {
+		not = {
+			ruling_party_policy = laissez_faire
+		}
+	}
 	modifier = {
 		population_tax_rate = 75
 		economy = 3
@@ -63,6 +79,11 @@ overwhelming_taxation = {
 	province_taxation_type = heavy_taxation
 	commodity_costs = {
 		wealth = 1gb
+	}
+	gain_conditions = {
+		not = {
+			ruling_party_policy = laissez_faire
+		}
 	}
 	modifier = {
 		population_tax_rate = 100

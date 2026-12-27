@@ -1,0 +1,19 @@
+konservative_partei = {
+	name = "Konservative Partei"
+	type = party
+	portrait = aristocratic_palace
+	ideology = conservative
+	conditions = {
+		or = {
+			domain = germany
+			cultural_group = german
+		}
+	}
+	traits = {
+		interventionism
+		protectionism
+		moralism
+		residency
+		jingoism
+	}
+}
