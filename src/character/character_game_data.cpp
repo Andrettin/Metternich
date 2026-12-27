@@ -2202,7 +2202,12 @@ QCoro::Task<void> character_game_data::apply_divinity()
 
 	if (base_major_divine_domain_count > deity::base_deity_major_domains) {
 		const int major_domain_count = static_cast<int>(this->character->get_deity()->get_major_domains().size());
-		throw std::runtime_error(std::format("Deity \"{}\" has {} major domains, but its base major domains and traits only provide access to {} of them.", this->character->get_deity()->get_identifier(), major_domain_count, major_domain_count - (base_major_divine_domain_count - deity::base_deity_major_domains)));
+		std::string error_message = std::format("Deity \"{}\" has {} major domains, but their base major domains and traits only provide access to {} of them.", this->character->get_deity()->get_identifier(), major_domain_count, major_domain_count - (base_major_divine_domain_count - deity::base_deity_major_domains));
+		if (game::get()->is_running()) {
+			log::log_error(error_message);
+		} else {
+			throw std::runtime_error(std::move(error_message));
+		}
 	}
 }
 
