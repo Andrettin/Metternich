@@ -2,6 +2,5 @@ fortaleza = {
 	name = "Fortaleza"
 	world = earth
 	geocoordinate = { -38.57998132480 -3.75001788444 } #from Natural Earth
-	type = holding
 	province = ceara
 }

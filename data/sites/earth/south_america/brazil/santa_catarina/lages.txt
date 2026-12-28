@@ -1,0 +1,38 @@
+lages = {
+	name = "Lages"
+	world = earth
+	geocoordinate = { -50.309989 -27.809583 } #from Natural Earth
+	type = holding
+	holding_type = estate #barony/viscounty/county/marquisate
+	province = santa_catarina
+	
+	history = {
+		1825.10.12 = {
+			tier = barony #created as a barony on 1825.10.12; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 249.
+		}
+		
+		1826.10.12 = {
+			tier = county #created as a county on 1826.10.12; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 249.
+		}
+		
+		1829.10.18 = {
+			#re-created as a barony for the count's son on 1829.10.18 (in parallel to the count's own title); Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 250.
+		}
+		
+		1845.3.25 = {
+			tier = marquisate #created as a marquisate on 1845.3.25; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 249.
+		}
+		
+		1847.4.1 = {
+			tier = barony #the marquis died on 1847.4.1, but his son remained baron of Lages; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 249-250.
+		}
+		
+		1866.2.3 = {
+			tier = viscounty #created as a viscounty on 1866.2.3; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 250.
+		}
+		
+		1874.9.23 = {
+			tier = county #created as a county on 1874.9.23; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 250.
+		}
+	}
+}
