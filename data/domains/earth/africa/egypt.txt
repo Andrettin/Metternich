@@ -8,6 +8,11 @@ egypt = {
 	default_tier = kingdom
 	default_government_type = monarchy
 	default_capital = cairo
+	conditional_flags = {
+		egypt_ancient = {
+			religious_group = pagan
+		}
+	}
 	core_provinces = {
 		cairo
 		alexandria
