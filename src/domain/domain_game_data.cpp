@@ -964,10 +964,16 @@ const std::string &domain_game_data::get_flag() const
 
 std::filesystem::path domain_game_data::get_flag_filepath() const
 {
+	const std::string &flag = this->get_flag();
+	if (flag.empty()) {
+		return {};
+	}
+
 	std::filesystem::path flag_filepath = database::get()->get_graphics_path(this->domain->get_flag_module()) / "flags" / (this->get_flag() + ".svg");
 	if (!std::filesystem::exists(flag_filepath)) {
 		flag_filepath = flag_filepath.replace_extension("png");
 	}
+
 	return flag_filepath;
 }
 

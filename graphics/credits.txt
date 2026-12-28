@@ -41,6 +41,7 @@ The *_2x.png files are licensed under the same license as the corresponding file
 /graphics/flags/flanders.svg (by Tom Lemmens, from the Wikimedia Commons) (licensed under the CC0)
 /graphics/flags/france.svg (by Skopp, from the Wikimedia Commons) (in the public domain)
 /graphics/flags/france_royal.svg (by Oren neu dag, from the Wikimedia Commons) (licensed under the CC-BY-SA 3.0)
+/graphics/flags/frankish_empire.png (by Ibrahimkash, from the Wikimedia Commons) (released to the public domain)
 /graphics/flags/genoa.svg (by Himasaram, from the Wikimedia Commons) (released to the public domain)
 /graphics/flags/germany.svg (by B1mbo and Madden, from the Wikimedia Commons) (in the public domain)
 /graphics/flags/ghana_empire.png (by Abdouldiag, from the Wikimedia Commons) (licensed under the CC-BY-SA 4.0)
