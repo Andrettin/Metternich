@@ -1012,11 +1012,13 @@ QRect map::calculate_text_rect(const QRect &territory_rect, const QPoint &territ
 	column_index_stack.reserve(territory_tile_width + 1);
 
 	const int font_pixel_size = province != nullptr ? 8 : 12;
-	static constexpr int text_line_pixel_height = 10;
-	QSize label_tile_size = QSize(static_cast<int>(label.size()) * font_pixel_size * 60 / 100, text_line_pixel_height);
+	const int text_line_pixel_height = province != nullptr ? 10 : 15;
+	const int letter_width_percent = province != nullptr ? 60 : 70; //domain labels need a bigger margin
+	QSize label_tile_size = QSize(static_cast<int>(label.size()) * font_pixel_size * letter_width_percent / 100, text_line_pixel_height);
 	if (province != nullptr) {
 		static constexpr int label_icon_row_pixel_height = 8 + 2;
 		label_tile_size.setHeight(label_tile_size.height() + label_icon_row_pixel_height);
+
 		label_tile_size /= province_defines::get()->get_province_map_tile_scale();
 	} else {
 		label_tile_size /= this->get_diplomatic_map_tile_scale();
