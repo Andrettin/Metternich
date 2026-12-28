@@ -1,0 +1,14 @@
+serro_largo = {
+	name = "Serro Largo" #also called Melo
+	world = earth
+	geocoordinate = { -54.179985 -32.359486 } #from Natural Earth (Melo)
+	type = holding
+	holding_type = estate #barony
+	province = uruguay
+	
+	history = {
+		1825.10.12 = {
+			tier = barony #created as a barony on 1825.10.12; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 478.
+		}
+	}
+}
