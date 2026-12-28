@@ -1,0 +1,15 @@
+guarani = {
+	name = "Guarani"
+	type = polity
+	color = { 193 90 66 }
+	flag = guarani_yyryapu
+	default_culture = guarani
+	default_religion = animist
+	default_tier = duchy
+	default_government_type = tribal_despotism
+	default_capital = aracati #fortaleza
+	definite_article = true
+	short_names = {
+		tribe = "Guarani"
+	}
+}

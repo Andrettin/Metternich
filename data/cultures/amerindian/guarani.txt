@@ -1,0 +1,9 @@
+guarani = {
+	name = "Guarani"
+	group = tupi
+	color = { 89 80 175 }
+	primary_domain = guarani
+	species = {
+		human
+	}
+}
