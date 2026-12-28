@@ -1,12 +1,17 @@
 charrua = {
 	name = "Charrua"
-	type = tribe
+	type = polity
 	color = { 174 151 145 }
+	flag = charrua
 	default_culture = charruan
 	default_religion = animist
-	default_tier = kingdom
+	default_tier = duchy
 	default_government_type = tribal_despotism
 	default_capital = buenos_aires
+	definite_article = true
+	short_names = {
+		tribe = "Charrua"
+	}
 	core_provinces = {
 		buenos_aires
 	}

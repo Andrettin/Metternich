@@ -2,6 +2,7 @@ charruan = {
 	name = "Charruan"
 	group = je
 	color = { 174 151 145 }
+	primary_domain = charrua
 	species = {
 		human
 	}
