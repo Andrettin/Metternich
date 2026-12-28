@@ -152,6 +152,11 @@ public:
 		return QString::fromStdString(this->get_flag());
 	}
 
+	const archimedes::data_module *get_flag_module() const
+	{
+		return this->flag_module;
+	}
+
 	domain_tier get_default_tier() const
 	{
 		return this->default_tier;

@@ -350,7 +350,7 @@ MenuBase {
 			id: domain_flag
 			anchors.top: parent.top
 			anchors.left: parent.left
-			flag: selected_domain ? selected_domain.game_data.flag : ""
+			flag: selected_domain ? selected_domain.game_data.flag_filepath : ""
 			enabled: false
 			visible: flag.length > 0
 		}

@@ -100,7 +100,7 @@ class domain_game_data final :
 	Q_PROPERTY(QString titled_name READ get_titled_name_qstring NOTIFY title_name_changed)
 	Q_PROPERTY(QString title_name READ get_title_name_qstring NOTIFY title_name_changed)
 	Q_PROPERTY(QString form_of_address READ get_form_of_address_qstring NOTIFY title_name_changed)
-	Q_PROPERTY(QString flag READ get_flag_qstring NOTIFY title_name_changed)
+	Q_PROPERTY(QString flag_filepath READ get_flag_filepath_qstring NOTIFY title_name_changed)
 	Q_PROPERTY(const metternich::culture* culture READ get_culture NOTIFY culture_changed)
 	Q_PROPERTY(const metternich::religion* religion READ get_religion NOTIFY religion_changed)
 	Q_PROPERTY(const metternich::domain* realm READ get_realm NOTIFY realm_changed)
@@ -239,11 +239,8 @@ public:
 	bool has_definite_article() const;
 
 	const std::string &get_flag() const;
-
-	QString get_flag_qstring() const
-	{
-		return QString::fromStdString(this->get_flag());
-	}
+	std::filesystem::path get_flag_filepath() const;
+	QString get_flag_filepath_qstring() const;
 
 	const metternich::culture *get_culture() const
 	{

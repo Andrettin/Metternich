@@ -7,6 +7,7 @@
 #include "character/character_game_data.h"
 #include "character/monster_type.h"
 #include "culture/culture.h"
+#include "database/database.h"
 #include "database/defines.h"
 #include "domain/diplomacy_state.h"
 #include "domain/domain.h"
@@ -959,6 +960,20 @@ const std::string &domain_game_data::get_flag() const
 	}
 
 	return this->domain->get_flag();
+}
+
+std::filesystem::path domain_game_data::get_flag_filepath() const
+{
+	std::filesystem::path flag_filepath = database::get()->get_graphics_path(this->domain->get_flag_module()) / "flags" / (this->get_flag() + ".svg");
+	if (!std::filesystem::exists(flag_filepath)) {
+		flag_filepath = flag_filepath.replace_extension("png");
+	}
+	return flag_filepath;
+}
+
+QString domain_game_data::get_flag_filepath_qstring() const
+{
+	return QString::fromStdString(path::to_string(this->get_flag_filepath()));
 }
 
 QCoro::Task<void> domain_game_data::set_culture(const metternich::culture *culture)

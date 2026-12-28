@@ -134,7 +134,10 @@ void domain::initialize()
 void domain::check() const
 {
 	if (!this->get_flag().empty()) {
-		const std::filesystem::path flag_filepath = database::get()->get_graphics_path(this->flag_module) / "flags" / (this->get_flag() + ".svg");
+		std::filesystem::path flag_filepath = database::get()->get_graphics_path(this->flag_module) / "flags" / (this->get_flag() + ".svg");
+		if (!std::filesystem::exists(flag_filepath)) {
+			flag_filepath = flag_filepath.replace_extension("png");
+		}
 		if (!std::filesystem::exists(flag_filepath)) {
 			throw std::runtime_error(std::format("Flag \"{}\" does not exist.", this->get_flag()));
 		}
@@ -143,7 +146,10 @@ void domain::check() const
 	}
 
 	for (const auto &[conditional_flag, conditions] : this->get_conditional_flags()) {
-		const std::filesystem::path flag_filepath = database::get()->get_graphics_path(this->flag_module) / "flags" / (conditional_flag + ".svg");
+		std::filesystem::path flag_filepath = database::get()->get_graphics_path(this->flag_module) / "flags" / (conditional_flag + ".svg");
+		if (!std::filesystem::exists(flag_filepath)) {
+			flag_filepath = flag_filepath.replace_extension("png");
+		}
 		if (!std::filesystem::exists(flag_filepath)) {
 			throw std::runtime_error(std::format("Flag \"{}\" does not exist.", conditional_flag));
 		}
