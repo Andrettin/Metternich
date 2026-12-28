@@ -1,0 +1,14 @@
+itambe_pernambuco = {
+	name = "Itambe" #"Itambé"
+	world = earth
+	geocoordinate = { -35.112777777778 -7.41 } #Itambé, Pernambuco
+	type = holding
+	holding_type = estate #barony
+	province = pernambuco
+	
+	history = {
+		1880.3.8 = {
+			tier = barony #re-created as a barony on 1880.3.8; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 209.
+		}
+	}
+}

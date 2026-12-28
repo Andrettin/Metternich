@@ -1,0 +1,14 @@
+itambe_do_mato_dentro = {
+	name = "Itambe" #"Itambé"
+	world = earth
+	geocoordinate = { -43.320833333333 -19.413888888889 } #Itambé do Mato Dentro
+	type = holding
+	holding_type = estate #barony
+	province = minas_gerais
+	
+	history = {
+		1846.11.15 = {
+			tier = barony #created as a barony on 1846.11.15; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 209.
+		}
+	}
+}
