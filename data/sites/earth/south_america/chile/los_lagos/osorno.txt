@@ -1,0 +1,14 @@
+osorno = {
+	name = "Osorno"
+	world = earth
+	geocoordinate = { -73.160015 -40.569993 } #from Natural Earth
+	type = holding
+	holding_type = estate #marquisate
+	province = los_lagos
+	
+	history = {
+		1796.3.25 = {
+			tier = marquisate #created as a marquisate on 1796.3.25; Source: Ampelio Alonso de Cadenas y López and Adolfo Barredo de Valenzuela, "Títulos nobiliarios españoles vinculados con Hispanoamérica y su Heráldica", Hidalguía, no. 254, 1996, p. 53.
+		}
+	}
+}
