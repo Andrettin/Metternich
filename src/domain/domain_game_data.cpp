@@ -790,7 +790,11 @@ QCoro::Task<void> domain_game_data::set_tier(const domain_tier tier)
 		}
 	}
 
+	const std::string &old_name = this->get_name();
+
 	this->tier = tier;
+
+	const std::string &new_name = this->get_name();
 
 	if (this->get_tier() != domain_tier::none) {
 		const domain_tier_data *tier_data = domain_tier_data::get(this->get_tier());
@@ -843,6 +847,11 @@ QCoro::Task<void> domain_game_data::set_tier(const domain_tier tier)
 	}
 
 	if (game::get()->is_running()) {
+		if (new_name != old_name) {
+			this->calculate_text_rect();
+			this->calculate_realm_text_rect();
+		}
+
 		emit tier_changed();
 	}
 }
@@ -992,7 +1001,11 @@ QCoro::Task<void> domain_game_data::set_culture(const metternich::culture *cultu
 		throw std::runtime_error(std::format("Tried to set culture \"{}\" for domain \"{}\", which does not have that culture as an allowed one.", culture->get_identifier(), this->domain->get_identifier()));
 	}
 
+	const std::string &old_name = this->get_name();
+
 	this->culture = culture;
+
+	const std::string &new_name = this->get_name();
 
 	for (const province *province : this->get_provinces()) {
 		if (province->get_game_data()->get_population()->get_main_culture() == nullptr) {
@@ -1001,6 +1014,11 @@ QCoro::Task<void> domain_game_data::set_culture(const metternich::culture *cultu
 	}
 
 	if (game::get()->is_running()) {
+		if (new_name != old_name) {
+			this->calculate_text_rect();
+			this->calculate_realm_text_rect();
+		}
+
 		emit culture_changed();
 	}
 }
@@ -1199,7 +1217,11 @@ QCoro::Task<void> domain_game_data::set_government_type(const metternich::govern
 		this->get_diplomacy()->get_overlord()->get_game_data()->change_economic_score(-this->get_economic_score() * tribute_rate / 100);
 	}
 
+	const std::string &old_name = this->get_name();
+
 	this->government_type = government_type;
+
+	const std::string &new_name = this->get_name();
 
 	if (this->get_diplomacy()->get_overlord() != nullptr) {
 		const int tribute_rate = this->get_economy()->get_overlord_commodity_tribute_rate(defines::get()->get_wealth_commodity());
@@ -1229,6 +1251,11 @@ QCoro::Task<void> domain_game_data::set_government_type(const metternich::govern
 	}
 
 	if (game::get()->is_running()) {
+		if (new_name != old_name) {
+			this->calculate_text_rect();
+			this->calculate_realm_text_rect();
+		}
+
 		emit government_type_changed();
 	}
 }
@@ -2159,118 +2186,15 @@ void domain_game_data::calculate_text_rect()
 
 	const map *map = map::get();
 
-	this->text_rect = this->calculate_text_rect(this->main_contiguous_territory_rect, [this, map](const QPoint &tile_pos) {
-		const metternich::tile *tile = map->get_tile(tile_pos);
-		return tile->get_owner() == this->domain;
+	const QRect calculated_rect = map->calculate_text_rect(this->main_contiguous_territory_rect, this->get_territory_centroid(), this->get_name_qstring(), nullptr, [this, map](const QPoint &tile_pos) {
+		return map->get_tile(tile_pos)->get_owner() == this->domain;
 	});
-}
 
-QRect domain_game_data::calculate_text_rect(const QRect &main_contiguous_territory_rect, const std::function<bool(const QPoint &)> &can_expand_func) const
-{
-	if (this->get_provinces().empty()) {
-		return QRect();
+	if (!calculated_rect.isNull()) {
+		this->text_rect = calculated_rect;
+	} else {
+		this->text_rect = QRect(this->get_center_tile_pos(), QSize(1, 1));
 	}
-
-	const map *map = map::get();
-
-	const QPoint center_pos = this->get_center_tile_pos();
-
-	if (!map->contains(center_pos)) {
-		throw std::runtime_error(std::format("Domain \"{}\" has a center pos of {}, which is not contained by the map.", this->domain->get_identifier(), point::to_string(center_pos)));
-	}
-
-	if (map->get_tile(center_pos)->get_owner() != this->domain) {
-		return QRect();
-	}
-
-	QRect text_rect = QRect(center_pos, QSize(1, 1));
-
-	bool changed = true;
-	while (changed) {
-		changed = false;
-
-		bool can_expand_left = true;
-		const int left_x = text_rect.left() - 1;
-		for (int y = text_rect.top(); y <= text_rect.bottom(); ++y) {
-			const QPoint adjacent_pos(left_x, y);
-
-			if (!main_contiguous_territory_rect.contains(adjacent_pos)) {
-				can_expand_left = false;
-				break;
-			}
-
-			if (!can_expand_func(adjacent_pos)) {
-				can_expand_left = false;
-				break;
-			}
-		}
-		if (can_expand_left) {
-			text_rect.setLeft(left_x);
-			changed = true;
-		}
-
-		bool can_expand_right = true;
-		const int right_x = text_rect.right() + 1;
-		for (int y = text_rect.top(); y <= text_rect.bottom(); ++y) {
-			const QPoint adjacent_pos(right_x, y);
-
-			if (!main_contiguous_territory_rect.contains(adjacent_pos)) {
-				can_expand_right = false;
-				break;
-			}
-
-			if (!can_expand_func(adjacent_pos)) {
-				can_expand_right = false;
-				break;
-			}
-		}
-		if (can_expand_right) {
-			text_rect.setRight(right_x);
-			changed = true;
-		}
-
-		bool can_expand_up = true;
-		const int up_y = text_rect.top() - 1;
-		for (int x = text_rect.left(); x <= text_rect.right(); ++x) {
-			const QPoint adjacent_pos(x, up_y);
-
-			if (!main_contiguous_territory_rect.contains(adjacent_pos)) {
-				can_expand_up = false;
-				break;
-			}
-
-			if (!can_expand_func(adjacent_pos)) {
-				can_expand_up = false;
-				break;
-			}
-		}
-		if (can_expand_up) {
-			text_rect.setTop(up_y);
-			changed = true;
-		}
-
-		bool can_expand_down = true;
-		const int down_y = text_rect.bottom() + 1;
-		for (int x = text_rect.left(); x <= text_rect.right(); ++x) {
-			const QPoint adjacent_pos(x, down_y);
-
-			if (!main_contiguous_territory_rect.contains(adjacent_pos)) {
-				can_expand_down = false;
-				break;
-			}
-
-			if (!can_expand_func(adjacent_pos)) {
-				can_expand_down = false;
-				break;
-			}
-		}
-		if (can_expand_down) {
-			text_rect.setBottom(down_y);
-			changed = true;
-		}
-	}
-
-	return text_rect;
 }
 
 void domain_game_data::calculate_realm_territory_rect()
@@ -2358,10 +2282,15 @@ void domain_game_data::calculate_realm_text_rect()
 
 	const map *map = map::get();
 
-	this->realm_text_rect = this->calculate_text_rect(this->main_realm_contiguous_territory_rect, [this, map](const QPoint &tile_pos) {
-		const metternich::tile *tile = map->get_tile(tile_pos);
-		return tile->get_owner() != nullptr && tile->get_owner()->get_game_data()->get_realm() == this->domain;
+	const QRect calculated_rect = map->calculate_text_rect(this->main_realm_contiguous_territory_rect, this->get_territory_centroid(), this->get_name_qstring(), nullptr, [this, map](const QPoint &tile_pos) {
+		return map->get_tile(tile_pos)->get_realm() == this->domain;
 	});
+
+	if (!calculated_rect.isNull()) {
+		this->text_rect = calculated_rect;
+	} else {
+		this->text_rect = QRect(this->get_center_tile_pos(), QSize(1, 1));
+	}
 }
 
 QVariantList domain_game_data::get_tile_terrain_counts_qvariant_list() const

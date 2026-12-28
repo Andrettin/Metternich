@@ -403,7 +403,6 @@ public:
 	}
 
 	void calculate_text_rect();
-	QRect calculate_text_rect(const QRect &main_contiguous_territory_rect, const std::function<bool(const QPoint &)> &can_expand_func) const;
 
 	const QRect &get_realm_territory_rect() const
 	{
