@@ -1,0 +1,15 @@
+tupiniquim = {
+	name = "Tupiniquim"
+	type = polity
+	color = { 212 111 84 }
+	flag = ilheus #area where the Tupiniquim lived
+	default_culture = tupinamba
+	default_religion = animist
+	default_tier = duchy
+	default_government_type = tribal_despotism
+	default_capital = porto_seguro #ilheus
+	definite_article = true
+	short_names = {
+		tribe = "Tupiniquim"
+	}
+}

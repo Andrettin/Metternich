@@ -7,6 +7,14 @@ minas_gerais = {
 	}
 	
 	history = {
+		before_present = {
+			-10800 = {
+				owner = tupiniquim #inhabited by the Fishtail cultural tradition in the 10800-10200 BP period; Source: Jacques Jaubert and Mélanie Marie, "Atlas de la Préhistoire", 2025, pp. 92-93.
+				culture = tupinamba
+				religion = animist
+			}
+		}
+		
 		1716 = {
 			population_groups = {
 				slaves.african = 27909 #27,909 slaves lived in Minas Gerais in 1716; Source: "Linguagem, Domínio Senhorial e Identidade Étnica nas Minas Gerais de Meados do Século XVIII", p. 13.
