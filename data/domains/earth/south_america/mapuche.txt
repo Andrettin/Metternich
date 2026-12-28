@@ -1,13 +1,15 @@
 mapuche = {
 	name = "Mapuche"
-	type = tribe
+	type = polity
 	color = { 225 71 35 }
+	flag = mapuche
 	default_culture = mapuche
 	default_religion = animist
 	default_tier = kingdom
 	default_government_type = tribal_despotism
 	default_capital = puerto_montt
-	core_provinces = {
-		los_lagos
+	definite_article = true
+	short_names = {
+		tribe = "Mapuche"
 	}
 }

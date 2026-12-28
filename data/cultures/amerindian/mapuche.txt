@@ -2,6 +2,7 @@ mapuche = {
 	name = "Mapuche"
 	group = araucanian
 	color = { 225 71 35 }
+	primary_domain = mapuche
 	species = {
 		human
 	}
