@@ -1,0 +1,18 @@
+santa_cruz_cabralia = {
+	name = "Santa Cruz Cabralia" #"Santa Cruz Cabrália"
+	world = earth
+	geocoordinate = { -39.029980 -16.280002 } #from Natural Earth
+	type = holding
+	holding_type = estate #county/marquisate
+	province = bahia
+	
+	history = {
+		1858.12.2 = {
+			tier = county #county of Santa Cruz created on 1858.12.2; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 414-415.
+		}
+		
+		1860.3.14 = {
+			tier = marquisate #created as a marquisate on 1860.3.14; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 414-415.
+		}
+	}
+}
