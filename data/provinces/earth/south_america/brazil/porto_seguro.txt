@@ -1,6 +1,7 @@
 porto_seguro = {
 	name = "Porto Seguro"
 	color = { 159 13 137 }
+	terrain = plains
 	default_provincial_capital = porto_seguro
 	regions = {
 		brazil
