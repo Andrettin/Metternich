@@ -1,0 +1,9 @@
+ge = {
+	name = "Ge"
+	group = je
+	color = { 193 180 66 }
+	primary_domain = tapuia
+	species = {
+		human
+	}
+}
