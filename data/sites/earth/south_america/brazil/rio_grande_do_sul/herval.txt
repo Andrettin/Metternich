@@ -1,0 +1,22 @@
+herval = {
+	name = "Herval"
+	world = earth
+	geocoordinate = { -53.395833333333 -32.023888888889 }
+	type = holding
+	holding_type = estate #barony/viscounty/marquisate
+	province = rio_grande_do_sul
+	
+	history = {
+		1866.5.1 = {
+			tier = barony #created as a barony on 1866.5.1; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 177-178.
+		}
+		
+		1868.3.3 = {
+			tier = viscounty #created as a viscounty on 1868.3.3; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 177-178.
+		}
+		
+		1869.12.29 = {
+			tier = marquisate #created as a marquisate on 1869.12.29; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 177-178.
+		}
+	}
+}

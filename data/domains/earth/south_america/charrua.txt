@@ -12,7 +12,4 @@ charrua = {
 	short_names = {
 		tribe = "Charrua"
 	}
-	core_provinces = {
-		buenos_aires
-	}
 }
