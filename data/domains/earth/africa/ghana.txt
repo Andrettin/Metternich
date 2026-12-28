@@ -2,6 +2,7 @@ ghana = {
 	name = "Ghana"
 	type = polity
 	color = { 78 144 237 }
+	flag = ghana_empire
 	default_culture = mande
 	default_religion = siguic
 	default_tier = kingdom
