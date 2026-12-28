@@ -51,6 +51,7 @@ The *_2x.png files are licensed under the same license as the corresponding file
 /graphics/flags/guarani_yyryapu.svg (by Mikelelgediento, from the Wikimedia Commons) (in the public domain)
 /graphics/flags/hanover.svg (by Kalan and F l a n k e r, from the Wikimedia Commons) (licensed under the CC-BY-SA 2.5)
 /graphics/flags/hesse.svg (by Madden, from the Wikimedia Commons) (in the public domain)
+/graphics/flags/holy_roman_empire.svg (by  David Liuzzo and N3MO, from the Wikimedia Commons) (licensed under the CC-BY-SA 3.0) (commons.wikimedia.org/wiki/File:Banner_of_the_Holy_Roman_Emperor_with_haloes_(1430-1806).svg)
 /graphics/flags/hungary.svg (by Thommy, from the Wikimedia Commons) (licensed under the CC0)
 /graphics/flags/italy.svg (by F l a n k e r, from the Wikimedia Commons) (licensed under the CC-BY-SA 2.5)
 /graphics/flags/kent.svg (by Richard Thompson, from the Wikimedia Commons) (licensed under the CC-BY-SA 3.0, the CC-BY-SA 2.5, the CC-BY-SA 2.0, the CC-BY-SA 1.0 and the GFDL)

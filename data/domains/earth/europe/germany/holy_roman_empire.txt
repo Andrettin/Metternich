@@ -2,6 +2,7 @@ holy_roman_empire = {
 	name = "Holy Roman Empire"
 	type = polity
 	color = { 150 177 161 }
+	flag = holy_roman_empire
 	default_culture = german
 	default_religion = catholic
 	default_tier = empire
