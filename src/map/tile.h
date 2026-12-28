@@ -21,6 +21,7 @@ public:
 	void set_province(metternich::province *province);
 
 	const domain *get_owner() const;
+	const domain *get_realm() const;
 
 private:
 	province_index_type province_index = tile::no_province_index;

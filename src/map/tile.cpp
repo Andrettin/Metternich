@@ -2,6 +2,8 @@
 
 #include "map/tile.h"
 
+#include "domain/domain.h"
+#include "domain/domain_game_data.h"
 #include "map/province.h"
 #include "map/province_game_data.h"
 
@@ -33,6 +35,16 @@ const domain *tile::get_owner() const
 	}
 
 	return province->get_game_data()->get_owner();
+}
+
+const domain *tile::get_realm() const
+{
+	const domain *owner = this->get_owner();
+	if (owner == nullptr) {
+		return nullptr;
+	}
+
+	return owner->get_game_data()->get_realm();
 }
 
 }
