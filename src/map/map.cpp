@@ -964,6 +964,114 @@ void map::update_minimap_rect(const QRect &tile_rect)
 	}
 }
 
+void map::check_potential_text_rect(const QRect &rect, const QPoint &territory_centroid, const QSize &label_size, QRect &best_rect, int64_t &best_score, int64_t &best_centroid_distance) const
+{
+	const int64_t label_width = label_size.width();
+	const int64_t label_height = label_size.height();
+
+	const int64_t fit_score = std::min(static_cast<int64_t>(rect.width()) * label_height, static_cast<int64_t>(rect.height()) * label_width);
+
+	const int64_t comfortable_score = label_width * label_height * 150 / 100;
+	const int64_t score = std::min(fit_score, comfortable_score);
+
+	if (score < best_score) {
+		return;
+	}
+
+	const int placed_width = std::min(rect.width(), label_size.width());
+	const int placed_height = std::min(rect.height(), label_size.height());
+
+	static constexpr int extra_clearance = 4;
+	const int clearance_x = std::min((rect.width() - placed_width) / 2, extra_clearance);
+	const int clearance_y = std::min((rect.height() - placed_height) / 2, extra_clearance);
+	const QRect placement_area = rect.adjusted(clearance_x, clearance_y, -clearance_x, -clearance_y);
+
+	const int placed_left = std::clamp(territory_centroid.x() - placed_width / 2, placement_area.left(), placement_area.right() - placed_width + 1);
+	const int placed_top = std::clamp(territory_centroid.y() - placed_height / 2, placement_area.top(), placement_area.bottom() - placed_height + 1);
+	const QRect placed_rect(placed_left, placed_top, placed_width, placed_height);
+
+	const int64_t centroid_distance = point::square_distance_to(placed_rect.center(), territory_centroid);
+
+	if (score > best_score || (score == best_score && centroid_distance < best_centroid_distance)) {
+		best_score = score;
+		best_centroid_distance = centroid_distance;
+		best_rect = placed_rect;
+	}
+}
+
+QRect map::calculate_text_rect(const QRect &territory_rect, const QPoint &territory_centroid, const QString &label, const province *province, const std::function<bool(const QPoint &)> &is_tile_usable_function) const
+{
+	QRect best_rect;
+	int64_t best_score = -1;
+	int64_t best_centroid_distance = std::numeric_limits<int64_t>::max();
+
+	const int territory_tile_width = territory_rect.width();
+
+	std::vector<int> heights(territory_tile_width, 0);
+	std::vector<int> column_index_stack;
+	column_index_stack.reserve(territory_tile_width + 1);
+
+	static constexpr int font_pixel_size = 8;
+	static constexpr int text_line_pixel_height = 10;
+	static constexpr int label_icon_row_pixel_height = 8 + 2;
+	QSize label_tile_size = QSize(static_cast<int>(label.size()) * font_pixel_size * 60 / 100, text_line_pixel_height + label_icon_row_pixel_height) / province_defines::get()->get_province_map_tile_scale();
+
+	std::vector<bool> site_tiles;
+
+	if (province != nullptr) {
+		static constexpr int site_icon_area_pixel_size = 8 + 2;
+		const int tile_scale = province_defines::get()->get_province_map_tile_scale();
+		const int site_icon_tile_radius = (site_icon_area_pixel_size / 2 + tile_scale - 1) / tile_scale;
+		label_tile_size += QSize(2 * site_icon_tile_radius, 2 * site_icon_tile_radius);
+
+		site_tiles.resize(static_cast<size_t>(territory_rect.width()) * static_cast<size_t>(territory_rect.height()), false);
+		for (const site *site : province->get_map_data()->get_sites()) {
+			const QPoint &site_pos = site->get_map_data()->get_tile_pos();
+			if (territory_rect.contains(site_pos)) {
+				const QPoint relative_site_pos = site_pos - territory_rect.topLeft();
+				site_tiles[point::to_index(relative_site_pos, territory_rect.width())] = true;
+			}
+		}
+	}
+
+	for (int y = territory_rect.top(); y <= territory_rect.bottom(); ++y) {
+		for (int i = 0; i < territory_tile_width; ++i) {
+			const int x = territory_rect.left() + i;
+			const QPoint tile_pos(x, y);
+			const QPoint relative_tile_pos = tile_pos - territory_rect.topLeft();
+
+			const bool tile_usable = is_tile_usable_function(tile_pos) && (province == nullptr || !site_tiles[point::to_index(relative_tile_pos, territory_rect.width())]);
+
+			heights[i] = tile_usable ? heights[i] + 1 : 0;
+		}
+
+		column_index_stack.clear();
+
+		for (int i = 0; i <= territory_tile_width; ++i) {
+			const int current_height = i < territory_tile_width ? heights[i] : 0;
+
+			while (!column_index_stack.empty() && heights[column_index_stack.back()] >= current_height) {
+				const int rect_height = heights[column_index_stack.back()];
+				column_index_stack.pop_back();
+
+				if (rect_height == 0) {
+					continue;
+				}
+
+				const int left = column_index_stack.empty() ? 0 : column_index_stack.back() + 1;
+				const int rect_width = i - left;
+
+				const QRect rect(territory_rect.left() + left, y - rect_height + 1, rect_width, rect_height);
+				this->check_potential_text_rect(rect, territory_centroid, label_tile_size, best_rect, best_score, best_centroid_distance);
+			}
+
+			column_index_stack.push_back(i);
+		}
+	}
+
+	return best_rect;
+}
+
 void map::save_screenshot() const
 {
 	database::ensure_path_exists(database::get_documents_screenshots_path());

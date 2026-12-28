@@ -221,6 +221,9 @@ public:
 		emit minimap_tile_scale_changed();
 	}
 
+	void check_potential_text_rect(const QRect &rect, const QPoint &territory_centroid, const QSize &label_size, QRect &best_rect, int64_t &best_score, int64_t &best_centroid_distance) const;
+	QRect calculate_text_rect(const QRect &territory_rect, const QPoint &territory_centroid, const QString &label, const province *province, const std::function<bool(const QPoint &)> &is_tile_usable_function) const;
+
 	Q_INVOKABLE void save_screenshot() const;
 
 signals:
