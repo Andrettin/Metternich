@@ -2287,9 +2287,9 @@ void domain_game_data::calculate_realm_text_rect()
 	});
 
 	if (!calculated_rect.isNull()) {
-		this->text_rect = calculated_rect;
+		this->realm_text_rect = calculated_rect;
 	} else {
-		this->text_rect = QRect(this->get_center_tile_pos(), QSize(1, 1));
+		this->realm_text_rect = QRect(this->get_center_tile_pos(), QSize(1, 1));
 	}
 }
 
