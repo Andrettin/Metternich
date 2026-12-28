@@ -35,6 +35,11 @@ Flickable {
 		height: metternich.map.diplomatic_map_image_size.height
 		layer.enabled: true
 		
+		Rectangle {
+			anchors.fill: parent
+			color: metternich.defines.country_border_color
+		}
+		
 		Image {
 			id: ocean_image
 			source: ocean_suffix.length > 0 ? ("image://diplomatic_map/ocean/" + ocean_suffix) : "image://empty/"
