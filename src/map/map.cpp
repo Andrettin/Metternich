@@ -1011,11 +1011,12 @@ QRect map::calculate_text_rect(const QRect &territory_rect, const QPoint &territ
 	std::vector<int> column_index_stack;
 	column_index_stack.reserve(territory_tile_width + 1);
 
-	static constexpr int font_pixel_size = 8;
+	const int font_pixel_size = province != nullptr ? 8 : 12;
 	static constexpr int text_line_pixel_height = 10;
-	static constexpr int label_icon_row_pixel_height = 8 + 2;
-	QSize label_tile_size = QSize(static_cast<int>(label.size()) * font_pixel_size * 60 / 100, text_line_pixel_height + label_icon_row_pixel_height);
+	QSize label_tile_size = QSize(static_cast<int>(label.size()) * font_pixel_size * 60 / 100, text_line_pixel_height);
 	if (province != nullptr) {
+		static constexpr int label_icon_row_pixel_height = 8 + 2;
+		label_tile_size.setHeight(label_tile_size.height() + label_icon_row_pixel_height);
 		label_tile_size /= province_defines::get()->get_province_map_tile_scale();
 	} else {
 		label_tile_size /= this->get_diplomatic_map_tile_scale();
