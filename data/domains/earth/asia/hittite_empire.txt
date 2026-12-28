@@ -2,6 +2,7 @@ hittite_empire = {
 	name = "Hittite Empire"
 	type = polity
 	color = { 18 137 154 }
+	flag = hittites
 	default_culture = hittite
 	default_religion = cybelene
 	default_tier = kingdom
