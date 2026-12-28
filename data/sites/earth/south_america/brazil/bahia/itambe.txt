@@ -5,7 +5,6 @@ itambe = {
 	type = holding
 	holding_type = estate #barony
 	province = bahia
-	#max_tier = barony #Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 209.
 	
 	#whether this is indeed the Itambé referred to in the title of barony of Itambé is uncertain
 	

@@ -34,6 +34,7 @@ brazil = {
 		parana
 		pernambuco
 		piaui
+		porto_seguro
 		rio_grande_do_norte
 		rio_grande_do_sul
 		rondonia

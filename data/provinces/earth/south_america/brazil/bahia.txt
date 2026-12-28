@@ -19,10 +19,6 @@ bahia = {
 			religion = catholic
 		}
 		
-		1567 = {
-			owner = brazil #Rio de Janeiro founded by the Portuguese in 1567; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 107-110.
-		}
-		
 		1790 = {
 			owner = brazil #part of Brazil c. 1790; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
 		}

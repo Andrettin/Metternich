@@ -5,7 +5,7 @@ porto_seguro = {
 	type = holding
 	holding_type = estate #barony/viscounty
 	#resource = coffee
-	province = bahia
+	province = porto_seguro
 	
 	history = {
 		1872.7.24 = {

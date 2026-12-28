@@ -64,6 +64,7 @@ western = {
 			explored_provinces += parana
 			explored_provinces += pernambuco
 			explored_provinces += piaui
+			explored_provinces += porto_seguro
 			explored_provinces += rio_de_janeiro
 			explored_provinces += rio_grande_do_norte
 			explored_provinces += rio_grande_do_sul
