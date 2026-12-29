@@ -12,5 +12,10 @@ acre = {
 			culture = castillian
 			religion = catholic
 		}
+		
+		1821 = {
+			owner = peru #Peru became independent in 1821/1824; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
+			culture = south_andean
+		}
 	}
 }

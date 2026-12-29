@@ -2,7 +2,7 @@ peru = {
 	name = "Peru"
 	type = polity
 	color = { 124 140 162 }
-	default_culture = castillian
+	default_culture = south_andean
 	default_religion = catholic
 	default_tier = kingdom
 	default_government_type = monarchy
@@ -24,6 +24,8 @@ peru = {
 				domain = spain
 				subject_type = colony
 			}
+			
+			culture = castillian
 		}
 		
 		1821 = {
@@ -33,6 +35,7 @@ peru = {
 				state = peace
 			}
 			
+			culture = south_andean
 			government_type = republic
 		}
 	}

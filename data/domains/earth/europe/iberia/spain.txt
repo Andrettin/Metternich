@@ -9,6 +9,11 @@ spain = {
 	default_government_type = monarchy
 	default_capital = madrid
 	max_tier = empire
+	short_names = {
+		monarchy = {
+			empire = "Spanish Empire"
+		}
+	}
 	core_provinces = {
 		castille
 		andalusia
@@ -32,11 +37,6 @@ spain = {
 			estremadura
 			minho
 			tras_os_montes
-		}
-	}
-	short_names = {
-		monarchy = {
-			empire = "Spanish Empire"
 		}
 	}
 	office_title_names = {

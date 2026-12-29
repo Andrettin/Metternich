@@ -3,7 +3,7 @@ simon_bolivar = {
 	character_conditions = {
 		gender = male
 		or = {
-			culture = castillian #Colombian/Venezuelan
+			culture = north_andean
 			culture = brazilian
 		}
 		or = {

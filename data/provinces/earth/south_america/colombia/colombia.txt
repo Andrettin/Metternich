@@ -9,7 +9,7 @@ colombia = {
 	history = {
 		1836 = {
 			owner = colombia
-			culture = castillian
+			culture = north_andean
 			religion = catholic
 		}
 	}

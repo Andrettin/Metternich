@@ -8,9 +8,13 @@ antofagasta = {
 	
 	history = {
 		1790 = {
-			owner = la_plata #part of the Viceroyalty of La Plata c. 1790; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
+			owner = bolivia #part of the Presidency of Charcas c. 1790; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
 			culture = castillian
 			religion = catholic
+		}
+		
+		1825 = {
+			owner = bolivia #Bolivia became independent in 1825; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
 		}
 		
 		1884 = {

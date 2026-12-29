@@ -1,0 +1,9 @@
+north_andean = {
+	name = "North Andean"
+	group = ibero_romance
+	color = { 146 156 116 }
+	language = castillian
+	species = {
+		human
+	}
+}

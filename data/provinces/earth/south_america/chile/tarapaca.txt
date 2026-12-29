@@ -13,6 +13,11 @@ tarapaca = {
 			religion = catholic
 		}
 		
+		1821 = {
+			owner = peru #Peru became independent in 1821/1824; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
+			culture = south_andean
+		}
+		
 		1884 = {
 			owner = chile #became part of Chile in 1884; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
 		}

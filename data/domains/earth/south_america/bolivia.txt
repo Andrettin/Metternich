@@ -2,11 +2,15 @@ bolivia = {
 	name = "Bolivia"
 	type = polity
 	color = { 219 182 182 }
-	default_culture = castillian
+	default_culture = south_andean
 	default_religion = catholic
 	default_tier = kingdom
 	default_government_type = republic
 	default_capital = sucre
+	min_tier = duchy
+	cultural_names = {
+		castillian = "Charcas"
+	}
 	core_provinces = {
 		chuquisaca
 		beni
@@ -17,5 +21,30 @@ bolivia = {
 		potosi
 		santa_cruz_bolivia
 		tarija
+	}
+	
+	history = {
+		1790 = {
+			#the Presidency of Charcas was part of the Viceroyalty of La Plata c. 1790; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
+			diplomacy_state = {
+				domain = la_plata
+				subject_type = colony
+			}
+			
+			culture = castillian
+			tier = duchy #so that it can have a kingdom-tier overlord
+		}
+		
+		1825 = {
+			#became independent in 1825; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
+			diplomacy_state = {
+				domain = la_plata
+				state = peace
+			}
+			
+			culture = south_andean
+			government_type = republic
+			tier = kingdom
+		}
 	}
 }

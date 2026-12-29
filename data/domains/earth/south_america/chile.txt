@@ -2,7 +2,7 @@ chile = {
 	name = "Chile"
 	type = polity
 	color = { 236 159 89 }
-	default_culture = castillian
+	default_culture = south_andean
 	default_religion = catholic
 	default_tier = kingdom
 	default_government_type = monarchy
@@ -26,6 +26,7 @@ chile = {
 				subject_type = colony
 			}
 			
+			culture = castillian
 			tier = duchy #so that it can have a kingdom-tier overlord
 		}
 		
@@ -36,6 +37,7 @@ chile = {
 				state = peace
 			}
 			
+			culture = south_andean
 			government_type = republic
 			tier = kingdom
 		}

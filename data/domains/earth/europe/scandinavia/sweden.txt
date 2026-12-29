@@ -14,6 +14,15 @@ sweden = {
 			empire = "Swedish Empire"
 		}
 	}
+	core_provinces = {
+		uppland
+		angermanland
+		gotland
+		halland
+		jamtland
+		more
+		vasterbotten
+	}
 	office_title_names = {
 		ruler = {
 			monarchy = {
@@ -23,15 +32,6 @@ sweden = {
 				}
 			}
 		}
-	}
-	core_provinces = {
-		uppland
-		angermanland
-		gotland
-		halland
-		jamtland
-		more
-		vasterbotten
 	}
 	
 	history = {
