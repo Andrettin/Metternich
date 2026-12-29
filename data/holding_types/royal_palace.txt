@@ -30,6 +30,7 @@ royal_palace = {
 	}
 	population_classes = {
 		slaves
+		tribesmen
 		craftsmen
 		farmers
 		laborers
