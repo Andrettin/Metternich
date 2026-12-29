@@ -34,4 +34,25 @@ spain = {
 			tras_os_montes
 		}
 	}
+	short_names = {
+		monarchy = {
+			empire = "Spanish Empire"
+		}
+	}
+	office_title_names = {
+		ruler = {
+			monarchy = {
+				empire = {
+					male = "King"
+					female = "Queen"
+				}
+			}
+		}
+	}
+	
+	history = {
+		1600 = {
+			tier = empire #so that it can have kingdom-tier vassals
+		}
+	}
 }

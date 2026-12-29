@@ -5,9 +5,9 @@ chile = {
 	default_culture = castillian
 	default_religion = catholic
 	default_tier = kingdom
-	min_tier = duchy
 	default_government_type = monarchy
 	default_capital = santiago_de_chile
+	min_tier = duchy
 	core_provinces = {
 		aisen
 		araucania
@@ -25,6 +25,8 @@ chile = {
 				domain = peru
 				subject_type = colony
 			}
+			
+			tier = duchy #so that it can have a kingdom-tier overlord
 		}
 		
 		1810 = {
@@ -35,6 +37,7 @@ chile = {
 			}
 			
 			government_type = republic
+			tier = kingdom
 		}
 	}
 }
