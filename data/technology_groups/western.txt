@@ -104,7 +104,7 @@ western = {
 			technologies += printing_press
 		}
 		
-		1341 = {
+		1492 = {
 			#Columbus made his first voyage in 1492; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 107-110.
 			explored_provinces += canarian_shelf
 			explored_provinces += north_atlantic_ocean
@@ -117,12 +117,24 @@ western = {
 			explored_provinces += santo_domingo
 		}
 		
-		1492 = {
-			#Puerto Rico was discovered in 1492 by Columbus; Source: Isaac Asimov, "Cronologia das Ciências e das Descobertas", 1993, p. 201.
+		1493 = {
+			#Columbus made his second voyage in 1493; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 107-110.
+			explored_provinces += coast_of_the_windward_islands
+			explored_provinces += coast_of_the_lesser_islands
+		}
+		
+		1493 = {
+			#Puerto Rico was discovered in 1493; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 107-110.
+			explored_provinces += coast_of_puerto_rico
 			explored_provinces += puerto_rico
-			explored_provinces += coast_of_the_canaries
-			explored_provinces += canarian_shelf
-			explored_provinces += north_atlantic_ocean
+			
+			#Asimov gives it as having been discovered in 1492 by Columbus instead; Source: Isaac Asimov, "Cronologia das Ciências e das Descobertas", 1993, p. 201.
+		}
+		
+		1494 = {
+			#Jamaica was discovered in 1494; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 107-110.
+			explored_provinces += caribbean_sea
+			explored_provinces += jamaica
 		}
 		
 		1497 = {
