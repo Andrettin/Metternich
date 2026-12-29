@@ -5,6 +5,7 @@ chile = {
 	default_culture = castillian
 	default_religion = catholic
 	default_tier = kingdom
+	min_tier = duchy
 	default_government_type = monarchy
 	default_capital = santiago_de_chile
 	core_provinces = {
