@@ -313,10 +313,6 @@ gsml_data domain_game_data::to_gsml_data() const
 	data.add_child(gsml_data::from_container(this->get_sites(), "sites"));
 	data.add_child(gsml_data::from_container(this->get_characters(), "characters"));
 
-	data.add_child(this->get_population()->to_gsml_data());
-	data.add_child(this->country_population->to_gsml_data("country_population"));
-	data.add_child(this->realm_population->to_gsml_data("realm_population"));
-
 	if (!this->holding_building_counts.empty()) {
 		data.add_child(gsml_data::from_map(this->holding_building_counts, "holding_building_counts"));
 	}
@@ -403,6 +399,11 @@ gsml_data domain_game_data::to_gsml_data() const
 	data.add_child(this->get_government()->to_gsml_data());
 	data.add_child(this->get_military()->to_gsml_data());
 	data.add_child(this->get_technology()->to_gsml_data());
+
+	//this needs to be loaded after the diplomacy data, to not affect the overlord's realm population twice
+	data.add_child(this->get_population()->to_gsml_data());
+	data.add_child(this->country_population->to_gsml_data("country_population"));
+	data.add_child(this->realm_population->to_gsml_data("realm_population"));
 
 	population_holder::to_gsml_data(data);
 
