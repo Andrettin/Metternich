@@ -51,7 +51,7 @@ spain = {
 	}
 	
 	history = {
-		1600 = {
+		1580 = {
 			tier = empire #so that it can have kingdom-tier vassals
 		}
 	}
