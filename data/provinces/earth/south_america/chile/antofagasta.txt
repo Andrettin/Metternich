@@ -15,6 +15,7 @@ antofagasta = {
 		
 		1825 = {
 			owner = bolivia #Bolivia became independent in 1825; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
+			culture = south_andean
 		}
 		
 		1884 = {
