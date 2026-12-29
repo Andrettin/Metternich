@@ -4,8 +4,8 @@ asturias_de_oviedo = {
 	terrain = hills
 	default_provincial_capital = oviedo
 	regions = {
+		continental_spain
 		northern_iberia
-		spain
 	}
 	
 	history = {

@@ -1,6 +1,7 @@
 portugal = {
 	superregions = {
-		iberia
+		europe
+		west_and_central_europe
 	}
 	
 	history = {
@@ -35,5 +36,12 @@ portugal = {
 		2003 = {
 			literacy_rate = 93 #Source: Philip's International School Atlas, p. 143.
 		}
+	}
+}
+
+continental_portugal = {
+	superregions = {
+		iberia
+		portugal
 	}
 }

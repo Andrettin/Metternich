@@ -3,7 +3,7 @@ algarve = {
 	color = { 233 129 162 }
 	default_provincial_capital = faro
 	regions = {
-		portugal
+		continental_portugal
 		southern_iberia
 	}
 	

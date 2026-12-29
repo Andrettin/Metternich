@@ -3,7 +3,7 @@ estremadura = {
 	color = { 208 160 128 }
 	default_provincial_capital = lisbon
 	regions = {
-		portugal
+		continental_portugal
 		southern_iberia
 	}
 	

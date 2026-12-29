@@ -4,8 +4,8 @@ badajoz = {
 	terrain = hills
 	default_provincial_capital = badajoz
 	regions = {
+		continental_spain
 		southern_iberia
-		spain
 	}
 	
 	history = {

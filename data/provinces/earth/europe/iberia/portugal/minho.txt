@@ -3,8 +3,8 @@ minho = {
 	color = { 208 160 0 }
 	default_provincial_capital = oporto
 	regions = {
+		continental_portugal
 		northern_iberia
-		portugal
 	}
 	
 	history = {

@@ -3,10 +3,31 @@ western = {
 	color = { 204 192 0 }
 	
 	history = {
-		explored_regions += europe
+		explored_regions += armenia
+		explored_regions += azerbaijan
+		explored_regions += balkans
+		explored_regions += baltic_countries
+		explored_regions += british_isles
+		explored_regions += byelorussia
+		explored_regions += cisleithania
+		explored_regions += european_russia
+		explored_regions += finland
+		explored_regions += france
+		explored_regions += georgia
+		explored_regions += germany
+		explored_regions += iberia
+		explored_regions += iceland
+		explored_regions += italy
+		explored_regions += low_countries
 		explored_regions += middle_east
+		explored_regions += moldova
 		explored_regions += north_africa
-		explored_regions += sudan
+		explored_regions += poland
+		explored_regions += romania
+		explored_regions += royal_hungary
+		explored_regions += scandinavia
+		explored_regions += switzerland
+		explored_regions += ukraine
 		explored_regions += baltic_sea
 		explored_regions += mediterranean_sea
 		explored_regions += north_sea
@@ -22,6 +43,7 @@ western = {
 		explored_provinces += coast_of_andalusia
 		explored_provinces += coast_of_cornwall
 		explored_provinces += coast_of_galicia
+		explored_provinces += coast_of_iceland
 		explored_provinces += coast_of_ireland
 		explored_provinces += coast_of_morocco
 		explored_provinces += coast_of_portugal
@@ -54,7 +76,7 @@ western = {
 		
 		1445 = {
 			#Cape Verde Peninsula (in continental Africa) was discovered in 1445; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 107-110.
-			explored_provinces += coast_of_western_sahara
+			explored_provinces += coast_of_the_western_sahara
 			explored_provinces += coast_of_mauritania
 			explored_provinces += coast_of_senegambia
 			explored_provinces += guelmim
@@ -69,12 +91,6 @@ western = {
 			explored_provinces += coast_of_guinea
 			explored_provinces += coast_of_sierra_leone
 			explored_provinces += mali
-		}
-		
-		1560 = {
-			#the Cape Verde Islands were discovered and claimed for Portugal in 1560; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 107-110.
-			#explored_provinces += cape_verde
-			explored_provinces += coast_of_cape_verde
 		}
 		
 		1480 = {
@@ -240,6 +256,12 @@ western = {
 			#the concept of negative numbers was developed by Cardano in 1545; Source: Isaac Asimov, "Cronologia das Ciências e das Descobertas", 1993, p. 212.
 			
 			#Ambroise Paré wrote a report about his findings regarding surgery in 1545; Source: Isaac Asimov, "Cronologia das Ciências e das Descobertas", 1993, pp. 212-213.
+		}
+		
+		1560 = {
+			#the Cape Verde Islands were discovered and claimed for Portugal in 1560; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 107-110.
+			#explored_provinces += cape_verde
+			explored_provinces += coast_of_cape_verde
 		}
 		
 		1620 = {

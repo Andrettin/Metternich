@@ -6,8 +6,8 @@ andalusia = {
 		rock_of_gibraltar
 	}
 	regions = {
+		continental_spain
 		southern_iberia
-		spain
 	}
 	
 	history = {

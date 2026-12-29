@@ -3,8 +3,8 @@ navarre = {
 	color = { 16 224 192 }
 	default_provincial_capital = pamplona
 	regions = {
+		continental_spain
 		northern_iberia
-		spain
 	}
 	
 	history = {

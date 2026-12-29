@@ -170,6 +170,7 @@ austria_proper = { #Lower Austria and Upper Austria
 
 ducal_styria = { #Upper and Lower Styria
 	superregions = {
+		cisleithania
 		imperial_austria_1806
 	}
 	resource_counts = {

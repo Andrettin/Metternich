@@ -3,8 +3,8 @@ valladolid = {
 	color = { 66 18 25 }
 	default_provincial_capital = valladolid
 	regions = {
+		continental_spain
 		northern_iberia
-		spain
 	}
 	
 	history = {

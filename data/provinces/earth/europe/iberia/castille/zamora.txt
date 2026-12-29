@@ -4,8 +4,8 @@ zamora = {
 	terrain = plains
 	default_provincial_capital = zamora
 	regions = {
+		continental_spain
 		northern_iberia
-		spain
 	}
 	
 	history = {

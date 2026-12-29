@@ -3,8 +3,8 @@ beira = {
 	color = { 76 222 162 }
 	default_provincial_capital = coimbra
 	regions = {
+		continental_portugal
 		northern_iberia
-		portugal
 	}
 	
 	history = {

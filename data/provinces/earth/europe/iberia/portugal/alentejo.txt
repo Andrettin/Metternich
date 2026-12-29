@@ -3,7 +3,7 @@ alentejo = {
 	color = { 235 169 53 }
 	default_provincial_capital = evora
 	regions = {
-		portugal
+		continental_portugal
 		southern_iberia
 	}
 	

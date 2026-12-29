@@ -4,8 +4,8 @@ granada = {
 	terrain = mountains
 	default_provincial_capital = granada
 	regions = {
+		continental_spain
 		southern_iberia
-		spain
 	}
 	
 	history = {

@@ -3,8 +3,8 @@ galicia = {
 	color = { 84 45 206 }
 	default_provincial_capital = santiago_de_compostela
 	regions = {
+		continental_spain
 		northern_iberia
-		spain
 	}
 	
 	history = {

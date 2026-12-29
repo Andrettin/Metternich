@@ -1,6 +1,7 @@
 spain = {
 	superregions = {
-		iberia
+		europe
+		west_and_central_europe
 	}
 	
 	history = {
@@ -19,5 +20,12 @@ spain = {
 		2003 = {
 			literacy_rate = 98 #Source: Philip's International School Atlas, p. 145.
 		}
+	}
+}
+
+continental_spain = {
+	superregions = {
+		iberia
+		spain
 	}
 }

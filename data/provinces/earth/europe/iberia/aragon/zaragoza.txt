@@ -4,8 +4,8 @@ zaragoza = {
 	terrain = plains
 	default_provincial_capital = zaragoza
 	regions = {
+		continental_spain
 		northern_iberia
-		spain
 	}
 	
 	history = {

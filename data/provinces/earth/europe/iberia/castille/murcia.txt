@@ -3,8 +3,8 @@ murcia = {
 	color = { 98 104 120 }
 	default_provincial_capital = murcia
 	regions = {
+		continental_spain
 		southern_iberia
-		spain
 	}
 	
 	history = {

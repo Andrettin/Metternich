@@ -3,8 +3,8 @@ catalonia = {
 	color = { 224 192 32 }
 	default_provincial_capital = barcelona
 	regions = {
+		continental_spain
 		northern_iberia
-		spain
 	}
 	
 	history = {

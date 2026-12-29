@@ -3,8 +3,8 @@ salamanca = {
 	color = { 213 19 142 }
 	default_provincial_capital = salamanca
 	regions = {
+		continental_spain
 		northern_iberia
-		spain
 	}
 	
 	history = {
