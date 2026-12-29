@@ -397,7 +397,7 @@ QCoro::Task<void> game::load(const std::filesystem::path &filepath)
 
 		this->loaded = true;
 
-		this->calculate_domain_territory_rects();
+		co_await this->calculate_domain_territory_rects();
 
 		co_await this->create_map_images();
 
@@ -1818,7 +1818,7 @@ QCoro::Task<void> game::on_setup_finished()
 	co_await this->apply_free_on_start_buildings();
 
 	this->calculate_domain_ranks();
-	this->calculate_domain_territory_rects();
+	co_await this->calculate_domain_territory_rects();
 
 	co_await this->create_map_images();
 
@@ -2230,15 +2230,34 @@ void game::calculate_domain_ranks()
 	}
 }
 
-void game::calculate_domain_territory_rects()
+QCoro::Task<void> game::calculate_domain_territory_rects()
 {
 	std::vector<domain *> domains = this->get_domains();
-	std::stable_sort(domains.begin(), domains.end(), [](const domain *lhs, const domain *rhs) {
-		return lhs->get_diplomacy()->get_vassalage_depth() > rhs->get_diplomacy()->get_vassalage_depth();
-	});
 
+	int current_vassalage_depth = 0;
 	for (const domain *domain : domains) {
-		domain->get_game_data()->calculate_territory_rect(false);
+		current_vassalage_depth = std::max(current_vassalage_depth, domain->get_diplomacy()->get_vassalage_depth());
+	}
+
+	while (!domains.empty()) {
+		std::vector<QFuture<void>> futures;
+		for (const domain *domain : domains) {
+			if (domain->get_diplomacy()->get_vassalage_depth() == current_vassalage_depth) {
+				QFuture<void> future = QtConcurrent::run([domain]() {
+					domain->get_game_data()->calculate_territory_rect(false);
+				});
+				futures.push_back(std::move(future));
+			}
+		}
+		for (QFuture<void> &future : futures) {
+			co_await future;
+		}
+
+		std::erase_if(domains, [current_vassalage_depth](const domain *domain) {
+			return domain->get_diplomacy()->get_vassalage_depth() == current_vassalage_depth;
+		});
+
+		--current_vassalage_depth;
 	}
 }
 
