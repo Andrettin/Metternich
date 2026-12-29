@@ -10,21 +10,22 @@ great_britain = {
 	default_capital = westminster
 	core_provinces = {
 		middlesex
-		somerset
-		devon
-		kent
-		east_anglia
-		warwickshire
-		derbyshire
-		lancashire
-		yorkshire
-		northumberland
-		cumberland
-		cornwall
-		wales
-		lothian
 		ayrshire
+		bath
+		cornwall
+		cumberland
+		derbyshire
+		devon
+		east_anglia
 		highlands
+		kent
+		lancashire
+		lothian
+		northumberland
+		somerset
+		wales
+		warwickshire
+		yorkshire
 	}
 	
 	history = {

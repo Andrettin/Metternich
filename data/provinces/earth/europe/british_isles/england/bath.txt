@@ -1,0 +1,44 @@
+bath = {
+	name = "Bath"
+	color = { 169 81 72 }
+	terrain = plains
+	default_provincial_capital = bath
+	regions = {
+		england
+	}
+	
+	history = {
+		526 = {
+			owner = britons #territory of the Britons in 526; Source: William R. Shepherd, "Historical Atlas", 1911, p. 52.
+			culture = briton
+			religion = druidic
+		}
+		
+		802 = {
+			owner = mercia #part of Mercia c. 802 AD; Source: William R. Shepherd, "Historical Atlas", 1911, p. 60.
+			culture = anglo_saxon
+			religion = catholic
+		}
+		
+		886 = {
+			owner = wessex #part of Wessex and its dependencies in 886; Source: William R. Shepherd, "Historical Atlas", 1911, p. 60.
+		}
+		
+		1190 = {
+			owner = england #part of the Kingdom of England c. 1190; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 70-71.
+			culture = english
+		}
+		
+		1360 = {
+			owner = england #part of England in 1360; Source: William R. Shepherd, "Historical Atlas", 1911, p. 77.
+		}
+		
+		1560 = {
+			religion = protestant #Anglican c. 1560; Source: William R. Shepherd, "Historical Atlas", 1911, p. 116.
+		}
+		
+		1740 = {
+			owner = england #part of England c. 1740; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 130-131.
+		}
+	}
+}

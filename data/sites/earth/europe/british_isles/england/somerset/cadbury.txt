@@ -1,0 +1,8 @@
+cadbury = {
+	name = "Cadbury"
+	world = earth
+	geocoordinate = { -2.5316666666666667 51.024166666666666 } #Cadbury Castle
+	type = holding
+	holding_type = castle
+	province = somerset
+}

@@ -1,0 +1,8 @@
+cleeve = {
+	name = "Cleeve"
+	world = earth
+	geocoordinate = { -2.774 51.3904 }
+	type = holding
+	holding_type = castle
+	province = bath #North Somerset
+}

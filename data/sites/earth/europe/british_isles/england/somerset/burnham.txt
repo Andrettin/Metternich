@@ -1,0 +1,8 @@
+burnham = {
+	name = "Burnham"
+	world = earth
+	geocoordinate = { -2.9988888888888887 51.23777777777778 } #Burnham-on-Sea and Highbridge
+	type = holding
+	holding_type = guild
+	province = somerset
+}

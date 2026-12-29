@@ -1,0 +1,8 @@
+batch = {
+	name = "Batch"
+	world = earth
+	geocoordinate = { -2.9182 51.3688 } #Castle Batch
+	type = holding
+	holding_type = castle
+	province = bath #North Somerset
+}

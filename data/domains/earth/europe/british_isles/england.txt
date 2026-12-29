@@ -13,17 +13,18 @@ england = {
 	}
 	core_provinces = {
 		middlesex
-		somerset
-		devon
-		kent
-		east_anglia
-		warwickshire
-		derbyshire
-		lancashire
-		yorkshire
-		northumberland
-		cumberland
+		bath
 		cornwall
+		cumberland
+		derbyshire
+		devon
+		east_anglia
+		kent
+		lancashire
+		northumberland
+		somerset
+		warwickshire
+		yorkshire
 	}
 	
 	history = {

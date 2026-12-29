@@ -3,4 +3,6 @@ wells = {
 	world = earth
 	geocoordinate = { -2.645 51.20944444444444 }
 	type = holding
+	holding_type = temple
+	province = somerset
 }
