@@ -169,7 +169,6 @@ western = {
 		1498 = {
 			#Christopher Columbus went on an expedition to the mouth of the Orinoco River in 1498; Source: Isaac Asimov, "Cronologia das Ciências e das Descobertas", 1993, p. 200.
 			explored_provinces += venezuela
-			explored_provinces += caribbean_sea
 		}
 		
 		1500.3 = {
