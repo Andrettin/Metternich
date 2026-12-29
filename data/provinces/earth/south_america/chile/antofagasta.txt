@@ -12,5 +12,9 @@ antofagasta = {
 			culture = castillian
 			religion = catholic
 		}
+		
+		1884 = {
+			owner = chile #became part of Chile in 1884; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
+		}
 	}
 }

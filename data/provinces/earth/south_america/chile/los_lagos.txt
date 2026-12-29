@@ -14,5 +14,9 @@ los_lagos = {
 				religion = animist
 			}
 		}
+		
+		1911 = {
+			owner = chile #part of Chile in 1911; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
+		}
 	}
 }

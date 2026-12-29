@@ -17,8 +17,6 @@ araucania = {
 		
 		1790 = {
 			owner = chile #part of the Captaincy General of Chile c. 1790; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
-			culture = castillian
-			religion = catholic
 		}
 	}
 }
