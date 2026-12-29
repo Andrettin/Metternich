@@ -7,10 +7,14 @@ armenia = {
 	}
 	
 	history = {
+		814 = {
+			owner = arabia #part of the Califate of the Abbasids c. 814; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 54-55.
+			culture = arabic
+			religion = sunni
+		}
+		
 		1360 = {
 			owner = qara_qoyunlu #territory of the Qara Qoyunlu in 1360; Source: William R. Shepherd, "Historical Atlas", 1911, p. 77.
-			culture = armenian
-			religion = orthodox
 		}
 		
 		germanys_future = {
