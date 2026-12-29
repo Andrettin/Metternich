@@ -1,0 +1,40 @@
+chile = {
+	name = "Chile"
+	type = polity
+	color = { 236 159 89 }
+	default_culture = castillian
+	default_religion = catholic
+	default_tier = kingdom
+	default_government_type = monarchy
+	default_capital = santiago_de_chile
+	core_provinces = {
+		aisen
+		araucania
+		atacama
+		coquimbo
+		los_lagos
+		magallanes
+		tarapaca
+		valparaiso
+	}
+	
+	history = {
+		1790 = {
+			#part of the Viceroyalty of Peru c. 1790; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
+			diplomacy_state = {
+				domain = peru
+				subject_type = colony
+			}
+		}
+		
+		1810 = {
+			#became independent in 1810/1818; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
+			diplomacy_state = {
+				domain = peru
+				state = peace
+			}
+			
+			government_type = republic
+		}
+	}
+}
