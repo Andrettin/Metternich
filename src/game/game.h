@@ -240,6 +240,7 @@ public:
 	void remove_country(domain *domain);
 
 	void calculate_domain_ranks();
+	void calculate_domain_territory_rects();
 
 	const character *get_player_character() const
 	{

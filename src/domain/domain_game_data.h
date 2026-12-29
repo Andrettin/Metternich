@@ -369,7 +369,7 @@ public:
 		return this->territory_rect;
 	}
 
-	void calculate_territory_rect();
+	void calculate_territory_rect(const bool update_overlord_territory_rect);
 
 	const QPoint &get_territory_centroid() const
 	{
@@ -409,7 +409,7 @@ public:
 		return this->realm_territory_rect;
 	}
 
-	void calculate_realm_territory_rect();
+	void calculate_realm_territory_rect(const bool update_overlord_territory_rect);
 
 	const std::vector<QRect> &get_realm_contiguous_territory_rects() const
 	{

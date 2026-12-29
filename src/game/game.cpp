@@ -397,9 +397,7 @@ QCoro::Task<void> game::load(const std::filesystem::path &filepath)
 
 		this->loaded = true;
 
-		for (const domain *domain : this->get_domains()) {
-			domain->get_game_data()->calculate_territory_rect();
-		}
+		this->calculate_domain_territory_rects();
 
 		co_await this->create_map_images();
 
@@ -1820,11 +1818,7 @@ QCoro::Task<void> game::on_setup_finished()
 	co_await this->apply_free_on_start_buildings();
 
 	this->calculate_domain_ranks();
-
-	for (const domain *domain : this->get_domains()) {
-		domain_game_data *domain_game_data = domain->get_game_data();
-		domain_game_data->calculate_territory_rect();
-	}
+	this->calculate_domain_territory_rects();
 
 	co_await this->create_map_images();
 
@@ -2233,6 +2227,18 @@ void game::calculate_domain_ranks()
 		if (best_rank != nullptr) {
 			domain->get_game_data()->set_rank(best_rank);
 		}
+	}
+}
+
+void game::calculate_domain_territory_rects()
+{
+	std::vector<domain *> domains = this->get_domains();
+	std::stable_sort(domains.begin(), domains.end(), [](const domain *lhs, const domain *rhs) {
+		return lhs->get_diplomacy()->get_vassalage_depth() > rhs->get_diplomacy()->get_vassalage_depth();
+	});
+
+	for (const domain *domain : domains) {
+		domain->get_game_data()->calculate_territory_rect(false);
 	}
 }
 

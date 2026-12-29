@@ -382,7 +382,7 @@ QCoro::Task<void> domain_diplomacy::set_diplomacy_state(const metternich::domain
 
 	if (is_overlordship_diplomacy_state(old_state) || is_overlordship_diplomacy_state(state)) {
 		if (game::get()->is_loaded()) {
-			this->get_game_data()->calculate_realm_territory_rect();
+			this->get_game_data()->calculate_realm_territory_rect(true);
 		}
 	}
 

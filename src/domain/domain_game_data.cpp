@@ -1378,7 +1378,7 @@ QCoro::Task<void> domain_game_data::add_province(const province *province)
 	}
 
 	if (game::get()->is_loaded()) {
-		this->calculate_territory_rect();
+		this->calculate_territory_rect(true);
 	}
 
 	if (this->get_provinces().size() == 1) {
@@ -1440,7 +1440,7 @@ QCoro::Task<void> domain_game_data::remove_province(const province *province)
 	}
 
 	if (game::get()->is_loaded()) {
-		this->calculate_territory_rect();
+		this->calculate_territory_rect(true);
 	}
 
 	//remove this as a known domain for other domains, if they no longer have explored tiles in this domain's territory
@@ -2011,7 +2011,7 @@ QString domain_game_data::get_unplayable_reason() const
 	return QString();
 }
 
-void domain_game_data::calculate_territory_rect()
+void domain_game_data::calculate_territory_rect(const bool update_overlord_territory_rect)
 {
 	QRect territory_rect;
 	this->contiguous_territory_rects.clear();
@@ -2078,7 +2078,7 @@ void domain_game_data::calculate_territory_rect()
 	}
 
 	if (!this->get_territory_rect().isNull()) {
-		this->calculate_realm_territory_rect();
+		this->calculate_realm_territory_rect(update_overlord_territory_rect);
 	}
 }
 
@@ -2197,11 +2197,11 @@ void domain_game_data::calculate_text_rect()
 	}
 }
 
-void domain_game_data::calculate_realm_territory_rect()
+void domain_game_data::calculate_realm_territory_rect(const bool update_overlord_territory_rect)
 {
 	if (this->get_territory_rect().isNull()) {
 		//if the territory rect hasn't been calculated yet, do so
-		this->calculate_territory_rect();
+		this->calculate_territory_rect(update_overlord_territory_rect);
 		return; //we can return here, since the territory rect calculation will trigger a further realm territory rect calculation by itself
 	}
 
@@ -2267,8 +2267,8 @@ void domain_game_data::calculate_realm_territory_rect()
 		this->domain->get_turn_data()->set_realm_diplomatic_map_dirty(true);
 	}
 
-	if (this->get_diplomacy()->get_overlord() != nullptr) {
-		this->get_diplomacy()->get_overlord()->get_game_data()->calculate_realm_territory_rect();
+	if (this->get_diplomacy()->get_overlord() != nullptr && update_overlord_territory_rect) {
+		this->get_diplomacy()->get_overlord()->get_game_data()->calculate_realm_territory_rect(update_overlord_territory_rect);
 	}
 }
 
