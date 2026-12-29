@@ -4,6 +4,7 @@ simon_bolivar = {
 		gender = male
 		or = {
 			culture = north_andean
+			culture = south_andean
 			culture = brazilian
 		}
 		or = {
