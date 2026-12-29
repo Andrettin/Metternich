@@ -9,6 +9,12 @@ portugal = {
 	default_government_type = monarchy
 	default_capital = lisbon
 	min_tier = county
+	max_tier = empire
+	short_names = {
+		monarchy = {
+			empire = "Portuguese Empire"
+		}
+	}
 	core_provinces = {
 		estremadura
 		alentejo
@@ -16,14 +22,30 @@ portugal = {
 		minho
 		tras_os_montes
 	}
+	office_title_names = {
+		ruler = {
+			monarchy = {
+				empire = {
+					male = "King"
+					female = "Queen"
+				}
+			}
+		}
+	}
 	
 	history = {
+		1567 = {
+			tier = empire
+		}
+		
 		1580 = {
 			#became a Spanish possession in 1580; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 118-119.
 			diplomacy_state = {
 				domain = spain
 				subject_type = personal_union_subject
 			}
+			
+			tier = kingdom
 		}
 		
 		1640 = {
@@ -32,6 +54,8 @@ portugal = {
 				domain = spain
 				state = peace
 			}
+			
+			tier = empire
 		}
 	}
 }

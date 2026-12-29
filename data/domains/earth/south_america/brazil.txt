@@ -6,7 +6,7 @@ brazil = {
 	default_culture = brazilian
 	default_religion = catholic
 	default_tier = empire
-	min_tier = kingdom
+	min_tier = duchy
 	default_government_type = monarchy
 	default_capital = rio_de_janeiro
 	conditional_flags = {
@@ -56,6 +56,14 @@ brazil = {
 			
 			tier = kingdom
 			government_type = crown_colony
+		}
+		
+		1580 = {
+			tier = duchy
+		}
+		
+		1640 = {
+			tier = kingdom
 		}
 		
 		1790 = {
