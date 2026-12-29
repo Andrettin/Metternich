@@ -35,7 +35,7 @@ portugal = {
 	
 	history = {
 		1567 = {
-			tier = empire
+			tier = empire #so that it can have kingdom-tier vassals
 		}
 		
 		1580 = {
@@ -55,7 +55,11 @@ portugal = {
 				state = peace
 			}
 			
-			tier = empire
+			tier = empire #so that it can have kingdom-tier vassals
+		}
+		
+		1822 = {
+			tier = kingdom
 		}
 	}
 }

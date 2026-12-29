@@ -59,7 +59,7 @@ brazil = {
 		}
 		
 		1580 = {
-			tier = duchy
+			tier = duchy #so that it can have a kingdom-tier overlord
 		}
 		
 		1640 = {
