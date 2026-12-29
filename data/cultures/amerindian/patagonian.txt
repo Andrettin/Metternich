@@ -1,0 +1,8 @@
+patagonian = {
+	name = "Patagonian"
+	group = araucanian
+	color = { 88 99 133 }
+	species = {
+		human
+	}
+}

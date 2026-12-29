@@ -1,0 +1,15 @@
+tehuelche = {
+	name = "Tehuelche"
+	type = polity
+	color = { 57 124 138 }
+	flag = tehuelche
+	default_culture = patagonian
+	default_religion = animist
+	default_tier = kingdom
+	default_government_type = tribal_despotism
+	default_capital = rio_gallegos
+	definite_article = true
+	short_names = {
+		tribe = "Tehuelche"
+	}
+}
