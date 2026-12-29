@@ -12,7 +12,7 @@ santa_cruz_cabralia = {
 		}
 		
 		1860.3.14 = {
-			tier = marquisate #created as a marquisate on 1860.3.14; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 414-415.
+			tier = marquisate #marquisate of Santa Cruz created on 1860.3.14; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 414-415.
 		}
 	}
 }

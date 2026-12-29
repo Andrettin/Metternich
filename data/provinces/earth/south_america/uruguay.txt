@@ -1,7 +1,7 @@
 uruguay = {
 	name = "Uruguay"
 	color = { 187 199 73 }
-	default_provincial_capital = serro_largo #montevideo
+	default_provincial_capital = colonia_del_sacramento #montevideo
 	regions = {
 		south_america
 	}

@@ -1,0 +1,14 @@
+colonia_del_sacramento = {
+	name = "Colonia del Sacramento"
+	world = earth
+	geocoordinate = { -57.840003 -34.479999 } #from Natural Earth
+	type = holding
+	holding_type = estate #marquisate
+	province = uruguay
+	
+	history = {
+		1779.12.5 = {
+			tier = marquisate #marquisate of La Colonia created on 1779.12.5; Source: Ampelio Alonso de Cadenas y López and Adolfo Barredo de Valenzuela, "Títulos nobiliarios españoles vinculados con Hispanoamérica y su Heráldica", Hidalguía, no. 247, 1994, p. 751.
+		}
+	}
+}
