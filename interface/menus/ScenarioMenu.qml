@@ -14,10 +14,11 @@ MenuBase {
 	property var selected_scenario: null
 	readonly property var selected_domain: diplomatic_map.selected_domain
 	readonly property var selected_domain_game_data: selected_domain ? selected_domain.game_data : null
-	readonly property var selected_domain_population: selected_domain_game_data ? (selected_domain_game_data.provinces.length > 0 ? selected_domain_game_data.country_population : selected_domain_game_data.population) : null
+	readonly property var selected_domain_population: selected_domain_game_data ? (selected_domain_game_data.provinces.length > 0 ? (diplomatic_map.mode === DiplomaticMap.Mode.Realm ? selected_domain_game_data.realm_population : selected_domain_game_data.country_population) : selected_domain_game_data.population) : null
 	property int setup_count: 0
 	readonly property var scenarios: metternich.get_top_level_scenarios()
 	property string status_text: ""
+	readonly property var diplomatic_map_mode: diplomatic_map.mode
 	
 	MouseArea {
 		id: menu_mouse_area
@@ -776,7 +777,11 @@ MenuBase {
 			ruler_label.text = ruler_portrait.ruler.game_data.get_full_name_for_domain_qstring(domain)
 		}
 		
-		var domain_population = domain ? (domain.game_data.provinces.length > 0 ? domain.game_data.country_population : domain.game_data.population) : null
+		update_selected_domain_population_data(domain)
+	}
+	
+	function update_selected_domain_population_data(domain) {
+		var domain_population = domain ? (domain.game_data.provinces.length > 0 ? (diplomatic_map.mode === DiplomaticMap.Mode.Realm ? domain.game_data.realm_population : domain.game_data.country_population) : domain.game_data.population) : null
 		
 		population_type_chart.population_data = domain_population ? domain_population.type_sizes : null
 		culture_chart.population_data = domain_population ? domain_population.culture_sizes : null
@@ -786,5 +791,11 @@ MenuBase {
 	
 	onSelected_domainChanged: {
 		update_selected_domain_data(selected_domain)
+	}
+	
+	onDiplomatic_map_modeChanged: {
+		if (selected_domain !== null) {
+			update_selected_domain_population_data(selected_domain)
+		}
 	}
 }

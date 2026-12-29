@@ -23,6 +23,7 @@
 #include "map/province_map_data.h"
 #include "map/terrain_type.h"
 #include "map/tile.h"
+#include "population/population.h"
 #include "religion/religion.h"
 #include "script/modifier.h"
 #include "script/opinion_modifier.h"
@@ -51,6 +52,7 @@ void domain_diplomacy::process_gsml_property(const gsml_property &property)
 
 	if (key == "overlord") {
 		this->overlord = domain::get(value);
+		QCoro::waitFor(this->get_game_data()->get_country_population()->add_upper_population(this->overlord->get_game_data()->get_realm_population()));
 	} else if (key == "subject_type") {
 		this->subject_type = subject_type::get(value);
 	} else if (key == "diplomatic_penalty_for_expansion_modifier") {
@@ -181,6 +183,8 @@ QCoro::Task<void> domain_diplomacy::set_overlord(const metternich::domain *overl
 		for (const auto &[resource, count] : this->domain->get_economy()->get_resource_counts()) {
 			old_overlord->get_economy()->change_vassal_resource_count(resource, -count);
 		}
+
+		co_await this->get_game_data()->get_country_population()->remove_upper_population(old_overlord->get_game_data()->get_realm_population());
 	}
 
 	this->overlord = overlord;
@@ -192,6 +196,8 @@ QCoro::Task<void> domain_diplomacy::set_overlord(const metternich::domain *overl
 		for (const auto &[resource, count] : this->domain->get_economy()->get_resource_counts()) {
 			this->get_overlord()->get_economy()->change_vassal_resource_count(resource, count);
 		}
+
+		co_await this->get_game_data()->get_country_population()->add_upper_population(this->get_overlord()->get_game_data()->get_realm_population());
 	} else {
 		co_await this->set_subject_type(nullptr);
 	}

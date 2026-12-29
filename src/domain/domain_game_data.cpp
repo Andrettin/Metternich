@@ -121,6 +121,8 @@ domain_game_data::domain_game_data(metternich::domain *domain)
 	connect(this->get_population(), &population::population_unit_gained, this, &domain_game_data::on_population_unit_gained);
 
 	this->country_population = make_qunique<metternich::population>(this);
+	this->realm_population = make_qunique<metternich::population>(this);
+	QCoro::waitFor(this->get_country_population()->add_upper_population(this->get_realm_population()));
 
 	connect(this, &domain_game_data::provinces_changed, this, &domain_game_data::maintenance_cost_changed);
 	connect(this, &domain_game_data::sites_changed, this, &domain_game_data::maintenance_cost_changed);
@@ -199,6 +201,8 @@ void domain_game_data::process_gsml_scope(const gsml_data &scope)
 		scope.process(this->get_population());
 	} else if (tag == "country_population") {
 		scope.process(this->country_population.get());
+	} else if (tag == "realm_population") {
+		scope.process(this->realm_population.get());
 	} else if (tag == "holding_building_counts") {
 		scope.to_map(this->holding_building_counts);
 	} else if (tag == "scripted_modifiers") {
@@ -311,6 +315,7 @@ gsml_data domain_game_data::to_gsml_data() const
 
 	data.add_child(this->get_population()->to_gsml_data());
 	data.add_child(this->country_population->to_gsml_data("country_population"));
+	data.add_child(this->realm_population->to_gsml_data("realm_population"));
 
 	if (!this->holding_building_counts.empty()) {
 		data.add_child(gsml_data::from_map(this->holding_building_counts, "holding_building_counts"));
@@ -4122,12 +4127,12 @@ bool domain_game_data::can_form_domain_by_culture(const metternich::domain *othe
 	//also allow forming domains of a culture derived from ours, if we both own the majority of the population for the culture/group, and more of our population belongs to that culture/group than our current culture
 
 	int64_t formable_domain_culture_population = 0;
-	const int64_t country_current_culture_population = this->get_country_population()->get_culture_size(this->get_culture());
+	const int64_t country_current_culture_population = this->get_realm_population()->get_culture_size(this->get_culture());
 	int64_t total_culture_population = 0;
 
 	for (const metternich::culture *culture : other->get_cultures()) {
 		total_culture_population += game::get()->get_population()->get_culture_size(culture);
-		formable_domain_culture_population += this->get_country_population()->get_culture_size(culture);
+		formable_domain_culture_population += this->get_realm_population()->get_culture_size(culture);
 	}
 
 	if (!vector::contains(other->get_cultures(), this->get_culture()) && other->is_derived_cultural_domain_of(this->get_culture())) {

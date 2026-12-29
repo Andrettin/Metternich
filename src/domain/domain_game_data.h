@@ -131,6 +131,7 @@ class domain_game_data final :
 	Q_PROPERTY(int population_unit_count READ get_population_unit_count NOTIFY population_units_changed)
 	Q_PROPERTY(metternich::population* population READ get_population CONSTANT)
 	Q_PROPERTY(metternich::population* country_population READ get_country_population CONSTANT)
+	Q_PROPERTY(metternich::population* realm_population READ get_realm_population CONSTANT)
 	Q_PROPERTY(QVariantList item_slots READ get_item_slots_qvariant_list CONSTANT)
 	Q_PROPERTY(QVariantList scripted_modifiers READ get_scripted_modifiers_qvariant_list NOTIFY scripted_modifiers_changed)
 	Q_PROPERTY(QVariantList characters READ get_characters_qvariant_list NOTIFY characters_changed)
@@ -596,6 +597,16 @@ public:
 		return this->country_population.get();
 	}
 
+	metternich::population *get_realm_population()
+	{
+		return this->realm_population.get();
+	}
+
+	const metternich::population *get_realm_population() const
+	{
+		return this->realm_population.get();
+	}
+
 	void on_population_unit_gained(const population_unit *population_unit, const int multiplier);
 
 	phenotype_map<int64_t> get_phenotype_weights() const;
@@ -912,6 +923,7 @@ private:
 	int domain_power = 0;
 	std::vector<population_unit *> population_units;
 	qunique_ptr<metternich::population> country_population; //population in the domain's provinces
+	qunique_ptr<metternich::population> realm_population; //population in the domain's provinces and those of its vassals
 	building_type_map<int> holding_building_counts;
 	std::vector<const character *> characters;
 	std::map<QDate, const character *> historical_rulers;

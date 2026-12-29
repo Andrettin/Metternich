@@ -8,7 +8,7 @@ Rectangle {
 	clip: true
 	
 	readonly property var selected_domain_ruler: selected_domain_game_data ? selected_domain_game_data.government.ruler : null
-	readonly property var selected_domain_population: selected_domain_game_data ? (selected_domain_game_data.provinces.length > 0 ? selected_domain_game_data.country_population : selected_domain_game_data.population) : null
+	readonly property var selected_domain_population: selected_domain_game_data ? (selected_domain_game_data.provinces.length > 0 ? (diplomatic_map.mode === DiplomaticMap.Mode.Realm ? selected_domain_game_data.realm_population : selected_domain_game_data.country_population) : selected_domain_game_data.population) : null
 	
 	PanelTiledBackground {
 	}
