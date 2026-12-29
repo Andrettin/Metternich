@@ -40,14 +40,18 @@ la_plata = {
 				domain = spain
 				subject_type = colony
 			}
+			
+			government_type = crown_colony
 		}
 		
 		1790 = {
-			#Spanish colony c. 1790; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
+			#Spanish colony as the Viceroyalty of La Plata c. 1790; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
 			diplomacy_state = {
 				domain = spain
 				subject_type = colony
 			}
+			
+			government_type = crown_colony
 		}
 	}
 }

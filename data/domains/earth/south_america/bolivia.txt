@@ -33,6 +33,7 @@ bolivia = {
 			
 			culture = castillian
 			tier = duchy #so that it can have a kingdom-tier overlord
+			government_type = crown_colony
 		}
 		
 		1825 = {

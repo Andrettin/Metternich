@@ -55,6 +55,7 @@ brazil = {
 			}
 			
 			tier = kingdom
+			government_type = crown_colony
 		}
 		
 		1790 = {
@@ -63,6 +64,8 @@ brazil = {
 				domain = portugal
 				subject_type = colony
 			}
+			
+			government_type = crown_colony
 		}
 		
 		1822 = {
@@ -73,6 +76,7 @@ brazil = {
 			}
 			
 			tier = empire
+			government_type = monarchy
 		}
 	}
 }

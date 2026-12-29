@@ -19,13 +19,14 @@ peru = {
 	
 	history = {
 		1790 = {
-			#Spanish colony c. 1790; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
+			#Spanish colony as the Viceroyalty of Peru c. 1790; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 214-215.
 			diplomacy_state = {
 				domain = spain
 				subject_type = colony
 			}
 			
 			culture = castillian
+			government_type = crown_colony
 		}
 		
 		1821 = {
