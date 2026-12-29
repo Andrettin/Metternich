@@ -43,6 +43,7 @@ eastern = {
 		explored_provinces += coast_of_andalusia
 		explored_provinces += coast_of_cornwall
 		explored_provinces += coast_of_galicia
+		explored_provinces += coast_of_iceland
 		explored_provinces += coast_of_ireland
 		explored_provinces += coast_of_morocco
 		explored_provinces += coast_of_portugal

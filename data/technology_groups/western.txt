@@ -120,7 +120,7 @@ western = {
 		1493 = {
 			#Columbus made his second voyage in 1493; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 107-110.
 			explored_provinces += coast_of_the_windward_islands
-			explored_provinces += coast_of_the_lesser_islands
+			explored_provinces += coast_of_the_lesser_antilles
 		}
 		
 		1493 = {
