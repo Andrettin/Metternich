@@ -14,7 +14,6 @@ chile = {
 		coquimbo
 		los_lagos
 		magallanes
-		tarapaca
 		valparaiso
 	}
 	
