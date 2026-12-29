@@ -40,6 +40,43 @@ western = {
 			technologies += black_powder
 		}
 		
+		1346 = {
+			#Madeira was discovered in 1346; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 107-110.
+			explored_provinces += madeira
+			explored_provinces += coast_of_madeira
+		}
+		
+		1351 = {
+			#the Azores were discovered in 1351; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 107-110.
+			explored_provinces += azores
+			explored_provinces += coast_of_the_azores
+		}
+		
+		1445 = {
+			#Cape Verde Peninsula (in continental Africa) was discovered in 1445; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 107-110.
+			explored_provinces += coast_of_western_sahara
+			explored_provinces += coast_of_mauritania
+			explored_provinces += coast_of_senegambia
+			explored_provinces += guelmim
+			explored_provinces += ouadane
+			explored_provinces += awdaghost
+			explored_provinces += bambuk
+		}
+		
+		1462 = {
+			#Cape Sierra Leone was discovered in 1462; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 107-110.
+			explored_provinces += coast_of_guinea_bissau
+			explored_provinces += coast_of_guinea
+			explored_provinces += coast_of_sierra_leone
+			explored_provinces += mali
+		}
+		
+		1560 = {
+			#the Cape Verde Islands were discovered and claimed for Portugal in 1560; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 107-110.
+			#explored_provinces += cape_verde
+			explored_provinces += coast_of_cape_verde
+		}
+		
 		1480 = {
 			#by 1480 there were printing presses in 100+ European towns; Source: Henry Kamen, "Early Modern European Society", 2021, p. 286.
 			technologies += printing_press
