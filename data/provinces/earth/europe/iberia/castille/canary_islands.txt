@@ -5,4 +5,16 @@ canary_islands = {
 	regions = {
 		spain
 	}
+	
+	history = {
+		1341 = {
+			#the Canary Islands were discovered and claimed for Portugal in 1341; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 107-110.
+		}
+		
+		1496 = {
+			owner = spain #became a Spanish possession in 1496; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 107-110.
+			culture = castillian
+			religion = catholic
+		}
+	}
 }
