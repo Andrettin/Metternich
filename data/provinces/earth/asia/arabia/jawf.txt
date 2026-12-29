@@ -13,5 +13,10 @@ jawf = {
 			culture = arabic
 			religion = arabic
 		}
+		
+		814 = {
+			owner = arabia #part of the Califate of the Abbasids c. 814; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 54-55.
+			religion = sunni
+		}
 	}
 }
