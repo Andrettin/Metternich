@@ -4374,8 +4374,8 @@ bool domain_game_data::is_better_domicile_than(const site *site, const metternic
 	assert_throw(site->get_holding_type()->is_domicile());
 	assert_throw(other_site->get_holding_type()->is_domicile());
 
-	const holding_type *site_holding_type = site->get_game_data()->get_holding_type();
-	const holding_type *other_holding_type = other_site->get_game_data()->get_holding_type();
+	const holding_type *site_holding_type = site->get_holding_type();
+	const holding_type *other_holding_type = other_site->get_holding_type();
 
 	if (this->get_government_type()->is_holding_type_allowed(site_holding_type) && !this->get_government_type()->is_holding_type_allowed(other_holding_type)) {
 		return true;
@@ -4405,6 +4405,10 @@ bool domain_game_data::is_better_domicile_than(const site *site, const metternic
 		}
 	}
 
+	if (!site->get_game_data()->is_built()) {
+		return false;
+	}
+
 	const province *default_capital_province = default_capital->get_game_data()->get_province();
 	if (site->get_game_data()->get_province() == default_capital_province && other_site->get_game_data()->get_province() != default_capital_province) {
 		return true;
@@ -4423,7 +4427,12 @@ bool domain_game_data::is_better_domicile_than(const site *site, const metternic
 		return site->get_game_data()->get_holding_level() > other_site->get_game_data()->get_holding_level();
 	}
 
-	return false;
+	if (site->get_game_data()->get_owner() != this->domain) {
+		return false;
+	}
+
+	//if the two domiciles are fully tied, use their indices to break the tie
+	return site->get_index() < other_site->get_index();
 }
 
 QCoro::Task<bool> domain_game_data::release_disallowed_holdings()
