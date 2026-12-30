@@ -34,6 +34,7 @@ class holding_type final : public named_data_entry, public data_type<holding_typ
 	Q_PROPERTY(const metternich::portrait* portrait MEMBER portrait READ get_portrait NOTIFY changed)
 	Q_PROPERTY(const metternich::portrait* ruin_portrait MEMBER ruin_portrait READ get_ruin_portrait NOTIFY changed)
 	Q_PROPERTY(std::filesystem::path image_filepath MEMBER image_filepath WRITE set_image_filepath NOTIFY changed)
+	Q_PROPERTY(bool domicile MEMBER domicile READ is_domicile NOTIFY changed)
 	Q_PROPERTY(bool economic MEMBER economic READ is_economic NOTIFY changed)
 	Q_PROPERTY(bool religious MEMBER religious READ is_religious NOTIFY changed)
 	Q_PROPERTY(bool cultural MEMBER cultural READ is_cultural NOTIFY changed)
@@ -80,6 +81,11 @@ public:
 	}
 
 	void set_image_filepath(const std::filesystem::path &filepath);
+
+	bool is_domicile() const
+	{
+		return this->domicile;
+	}
 
 	bool is_economic() const
 	{
@@ -175,6 +181,7 @@ private:
 	const metternich::portrait *portrait = nullptr;
 	const metternich::portrait *ruin_portrait = nullptr;
 	std::filesystem::path image_filepath;
+	bool domicile = false;
 	bool economic = false;
 	bool religious = false;
 	bool cultural = false;

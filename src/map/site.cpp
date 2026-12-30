@@ -134,8 +134,14 @@ void site::check() const
 			break;
 	}
 
-	if (this->get_holding_type() != nullptr && this->get_type() != site_type::holding) {
-		throw std::runtime_error(std::format("Site \"{}\" has a holding type, but it is not a holding.", this->get_identifier()));
+	if (this->get_holding_type() != nullptr) {
+		if (this->get_type() != site_type::holding) {
+			throw std::runtime_error(std::format("Site \"{}\" has a holding type, but it is not a holding.", this->get_identifier()));
+		}
+
+		if (this->get_holding_type()->is_domicile() && this->get_core_domains().empty()) {
+			throw std::runtime_error(std::format("Holding site \"{}\" is a domicile, but has no core domains.", this->get_identifier()));
+		}
 	}
 
 	if (this->get_resource() != nullptr && !this->get_resource()->get_site_types().contains(this->get_type())) {

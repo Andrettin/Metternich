@@ -3,6 +3,7 @@ patrician_palace = {
 	icon = trade_consulate
 	portrait = trading_post
 	image_filepath = "tiles/settlements/town.png"
+	domicile = true
 	economic = true
 	domain_skill = trade
 	population_classes = {

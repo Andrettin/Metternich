@@ -4,6 +4,7 @@
 
 #include "game/game.h"
 #include "game/scenario.h"
+#include "infrastructure/holding_type.h"
 #include "map/map.h"
 #include "map/map_projection.h"
 #include "map/map_template.h"
@@ -144,8 +145,12 @@ void province_map_data::on_map_created()
 	this->calculate_territory_centroid();
 	this->calculate_center_tile_pos();
 
-	if (this->get_holding_sites().size() > province::max_holdings) {
-		log::log_error(std::format("Province \"{}\" has {} holding sites, more than the maximum of {}.", this->province->get_identifier(), this->get_holding_sites().size(), province::max_holdings));
+	const size_t holding_count = std::count_if(this->get_holding_sites().begin(), this->get_holding_sites().end(), [](const site *holding_site) {
+		return !holding_site->get_holding_type()->is_domicile();
+	});
+
+	if (holding_count > province::max_holdings) {
+		log::log_error(std::format("Province \"{}\" has {} non-domicile holding sites, more than the maximum of {}.", this->province->get_identifier(), holding_count, province::max_holdings));
 	}
 
 	static constexpr size_t max_expected_land_tile_count = 100000ull;
