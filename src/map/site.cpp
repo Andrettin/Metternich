@@ -149,7 +149,7 @@ void site::check() const
 				throw std::runtime_error(std::format("Holding site \"{}\" is a domicile, but has more than one core domain.", this->get_identifier()));
 			}
 
-			if (this->get_core_domains().front()->get_default_capital()) {
+			if (this->get_core_domains().front()->get_default_capital() != this) {
 				throw std::runtime_error(std::format("Holding site \"{}\" is a domicile, but its core domain does not have it as the domain's default capital.", this->get_identifier()));
 			}
 		}
