@@ -5,7 +5,9 @@
 #include "culture/cultural_group.h"
 #include "culture/culture.h"
 #include "database/gsml_data.h"
+#include "infrastructure/holding_type.h"
 #include "language/word.h"
+#include "map/site.h"
 #include "util/assert_util.h"
 #include "util/gender.h"
 #include "util/string_conversion_util.h"
@@ -81,6 +83,16 @@ void dynasty::check() const
 
 	if (this->name_rear_compound_element != nullptr) {
 		assert_throw(this->name_rear_compound_element->get_language() == this->get_culture()->get_language());
+	}
+
+	if (this->get_domicile_site() != nullptr) {
+		if (this->get_domicile_site()->get_holding_type() == nullptr) {
+			throw std::runtime_error(std::format("Dynasty \"{}\" has a domicile site which has no holding type.", this->get_identifier()));
+		}
+
+		if (!this->get_domicile_site()->get_holding_type()->is_domicile()) {
+			throw std::runtime_error(std::format("Dynasty \"{}\" has a domicile site which does not have a domicile holding type.", this->get_identifier()));
+		}
 	}
 }
 

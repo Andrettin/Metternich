@@ -5,6 +5,7 @@
 #include "database/named_data_entry.h"
 
 Q_MOC_INCLUDE("culture/culture.h")
+Q_MOC_INCLUDE("map/site.h")
 
 namespace archimedes {
 	enum class gender;
@@ -23,6 +24,7 @@ class dynasty final : public named_data_entry, public data_type<dynasty>
 	Q_PROPERTY(std::string prefix MEMBER prefix NOTIFY changed)
 	Q_PROPERTY(bool contracted_prefix MEMBER contracted_prefix NOTIFY changed)
 	Q_PROPERTY(metternich::culture* culture MEMBER culture NOTIFY changed)
+	Q_PROPERTY(const metternich::site* domicile_site MEMBER domicile_site READ get_domicile_site NOTIFY changed)
 
 public:
 	static constexpr const char class_identifier[] = "dynasty";
@@ -56,6 +58,11 @@ public:
 
 	std::string get_surname(const metternich::culture *culture, const gender gender) const;
 
+	const site *get_domicile_site() const
+	{
+		return this->domicile_site;
+	}
+
 signals:
 	void changed();
 
@@ -67,6 +74,7 @@ private:
 	bool contracted_prefix = false;
 	data_entry_map<culture_base, std::string> cultural_prefixes;
 	metternich::culture *culture = nullptr;
+	const site *domicile_site = nullptr;
 };
 
 }

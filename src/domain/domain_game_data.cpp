@@ -5,6 +5,7 @@
 #include "character/character.h"
 #include "character/character_class.h"
 #include "character/character_game_data.h"
+#include "character/dynasty.h"
 #include "character/monster_type.h"
 #include "culture/culture.h"
 #include "database/database.h"
@@ -1898,7 +1899,7 @@ bool domain_game_data::is_better_capital_than(const site *site, const metternich
 		return false;
 	}
 
-	//prefer sites who are the default provincial capital of their province
+	//prefer sites which are the default provincial capital of their province
 	const bool is_default_provincial_capital = (site->get_game_data()->get_province()->get_default_provincial_capital() == site);
 	const bool is_other_default_provincial_capital = (other_site->get_game_data()->get_province()->get_default_provincial_capital() == other_site);
 	if (is_default_provincial_capital != is_other_default_provincial_capital) {
@@ -4344,7 +4345,85 @@ bool domain_game_data::is_holding_allowed(const site *holding_site, const bool c
 		return false;
 	}
 
+	if (holding_type->is_domicile()) {
+		//if this holding is a domicile, only consider it allowed if the domain does not own another domicile that is better for it than this one
+		for (const site *owned_site : this->get_sites()) {
+			if (owned_site == holding_site) {
+				continue;
+			}
+
+			if (!owned_site->is_holding() || !owned_site->get_game_data()->is_built()) {
+				continue;
+			}
+
+			if (!owned_site->get_game_data()->get_holding_type()->is_domicile()) {
+				continue;
+			}
+
+			if (!this->is_better_domicile_than(holding_site, owned_site)) {
+				return false;
+			}
+		}
+	}
+
 	return true;
+}
+
+bool domain_game_data::is_better_domicile_than(const site *site, const metternich::site *other_site) const
+{
+	assert_throw(site->get_holding_type()->is_domicile());
+	assert_throw(other_site->get_holding_type()->is_domicile());
+
+	const holding_type *site_holding_type = site->get_game_data()->get_holding_type();
+	const holding_type *other_holding_type = other_site->get_game_data()->get_holding_type();
+
+	if (this->get_government_type()->is_holding_type_allowed(site_holding_type) && !this->get_government_type()->is_holding_type_allowed(other_holding_type)) {
+		return true;
+	} else if (!this->get_government_type()->is_holding_type_allowed(site_holding_type) && this->get_government_type()->is_holding_type_allowed(other_holding_type)) {
+		return false;
+	}
+
+	if (this->get_government_type()->is_holding_type_preferred(site_holding_type) && !this->get_government_type()->is_holding_type_preferred(other_holding_type)) {
+		return true;
+	} else if (!this->get_government_type()->is_holding_type_preferred(site_holding_type) && this->get_government_type()->is_holding_type_preferred(other_holding_type)) {
+		return false;
+	}
+
+	const metternich::site *default_capital = this->domain->get_default_capital();
+	if (site == default_capital) {
+		return true;
+	} else if (other_site == default_capital) {
+		return false;
+	}
+
+	const dynasty *dynasty = this->get_dynasty();
+	if (dynasty->get_domicile_site() != nullptr) {
+		if (site == dynasty->get_domicile_site()) {
+			return true;
+		} else if (other_site == dynasty->get_domicile_site()) {
+			return false;
+		}
+	}
+
+	const province *default_capital_province = default_capital->get_game_data()->get_province();
+	if (site->get_game_data()->get_province() == default_capital_province && other_site->get_game_data()->get_province() != default_capital_province) {
+		return true;
+	} else if (site->get_game_data()->get_province() != default_capital_province && other_site->get_game_data()->get_province() == default_capital_province) {
+		return false;
+	}
+
+	//prefer sites which are the default provincial capital of their province
+	const bool is_default_provincial_capital = (site->get_game_data()->get_province()->get_default_provincial_capital() == site);
+	const bool is_other_default_provincial_capital = (other_site->get_game_data()->get_province()->get_default_provincial_capital() == other_site);
+	if (is_default_provincial_capital != is_other_default_provincial_capital) {
+		return is_default_provincial_capital;
+	}
+
+	if (site->get_game_data()->get_holding_level() != other_site->get_game_data()->get_holding_level()) {
+		return site->get_game_data()->get_holding_level() > other_site->get_game_data()->get_holding_level();
+	}
+
+	return false;
 }
 
 QCoro::Task<bool> domain_game_data::release_disallowed_holdings()

@@ -830,6 +830,7 @@ public:
 	bool has_domain_cores(const metternich::domain *other, const bool count_only_rebellious_provinces, const bool count_only_disallowed_holdings) const;
 
 	bool is_holding_allowed(const site *holding_site, const bool check_slot = false) const;
+	bool is_better_domicile_than(const site *site, const metternich::site *other_site) const;
 	[[nodiscard]] QCoro::Task<bool> release_disallowed_holdings();
 
 	bool has_flag(const flag *flag) const
