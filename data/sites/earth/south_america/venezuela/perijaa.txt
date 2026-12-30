@@ -1,0 +1,14 @@
+perijaa = {
+	name = "Perijaa" #"Perijáa"
+	world = earth
+	geocoordinate = { -72.29416666666667 10.241944444444444 } #Municipio Rosario de Perijá
+	type = holding
+	holding_type = castle #marquisate
+	province = venezuela
+	
+	history = {
+		1776.10.28 = {
+			tier = marquisate #created as a marquisate on 1776.10.28; Source: Ampelio Alonso de Cadenas y López and Adolfo Barredo de Valenzuela, "Títulos nobiliarios españoles vinculados con Hispanoamérica y su Heráldica", Hidalguía, no. 254, 1996, p. 58.
+		}
+	}
+}
