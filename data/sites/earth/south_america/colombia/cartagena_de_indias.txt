@@ -1,0 +1,14 @@
+cartagena_de_indias = {
+	name = "Cartagena de Indias"
+	world = earth
+	geocoordinate = { -75.516339 10.401684 } #from Natural Earth
+	type = holding
+	holding_type = castle #county
+	province = colombia
+	
+	history = {
+		1819.12.17 = {
+			tier = county #county of Cartagena created on 1819.12.17; Source: Ampelio Alonso de Cadenas y López and Adolfo Barredo de Valenzuela, "Títulos nobiliarios españoles vinculados con Hispanoamérica y su heráldica", Hidalguía, no. 243, 1994, p. 271.
+		}
+	}
+}
