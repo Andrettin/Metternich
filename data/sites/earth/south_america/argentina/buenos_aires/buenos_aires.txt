@@ -3,6 +3,8 @@ buenos_aires = {
 	world = earth
 	geocoordinate = { -58.39753137370 -34.60250160850 } #from Natural Earth
 	type = holding
+	holding_type = castle #county
+	province = buenos_aires
 	features = {
 		academic #historical college
 	}
@@ -15,6 +17,10 @@ buenos_aires = {
 		
 		1784 = {
 			#buildings += academy #College or seminary founded in Buenos Aires in 1784; Source: Enrique Martínez Ruiz; Consuelo Maqueda, "Atlas Histórico de España I", 2000, p. 226.
+		}
+		
+		1809.5.15 = {
+			tier = county #created as a county on 1809.5.15; Source: Ampelio Alonso de Cadenas y López and Adolfo Barredo de Valenzuela, "Títulos nobiliarios españoles vinculados con Hispanoamérica y su heráldica", Hidalguía, no. 243, 1994, p. 263.
 		}
 	}
 }
