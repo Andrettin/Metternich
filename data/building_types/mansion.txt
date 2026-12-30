@@ -8,7 +8,7 @@ mansion = {
 	#free_on_start_extra_technology = 0
 	wealth_cost = 10gb
 	holding_types = {
-		estate
+		aristocratic_palace
 		patrician_palace
 		royal_palace
 	}
@@ -36,7 +36,7 @@ great_mansion = {
 	#free_on_start_extra_technology = 2
 	wealth_cost = 14gb
 	holding_types = {
-		estate
+		aristocratic_palace
 		patrician_palace
 		royal_palace
 	}
@@ -64,7 +64,7 @@ palace = {
 	#free_on_start_extra_technology = 3.5
 	wealth_cost = 84gb
 	holding_types = {
-		estate
+		aristocratic_palace
 		patrician_palace
 		royal_palace
 	}
@@ -91,7 +91,7 @@ grand_palace = {
 	construction_skill = engineering
 	#free_on_start_extra_technology = 5
 	holding_types = {
-		estate
+		aristocratic_palace
 		patrician_palace
 		royal_palace
 	}

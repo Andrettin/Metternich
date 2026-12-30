@@ -8,7 +8,6 @@ sawmill = {
 	wealth_cost = 3gb
 	holding_types = {
 		castle
-		estate
 		guild
 		temple
 	}

@@ -8,6 +8,7 @@ bowyer = {
 	required_technology = short_bow
 	free_on_start_extra_technology = 1
 	holding_types = {
+		aristocratic_palace
 		patrician_palace
 		royal_palace
 	}
@@ -39,6 +40,7 @@ crossbow_workshop = {
 	required_technology = light_crossbow
 	free_on_start_extra_technology = 4
 	holding_types = {
+		aristocratic_palace
 		patrician_palace
 		royal_palace
 	}

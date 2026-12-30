@@ -9,7 +9,6 @@ coal_mine = {
 	required_technology = black_coal
 	holding_types = {
 		castle
-		estate
 		guild
 		temple
 	}
@@ -44,7 +43,6 @@ gold_mine = {
 	wealth_cost = 6gb
 	holding_types = {
 		castle
-		estate
 		guild
 		temple
 	}
@@ -79,7 +77,6 @@ iron_mine = {
 	wealth_cost = 6gb
 	holding_types = {
 		castle
-		estate
 		guild
 		temple
 	}
@@ -114,7 +111,6 @@ silver_mine = {
 	wealth_cost = 6gb
 	holding_types = {
 		castle
-		estate
 		guild
 		temple
 	}
@@ -149,7 +145,6 @@ sulfur_mine = {
 	wealth_cost = 6gb
 	holding_types = {
 		castle
-		estate
 		guild
 		temple
 	}

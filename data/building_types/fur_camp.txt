@@ -8,7 +8,6 @@ fur_camp = {
 	required_technology = furs
 	holding_types = {
 		castle
-		estate
 		guild
 		temple
 	}
@@ -44,7 +43,6 @@ improved_fur_camp = {
 	required_technology = improved_trapping_techniques
 	holding_types = {
 		castle
-		estate
 		guild
 		temple
 	}
@@ -78,7 +76,6 @@ advanced_fur_camp = {
 	required_technology = riverboats
 	holding_types = {
 		castle
-		estate
 		guild
 		temple
 	}
@@ -112,7 +109,6 @@ industrial_fur_camp = {
 	required_technology = excessive_fur_harvesting
 	holding_types = {
 		castle
-		estate
 		guild
 		temple
 	}

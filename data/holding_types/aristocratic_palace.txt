@@ -1,11 +1,10 @@
-estate = {
-	name = "Estate"
+aristocratic_palace = {
+	name = "Aristocratic Palace"
 	icon = non_aggression_pact_shield
 	portrait = aristocratic_palace
 	image_filepath = "tiles/settlements/town.png"
 	domicile = true
 	domain_skill = order
-	resource = true
 	tier_levels = {
 		barony = 1
 		viscounty = 2
@@ -25,7 +24,27 @@ estate = {
 		officers
 		aristocrats
 	}
-	
-	#estates cannot claim income from other holdings (as castles and royal palaces can), because they do not have a role in public administration
-	#instead, they must rely on economic and resource-producing buildings for their income
+	taxation_per_level_difference_and_income = { #as Castle
+		-1 = { #level difference
+			1 = 0d0 #income
+			2 = 1d4-3
+			3 = 1d3-2
+			4 = 1d2-1
+			6 = 1d2-1
+		}
+		0 = {
+			1 = 0d0
+			2 = 1d3-2
+			3 = 1d2-1
+			4 = 1d3-1
+			6 = 1d4-1
+		}
+		1 = {
+			1 = 1d4-3
+			2 = 1d2-1
+			3 = 1d3-1
+			4 = 1d4-1
+			6 = 1d3
+		}
+	}
 }

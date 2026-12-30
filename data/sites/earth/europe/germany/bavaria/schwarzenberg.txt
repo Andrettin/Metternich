@@ -3,7 +3,7 @@ schwarzenberg = {
 	world = earth
 	geocoordinate = { 10.4732917742448 49.6718484776648 } #Schloss Schwarzenberg
 	type = holding
-	holding_type = estate #barony/county/duchy
+	holding_type = aristocratic_palace #barony/county/duchy
 	province = franconia
 	
 	history = {

@@ -37,6 +37,7 @@ swordsmithy = {
 	required_technology = short_sword
 	free_on_start_extra_technology = 2.5
 	holding_types = {
+		aristocratic_palace
 		patrician_palace
 		royal_palace
 	}
