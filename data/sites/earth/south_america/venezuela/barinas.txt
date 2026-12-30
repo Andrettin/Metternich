@@ -1,0 +1,14 @@
+barinas = {
+	name = "Barinas" #"Bariñas"
+	world = earth
+	geocoordinate = { -70.250012 8.599978 } #from Natural Earth
+	type = holding
+	holding_type = castle #marquisate
+	province = venezuela
+	
+	history = {
+		1686.11.30 = {
+			tier = marquisate #created as a marquisate on 1686.11.30; Source: Ampelio Alonso de Cadenas y López and Adolfo Barredo de Valenzuela, "Títulos nobiliarios españoles vinculados con Hispanoamérica y su heráldica", Hidalguía, no. 243, 1994, p. 257.
+		}
+	}
+}
