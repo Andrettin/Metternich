@@ -88,7 +88,7 @@ QCoro::Task<void> decision::enact_for_coro(const metternich::domain *domain) con
 	co_await this->get_effects()->do_effects(domain, ctx);
 
 	if (!domain->get_game_data()->is_ai()) {
-		game::get()->check_buildings_dirty();
+		co_await game::get()->check_buildings_dirty();
 	}
 }
 
