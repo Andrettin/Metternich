@@ -4329,13 +4329,14 @@ bool domain_game_data::has_domain_cores(const metternich::domain *other, const b
 	return false;
 }
 
-bool domain_game_data::is_holding_allowed(const site *holding_site) const
+bool domain_game_data::is_holding_allowed(const site *holding_site, const bool check_slot) const
 {
 	const site_game_data *site_game_data = holding_site->get_game_data();
 
-	assert_throw(site_game_data->get_holding_type() != nullptr);
+	const holding_type *holding_type = check_slot ? holding_site->get_holding_type() : site_game_data->get_holding_type();
+	assert_throw(holding_type != nullptr);
 
-	if (!this->get_government_type()->is_holding_type_allowed(site_game_data->get_holding_type())) {
+	if (!this->get_government_type()->is_holding_type_allowed(holding_type)) {
 		return false;
 	}
 

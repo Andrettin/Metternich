@@ -1239,7 +1239,7 @@ const site *province_game_data::get_best_provincial_capital_slot(const bool allo
 			continue;
 		}
 
-		const bool is_holding_allowed = this->get_owner()->get_game_data()->is_holding_allowed(site);
+		const bool is_holding_allowed = this->get_owner()->get_game_data()->is_holding_allowed(site, true);
 		if (allowed_only && !is_holding_allowed) {
 			continue;
 		}
