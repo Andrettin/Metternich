@@ -1964,24 +1964,7 @@ QCoro::Task<void> game::do_turn_coro()
 			}
 		}
 
-		bool changed = true;
-		while (changed) {
-			changed = false;
-
-			for (const province *province : map::get()->get_provinces()) {
-				if (province->get_turn_data()->are_buildings_dirty()) {
-					province->get_turn_data()->set_buildings_dirty(false);
-					changed = true;
-
-					for (const site *holding_site : province->get_game_data()->get_holding_sites()) {
-						if (holding_site->get_game_data()->is_built()) {
-							co_await holding_site->get_game_data()->check_building_conditions();
-						}
-					}
-
-				}
-			}
-		}
+		co_await this->check_buildings_dirty();
 
 		if (this->exploration_changed) {
 			co_await this->create_exploration_diplomatic_map_image();
@@ -2649,6 +2632,28 @@ QVariantList game::get_active_routes_qvariant_list() const
 	});
 
 	return container::to_qvariant_list(routes);
+}
+
+QCoro::Task<void> game::check_buildings_dirty()
+{
+	bool changed = true;
+	while (changed) {
+		changed = false;
+
+		for (const province *province : map::get()->get_provinces()) {
+			if (province->get_turn_data()->are_buildings_dirty()) {
+				province->get_turn_data()->set_buildings_dirty(false);
+				changed = true;
+
+				for (const site *holding_site : province->get_game_data()->get_holding_sites()) {
+					if (holding_site->get_game_data()->is_built()) {
+						co_await holding_site->get_game_data()->check_building_conditions();
+					}
+				}
+
+			}
+		}
+	}
 }
 
 }

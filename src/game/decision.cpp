@@ -2,7 +2,10 @@
 
 #include "game/decision.h"
 
+#include "domain/domain.h"
+#include "domain/domain_game_data.h"
 #include "game/decision_type.h"
+#include "game/game.h"
 #include "script/condition/and_condition.h"
 #include "script/effect/effect_list.h"
 #include "script/factor.h"
@@ -83,6 +86,10 @@ QCoro::Task<void> decision::enact_for_coro(const metternich::domain *domain) con
 {
 	context ctx(domain);
 	co_await this->get_effects()->do_effects(domain, ctx);
+
+	if (!domain->get_game_data()->is_ai()) {
+		game::get()->check_buildings_dirty();
+	}
 }
 
 }

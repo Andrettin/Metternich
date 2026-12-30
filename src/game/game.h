@@ -347,6 +347,8 @@ public:
 
 	QVariantList get_active_routes_qvariant_list() const;
 
+	[[nodiscard]] QCoro::Task<void> check_buildings_dirty();
+
 signals:
 	void running_changed();
 	void setup_finished();
