@@ -4314,6 +4314,10 @@ bool domain_game_data::has_domain_cores(const metternich::domain *other, const b
 		}
 
 		for (const site *holding : other->get_core_holdings()) {
+			if (!holding->get_game_data()->is_built()) {
+				return false;
+			}
+
 			if (holding->get_game_data()->get_owner() != this->domain) {
 				return false;
 			}
