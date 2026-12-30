@@ -1023,6 +1023,7 @@ void province_game_data::set_level(const int level)
 		holding_site->get_game_data()->change_population_capacity_level(this->get_population_capacity_level_for_holding_level(holding_site->get_game_data()->get_holding_level()));
 		holding_site->get_game_data()->update_weighted_holding_level();
 		holding_site->get_game_data()->update_holding_level_income();
+		holding_site->get_game_data()->update_holding_type_name();
 	}
 
 	if (game::get()->is_running()) {
