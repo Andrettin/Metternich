@@ -1853,8 +1853,6 @@ QCoro::Task<void> game::on_setup_finished()
 QCoro::Task<void> game::do_turn_coro()
 {
 	try {
-		co_await this->process_delayed_effects();
-
 		domain_map<commodity_map<decimillesimal_int>> old_bids;
 		domain_map<commodity_map<decimillesimal_int>> old_offers;
 
@@ -1864,7 +1862,11 @@ QCoro::Task<void> game::do_turn_coro()
 
 		for (domain *domain : this->get_domains()) {
 			domain->reset_turn_data();
+		}
 
+		co_await this->process_delayed_effects();
+
+		for (domain *domain : this->get_domains()) {
 			domain->get_economy()->calculate_commodity_needs();
 
 			if (domain->get_game_data()->is_ai()) {
@@ -1964,6 +1966,8 @@ QCoro::Task<void> game::do_turn_coro()
 
 		bool changed = true;
 		while (changed) {
+			changed = false;
+
 			for (const province *province : map::get()->get_provinces()) {
 				if (province->get_turn_data()->are_buildings_dirty()) {
 					province->get_turn_data()->set_buildings_dirty(false);
