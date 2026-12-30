@@ -1818,7 +1818,6 @@ QCoro::Task<void> game::on_setup_finished()
 
 	co_await this->apply_free_on_start_buildings();
 
-	this->calculate_domain_ranks();
 	co_await this->calculate_domain_territory_rects();
 
 	co_await this->create_map_images();
@@ -1844,6 +1843,10 @@ QCoro::Task<void> game::on_setup_finished()
 	}
 
 	co_await domain_event::check_events_for_scope(nullptr, event_trigger::setup_finished, context(static_cast<const domain *>(nullptr)));
+
+	co_await this->check_buildings_dirty();
+
+	this->calculate_domain_ranks();
 
 	this->loaded = true;
 
