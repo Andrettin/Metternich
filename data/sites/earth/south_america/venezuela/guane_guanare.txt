@@ -8,7 +8,7 @@ guane_guanare = {
 	
 	history = {
 		1686.11.30 = {
-			tier = viscounty #created as a viscounty on 1686.11.30; Source: Ampelio Alonso de Cadenas y López and Adolfo Barredo de Valenzuela, "Títulos nobiliarios españoles vinculados con Hispanoamérica y su heráldica", Hidalguía, no. 243, 1994, p. 257.
+			tier = viscounty #created as a preliminary viscounty for the marquisate of Bariñas, which was created on 1686.11.30; Source: Ampelio Alonso de Cadenas y López and Adolfo Barredo de Valenzuela, "Títulos nobiliarios españoles vinculados con Hispanoamérica y su heráldica", Hidalguía, no. 243, 1994, p. 257.
 		}
 	}
 }
