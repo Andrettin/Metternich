@@ -8,6 +8,7 @@
 #include "map/province.h"
 #include "map/province_map_data.h"
 #include "map/site.h"
+#include "map/terrain_type.h"
 #include "map/tile.h"
 #include "util/assert_util.h"
 

@@ -3,6 +3,7 @@
 #include "map/province_map_data.h"
 
 #include "database/gsml_data.h"
+#include "economy/resource.h"
 #include "game/game.h"
 #include "game/scenario.h"
 #include "infrastructure/holding_type.h"
@@ -14,6 +15,7 @@
 #include "map/route.h"
 #include "map/site.h"
 #include "map/site_map_data.h"
+#include "map/terrain_type.h"
 #include "map/tile.h"
 #include "util/assert_util.h"
 #include "util/container_util.h"
@@ -67,6 +69,8 @@ void province_map_data::process_gsml_scope(const gsml_data &scope)
 		scope.to_vector(this->neighbor_provinces);
 	} else if (tag == "nearby_provinces") {
 		scope.to_vector(this->nearby_provinces);
+	} else if (tag == "resource_tiles") {
+		scope.to_vector(this->resource_tiles);
 	} else if (tag == "sites") {
 		scope.to_vector(this->sites);
 	} else if (tag == "holding_sites") {
@@ -102,6 +106,7 @@ gsml_data province_map_data::to_gsml_data() const
 	data.add_child(gsml_data::from_container(this->neighbor_provinces, "neighbor_provinces"));
 	data.add_child(gsml_data::from_container(this->nearby_provinces, "nearby_provinces"));
 
+	data.add_child(gsml_data::from_container(this->resource_tiles, "resource_tiles"));
 	data.add_child(gsml_data::from_container(this->sites, "sites"));
 	data.add_child(gsml_data::from_container(this->holding_sites, "holding_sites"));
 	data.add_child(gsml_data::from_container(this->non_domicile_holding_sites, "non_domicile_holding_sites"));
