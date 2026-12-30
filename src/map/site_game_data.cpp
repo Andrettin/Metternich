@@ -153,9 +153,8 @@ void site_game_data::process_gsml_scope(const gsml_data &scope)
 	const std::string &tag = scope.get_tag();
 	const std::vector<std::string> &values = scope.get_values();
 
-	if (tag == "tile_pos") {
-		const QPoint tile_pos = scope.to_point();
-		this->site->get_map_data()->set_tile_pos(tile_pos);
+	if (tag == "map_data") {
+		scope.process(this->site->get_map_data());
 	} else if (tag == "construction_levels") {
 		scope.to_map(this->construction_levels);
 	} else if (tag == "active_routes") {
@@ -216,7 +215,8 @@ gsml_data site_game_data::to_gsml_data() const
 	gsml_data data(this->site->get_identifier());
 
 	assert_throw(this->is_on_map());
-	data.add_child("tile_pos", gsml_data::from_point(this->get_tile_pos()));
+
+	data.add_child("map_data", this->site->get_map_data()->to_gsml_data());
 
 	if (this->get_owner() != nullptr) {
 		//this must be written before the population, since otherwise when adding the owner's population as an upper population will duplicate the impact of this site's population on the owner's

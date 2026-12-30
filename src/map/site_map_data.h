@@ -3,6 +3,11 @@
 Q_MOC_INCLUDE("economy/resource.h")
 Q_MOC_INCLUDE("map/terrain_type.h")
 
+namespace archimedes {
+	class gsml_data;
+	class gsml_property;
+}
+
 namespace metternich {
 
 class resource;
@@ -19,6 +24,11 @@ class site_map_data final : public QObject
 
 public:
 	explicit site_map_data(const metternich::site *site);
+
+	void process_gsml_property(const gsml_property &property);
+	void process_gsml_scope(const gsml_data &scope);
+
+	gsml_data to_gsml_data() const;
 
 	const QPoint &get_tile_pos() const
 	{

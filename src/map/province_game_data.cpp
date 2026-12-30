@@ -69,7 +69,6 @@
 #include "util/dice.h"
 #include "util/exception_util.h"
 #include "util/map_util.h"
-#include "util/point_util.h"
 #include "util/string_util.h"
 #include "util/vector_random_util.h"
 #include "util/vector_util.h"
@@ -153,7 +152,9 @@ void province_game_data::process_gsml_scope(const gsml_data &scope)
 {
 	const std::string &tag = scope.get_tag();
 
-	if (tag == "active_routes") {
+	if (tag == "map_data") {
+		scope.process(this->province->get_map_data());
+	} else if (tag == "active_routes") {
 		scope.to_vector(this->active_routes);
 	} else if (tag == "features") {
 		scope.to_set(this->features);
@@ -195,6 +196,8 @@ void province_game_data::process_gsml_scope(const gsml_data &scope)
 gsml_data province_game_data::to_gsml_data() const
 {
 	gsml_data data(this->province->get_identifier());
+
+	data.add_child("map_data", this->province->get_map_data()->to_gsml_data());
 
 	if (this->get_owner() != nullptr) {
 		//this must be written before the population, since otherwise when adding the country's population as an upper population will duplicate the impact of this province's population on the country's

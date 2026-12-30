@@ -2,6 +2,7 @@
 
 #include "map/province_map_data.h"
 
+#include "database/gsml_data.h"
 #include "game/game.h"
 #include "game/scenario.h"
 #include "infrastructure/holding_type.h"
@@ -20,6 +21,7 @@
 #include "util/number_util.h"
 #include "util/point_util.h"
 #include "util/rect_util.h"
+#include "util/string_conversion_util.h"
 #include "util/vector_util.h"
 
 #include <opencv2/core/core.hpp>
@@ -31,6 +33,82 @@ namespace metternich {
 
 province_map_data::province_map_data(const metternich::province *province) : province(province)
 {
+}
+
+void province_map_data::process_gsml_property(const gsml_property &property)
+{
+	const std::string &key = property.get_key();
+	const std::string &value = property.get_value();
+
+	if (key == "terrain") {
+		this->terrain = terrain_type::get(value);
+	} else if (key == "coastal") {
+		this->coastal = string::to_bool(value);
+	} else if (key == "coastal_water") {
+		this->coastal_water = string::to_bool(value);
+	} else if (key == "river") {
+		this->river = string::to_bool(value);
+	} else {
+		throw std::runtime_error(std::format("Invalid province map data property: \"{}\".", key));
+	}
+}
+
+void province_map_data::process_gsml_scope(const gsml_data &scope)
+{
+	const std::string &tag = scope.get_tag();
+
+	if (tag == "center_tile_pos") {
+		this->center_tile_pos = scope.to_point();
+	} else if (tag == "territory_rect") {
+		this->territory_rect = scope.to_rect();
+	} else if (tag == "territory_centroid") {
+		this->territory_centroid = scope.to_point();
+	} else if (tag == "neighbor_provinces") {
+		scope.to_vector(this->neighbor_provinces);
+	} else if (tag == "nearby_provinces") {
+		scope.to_vector(this->nearby_provinces);
+	} else if (tag == "sites") {
+		scope.to_vector(this->sites);
+	} else if (tag == "holding_sites") {
+		scope.to_vector(this->holding_sites);
+	} else if (tag == "non_domicile_holding_sites") {
+		scope.to_vector(this->non_domicile_holding_sites);
+	} else if (tag == "resource_counts") {
+		scope.to_map(this->resource_counts);
+	} else {
+		throw std::runtime_error(std::format("Invalid province map data scope: \"{}\".", tag));
+	}
+}
+
+gsml_data province_map_data::to_gsml_data() const
+{
+	gsml_data data;
+
+	assert_throw(this->is_on_map());
+
+	if (this->terrain != nullptr) {
+		data.add_property("terrain", this->terrain->get_identifier());
+	}
+
+	data.add_child("center_tile_pos", gsml_data::from_point(this->center_tile_pos));
+
+	data.add_property("coastal", string::from_bool(coastal));
+	data.add_property("coastal_water", string::from_bool(coastal_water));
+	data.add_property("river", string::from_bool(river));
+
+	data.add_child("territory_rect", gsml_data::from_rect(this->territory_rect));
+	data.add_child("territory_centroid", gsml_data::from_point(this->territory_centroid));
+
+	data.add_child(gsml_data::from_container(this->neighbor_provinces, "neighbor_provinces"));
+	data.add_child(gsml_data::from_container(this->nearby_provinces, "nearby_provinces"));
+
+	data.add_child(gsml_data::from_container(this->sites, "sites"));
+	data.add_child(gsml_data::from_container(this->holding_sites, "holding_sites"));
+	data.add_child(gsml_data::from_container(this->non_domicile_holding_sites, "non_domicile_holding_sites"));
+
+	data.add_child(gsml_data::from_map(this->resource_counts, "resource_counts"));
+
+	return data;
 }
 
 void province_map_data::on_map_created()

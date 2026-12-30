@@ -2,6 +2,7 @@
 
 #include "map/site_map_data.h"
 
+#include "database/gsml_data.h"
 #include "economy/resource.h"
 #include "map/map.h"
 #include "map/province.h"
@@ -22,6 +23,50 @@ site_map_data::site_map_data(const metternich::site *site)
 	if (site->get_resource() != nullptr && site->get_resource()->is_enabled()) {
 		this->set_resource(site->get_resource());
 	}
+}
+
+void site_map_data::process_gsml_property(const gsml_property &property)
+{
+	const std::string &key = property.get_key();
+	const std::string &value = property.get_value();
+
+	if (key == "terrain") {
+		this->terrain = terrain_type::get(value);
+	} else if (key == "resource") {
+		this->resource = resource::get(value);
+	} else {
+		throw std::runtime_error(std::format("Invalid site map data property: \"{}\".", key));
+	}
+}
+
+void site_map_data::process_gsml_scope(const gsml_data &scope)
+{
+	const std::string &tag = scope.get_tag();
+
+	if (tag == "tile_pos") {
+		const QPoint tile_pos = scope.to_point();
+		this->site->get_map_data()->set_tile_pos(tile_pos);
+	} else {
+		throw std::runtime_error(std::format("Invalid site map data scope: \"{}\".", tag));
+	}
+}
+
+gsml_data site_map_data::to_gsml_data() const
+{
+	gsml_data data;
+
+	assert_throw(this->is_on_map());
+	data.add_child("tile_pos", gsml_data::from_point(this->get_tile_pos()));
+
+	if (this->terrain != nullptr) {
+		data.add_property("terrain", this->terrain->get_identifier());
+	}
+
+	if (this->resource != nullptr) {
+		data.add_property("resource", this->resource->get_identifier());
+	}
+
+	return data;
 }
 
 void site_map_data::set_tile_pos(const QPoint &tile_pos)
