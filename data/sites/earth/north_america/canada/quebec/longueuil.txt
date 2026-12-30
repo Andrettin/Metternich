@@ -3,7 +3,7 @@ longueuil = {
 	world = earth
 	geocoordinate = { -73.43802777777778 45.51408333333333 }
 	type = holding
-	holding_type = estate #barony
+	holding_type = castle #barony
 	province = quebec
 	
 	history = {

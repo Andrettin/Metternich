@@ -3,7 +3,7 @@ serro_largo = {
 	world = earth
 	geocoordinate = { -54.179985 -32.359486 } #from Natural Earth (Melo)
 	type = holding
-	holding_type = estate #barony
+	holding_type = castle #barony
 	province = uruguay
 	
 	history = {

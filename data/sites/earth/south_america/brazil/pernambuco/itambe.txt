@@ -3,7 +3,7 @@ itambe_pernambuco = {
 	world = earth
 	geocoordinate = { -35.112777777778 -7.41 } #Itambé, Pernambuco
 	type = holding
-	holding_type = estate #barony
+	holding_type = castle #barony
 	province = pernambuco
 	
 	history = {

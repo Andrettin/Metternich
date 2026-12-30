@@ -3,7 +3,7 @@ lages = {
 	world = earth
 	geocoordinate = { -50.309989 -27.809583 } #from Natural Earth
 	type = holding
-	holding_type = estate #barony/viscounty/county/marquisate
+	holding_type = castle #barony/viscounty/county/marquisate
 	province = santa_catarina
 	
 	history = {

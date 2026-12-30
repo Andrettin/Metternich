@@ -3,7 +3,7 @@ santa_cruz_cabralia = {
 	world = earth
 	geocoordinate = { -39.029980 -16.280002 } #from Natural Earth
 	type = holding
-	holding_type = estate #county/marquisate
+	holding_type = castle #county/marquisate
 	province = porto_seguro #Santa Cruz Cabrália
 	
 	history = {

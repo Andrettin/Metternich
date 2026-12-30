@@ -3,7 +3,7 @@ caxias = {
 	world = earth
 	geocoordinate = { -43.350026 -4.833001 } #from Natural Earth
 	type = holding
-	holding_type = estate #barony/viscounty/county/marquisate/duchy
+	holding_type = castle #barony/viscounty/county/marquisate/duchy
 	province = maranhao
 	
 	history = {

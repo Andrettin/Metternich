@@ -3,7 +3,7 @@ colonia_del_sacramento = {
 	world = earth
 	geocoordinate = { -57.840003 -34.479999 } #from Natural Earth
 	type = holding
-	holding_type = estate #marquisate
+	holding_type = castle #marquisate
 	province = uruguay
 	
 	history = {

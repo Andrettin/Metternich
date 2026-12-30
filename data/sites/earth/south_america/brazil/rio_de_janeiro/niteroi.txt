@@ -3,7 +3,7 @@ niteroi = {
 	world = earth
 	geocoordinate = { -43.099990 -22.900012 } #from Natural Earth
 	type = holding
-	holding_type = estate #viscounty
+	holding_type = castle #viscounty
 	province = rio_de_janeiro
 	
 	history = {

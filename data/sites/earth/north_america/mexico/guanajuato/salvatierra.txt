@@ -3,7 +3,7 @@ salvatierra = {
 	world = earth
 	geocoordinate = { -100.87805555556 20.215 }
 	type = holding
-	holding_type = estate #marquisate
+	holding_type = castle #marquisate
 	province = guanajuato
 	
 	history = {

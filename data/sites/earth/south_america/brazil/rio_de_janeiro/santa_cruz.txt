@@ -3,7 +3,7 @@ santa_cruz = {
 	world = earth
 	geocoordinate = { -43.685 -22.92027778 }
 	type = holding
-	holding_type = estate #duchy
+	holding_type = castle #duchy
 	province = rio_de_janeiro
 	
 	history = {

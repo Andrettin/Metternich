@@ -3,7 +3,7 @@ tepa = {
 	world = earth
 	geocoordinate = { -98.6068611111111 19.85888888888889 } #Tepa el Grande
 	type = holding
-	holding_type = estate #county
+	holding_type = castle #county
 	province = tulancingo #Zempoala
 	
 	history = {

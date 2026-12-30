@@ -3,7 +3,7 @@ herval = {
 	world = earth
 	geocoordinate = { -53.395833333333 -32.023888888889 }
 	type = holding
-	holding_type = estate #barony/viscounty/marquisate
+	holding_type = castle #barony/viscounty/marquisate
 	province = rio_grande_do_sul
 	
 	history = {

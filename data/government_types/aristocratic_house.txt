@@ -1,0 +1,39 @@
+aristocratic_house = {
+	name = "Aristocratic House"
+	group = monarchy
+	icon = crown_royal
+	primary_domain_attribute = loyalty #as Monarchy
+	regnal_numbering = true
+	required_technology = feudalism
+	preferred_holding_types = {
+		estate
+	}
+	allowed_holding_types = {
+		castle
+	}
+	default_laws = {
+		succession = primogeniture
+		succession_gender = agnatic_cognatic
+		ruling_class = aristocracy
+		press_rights = censored_press
+	}
+	forbidden_laws = {
+		elective
+		plutocracy
+	}
+	conditions = {
+		not = {
+			domain_type = clade
+			domain_type = tribe
+			subject_type = colony
+		}
+	}
+	ruler_character_classes = {
+		aristocrat
+		warrior
+		paladin
+	}
+	title_names = {
+		barony = "Aristocratic House"
+	}
+}

@@ -3,7 +3,7 @@ osorno = {
 	world = earth
 	geocoordinate = { -73.160015 -40.569993 } #from Natural Earth
 	type = holding
-	holding_type = estate #marquisate
+	holding_type = castle #marquisate
 	province = los_lagos
 	
 	history = {

@@ -3,7 +3,7 @@ itambe_do_mato_dentro = {
 	world = earth
 	geocoordinate = { -43.320833333333 -19.413888888889 } #Itambé do Mato Dentro
 	type = holding
-	holding_type = estate #barony
+	holding_type = castle #barony
 	province = minas_gerais
 	
 	history = {

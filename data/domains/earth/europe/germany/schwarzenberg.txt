@@ -5,7 +5,7 @@ schwarzenberg = {
 	default_religion = catholic
 	default_tier = barony
 	max_tier = duchy #principality
-	default_government_type = monarchy
+	default_government_type = aristocratic_house
 	default_capital = schwarzenberg
 	core_holdings = {
 		schwarzenberg
@@ -28,7 +28,7 @@ schwarzenberg = {
 	
 	history = {
 		1429.8.10 = {
-			government_type = monarchy
+			government_type = aristocratic_house
 			tier = barony
 			
 			offices = {
