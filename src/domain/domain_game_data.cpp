@@ -4397,7 +4397,7 @@ bool domain_game_data::is_better_domicile_than(const site *site, const metternic
 	}
 
 	const dynasty *dynasty = this->get_dynasty();
-	if (dynasty->get_domicile_site() != nullptr) {
+	if (dynasty != nullptr && dynasty->get_domicile_site() != nullptr) {
 		if (site == dynasty->get_domicile_site()) {
 			return true;
 		} else if (other_site == dynasty->get_domicile_site()) {
