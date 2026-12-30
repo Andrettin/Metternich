@@ -512,7 +512,7 @@ QCoro::Task<void> province_game_data::set_owner(const domain *domain)
 	for (const site *site : this->get_sites()) {
 		const metternich::domain *site_owner = site->get_game_data()->get_owner();
 		if (site_owner == old_owner) {
-			if (domain != nullptr && site->get_game_data()->get_holding_type() != nullptr && !domain->get_game_data()->get_government_type()->is_holding_type_allowed(site->get_game_data()->get_holding_type())) {
+			if (domain != nullptr && site->get_game_data()->get_holding_type() != nullptr && !domain->get_game_data()->is_holding_allowed(site)) {
 				continue;
 			}
 
@@ -747,7 +747,7 @@ void province_game_data::check_trade_zone_domain()
 			continue;
 		}
 
-		if (!holding_site_owner->get_game_data()->get_government_type()->is_holding_type_allowed(holding_type)) {
+		if (!holding_site_owner->get_game_data()->is_holding_allowed(holding_site)) {
 			continue;
 		}
 
@@ -773,7 +773,7 @@ void province_game_data::check_trade_zone_domain()
 					continue;
 				}
 
-				if (!holding_site_owner->get_game_data()->get_government_type()->is_holding_type_allowed(holding_type)) {
+				if (!holding_site_owner->get_game_data()->is_holding_allowed(holding_site)) {
 					continue;
 				}
 
@@ -837,7 +837,7 @@ void province_game_data::check_temple_domain()
 			continue;
 		}
 
-		if (!holding_site_owner->get_game_data()->get_government_type()->is_holding_type_allowed(holding_type)) {
+		if (!holding_site_owner->get_game_data()->is_holding_allowed(holding_site)) {
 			continue;
 		}
 
@@ -863,7 +863,7 @@ void province_game_data::check_temple_domain()
 					continue;
 				}
 
-				if (!holding_site_owner->get_game_data()->get_government_type()->is_holding_type_allowed(holding_type)) {
+				if (!holding_site_owner->get_game_data()->is_holding_allowed(holding_site)) {
 					continue;
 				}
 
@@ -927,7 +927,7 @@ void province_game_data::check_cultural_society_domain()
 			continue;
 		}
 
-		if (!holding_site_owner->get_game_data()->get_government_type()->is_holding_type_allowed(holding_type)) {
+		if (!holding_site_owner->get_game_data()->is_holding_allowed(holding_site)) {
 			continue;
 		}
 
@@ -953,7 +953,7 @@ void province_game_data::check_cultural_society_domain()
 					continue;
 				}
 
-				if (!holding_site_owner->get_game_data()->get_government_type()->is_holding_type_allowed(holding_type)) {
+				if (!holding_site_owner->get_game_data()->is_holding_allowed(holding_site)) {
 					continue;
 				}
 
@@ -1140,7 +1140,7 @@ void province_game_data::choose_provincial_capital()
 	bool found_default_capital = false;
 	bool found_default_provincial_capital = false;
 	bool found_preferred_holding_type = false;
-	bool found_allowed_holding_type = false;
+	bool found_allowed_holding = false;
 	centesimal_int best_holding_level;
 
 	for (const site *site : this->province->get_map_data()->get_holding_sites()) {
@@ -1152,9 +1152,9 @@ void province_game_data::choose_provincial_capital()
 			continue;
 		}
 
-		const bool is_holding_type_allowed = government_type->is_holding_type_allowed(site->get_game_data()->get_holding_type());
+		const bool is_holding_allowed = this->get_owner()->get_game_data()->is_holding_allowed(site);
 
-		if (is_holding_type_allowed) {
+		if (is_holding_allowed) {
 			if (this->get_owner() != nullptr && site == this->get_owner()->get_game_data()->get_capital()) {
 				potential_provincial_capitals = { site };
 				break;
@@ -1173,14 +1173,14 @@ void province_game_data::choose_provincial_capital()
 			continue;
 		}
 
-		if (found_allowed_holding_type) {
-			if (!is_holding_type_allowed) {
+		if (found_allowed_holding) {
+			if (!is_holding_allowed) {
 				continue;
 			}
-		} else if (is_holding_type_allowed) {
+		} else if (is_holding_allowed) {
 			assert_throw(!found_preferred_holding_type);
 			potential_provincial_capitals.clear();
-			found_allowed_holding_type = true;
+			found_allowed_holding = true;
 			best_holding_level = site->get_game_data()->get_holding_level();
 		}
 
@@ -1217,7 +1217,7 @@ const site *province_game_data::get_best_provincial_capital_slot(const bool allo
 		return nullptr;
 	}
 
-	assert_throw(this->get_provincial_capital() == nullptr || !this->get_owner()->get_game_data()->get_government_type()->is_holding_type_allowed(this->get_provincial_capital()->get_game_data()->get_holding_type()));
+	assert_throw(this->get_provincial_capital() == nullptr || !this->get_owner()->get_game_data()->is_holding_allowed(this->get_provincial_capital()));
 
 	const government_type *government_type = this->get_owner()->get_game_data()->get_government_type();
 	std::vector<const site *> potential_provincial_capitals;
@@ -1239,12 +1239,12 @@ const site *province_game_data::get_best_provincial_capital_slot(const bool allo
 			continue;
 		}
 
-		const bool is_holding_type_allowed = government_type->is_holding_type_allowed(site->get_holding_type());
-		if (allowed_only && !is_holding_type_allowed) {
+		const bool is_holding_allowed = this->get_owner()->get_game_data()->is_holding_allowed(site);
+		if (allowed_only && !is_holding_allowed) {
 			continue;
 		}
 
-		if (is_holding_type_allowed) {
+		if (is_holding_allowed) {
 			if (this->get_owner() != nullptr && site == this->get_owner()->get_default_capital()) {
 				potential_provincial_capitals = { site };
 				break;
@@ -1260,10 +1260,10 @@ const site *province_game_data::get_best_provincial_capital_slot(const bool allo
 		}
 
 		if (found_allowed_holding_type) {
-			if (!is_holding_type_allowed) {
+			if (!is_holding_allowed) {
 				continue;
 			}
-		} else if (is_holding_type_allowed) {
+		} else if (is_holding_allowed) {
 			assert_throw(!found_preferred_holding_type);
 			potential_provincial_capitals.clear();
 			found_allowed_holding_type = true;

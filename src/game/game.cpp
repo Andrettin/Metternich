@@ -1014,7 +1014,7 @@ QCoro::Task<void> game::apply_sites()
 			const domain *owner = province->get_game_data()->get_owner();
 			assert_throw(owner != nullptr);
 
-			if (owner->get_game_data()->get_government_type()->is_holding_type_allowed(province->get_game_data()->get_provincial_capital()->get_game_data()->get_holding_type())) {
+			if (owner->get_game_data()->is_holding_allowed(province->get_game_data()->get_provincial_capital())) {
 				continue;
 			} else {
 				is_provincial_capital_disallowed = true;

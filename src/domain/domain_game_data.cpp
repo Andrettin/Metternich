@@ -1871,9 +1871,9 @@ bool domain_game_data::is_better_capital_than(const site *site, const metternich
 		const holding_type *site_holding_type = site->get_game_data()->get_holding_type();
 		const holding_type *other_holding_type = other_site->get_game_data()->get_holding_type();
 
-		if (this->get_government_type()->is_holding_type_allowed(site_holding_type) && !this->get_government_type()->is_holding_type_allowed(other_holding_type)) {
+		if (this->is_holding_allowed(site) && !this->is_holding_allowed(other_site)) {
 			return true;
-		} else if (!this->get_government_type()->is_holding_type_allowed(site_holding_type) && this->get_government_type()->is_holding_type_allowed(other_holding_type)) {
+		} else if (!this->is_holding_allowed(site) && this->is_holding_allowed(other_site)) {
 			return false;
 		}
 
@@ -4236,7 +4236,7 @@ QCoro::Task<void> domain_game_data::release_domain(const metternich::domain *rel
 			continue;
 		}
 
-		if (include_only_disallowed_holdings && this->get_government_type()->is_holding_type_allowed(holding_site->get_game_data()->get_holding_type())) {
+		if (include_only_disallowed_holdings && this->is_holding_allowed(holding_site)) {
 			continue;
 		}
 
@@ -4318,7 +4318,7 @@ bool domain_game_data::has_domain_cores(const metternich::domain *other, const b
 				return false;
 			}
 
-			if (count_only_disallowed_holdings && this->get_government_type()->is_holding_type_allowed(holding->get_game_data()->get_holding_type())) {
+			if (count_only_disallowed_holdings && this->is_holding_allowed(holding)) {
 				return false;
 			}
 		}
@@ -4327,6 +4327,19 @@ bool domain_game_data::has_domain_cores(const metternich::domain *other, const b
 	}
 
 	return false;
+}
+
+bool domain_game_data::is_holding_allowed(const site *holding_site) const
+{
+	const site_game_data *site_game_data = holding_site->get_game_data();
+
+	assert_throw(site_game_data->get_holding_type() != nullptr);
+
+	if (!this->get_government_type()->is_holding_type_allowed(site_game_data->get_holding_type())) {
+		return false;
+	}
+
+	return true;
 }
 
 QCoro::Task<bool> domain_game_data::release_disallowed_holdings()
@@ -4346,7 +4359,7 @@ QCoro::Task<bool> domain_game_data::release_disallowed_holdings()
 			continue;
 		}
 
-		if (this->get_government_type()->is_holding_type_allowed(site_game_data->get_holding_type())) {
+		if (this->is_holding_allowed(site)) {
 			continue;
 		}
 
@@ -4373,11 +4386,11 @@ QCoro::Task<bool> domain_game_data::release_disallowed_holdings()
 		const metternich::domain *province_cultural_society_domain = site_province->get_game_data()->get_cultural_society_domain();
 		const metternich::domain *new_owner = nullptr;
 
-		if (province_trade_zone_domain != nullptr && site_game_data->get_holding_type()->is_economic() && province_trade_zone_domain->get_game_data()->get_government_type()->is_holding_type_allowed(site_game_data->get_holding_type())) {
+		if (province_trade_zone_domain != nullptr && site_game_data->get_holding_type()->is_economic() && province_trade_zone_domain->get_game_data()->is_holding_allowed(site)) {
 			new_owner = province_trade_zone_domain;
-		} else if (province_temple_domain != nullptr && site_game_data->get_holding_type()->is_religious() && province_temple_domain->get_game_data()->get_government_type()->is_holding_type_allowed(site_game_data->get_holding_type())) {
+		} else if (province_temple_domain != nullptr && site_game_data->get_holding_type()->is_religious() && province_temple_domain->get_game_data()->is_holding_allowed(site)) {
 			new_owner = province_temple_domain;
-		} else if (province_cultural_society_domain != nullptr && site_game_data->get_holding_type()->is_cultural() && province_cultural_society_domain->get_game_data()->get_government_type()->is_holding_type_allowed(site_game_data->get_holding_type())) {
+		} else if (province_cultural_society_domain != nullptr && site_game_data->get_holding_type()->is_cultural() && province_cultural_society_domain->get_game_data()->is_holding_allowed(site)) {
 			new_owner = province_cultural_society_domain;
 		}
 

@@ -520,7 +520,7 @@ bool site_game_data::can_be_capital(const bool allowed_only) const
 	const domain_game_data *owner_game_data = this->get_owner()->get_game_data();
 
 	if (allowed_only) {
-		if (!owner_game_data->get_government_type()->is_holding_type_allowed(this->get_holding_type())) {
+		if (!owner_game_data->is_holding_allowed(this->site)) {
 			return false;
 		}
 	}
