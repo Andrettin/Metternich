@@ -5,9 +5,4 @@ honduras = {
 	regions = {
 		central_america
 	}
-	
-	history = {
-		culture = arawak
-		religion = animist
-	}
 }

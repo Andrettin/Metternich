@@ -5,9 +5,4 @@ el_salvador = {
 	regions = {
 		central_america
 	}
-	
-	history = {
-		culture = arawak
-		religion = animist
-	}
 }

@@ -1,14 +1,14 @@
-arawaks = {
-	name = "Arawaks"
-	type = tribe
+arawak = {
+	name = "Arawak"
+	type = polity
 	color = { 102 120 225 }
 	default_culture = arawak
 	default_religion = animist
 	default_tier = kingdom
 	default_government_type = tribal_despotism
-	default_capital = santo_domingo
-	core_provinces = {
-		santo_domingo
-		haiti
+	default_capital = georgetown
+	definite_article = true
+	short_names = {
+		tribe = "Arawak"
 	}
 }
