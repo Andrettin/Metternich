@@ -11,5 +11,9 @@ nerik = {
 			buildings += shrine #main Hittite religious shrine in the c. 1600-1200 BC period; Source: "Civilizations Map by Map", 2026, p. 50.
 			owner = hittite_empire
 		}
+		
+		814 = {
+			owner = none
+		}
 	}
 }
