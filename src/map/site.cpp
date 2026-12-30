@@ -6,6 +6,7 @@
 #include "culture/culture.h"
 #include "database/gsml_data.h"
 #include "database/gsml_property.h"
+#include "domain/domain.h"
 #include "domain/government_type.h"
 #include "economy/resource.h"
 #include "infrastructure/building_class.h"
@@ -139,8 +140,18 @@ void site::check() const
 			throw std::runtime_error(std::format("Site \"{}\" has a holding type, but it is not a holding.", this->get_identifier()));
 		}
 
-		if (this->get_holding_type()->is_domicile() && this->get_core_domains().empty()) {
-			throw std::runtime_error(std::format("Holding site \"{}\" is a domicile, but has no core domains.", this->get_identifier()));
+		if (this->get_holding_type()->is_domicile()) {
+			if (this->get_core_domains().empty()) {
+				throw std::runtime_error(std::format("Holding site \"{}\" is a domicile, but has no core domains.", this->get_identifier()));
+			}
+
+			if (this->get_core_domains().size() > 1) {
+				throw std::runtime_error(std::format("Holding site \"{}\" is a domicile, but has more than one core domain.", this->get_identifier()));
+			}
+
+			if (this->get_core_domains().front()->get_default_capital()) {
+				throw std::runtime_error(std::format("Holding site \"{}\" is a domicile, but its core domain does not have it as the domain's default capital.", this->get_identifier()));
+			}
 		}
 	}
 
