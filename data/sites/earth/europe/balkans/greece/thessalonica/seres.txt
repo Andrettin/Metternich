@@ -2,7 +2,7 @@ seres = {
 	name = "Seres"
 	world = earth
 	geocoordinate = { 23.54971472040 41.08597922670 } #from Natural Earth
-	province = central_macedonia
+	province = thessalonica
 	
 	history = {
 		1360 = {

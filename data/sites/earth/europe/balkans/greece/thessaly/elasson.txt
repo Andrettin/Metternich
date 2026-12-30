@@ -1,0 +1,8 @@
+elasson = {
+	name = "Elasson"
+	world = earth
+	geocoordinate = { 22.188611111111 39.894722222222 } #Elassona
+	type = holding
+	holding_type = castle
+	province = thessaly
+}

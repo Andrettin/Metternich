@@ -1,6 +1,7 @@
-central_macedonia = {
-	name = "Central Macedonia"
-	color = { 249 252 131 }
+thessalonica = {
+	name = "Thessalonica"
+	color = { 0 192 45 }
+	terrain = plains
 	default_provincial_capital = thessalonica
 	features = {
 		mount_olympus
@@ -18,6 +19,10 @@ central_macedonia = {
 		
 		814 = {
 			owner = byzantium #part of the Byzantine Empire c. 814; Source: William R. Shepherd, "Historical Atlas", 1911, pp. 54-55.
+		}
+		
+		1165 = {
+			trade_zone = dandolo
 		}
 		
 		1360 = {

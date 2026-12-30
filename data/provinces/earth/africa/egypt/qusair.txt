@@ -1,8 +1,8 @@
 qusair = {
-	name = "Qusair"
+	name = "Qusair" #also known as Al-Qusair, Kosseir and Qusayr
 	color = { 43 18 218 }
 	terrain = mountains
-	default_provincial_capital = kosseir
+	default_provincial_capital = qusair
 	regions = {
 		egyptian_eastern_desert
 	}

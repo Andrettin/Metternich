@@ -3,6 +3,7 @@ skopje = {
 	world = earth
 	geocoordinate = { 21.43346146510 42.00000612290 } #from Natural Earth
 	type = holding
+	province = north_macedonia
 	cultural_names = {
 		roman = "Scupi" #Source: William R. Shepherd, "Historical Atlas", 1911, pp. 38-39.
 		turkish = "Uskub"

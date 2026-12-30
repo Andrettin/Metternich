@@ -1,0 +1,11 @@
+voden = {
+	name = "Voden"
+	world = earth
+	geocoordinate = { 22.05 40.8 } #Edessa, Macedonia, Greece
+	type = holding
+	holding_type = guild #or temple
+	province = thessalonica
+	cultural_names = {
+		greek = "Edessa"
+	}
+}

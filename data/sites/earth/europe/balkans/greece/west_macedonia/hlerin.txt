@@ -1,0 +1,8 @@
+hlerin = {
+	name = "Hlerin"
+	world = earth
+	geocoordinate = { 21.408888888889 40.782777777778 } #Florina
+	type = holding
+	holding_type = castle
+	province = west_macedonia
+}

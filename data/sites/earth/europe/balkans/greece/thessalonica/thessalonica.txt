@@ -3,6 +3,8 @@ thessalonica = {
 	world = earth
 	geocoordinate = { 22.88500077180 40.69610638330 } #from Natural Earth
 	type = holding
+	holding_type = castle #or guild
+	province = thessalonica
 	features = {
 		prime_tobacco_land
 	}

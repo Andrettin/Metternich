@@ -1,0 +1,8 @@
+veria = {
+	name = "Veria"
+	world = earth
+	geocoordinate = { 22.201944444444 40.520277777778 }
+	type = holding
+	holding_type = castle
+	province = thessalonica
+}

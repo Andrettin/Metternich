@@ -1,0 +1,8 @@
+cemren = {
+	name = "Cemren"
+	world = earth
+	geocoordinate = { 21.680555555556 41.131111111111 } #Čebren
+	type = holding
+	holding_type = castle
+	province = north_macedonia
+}

@@ -8,7 +8,7 @@ macedon = {
 	default_government_type = monarchy
 	default_capital = thessalonica
 	core_provinces = {
-		central_macedonia
+		thessalonica
 		maroneia
 		west_macedonia
 	}

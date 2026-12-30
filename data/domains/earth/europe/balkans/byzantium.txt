@@ -18,7 +18,6 @@ byzantium = {
 		aetolia
 		attica
 		boeotia
-		central_macedonia
 		cephalonia
 		chania
 		corfu
@@ -32,6 +31,7 @@ byzantium = {
 		monemvasia
 		naxos
 		rhodes
+		thessalonica
 		thessaly
 		west_macedonia
 		zakynthos
