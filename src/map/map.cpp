@@ -99,6 +99,8 @@ void map::process_gsml_scope(const gsml_data &scope)
 			future.waitForFinished();
 		}
 
+		this->pathfinder = std::make_unique<metternich::pathfinder>(this->provinces);
+
 		this->initialize_diplomatic_map();
 		this->initialize_province_map();
 	} else {
