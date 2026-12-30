@@ -145,9 +145,7 @@ void province_map_data::on_map_created()
 	this->calculate_territory_centroid();
 	this->calculate_center_tile_pos();
 
-	const size_t holding_count = std::count_if(this->get_holding_sites().begin(), this->get_holding_sites().end(), [](const site *holding_site) {
-		return !holding_site->get_holding_type()->is_domicile();
-	});
+	const size_t holding_count = this->get_non_domicile_holding_sites().size();
 
 	if (holding_count > province::max_holdings) {
 		log::log_error(std::format("Province \"{}\" has {} non-domicile holding sites, more than the maximum of {}.", this->province->get_identifier(), holding_count, province::max_holdings));
@@ -307,6 +305,10 @@ void province_map_data::process_site_tile(const QPoint &tile_pos)
 
 		if (site->is_holding()) {
 			this->holding_sites.push_back(site);
+
+			if (site->get_holding_type() == nullptr || !site->get_holding_type()->is_domicile()) {
+				this->non_domicile_holding_sites.push_back(site);
+			}
 		}
 	}
 }

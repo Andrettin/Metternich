@@ -580,7 +580,7 @@ void map_template::generate_site(const site *site) const
 			continue;
 		}
 
-		if (province_map_data->get_holding_sites().size() >= province::max_holdings) {
+		if (province_map_data->get_non_domicile_holding_sites().size() >= province::max_holdings) {
 			continue;
 		}
 
