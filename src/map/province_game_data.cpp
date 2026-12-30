@@ -36,6 +36,7 @@
 #include "map/province_map_data.h"
 #include "map/province_map_mode.h"
 #include "map/province_task_type.h"
+#include "map/province_turn_data.h"
 #include "map/route.h"
 #include "map/route_game_data.h"
 #include "map/site.h"
@@ -1025,6 +1026,8 @@ void province_game_data::set_level(const int level)
 		holding_site->get_game_data()->update_holding_level_income();
 		holding_site->get_game_data()->update_holding_type_name();
 	}
+
+	this->province->get_turn_data()->set_buildings_dirty(true);
 
 	if (game::get()->is_running()) {
 		emit level_changed();
