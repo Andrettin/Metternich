@@ -60,6 +60,7 @@ public:
 	static constexpr bool history_enabled = true;
 
 	static constexpr size_t max_holdings = 9;
+	static constexpr size_t max_domicile_holdings = 5;
 
 	static const std::set<std::string> database_dependencies;
 

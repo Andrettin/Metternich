@@ -5,6 +5,7 @@
 #include "database/database.h"
 #include "database/defines.h"
 #include "economy/resource.h"
+#include "infrastructure/holding_type.h"
 #include "map/map.h"
 #include "map/map_generator.h"
 #include "map/map_projection.h"
@@ -580,8 +581,15 @@ void map_template::generate_site(const site *site) const
 			continue;
 		}
 
-		if (province_map_data->get_non_domicile_holding_sites().size() >= province::max_holdings) {
-			continue;
+		if (site->get_holding_type() != nullptr && site->get_holding_type()->is_domicile()) {
+			if (province_map_data->get_domicile_holding_sites().size() >= province::max_domicile_holdings) {
+				continue;
+			}
+		} else {
+			const size_t holding_count = province_map_data->get_holding_sites().size() - province_map_data->get_domicile_holding_sites().size();
+			if (holding_count >= province::max_holdings) {
+				continue;
+			}
 		}
 
 		const resource *resource = site->get_map_data()->get_resource();

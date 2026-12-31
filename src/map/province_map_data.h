@@ -126,9 +126,9 @@ public:
 		return this->holding_sites;
 	}
 
-	const std::vector<const site *> &get_non_domicile_holding_sites() const
+	const std::vector<const site *> &get_domicile_holding_sites() const
 	{
-		return this->non_domicile_holding_sites;
+		return this->domicile_holding_sites;
 	}
 
 	const resource_map<int> &get_resource_counts() const
@@ -164,7 +164,7 @@ private:
 	std::vector<QPoint> resource_tiles;
 	std::vector<const site *> sites;
 	std::vector<const site *> holding_sites; //includes all holdings, even if unbuilt
-	std::vector<const site *> non_domicile_holding_sites;
+	std::vector<const site *> domicile_holding_sites;
 	resource_map<int> resource_counts;
 	std::vector<QPolygon> polygons;
 	QString polygon_path; //cache this as a QString, since that's what's returned to QML

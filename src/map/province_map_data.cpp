@@ -75,8 +75,8 @@ void province_map_data::process_gsml_scope(const gsml_data &scope)
 		scope.to_vector(this->sites);
 	} else if (tag == "holding_sites") {
 		scope.to_vector(this->holding_sites);
-	} else if (tag == "non_domicile_holding_sites") {
-		scope.to_vector(this->non_domicile_holding_sites);
+	} else if (tag == "domicile_holding_sites") {
+		scope.to_vector(this->domicile_holding_sites);
 	} else if (tag == "resource_counts") {
 		scope.to_map(this->resource_counts);
 	} else {
@@ -109,7 +109,7 @@ gsml_data province_map_data::to_gsml_data() const
 	data.add_child(gsml_data::from_container(this->resource_tiles, "resource_tiles"));
 	data.add_child(gsml_data::from_container(this->sites, "sites"));
 	data.add_child(gsml_data::from_container(this->holding_sites, "holding_sites"));
-	data.add_child(gsml_data::from_container(this->non_domicile_holding_sites, "non_domicile_holding_sites"));
+	data.add_child(gsml_data::from_container(this->domicile_holding_sites, "domicile_holding_sites"));
 
 	data.add_child(gsml_data::from_map(this->resource_counts, "resource_counts"));
 
@@ -228,10 +228,13 @@ void province_map_data::on_map_created()
 	this->calculate_territory_centroid();
 	this->calculate_center_tile_pos();
 
-	const size_t holding_count = this->get_non_domicile_holding_sites().size();
-
+	const size_t holding_count = this->get_holding_sites().size() - this->get_domicile_holding_sites().size();
 	if (holding_count > province::max_holdings) {
 		log::log_error(std::format("Province \"{}\" has {} non-domicile holding sites, more than the maximum of {}.", this->province->get_identifier(), holding_count, province::max_holdings));
+	}
+
+	if (this->get_domicile_holding_sites().size() > province::max_domicile_holdings) {
+		throw std::runtime_error(std::format("Province \"{}\" has {} domicile holding sites, more than the maximum of {}.", this->province->get_identifier(), holding_count, province::max_domicile_holdings));
 	}
 
 	static constexpr size_t max_expected_land_tile_count = 100000ull;
@@ -389,8 +392,8 @@ void province_map_data::process_site_tile(const QPoint &tile_pos)
 		if (site->is_holding()) {
 			this->holding_sites.push_back(site);
 
-			if (site->get_holding_type() == nullptr || !site->get_holding_type()->is_domicile()) {
-				this->non_domicile_holding_sites.push_back(site);
+			if (site->get_holding_type() != nullptr && site->get_holding_type()->is_domicile()) {
+				this->domicile_holding_sites.push_back(site);
 			}
 		}
 	}
