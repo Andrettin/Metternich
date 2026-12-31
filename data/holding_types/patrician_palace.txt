@@ -6,6 +6,13 @@ patrician_palace = {
 	domicile = true
 	economic = true
 	domain_skill = trade
+	tier_levels = {
+		barony = 1
+		viscounty = 2
+		county = 3
+		marquisate = 4
+		duchy = 5
+	}
 	population_classes = {
 		slaves
 		craftsmen
