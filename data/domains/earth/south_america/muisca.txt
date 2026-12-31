@@ -1,0 +1,14 @@
+muisca = {
+	name = "Muisca"
+	type = polity
+	color = { 162 182 64 }
+	default_culture = muisca
+	default_religion = animist
+	default_tier = duchy
+	default_government_type = tribal_despotism
+	default_capital = cartagena_de_indias #bogota
+	definite_article = true
+	short_names = {
+		tribe = "Muisca"
+	}
+}

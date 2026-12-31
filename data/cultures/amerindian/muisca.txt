@@ -1,0 +1,9 @@
+muisca = {
+	name = "Muisca"
+	group = caribbean
+	color = { 162 182 64 }
+	primary_domain = muisca
+	species = {
+		human
+	}
+}
