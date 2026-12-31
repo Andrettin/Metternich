@@ -203,7 +203,7 @@ void domain::check() const
 		if (!std::filesystem::exists(flag_filepath)) {
 			throw std::runtime_error(std::format("Flag \"{}\" does not exist.", this->get_flag()));
 		}
-	} else if (this->get_default_capital()->get_province()->get_flag().empty() && this->get_default_capital()->get_flag().empty()) {
+	} else if ((this->get_default_capital()->get_province() == nullptr || this->get_default_capital()->get_province()->get_flag().empty()) && this->get_default_capital()->get_flag().empty()) {
 		log::log_error(std::format("Domain \"{}\" has no flag.", this->get_identifier()));
 	}
 }
