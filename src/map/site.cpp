@@ -185,7 +185,10 @@ void site::check() const
 	}
 
 	if (!this->get_flag().empty()) {
-		const std::filesystem::path flag_filepath = database::get()->get_graphics_path(this->get_module()) / "flags" / (this->get_flag() + ".svg");
+		std::filesystem::path flag_filepath = database::get()->get_graphics_path(this->get_module()) / "flags" / (this->get_flag() + ".svg");
+		if (!std::filesystem::exists(flag_filepath)) {
+			flag_filepath = flag_filepath.replace_extension("png");
+		}
 		if (!std::filesystem::exists(flag_filepath)) {
 			throw std::runtime_error(std::format("Flag \"{}\" does not exist.", this->get_flag()));
 		}

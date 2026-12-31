@@ -2,6 +2,7 @@ sao_luis_do_maranhao = {
 	name = "Sao Luis do Maranhao" #"São Luís do Maranhão"
 	world = earth
 	geocoordinate = { -44.26599084630 -2.51598468131 } #from Natural Earth
+	flag = sao_luis_do_maranhao
 	type = holding
 	holding_type = castle #viscounty
 	province = sao_luis

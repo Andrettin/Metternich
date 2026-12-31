@@ -1,6 +1,7 @@
 chapada = {
 	name = "Chapada"
 	color = { 160 192 17 }
+	flag = grajau #Chapada is an old name for Grajaú
 	terrain = forest #jungle
 	default_provincial_capital = caxias
 	regions = {

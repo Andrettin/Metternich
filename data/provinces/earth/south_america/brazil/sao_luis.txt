@@ -1,6 +1,7 @@
 sao_luis = {
 	name = "Sao Luis" #"São Luís"
 	color = { 33 192 17 }
+	flag = sao_luis_do_maranhao
 	terrain = forest #jungle
 	default_provincial_capital = sao_luis_do_maranhao
 	regions = {
