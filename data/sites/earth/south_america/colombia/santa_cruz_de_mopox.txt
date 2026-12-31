@@ -1,0 +1,14 @@
+santa_cruz_de_mopox = {
+	name = "Santa Cruz de Mopox"
+	world = earth
+	geocoordinate = { -74.425 9.2394444444444 } #Santa Cruz de Mompós
+	type = holding
+	holding_type = castle #county
+	province = colombia
+	
+	history = {
+		1796.7.23 = {
+			tier = county #created as a county on 1796.7.23; Source: Ampelio Alonso de Cadenas y López, "Heráldica de los Títulos Nobiliarios con Grandeza de España concedidos en Indias", Hidalguía, no. 182, 1984, p. 56.
+		}
+	}
+}
