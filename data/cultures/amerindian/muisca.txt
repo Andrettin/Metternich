@@ -1,6 +1,6 @@
 muisca = {
 	name = "Muisca"
-	group = caribbean
+	group = chibchan
 	color = { 162 182 64 }
 	primary_domain = muisca
 	species = {
