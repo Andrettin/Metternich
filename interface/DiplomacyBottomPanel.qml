@@ -392,7 +392,7 @@ Rectangle {
 	
 	SmallText {
 		id: population_type_chart_label
-		anchors.top: ruler_label.top
+		anchors.verticalCenter: ruler_label.verticalCenter
 		anchors.horizontalCenter: population_type_chart.horizontalCenter
 		text: "Population Type"
 		visible: population_type_chart.visible
@@ -409,7 +409,7 @@ Rectangle {
 	
 	SmallText {
 		id: culture_chart_label
-		anchors.top: ruler_label.top
+		anchors.verticalCenter: ruler_label.verticalCenter
 		anchors.horizontalCenter: culture_chart.horizontalCenter
 		text: "Culture"
 		visible: culture_chart.visible
@@ -427,7 +427,7 @@ Rectangle {
 	
 	SmallText {
 		id: religion_chart_label
-		anchors.top: ruler_label.top
+		anchors.verticalCenter: ruler_label.verticalCenter
 		anchors.horizontalCenter: religion_chart.horizontalCenter
 		text: "Religion"
 		visible: religion_chart.visible
@@ -444,7 +444,7 @@ Rectangle {
 	
 	SmallText {
 		id: ideology_chart_label
-		anchors.top: ruler_label.top
+		anchors.verticalCenter: ruler_label.verticalCenter
 		anchors.horizontalCenter: ideology_chart.horizontalCenter
 		text: "Ideology"
 		visible: ideology_chart.visible
@@ -461,7 +461,7 @@ Rectangle {
 	
 	SmallText {
 		id: issue_chart_label
-		anchors.top: ruler_label.top
+		anchors.verticalCenter: ruler_label.verticalCenter
 		anchors.horizontalCenter: issue_chart.horizontalCenter
 		text: "Issues"
 		visible: issue_chart.visible

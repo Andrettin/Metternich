@@ -490,7 +490,7 @@ MenuBase {
 	
 	SmallText {
 		id: population_type_chart_label
-		anchors.top: ruler_label.top
+		anchors.verticalCenter: ruler_label.verticalCenter
 		anchors.horizontalCenter: population_type_chart.horizontalCenter
 		text: "Population Type"
 		visible: population_type_chart.visible
@@ -506,7 +506,7 @@ MenuBase {
 	
 	SmallText {
 		id: culture_chart_label
-		anchors.top: ruler_label.top
+		anchors.verticalCenter: ruler_label.verticalCenter
 		anchors.horizontalCenter: culture_chart.horizontalCenter
 		text: "Culture"
 		visible: culture_chart.visible
@@ -523,7 +523,7 @@ MenuBase {
 	
 	SmallText {
 		id: religion_chart_label
-		anchors.top: ruler_label.top
+		anchors.verticalCenter: ruler_label.verticalCenter
 		anchors.horizontalCenter: religion_chart.horizontalCenter
 		text: "Religion"
 		visible: religion_chart.visible
@@ -539,7 +539,7 @@ MenuBase {
 	
 	SmallText {
 		id: phenotype_chart_label
-		anchors.top: ruler_label.top
+		anchors.verticalCenter: ruler_label.verticalCenter
 		anchors.horizontalCenter: phenotype_chart.horizontalCenter
 		text: "Phenotype"
 		visible: phenotype_chart.visible
