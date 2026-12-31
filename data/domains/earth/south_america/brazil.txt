@@ -29,11 +29,11 @@ brazil = {
 		mato_grosso
 		mato_grosso_do_sul
 		minas_gerais
+		oeiras
 		para
 		paraiba
 		parana
 		pernambuco
-		piaui
 		porto_seguro
 		rio_grande_do_norte
 		rio_grande_do_sul
@@ -43,6 +43,7 @@ brazil = {
 		sao_luis
 		sao_paulo
 		sergipe
+		teresina
 		tocantins
 	}
 	

@@ -1,7 +1,8 @@
-piaui = {
-	name = "Piaui" #"Piauí"
-	color = { 160 192 144 }
-	default_provincial_capital = parnaiba #teresina
+oeiras = {
+	name = "Oeiras"
+	color = { 33 192 144 }
+	terrain = forest #jungle
+	default_provincial_capital = urussuhy #oeiras
 	regions = {
 		brazil
 	}

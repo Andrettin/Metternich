@@ -4,7 +4,7 @@ parnaiba = {
 	geocoordinate = { -41.769968 -2.910018 } #from Natural Earth
 	type = holding
 	holding_type = castle #barony/viscounty
-	province = piaui
+	province = teresina #Parnaíba
 	
 	history = {
 		1825.10.12 = {

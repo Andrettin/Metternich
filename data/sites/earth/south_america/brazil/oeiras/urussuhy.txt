@@ -4,7 +4,7 @@ urussuhy = {
 	geocoordinate = { -44.55 -7.23333 } #Uruçuí
 	type = holding
 	holding_type = castle #barony
-	province = piaui
+	province = oeiras #Uruçuí
 	
 	history = {
 		1889.10.2 = {
