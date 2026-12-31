@@ -1,0 +1,14 @@
+sao_luis_do_maranhao = {
+	name = "Sao Luis do Maranhao" #"São Luís do Maranhão"
+	world = earth
+	geocoordinate = { -44.26599084630 -2.51598468131 } #from Natural Earth
+	type = holding
+	holding_type = castle #viscounty
+	province = maranhao
+	
+	history = {
+		1888.6.13 = {
+			tier = viscounty #created as a viscounty on 1888.6.13; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 460-461.
+		}
+	}
+}
