@@ -4,6 +4,7 @@
 
 #include "culture/cultural_group.h"
 #include "culture/culture.h"
+#include "database/database.h"
 #include "database/gsml_data.h"
 #include "database/gsml_property.h"
 #include "domain/domain.h"
@@ -181,6 +182,13 @@ void site::check() const
 
 	for (const auto &[building_class, building_type] : this->building_class_types) {
 		assert_throw(building_type->get_building_class() == building_class);
+	}
+
+	if (!this->get_flag().empty()) {
+		const std::filesystem::path flag_filepath = database::get()->get_graphics_path(this->get_module()) / "flags" / (this->get_flag() + ".svg");
+		if (!std::filesystem::exists(flag_filepath)) {
+			throw std::runtime_error(std::format("Flag \"{}\" does not exist.", this->get_flag()));
+		}
 	}
 }
 

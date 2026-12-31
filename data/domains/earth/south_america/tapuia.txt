@@ -2,7 +2,6 @@ tapuia = {
 	name = "Tapuia"
 	type = polity
 	color = { 193 180 66 }
-	flag = espirito_santo #area where the Tapuia lived
 	default_culture = ge
 	default_religion = animist
 	default_tier = duchy

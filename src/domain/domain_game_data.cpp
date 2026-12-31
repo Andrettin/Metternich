@@ -975,6 +975,14 @@ const std::string &domain_game_data::get_flag() const
 		}
 	}
 
+	if (this->domain->get_flag().empty()) {
+		if (this->get_capital_province() != nullptr && this->get_capital_province()->get_game_data()->get_owner() == this->domain && !this->get_capital_province()->get_flag().empty()) {
+			return this->get_capital_province()->get_flag();
+		} else if (this->get_capital() != nullptr && !this->get_capital()->get_flag().empty()) {
+			return this->get_capital()->get_flag();
+		}
+	}
+
 	return this->domain->get_flag();
 }
 

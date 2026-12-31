@@ -4,6 +4,7 @@
 
 #include "culture/cultural_group.h"
 #include "culture/culture.h"
+#include "database/database.h"
 #include "database/gsml_data.h"
 #include "map/province_feature.h"
 #include "map/province_game_data.h"
@@ -150,6 +151,13 @@ void province::check() const
 	for (const province_feature *feature : this->get_features()) {
 		if (!this->can_have_feature(feature)) {
 			throw std::runtime_error(std::format("Province \"{}\" has the \"{}\" feature predefined for it, but the province does not fulfill the feature's requirements.", this->get_identifier(), feature->get_identifier()));
+		}
+	}
+
+	if (!this->get_flag().empty()) {
+		const std::filesystem::path flag_filepath = database::get()->get_graphics_path(this->get_module()) / "flags" / (this->get_flag() + ".svg");
+		if (!std::filesystem::exists(flag_filepath)) {
+			throw std::runtime_error(std::format("Flag \"{}\" does not exist.", this->get_flag()));
 		}
 	}
 }

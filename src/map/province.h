@@ -35,6 +35,7 @@ class province final : public named_data_entry, public data_type<province>
 
 	Q_PROPERTY(const metternich::world* world MEMBER world READ get_world NOTIFY changed)
 	Q_PROPERTY(QColor color READ get_color WRITE set_color NOTIFY changed)
+	Q_PROPERTY(QString flag READ get_flag_qstring NOTIFY changed)
 	Q_PROPERTY(bool sea MEMBER sea READ is_sea NOTIFY changed)
 	Q_PROPERTY(bool bay MEMBER bay READ is_bay NOTIFY changed)
 	Q_PROPERTY(bool lake MEMBER lake READ is_lake NOTIFY changed)
@@ -150,6 +151,21 @@ public:
 
 		this->color = color;
 		province::provinces_by_color[color] = this;
+	}
+
+	const std::string &get_flag() const
+	{
+		return this->flag;
+	}
+
+	Q_INVOKABLE void set_flag(const std::string &flag)
+	{
+		this->flag = flag;
+	}
+
+	QString get_flag_qstring() const
+	{
+		return QString::fromStdString(this->get_flag());
 	}
 
 	bool is_sea() const
@@ -291,6 +307,7 @@ signals:
 private:
 	const metternich::world *world = nullptr;
 	QColor color;
+	std::string flag;
 	bool sea = false;
 	bool bay = false;
 	bool lake = false;

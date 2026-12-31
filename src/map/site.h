@@ -52,6 +52,7 @@ class site final : public named_data_entry, public data_type<site>
 	Q_PROPERTY(QPoint pos_offset MEMBER pos_offset READ get_pos_offset)
 	Q_PROPERTY(archimedes::geocoordinate astrocoordinate MEMBER astrocoordinate READ get_astrocoordinate)
 	Q_PROPERTY(std::optional<archimedes::centesimal_int> astrodistance MEMBER astrodistance READ get_astrodistance)
+	Q_PROPERTY(QString flag READ get_flag_qstring NOTIFY changed)
 	Q_PROPERTY(metternich::site_type type MEMBER type READ get_type)
 	Q_PROPERTY(bool holding READ is_holding NOTIFY changed)
 	Q_PROPERTY(bool celestial_body READ is_celestial_body NOTIFY changed)
@@ -133,6 +134,21 @@ public:
 	const std::optional<centesimal_int> &get_astrodistance() const
 	{
 		return this->astrodistance;
+	}
+
+	const std::string &get_flag() const
+	{
+		return this->flag;
+	}
+
+	Q_INVOKABLE void set_flag(const std::string &flag)
+	{
+		this->flag = flag;
+	}
+
+	QString get_flag_qstring() const
+	{
+		return QString::fromStdString(this->get_flag());
 	}
 
 	site_type get_type() const
@@ -238,6 +254,7 @@ private:
 	QPoint pos_offset = QPoint(0, 0);
 	archimedes::geocoordinate astrocoordinate; //the site's position as an astrocoordinate
 	std::optional<centesimal_int> astrodistance; //the site's distance from its map template's center (in light-years)
+	std::string flag;
 	site_type type;
 	const metternich::celestial_body_type *celestial_body_type = nullptr;
 	const metternich::holding_type *holding_type = nullptr;
