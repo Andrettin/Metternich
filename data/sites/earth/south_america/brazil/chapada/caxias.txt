@@ -4,7 +4,7 @@ caxias = {
 	geocoordinate = { -43.350026 -4.833001 } #from Natural Earth
 	type = holding
 	holding_type = castle #barony/viscounty/county/marquisate/duchy
-	province = maranhao
+	province = chapada #Caxias
 	
 	history = {
 		1841.7.18 = {

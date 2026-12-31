@@ -4,7 +4,7 @@ sao_luis_do_maranhao = {
 	geocoordinate = { -44.26599084630 -2.51598468131 } #from Natural Earth
 	type = holding
 	holding_type = castle #viscounty
-	province = maranhao
+	province = sao_luis
 	
 	history = {
 		1888.6.13 = {

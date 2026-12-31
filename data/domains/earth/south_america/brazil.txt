@@ -23,9 +23,9 @@ brazil = {
 		amazonas
 		bahia
 		ceara
+		chapada
 		espirito_santo
 		goias
-		maranhao
 		mato_grosso
 		mato_grosso_do_sul
 		minas_gerais
@@ -40,6 +40,7 @@ brazil = {
 		rondonia
 		roraima
 		santa_catarina
+		sao_luis
 		sao_paulo
 		sergipe
 		tocantins
