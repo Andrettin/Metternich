@@ -1,0 +1,14 @@
+urussuhy = {
+	name = "Urussuhy"
+	world = earth
+	geocoordinate = { -44.55 -7.23333 } #Uruçuí
+	type = holding
+	holding_type = castle #barony
+	province = piaui
+	
+	history = {
+		1889.10.2 = {
+			tier = barony #created as a barony on 1889.10.2; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 522.
+		}
+	}
+}

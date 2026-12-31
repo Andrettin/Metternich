@@ -1,7 +1,7 @@
 piaui = {
 	name = "Piaui" #"Piauí"
 	color = { 160 192 144 }
-	default_provincial_capital = teresina
+	default_provincial_capital = parnaiba #teresina
 	regions = {
 		brazil
 	}

@@ -1,0 +1,18 @@
+parnaiba = {
+	name = "Parnaiba" #"Parnaíba"
+	world = earth
+	geocoordinate = { -41.769968 -2.910018 } #from Natural Earth
+	type = holding
+	holding_type = castle #barony/viscounty
+	province = piaui
+	
+	history = {
+		1825.10.12 = {
+			tier = barony #barony of Parnahyba created on 1825.10.12; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 339.
+		}
+		
+		1841.7.18 = {
+			tier = viscounty #viscounty of Parnahyba created on 1841.7.18; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 339.
+		}
+	}
+}
