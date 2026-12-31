@@ -1,0 +1,22 @@
+itapemirim = {
+	name = "Itapemirim"
+	world = earth
+	geocoordinate = { -40.833888888889 -21.010833333333 }
+	type = holding
+	holding_type = castle #barony
+	province = espirito_santo
+	
+	history = {
+		1841.11.15 = {
+			tier = barony #created as a barony on 1841.11.15; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 215.
+		}
+		
+		1888.5.16 = {
+			tier = barony #re-created as a barony on 1888.5.16; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 215.
+		}
+		
+		1889.9.25 = {
+			tier = barony #re-created as a barony on 1889.9.25; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 216.
+		}
+	}
+}

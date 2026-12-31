@@ -2,7 +2,7 @@ espirito_santo = {
 	name = "Espirito Santo" #"Espírito Santo"
 	color = { 150 114 142 }
 	flag = espirito_santo
-	default_provincial_capital = vitoria
+	default_provincial_capital = itapemirim #vitoria
 	regions = {
 		brazil
 	}
