@@ -133,18 +133,6 @@ void domain::initialize()
 
 void domain::check() const
 {
-	if (!this->get_flag().empty()) {
-		std::filesystem::path flag_filepath = database::get()->get_graphics_path(this->flag_module) / "flags" / (this->get_flag() + ".svg");
-		if (!std::filesystem::exists(flag_filepath)) {
-			flag_filepath = flag_filepath.replace_extension("png");
-		}
-		if (!std::filesystem::exists(flag_filepath)) {
-			throw std::runtime_error(std::format("Flag \"{}\" does not exist.", this->get_flag()));
-		}
-	} else {
-		log::log_error(std::format("Domain \"{}\" has no flag.", this->get_identifier()));
-	}
-
 	for (const auto &[conditional_flag, conditions] : this->get_conditional_flags()) {
 		std::filesystem::path flag_filepath = database::get()->get_graphics_path(this->flag_module) / "flags" / (conditional_flag + ".svg");
 		if (!std::filesystem::exists(flag_filepath)) {
@@ -206,6 +194,18 @@ void domain::check() const
 	}
 
 	assert_throw(this->get_color().isValid());
+
+	if (!this->get_flag().empty()) {
+		std::filesystem::path flag_filepath = database::get()->get_graphics_path(this->flag_module) / "flags" / (this->get_flag() + ".svg");
+		if (!std::filesystem::exists(flag_filepath)) {
+			flag_filepath = flag_filepath.replace_extension("png");
+		}
+		if (!std::filesystem::exists(flag_filepath)) {
+			throw std::runtime_error(std::format("Flag \"{}\" does not exist.", this->get_flag()));
+		}
+	} else if (this->get_default_capital()->get_province()->get_flag().empty() && this->get_default_capital()->get_flag().empty()) {
+		log::log_error(std::format("Domain \"{}\" has no flag.", this->get_identifier()));
+	}
 }
 
 data_entry_history *domain::get_history_base()
