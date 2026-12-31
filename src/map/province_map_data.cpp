@@ -234,7 +234,7 @@ void province_map_data::on_map_created()
 	}
 
 	if (this->get_domicile_holding_sites().size() > province::max_domicile_holdings) {
-		throw std::runtime_error(std::format("Province \"{}\" has {} domicile holding sites, more than the maximum of {}.", this->province->get_identifier(), holding_count, province::max_domicile_holdings));
+		throw std::runtime_error(std::format("Province \"{}\" has {} domicile holding sites, more than the maximum of {}.", this->province->get_identifier(), this->get_domicile_holding_sites().size(), province::max_domicile_holdings));
 	}
 
 	static constexpr size_t max_expected_land_tile_count = 100000ull;
