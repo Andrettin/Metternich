@@ -1,0 +1,14 @@
+carib = {
+	name = "Carib"
+	type = polity
+	color = { 52 120 25 }
+	default_culture = carib
+	default_religion = animist
+	default_tier = duchy
+	default_government_type = tribal_despotism
+	default_capital = barinas #caracas
+	definite_article = true
+	short_names = {
+		tribe = "Carib"
+	}
+}

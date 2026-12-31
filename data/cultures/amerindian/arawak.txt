@@ -1,7 +1,8 @@
 arawak = {
-	name = "Arawak"
-	group = arawakan
+	name = "Arawak" #also called Lokono
+	group = caribbean
 	color = { 105 138 195 }
+	primary_domain = arawak
 	species = {
 		human
 	}

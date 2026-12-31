@@ -1,0 +1,9 @@
+carib = {
+	name = "Carib"
+	group = caribbean
+	color = { 52 120 25 }
+	primary_domain = carib
+	species = {
+		human
+	}
+}
