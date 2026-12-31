@@ -119,6 +119,13 @@ domain_game_data::domain_game_data(metternich::domain *domain)
 	connect(this, &domain_game_data::religion_changed, this, &domain_game_data::title_name_changed);
 	connect(this, &domain_game_data::rank_changed, this, &domain_game_data::type_name_changed);
 
+	connect(this, &domain_game_data::tier_changed, this, &domain_game_data::flag_changed);
+	connect(this, &domain_game_data::government_type_changed, this, &domain_game_data::flag_changed);
+	connect(this, &domain_game_data::culture_changed, this, &domain_game_data::flag_changed);
+	connect(this, &domain_game_data::religion_changed, this, &domain_game_data::flag_changed);
+	connect(this, &domain_game_data::rank_changed, this, &domain_game_data::flag_changed);
+	connect(this, &domain_game_data::capital_changed, this, &domain_game_data::flag_changed);
+
 	connect(this->get_population(), &population::population_unit_gained, this, &domain_game_data::on_population_unit_gained);
 
 	this->country_population = make_qunique<metternich::population>(this);

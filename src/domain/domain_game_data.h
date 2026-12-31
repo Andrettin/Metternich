@@ -100,7 +100,7 @@ class domain_game_data final :
 	Q_PROPERTY(QString titled_name READ get_titled_name_qstring NOTIFY title_name_changed)
 	Q_PROPERTY(QString title_name READ get_title_name_qstring NOTIFY title_name_changed)
 	Q_PROPERTY(QString form_of_address READ get_form_of_address_qstring NOTIFY title_name_changed)
-	Q_PROPERTY(QString flag_filepath READ get_flag_filepath_qstring NOTIFY title_name_changed)
+	Q_PROPERTY(QString flag_filepath READ get_flag_filepath_qstring NOTIFY flag_changed)
 	Q_PROPERTY(const metternich::culture* culture READ get_culture NOTIFY culture_changed)
 	Q_PROPERTY(const metternich::religion* religion READ get_religion NOTIFY religion_changed)
 	Q_PROPERTY(const metternich::domain* realm READ get_realm NOTIFY realm_changed)
@@ -853,6 +853,7 @@ public:
 signals:
 	void tier_changed();
 	void title_name_changed();
+	void flag_changed();
 	void culture_changed();
 	void religion_changed();
 	void realm_changed();
