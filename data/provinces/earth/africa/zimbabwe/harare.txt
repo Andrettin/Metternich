@@ -1,0 +1,12 @@
+harare = {
+	name = "Harare"
+	color = { 158 72 163 }
+	terrain = plains
+	default_provincial_capital = great_zimbabwe
+	features = {
+		fertile
+	}
+	regions = {
+		africa
+	}
+}

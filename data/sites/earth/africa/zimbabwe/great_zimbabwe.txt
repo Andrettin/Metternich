@@ -1,0 +1,14 @@
+great_zimbabwe = {
+	name = "Great Zimbabwe"
+	world = earth
+	geocoordinate = { 30.933 -20.27 }
+	type = holding
+	holding_type = castle #zimbabwe
+	province = harare #Masvingo
+	
+	history = {
+		1220 = {
+			developed = true #was a zimbabwe in the c. 1220-1884 period; Source: "Civilizations Map by Map", 2026, p. 253.
+		}
+	}
+}

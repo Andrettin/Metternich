@@ -1,0 +1,14 @@
+khami = {
+	name = "Khami"
+	world = earth
+	geocoordinate = { 28.423436111111112 -20.143291666666666 }
+	type = holding
+	holding_type = castle #zimbabwe
+	province = harare #Bulawayo
+	
+	history = {
+		1220 = {
+			developed = true #was a zimbabwe in the c. 1220-1884 period; Source: "Civilizations Map by Map", 2026, p. 253.
+		}
+	}
+}
