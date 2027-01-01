@@ -1,10 +1,10 @@
 danangombe = {
 	name = "Danangombe"
 	world = earth
-	geocoordinate = { 31.95851 -18.78431 } #Danamombe
+	geocoordinate = { 29.3307 -19.9463 }
 	type = holding
 	holding_type = castle #zimbabwe
-	province = harare #Manicaland
+	province = harare #Matabeleland South
 	
 	history = {
 		1220 = {

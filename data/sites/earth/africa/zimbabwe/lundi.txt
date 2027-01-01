@@ -1,10 +1,10 @@
 lundi = {
 	name = "Lundi"
 	world = earth
-	geocoordinate = { 30.16667 -20.21667 }
+	geocoordinate = { 30.79163 -20.89735 } #Lundi Mission
 	type = holding
 	holding_type = castle #zimbabwe
-	province = harare #Midlands
+	province = harare #Masvingo
 	
 	history = {
 		1220 = {

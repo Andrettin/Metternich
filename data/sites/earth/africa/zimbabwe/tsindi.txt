@@ -1,10 +1,10 @@
 tsindi = {
 	name = "Tsindi"
 	world = earth
-	geocoordinate = { 30.9 -17.26667 }
+	geocoordinate = { 31.7071 -18.0974 }
 	type = holding
 	holding_type = castle #zimbabwe
-	province = harare #Mashonaland Central
+	province = harare #Mashonaland East
 	
 	history = {
 		1220 = {
