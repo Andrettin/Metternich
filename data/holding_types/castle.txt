@@ -20,6 +20,7 @@ castle = {
 			not = {
 				has_building_class = ruined_castle_garden
 				has_building_class = ruined_keep
+				culture = shona
 			}
 		}
 		"Manor" = {
@@ -29,6 +30,15 @@ castle = {
 				has_building_class = ruined_keep
 				scripted_condition = is_lair
 				scripted_condition = is_tribal
+				culture = shona
+			}
+		}
+		"Zimbabwe" = {
+			culture = shona
+			not = {
+				has_building_class = ruined_castle_garden
+				has_building_class = ruined_keep
+				scripted_condition = is_lair
 			}
 		}
 		"Ruined Castle" = {
