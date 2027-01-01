@@ -1,0 +1,14 @@
+san_jorge_de_bogota = {
+	name = "San Jorge de Bogota"
+	world = earth
+	geocoordinate = { -74.209444444444 4.7175 } #Funza (earlier called Bogotá)
+	type = holding
+	holding_type = castle #marquisate
+	province = colombia
+	
+	history = {
+		1787.7.23 = {
+			tier = marquisate #created as a marquisate on 1787.7.23; Source: Ampelio Alonso de Cadenas y López and Adolfo Barredo de Valenzuela, "Títulos Nobiliarios españoles vinculados con Hispanoamérica y su Heráldica", Hidalguía, no. 258, 1996, p. 606.
+		}
+	}
+}
