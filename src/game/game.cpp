@@ -1591,7 +1591,6 @@ QCoro::Task<int64_t> game::apply_historical_population_group_to_site(const popul
 			}
 		} else {
 			throw std::runtime_error(std::format("Province \"{}\" has no culture weights.", province->get_identifier()));
-			co_return 0;
 		}
 	}
 	assert_throw(culture != nullptr || !culture_weights.empty());
@@ -1616,7 +1615,6 @@ QCoro::Task<int64_t> game::apply_historical_population_group_to_site(const popul
 			religion = province_religion;
 		} else {
 			throw std::runtime_error(std::format("Province \"{}\" has no religion.", province->get_identifier()));
-			co_return 0;
 		}
 	}
 	assert_throw(religion != nullptr);
