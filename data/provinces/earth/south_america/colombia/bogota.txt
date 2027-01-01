@@ -1,6 +1,7 @@
 bogota = {
 	name = "Bogota"
 	color = { 128 0 80 }
+	flag = bogota
 	terrain = forest #jungle
 	default_provincial_capital = san_jorge_de_bogota #bogota
 	regions = {

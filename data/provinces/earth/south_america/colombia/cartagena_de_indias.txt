@@ -1,6 +1,7 @@
 cartagena_de_indias = {
 	name = "Cartagena de Indias"
 	color = { 112 176 1 }
+	flag = cartagena_de_indias
 	terrain = hills
 	default_provincial_capital = cartagena_de_indias
 	regions = {
