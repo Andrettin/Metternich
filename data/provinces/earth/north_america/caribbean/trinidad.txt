@@ -1,0 +1,9 @@
+trinidad = {
+	name = "Trinidad"
+	color = { 112 112 128 }
+	terrain = plains
+	default_provincial_capital = port_of_spain
+	regions = {
+		caribbean
+	}
+}
