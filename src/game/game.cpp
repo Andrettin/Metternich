@@ -1590,7 +1590,7 @@ QCoro::Task<int64_t> game::apply_historical_population_group_to_site(const popul
 				culture = culture_weights.begin()->first;
 			}
 		} else {
-			log::log_error(std::format("Province \"{}\" has no culture weights.", province->get_identifier()));
+			throw std::runtime_error(std::format("Province \"{}\" has no culture weights.", province->get_identifier()));
 			co_return 0;
 		}
 	}
@@ -1615,7 +1615,7 @@ QCoro::Task<int64_t> game::apply_historical_population_group_to_site(const popul
 		} else if (province_religion != nullptr) {
 			religion = province_religion;
 		} else {
-			log::log_error(std::format("Province \"{}\" has no religion.", province->get_identifier()));
+			throw std::runtime_error(std::format("Province \"{}\" has no religion.", province->get_identifier()));
 			co_return 0;
 		}
 	}
