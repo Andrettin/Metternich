@@ -1,0 +1,9 @@
+kathmandu = {
+	name = "Kathmandu"
+	color = { 127 174 39 }
+	terrain = mountains
+	default_provincial_capital = kathmandu
+	regions = {
+		asia
+	}
+}

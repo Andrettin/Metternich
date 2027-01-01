@@ -1,0 +1,8 @@
+pashupatinath = {
+	name = "Pashupatinath"
+	world = earth
+	geocoordinate = { 85.348645 27.710495 } #Pashupatinath Temple
+	type = holding
+	holding_type = temple
+	province = kathmandu
+}

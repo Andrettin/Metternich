@@ -1,0 +1,8 @@
+bhaktapur = {
+	name = "Bhaktapur"
+	world = earth
+	geocoordinate = { 85.427777777778 27.672222222222 }
+	type = holding
+	holding_type = guild
+	province = kathmandu
+}
