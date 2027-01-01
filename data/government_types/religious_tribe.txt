@@ -7,7 +7,6 @@ religious_tribe = {
 		castle
 	}
 	allowed_holding_types = {
-		harbor
 		temple
 	}
 	default_laws = {
