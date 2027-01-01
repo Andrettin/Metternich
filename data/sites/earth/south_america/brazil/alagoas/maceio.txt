@@ -14,5 +14,9 @@ maceio = {
 		1826.10.12 = {
 			tier = marquisate #created as a marquisate on 1826.10.12; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 265-266.
 		}
+		
+		1877.7.29 = {
+			tier = barony #re-created as a barony on 1877.7.29; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 266.
+		}
 	}
 }
