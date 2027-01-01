@@ -8,6 +8,6 @@ galicia = {
 	default_government_type = monarchy
 	default_capital = santiago_de_compostela
 	core_provinces = {
-		galicia
+		santiago_de_compostela
 	}
 }

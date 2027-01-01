@@ -14,11 +14,11 @@ castille = {
 		asturias_de_oviedo
 		asturias_de_santillana
 		badajoz
-		galicia
 		granada
 		leon
 		murcia
 		navarre
+		santiago_de_compostela
 	}
 	
 	history = {

@@ -1,0 +1,8 @@
+pontevedra = {
+	name = "Pontevedra"
+	world = earth
+	geocoordinate = { -8.6475 42.433611111111 }
+	type = holding
+	holding_type = castle
+	province = santiago_de_compostela #Pontevedra
+}

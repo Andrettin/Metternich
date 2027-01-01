@@ -1,0 +1,8 @@
+tuy = {
+	name = "Tuy"
+	world = earth
+	geocoordinate = { -8.644444 42.048056 } #Tui
+	type = holding
+	holding_type = temple
+	province = santiago_de_compostela #Pontevedra
+}

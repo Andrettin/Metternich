@@ -1,0 +1,8 @@
+vilagarcia = {
+	name = "Vilagarcia" #"Vilagarcía"
+	world = earth
+	geocoordinate = { -8.763673197 42.59707226 } #Vilagarcía de Arousa (city)
+	type = holding
+	holding_type = castle
+	province = santiago_de_compostela #Pontevedra
+}

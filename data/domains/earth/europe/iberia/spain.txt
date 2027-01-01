@@ -21,11 +21,11 @@ spain = {
 		asturias_de_santillana
 		badajoz
 		catalonia
-		galicia
 		granada
 		leon
 		murcia
 		navarre
+		santiago_de_compostela
 		valencia
 		zaragoza
 	}

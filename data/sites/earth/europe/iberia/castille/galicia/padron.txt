@@ -1,0 +1,8 @@
+padron = {
+	name = "Padron" #"Padrón"
+	world = earth
+	geocoordinate = { -8.66057 42.73875 }
+	type = holding
+	holding_type = temple
+	province = santiago_de_compostela #La Coruna
+}

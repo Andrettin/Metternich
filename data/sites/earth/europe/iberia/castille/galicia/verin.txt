@@ -1,0 +1,8 @@
+verin = {
+	name = "Verin" #"Verín"
+	world = earth
+	geocoordinate = { -7.43809 41.94149 }
+	type = holding
+	holding_type = castle
+	province = santiago_de_compostela #Ourense
+}
