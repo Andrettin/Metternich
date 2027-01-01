@@ -1,0 +1,14 @@
+piedra_blanca_de_huana = {
+	name = "Piedra Blanca de Huana"
+	world = earth
+	geocoordinate = { -70.9597 -30.70606 } #Huana
+	type = holding
+	holding_type = castle #marquisate
+	province = coquimbo
+	
+	history = {
+		1697.12.31 = {
+			tier = marquisate #created as a marquisate on 1697.12.31; Source: Ampelio Alonso de Cadenas y López and Adolfo Barredo de Valenzuela, "Títulos nobiliarios españoles vinculados con Hispanoamérica y su Heráldica", Hidalguía, no. 254, 1996, p. 61.
+		}
+	}
+}

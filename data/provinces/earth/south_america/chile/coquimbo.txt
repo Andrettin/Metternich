@@ -1,7 +1,7 @@
 coquimbo = {
 	name = "Coquimbo"
 	color = { 224 64 203 }
-	default_provincial_capital = la_serena
+	default_provincial_capital = piedra_blanca_de_huana #la_serena
 	regions = {
 		chile
 	}
