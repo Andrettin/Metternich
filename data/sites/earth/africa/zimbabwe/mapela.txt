@@ -1,7 +1,7 @@
 mapela = {
 	name = "Mapela"
 	world = earth
-	geocoordinate = { 28.798611 -21.7125 } #Lundi Mission
+	geocoordinate = { 28.798611 -21.7125 }
 	type = holding
 	holding_type = castle #zimbabwe
 	province = harare #Matabeleland South
