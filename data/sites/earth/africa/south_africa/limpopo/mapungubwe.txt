@@ -7,8 +7,16 @@ mapungubwe = {
 	province = limpopo
 	
 	history = {
+		801 = {
+			developed = true #the Mapungubwe zimbabwe started being built in the 9th century; Source: "Civilizations Map by Map", 2026, p. 251.
+		}
+		
+		1201 = {
+			population = 5000 #Mapungubwe possibly supported 5,000 people in the 13th century; Source: "Civilizations Map by Map", 2026, p. 251.
+		}
+		
 		1220 = {
-			developed = true #was a zimbabwe in the c. 1220-1884 period; Source: "Civilizations Map by Map", 2026, p. 253.
+			#was a zimbabwe in the c. 1220-1884 period; Source: "Civilizations Map by Map", 2026, p. 253.
 		}
 	}
 }

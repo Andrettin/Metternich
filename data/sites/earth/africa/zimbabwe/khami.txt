@@ -8,7 +8,7 @@ khami = {
 	
 	history = {
 		1450 = {
-			developed = true #Khami started being built c. 1450; Source: "Civilizations Map by Map", 2026, p. 253.
+			developed = true #the Khami zimbabwe started being built c. 1450; Source: "Civilizations Map by Map", 2026, p. 253.
 			
 			#was a zimbabwe in the c. 1220-1884 period; Source: "Civilizations Map by Map", 2026, p. 253.
 		}
