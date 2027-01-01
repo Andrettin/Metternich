@@ -1,0 +1,8 @@
+hungrel = {
+	name = "Hungrel"
+	world = earth
+	geocoordinate = { 89.42333 27.42667 } #Rinpung Dzong
+	type = holding
+	holding_type = guild
+	province = paro
+}

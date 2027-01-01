@@ -1,0 +1,9 @@
+paro = {
+	name = "Paro"
+	color = { 43 183 168 }
+	terrain = mountains
+	default_provincial_capital = paro
+	regions = {
+		asia
+	}
+}

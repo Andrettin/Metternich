@@ -1,0 +1,8 @@
+kyichu = {
+	name = "Kyichu"
+	world = earth
+	geocoordinate = { 89.37555556 27.44111111 } #Kyichu Lhakhang
+	type = holding
+	holding_type = temple
+	province = paro
+}

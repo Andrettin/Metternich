@@ -1,0 +1,8 @@
+paro = {
+	name = "Paro"
+	world = earth
+	geocoordinate = { 89.416777 27.429370 } #from Natural Earth
+	type = holding
+	holding_type = castle
+	province = paro
+}

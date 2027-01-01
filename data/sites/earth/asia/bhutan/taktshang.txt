@@ -1,0 +1,8 @@
+taktshang = {
+	name = "Taktshang"
+	world = earth
+	geocoordinate = { 89.363333333333 27.491666666667 } #Paro Taktsang
+	type = holding
+	holding_type = temple
+	province = paro
+}
