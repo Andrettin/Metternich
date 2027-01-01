@@ -1,0 +1,14 @@
+aracaju = {
+	name = "Aracaju"
+	world = earth
+	geocoordinate = { -37.11996708330 -10.90002073280 } #from Natural Earth
+	type = holding
+	holding_type = castle #barony
+	province = sergipe
+	
+	history = {
+		1872.8.28 = {
+			tier = barony #created as a barony on 1872.8.28; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, p. 50.
+		}
+	}
+}

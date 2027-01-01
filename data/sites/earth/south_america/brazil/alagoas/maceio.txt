@@ -1,0 +1,18 @@
+maceio = {
+	name = "Maceio" #"Maceió"
+	world = earth
+	geocoordinate = { -35.72997440750 -9.61999550490 } #from Natural Earth
+	type = holding
+	holding_type = castle #viscounty/marquisate
+	province = alagoas
+	
+	history = {
+		1824.10.12 = {
+			tier = viscounty #created as a viscounty on 1824.10.12; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 265-266.
+		}
+		
+		1826.10.12 = {
+			tier = marquisate #created as a marquisate on 1826.10.12; Source: Barão de Vasconcellos, "Archivo Nobiliarchico Brasileiro", 1918, pp. 265-266.
+		}
+	}
+}
