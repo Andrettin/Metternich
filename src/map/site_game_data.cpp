@@ -744,6 +744,10 @@ void site_game_data::set_culture(const metternich::culture *culture)
 
 	this->culture = culture;
 
+	if (this->is_built()) {
+		this->update_holding_type_name();
+	}
+
 	emit culture_changed();
 }
 
@@ -765,6 +769,10 @@ QCoro::Task<void> site_game_data::set_religion(const metternich::religion *relig
 	}
 
 	this->religion = religion;
+
+	if (this->is_built()) {
+		this->update_holding_type_name();
+	}
 
 	if (game::get()->is_running()) {
 		//check routes, since e.g. pilgrimage routes can depend on the religion of their connected holdings
