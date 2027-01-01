@@ -1,6 +1,7 @@
 alagoas = {
 	name = "Alagoas"
 	color = { 160 128 80 }
+	flag = alagoas
 	default_provincial_capital = maceio
 	regions = {
 		brazil
