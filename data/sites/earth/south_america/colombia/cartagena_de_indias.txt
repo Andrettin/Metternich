@@ -3,12 +3,16 @@ cartagena_de_indias = {
 	world = earth
 	geocoordinate = { -75.516339 10.401684 } #from Natural Earth
 	type = holding
-	holding_type = castle #county
+	holding_type = harbor
 	province = colombia
 	
 	history = {
+		1554 = {
+			buildings += waterfront #was a port in the 1554-1722 period; Source: "History of North America Map by Map", 2024, pp. 56-57.
+		}
+		
 		1819.12.17 = {
-			tier = county #county of Cartagena created on 1819.12.17; Source: Ampelio Alonso de Cadenas y López and Adolfo Barredo de Valenzuela, "Títulos nobiliarios españoles vinculados con Hispanoamérica y su heráldica", Hidalguía, no. 243, 1994, p. 271.
+			#tier = county #county of Cartagena created on 1819.12.17; Source: Ampelio Alonso de Cadenas y López and Adolfo Barredo de Valenzuela, "Títulos nobiliarios españoles vinculados con Hispanoamérica y su heráldica", Hidalguía, no. 243, 1994, p. 271.
 		}
 	}
 }

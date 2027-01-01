@@ -1,7 +1,7 @@
 nicaragua = {
 	name = "Nicaragua"
 	color = { 80 25 46 }
-	default_provincial_capital = managua
+	default_provincial_capital = granada_nicaragua #managua
 	regions = {
 		central_america
 	}

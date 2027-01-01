@@ -5,7 +5,7 @@ mayas = {
 	default_religion = mayan
 	default_tier = kingdom
 	default_government_type = tribal_despotism
-	default_capital = merida_yucatan
+	default_capital = campeche #merida_yucatan
 	core_provinces = {
 		yucatan
 	}

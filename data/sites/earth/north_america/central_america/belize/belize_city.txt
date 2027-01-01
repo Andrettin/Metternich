@@ -1,0 +1,14 @@
+belize_city = {
+	name = "Belize City"
+	world = earth
+	geocoordinate = { -88.188375 17.498711 } #from Natural Earth
+	type = holding
+	holding_type = harbor
+	province = belize
+	
+	history = {
+		1554 = {
+			buildings += waterfront #was a port in the 1554-1722 period; Source: "History of North America Map by Map", 2024, pp. 56-57.
+		}
+	}
+}

@@ -1,0 +1,14 @@
+nombre_de_dios = {
+	name = "Nombre de Dios"
+	world = earth
+	geocoordinate = { -79.470305555556 9.5828888888889 }
+	type = holding
+	holding_type = harbor
+	province = panama
+	
+	history = {
+		1554 = {
+			buildings += waterfront #was a port in the 1554-1722 period; Source: "History of North America Map by Map", 2024, pp. 56-57.
+		}
+	}
+}

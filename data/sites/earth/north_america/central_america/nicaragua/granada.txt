@@ -1,0 +1,14 @@
+granada_nicaragua = {
+	name = "Granada"
+	world = earth
+	geocoordinate = { -85.949984 11.933728 } #from Natural Earth
+	type = holding
+	holding_type = harbor
+	province = nicaragua
+	
+	history = {
+		1554 = {
+			buildings += waterfront #was a port in the 1554-1722 period; Source: "History of North America Map by Map", 2024, pp. 56-57.
+		}
+	}
+}

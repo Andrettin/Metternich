@@ -11,9 +11,12 @@ havana = {
 	}
 	
 	history = {
+		1554 = {
+			buildings += waterfront #was a port in the 1554-1722 period; Source: "History of North America Map by Map", 2024, pp. 56-57.
+		}
+		
 		1721 = {
 			#buildings += academy #College or seminary founded in Havana in 1721 or 1728; Source: Enrique Martínez Ruiz; Consuelo Maqueda, "Atlas Histórico de España I", 2000, p. 226.
-			developed = true
 		}
 		
 		1754 = {

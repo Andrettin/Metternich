@@ -1,0 +1,14 @@
+trujillo_honduras = {
+	name = "Trujillo"
+	world = earth
+	geocoordinate = { -85.960009 15.910358 } #from Natural Earth
+	type = holding
+	holding_type = harbor
+	province = honduras
+	
+	history = {
+		1554 = {
+			buildings += waterfront #was a port in the 1554-1722 period; Source: "History of North America Map by Map", 2024, pp. 56-57.
+		}
+	}
+}

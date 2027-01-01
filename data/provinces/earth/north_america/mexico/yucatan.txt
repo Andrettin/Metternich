@@ -1,15 +1,12 @@
 yucatan = {
 	name = "Yucatan"
 	color = { 217 197 109 }
-	default_provincial_capital = merida_yucatan
+	default_provincial_capital = campeche #merida_yucatan
 	regions = {
 		mexico
 	}
 	
 	history = {
-		culture = maya
-		religion = mayan
-		
 		1600 = {
 			owner = new_spain #part of New Spain in the 1600-1700 period; Source: William R. Shepherd, "Historical Atlas", 1911, p. 128.
 			culture = castillian

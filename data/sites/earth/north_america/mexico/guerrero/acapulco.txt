@@ -1,0 +1,14 @@
+acapulco = {
+	name = "Acapulco"
+	world = earth
+	geocoordinate = { -99.915979 16.849991 } #from Natural Earth
+	type = holding
+	holding_type = harbor
+	province = guerrero
+	
+	history = {
+		1554 = {
+			buildings += waterfront #was a port in the 1554-1722 period; Source: "History of North America Map by Map", 2024, pp. 56-57.
+		}
+	}
+}

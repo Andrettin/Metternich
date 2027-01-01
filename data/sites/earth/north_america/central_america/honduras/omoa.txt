@@ -1,0 +1,14 @@
+omoa = {
+	name = "Omoa"
+	world = earth
+	geocoordinate = { -88.03751944444444 15.77586111111111 }
+	type = holding
+	holding_type = harbor
+	province = honduras
+	
+	history = {
+		1554 = {
+			buildings += waterfront #was a port in the 1554-1722 period; Source: "History of North America Map by Map", 2024, pp. 56-57.
+		}
+	}
+}

@@ -15,6 +15,8 @@ saint_augustine = {
 			owner = spain
 			culture = castillian
 			religion = catholic
+			
+			#buildings += waterfront #was a port in the 1554-1722 period; Source: "History of North America Map by Map", 2024, pp. 56-57.
 		}
 		
 		1600 = {

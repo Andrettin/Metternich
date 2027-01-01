@@ -2,13 +2,8 @@ belize = {
 	name = "Belize"
 	color = { 253 125 139 }
 	terrain = forest #jungle
-	default_provincial_capital = belmopan
+	default_provincial_capital = belize_city
 	regions = {
 		central_america
-	}
-	
-	history = {
-		culture = maya
-		religion = mayan
 	}
 }
