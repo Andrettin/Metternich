@@ -17,7 +17,7 @@ great_zimbabwe = {
 		
 		1301 = {
 			buildings += medium_stone_wall #a granite wall was built in the Great Zimbabwe hill in the 14th century; Source: "Civilizations Map by Map", 2026, p. 253.
-			buildings += keep #the Great Enclosure  was built in Great Zimbabwe in the 14th century; Source: "Civilizations Map by Map", 2026, p. 251.
+			buildings += keep #the Great Enclosure was built in Great Zimbabwe in the 14th century; Source: "Civilizations Map by Map", 2026, p. 251.
 			
 			population = 10000 #Great Zimbabwe supported more than 10,000 people in the 14th and early 15th centuries; Source: "Civilizations Map by Map", 2026, p. 253.
 		}
