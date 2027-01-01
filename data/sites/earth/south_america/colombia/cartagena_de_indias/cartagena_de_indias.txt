@@ -4,7 +4,7 @@ cartagena_de_indias = {
 	geocoordinate = { -75.516339 10.401684 } #from Natural Earth
 	type = holding
 	holding_type = harbor
-	province = colombia
+	province = cartagena_de_indias
 	
 	history = {
 		1554 = {

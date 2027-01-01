@@ -4,7 +4,7 @@ san_jorge_de_bogota = {
 	geocoordinate = { -74.209444444444 4.7175 } #Funza (earlier called Bogotá)
 	type = holding
 	holding_type = castle #marquisate
-	province = colombia
+	province = bogota #Cundinamarca
 	
 	history = {
 		1787.7.23 = {

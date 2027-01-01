@@ -1,7 +1,8 @@
-colombia = {
-	name = "Colombia"
-	color = { 228 215 255 }
-	default_provincial_capital = cartagena_de_indias #bogota
+bogota = {
+	name = "Bogota"
+	color = { 128 0 80 }
+	terrain = forest #jungle
+	default_provincial_capital = san_jorge_de_bogota #bogota
 	regions = {
 		colombia
 	}

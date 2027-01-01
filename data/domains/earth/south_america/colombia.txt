@@ -6,10 +6,11 @@ colombia = {
 	default_religion = catholic
 	default_tier = kingdom
 	default_government_type = republic
-	default_capital = cartagena_de_indias #bogota
+	default_capital = san_jorge_de_bogota #bogota
 	core_provinces = {
-		colombia
+		bogota
 		caqueta
+		cartagena_de_indias
 		vichada
 	}
 }

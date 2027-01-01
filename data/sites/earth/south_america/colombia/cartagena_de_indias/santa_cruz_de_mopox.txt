@@ -4,7 +4,7 @@ santa_cruz_de_mopox = {
 	geocoordinate = { -74.425 9.2394444444444 } #Santa Cruz de Mompós
 	type = holding
 	holding_type = castle #county
-	province = colombia
+	province = cartagena_de_indias #Bolívar
 	
 	history = {
 		1796.7.23 = {

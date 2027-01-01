@@ -2,7 +2,7 @@ bogota = {
 	name = "Bogota"
 	world = earth
 	geocoordinate = { -74.08334395520 4.59642356253 } #from Natural Earth
-	province = colombia
+	province = bogota
 	features = {
 		academic #historical university
 	}
