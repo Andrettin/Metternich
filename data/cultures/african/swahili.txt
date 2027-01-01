@@ -1,0 +1,8 @@
+swahili = {
+	name = "Swahili"
+	group = east_african
+	color = { 84 96 204 }
+	species = {
+		human
+	}
+}

@@ -1,0 +1,8 @@
+shona = {
+	name = "Shona"
+	group = southern_african
+	color = { 98 134 18 }
+	species = {
+		human
+	}
+}
