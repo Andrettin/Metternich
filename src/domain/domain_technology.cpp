@@ -2,6 +2,7 @@
 
 #include "domain/domain_technology.h"
 
+#include "culture/culture.h"
 #include "database/defines.h"
 #include "domain/domain.h"
 #include "domain/domain_ai.h"
@@ -265,8 +266,8 @@ QCoro::Task<void> domain_technology::do_technology_spread()
 				}
 
 				decimillesimal_int neighbor_technology_bonus = 6 * decimillesimal_int(nearby_province->get_game_data()->get_extra_technology(technology) + 1);
-				if (nearby_province->get_game_data()->get_religion()->get_group() != province->get_game_data()->get_religion()->get_group()) {
-					//the bonus is halved for neighbor provinces of different religion groups
+				if (nearby_province->get_game_data()->get_religion()->get_group() != province->get_game_data()->get_religion()->get_group() && nearby_province->get_game_data()->get_culture()->get_technology_group() != province->get_game_data()->get_culture()->get_technology_group()) {
+					//the bonus is halved for neighbor provinces which neither share a religion group nor a technology group
 					neighbor_technology_bonus /= 2;
 				}
 				technology_spread_bonuses[technology] += neighbor_technology_bonus;
