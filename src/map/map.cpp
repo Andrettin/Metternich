@@ -230,9 +230,10 @@ void map::do_province_post_processing(std::vector<QPoint> tiles_to_check, const 
 				std::array<std::pair<province *, int>, 4> adjacent_province_counts{};
 				size_t total_count = 0;
 
-				std::vector<QPoint> adjacent_without_province;
+				std::array<QPoint, 4> adjacent_without_province;
+				size_t adjacent_without_province_count = 0;
 
-				point::for_each_cardinally_adjacent(tile_pos, [this, tile, &adjacent_province_counts, &adjacent_without_province, only_water_zones, &queued_tile_indices, &total_count](const QPoint &adjacent_pos) {
+				point::for_each_cardinally_adjacent(tile_pos, [this, tile, &adjacent_province_counts, &adjacent_without_province, &adjacent_without_province_count, only_water_zones, &queued_tile_indices, &total_count](const QPoint &adjacent_pos) {
 					if (!this->contains(adjacent_pos)) {
 						return;
 					}
@@ -242,7 +243,7 @@ void map::do_province_post_processing(std::vector<QPoint> tiles_to_check, const 
 
 					if (adjacent_tile->get_province() == nullptr) {
 						if (!queued_tile_indices[adjacent_index]) {
-							adjacent_without_province.push_back(adjacent_pos);
+							adjacent_without_province[adjacent_without_province_count++] = adjacent_pos;
 						}
 						return;
 					}
@@ -281,11 +282,12 @@ void map::do_province_post_processing(std::vector<QPoint> tiles_to_check, const 
 
 				if (!weighted_provinces.empty()) {
 					this->set_tile_province(tile_pos, vector::get_random(weighted_provinces));
-					for (const QPoint &adjacent_pos : adjacent_without_province) {
+					for (size_t i = 0; i < adjacent_without_province_count; ++i) {
+						const QPoint &adjacent_pos = adjacent_without_province[i];
 						const size_t adjacent_index = this->get_pos_index(adjacent_pos);
 						queued_tile_indices[adjacent_index] = true;
+						new_tiles_to_check.push_back(adjacent_pos);
 					}
-					vector::merge(new_tiles_to_check, std::move(adjacent_without_province));
 				}
 			} catch (...) {
 				exception::report(std::current_exception());
