@@ -417,18 +417,6 @@ tile *map::get_tile(const size_t index) const
 	return &(*this->tiles)[index];
 }
 
-tile *map::get_tile(const int x, const int y) const
-{
-	const size_t index = this->get_pos_index(x, y);
-	return this->get_tile(index);
-}
-
-tile *map::get_tile(const QPoint &pos) const
-{
-	const size_t index = this->get_pos_index(pos);
-	return this->get_tile(index);
-}
-
 const metternich::province *map::get_tile_province(const QPoint &tile_pos) const
 {
 	if (!this->contains(tile_pos)) {

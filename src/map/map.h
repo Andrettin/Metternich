@@ -100,9 +100,30 @@ public:
 		return point::from_index(index, static_cast<size_t>(this->get_width()));
 	}
 
+	std::vector<tile> &get_tiles()
+	{
+		return *this->tiles;
+	}
+
+	const std::vector<tile> &get_tiles() const
+	{
+		return *this->tiles;
+	}
+
 	tile *get_tile(const size_t index) const;
-	tile *get_tile(const int x, const int y) const;
-	tile *get_tile(const QPoint &pos) const;
+
+	tile *get_tile(const int x, const int y) const
+	{
+		const size_t index = this->get_pos_index(x, y);
+		return this->get_tile(index);
+	}
+
+	tile *get_tile(const QPoint &pos) const
+	{
+		const size_t index = this->get_pos_index(pos);
+		return this->get_tile(index);
+	}
+
 	Q_INVOKABLE const metternich::province *get_tile_province(const QPoint &tile_pos) const;
 	void set_tile_province(const QPoint &tile_pos, province *province);
 	const site *get_tile_site(const size_t index) const;

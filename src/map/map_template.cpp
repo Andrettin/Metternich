@@ -447,8 +447,10 @@ QCoro::Task<map_template::application_result> map_template::apply_provinces() co
 
 		for (const tile_province_range &range : tile_province_ranges) {
 			if (range.province != nullptr) {
+				province_map_data *province_map_data = range.province->get_map_data();
+
 				for (int x = range.start_x; x <= range.end_x; ++x) {
-					map->set_tile_province(QPoint(x, y), range.province);
+					province_map_data->add_tile(QPoint(x, y));
 				}
 			} else {
 				for (int x = range.start_x; x <= range.end_x; ++x) {
@@ -492,6 +494,8 @@ std::vector<map_template::tile_province_range> map_template::apply_provinces_for
 {
 	map *map = map::get();
 
+	std::vector<tile> &tiles = map->get_tiles();
+
 	std::vector<tile_province_range> tile_province_ranges;
 
 	std::optional<QRgb> previous_rgba;
@@ -525,6 +529,10 @@ std::vector<map_template::tile_province_range> map_template::apply_provinces_for
 		if ((province != previous_province && !first) || last) {
 			const int start_x = tile_province_ranges.empty() ? 0 : tile_province_ranges.back().end_x + 1;
 			tile_province_ranges.emplace_back(previous_province, start_x, last ? x : x - 1);
+		}
+
+		if (province != nullptr) {
+			tiles[tile_index].set_province(province);
 		}
 
 		previous_province = province;
