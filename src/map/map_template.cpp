@@ -433,22 +433,31 @@ QCoro::Task<map_template::application_result> map_template::apply_provinces() co
 
 	const std::span<const QRgb> province_image_data{ reinterpret_cast<const QRgb *>(province_image.constBits()), static_cast<size_t>(province_image.sizeInBytes() / 4)};
 
-	std::vector<QFuture<province_line_application_result>> futures;
+	std::vector<QFuture<std::vector<tile_province_range>>> futures;
 	for (int y = 0; y < map->get_height(); ++y) {
-		QFuture<province_line_application_result> future = QtConcurrent::run([this, y, province_image_data]() -> province_line_application_result {
+		QFuture<std::vector<tile_province_range>> future = QtConcurrent::run([this, y, province_image_data]() -> std::vector<tile_province_range> {
 			return this->apply_provinces_for_map_line(y, province_image_data);
 		});
 		futures.push_back(std::move(future));
 	}
 
-	for (QFuture<province_line_application_result> &future : futures) {
-		const province_line_application_result line_result = co_await qCoro(future).takeResult();
+	for (int y = 0; y < map->get_height(); ++y) {
+		QFuture<std::vector<tile_province_range>> &future = futures[y];
+		const std::vector<tile_province_range> tile_province_ranges = co_await qCoro(future).takeResult();
 
-		for (const auto &[tile_pos, province] : line_result.tile_province_pairs) {
-			map->set_tile_province(tile_pos, province);
+		for (const tile_province_range &range : tile_province_ranges) {
+			if (range.province != nullptr) {
+				for (int x = range.start_x; x <= range.end_x; ++x) {
+					map->set_tile_province(QPoint(x, y), range.province);
+				}
+			} else {
+				result.provinceless_tiles.reserve(result.provinceless_tiles.size() + (range.end_x + 1) - range.start_x);
+
+				for (int x = range.start_x; x <= range.end_x; ++x) {
+					result.provinceless_tiles.push_back(QPoint(x, y));
+				}
+			}
 		}
-
-		vector::merge(result.provinceless_tiles, line_result.provinceless_tiles);
 	}
 
 	//apply tile sites
@@ -481,12 +490,11 @@ QCoro::Task<map_template::application_result> map_template::apply_provinces() co
 	co_return result;
 }
 
-map_template::province_line_application_result map_template::apply_provinces_for_map_line(const int y, const std::span<const QRgb> &province_image_data) const
+std::vector<map_template::tile_province_range> map_template::apply_provinces_for_map_line(const int y, const std::span<const QRgb> &province_image_data) const
 {
 	map *map = map::get();
 
-	province_line_application_result result;
-	result.tile_province_pairs.reserve(map->get_width());
+	std::vector<tile_province_range> tile_province_ranges;
 
 	std::optional<QRgb> previous_rgba;
 	province *previous_province = nullptr;
@@ -510,23 +518,21 @@ map_template::province_line_application_result map_template::apply_provinces_for
 					province = nullptr;
 				}
 			}
-
-			previous_province = province;
 		} else {
 			province = previous_province;
 		}
 
-		QPoint tile_pos(x, y);
-
-		if (province == nullptr) {
-			result.provinceless_tiles.emplace_back(tile_pos);
-			continue;
+		const bool first = (x == 0);
+		const bool last = (x == (map->get_width() - 1));
+		if ((province != previous_province && !first) || last) {
+			const int start_x = tile_province_ranges.empty() ? 0 : tile_province_ranges.back().end_x + 1;
+			tile_province_ranges.emplace_back(province, start_x, x - 1);
 		}
 
-		result.tile_province_pairs.emplace_back(std::move(tile_pos), province);
+		previous_province = province;
 	}
 
-	return result;
+	return tile_province_ranges;
 }
 
 void map_template::generate_additional_sites() const

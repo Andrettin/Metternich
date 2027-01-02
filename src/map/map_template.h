@@ -56,10 +56,11 @@ public:
 		std::vector<QPoint> provinceless_tiles;
 	};
 
-	struct province_line_application_result final
+	struct tile_province_range final
 	{
-		std::vector<std::pair<QPoint, province *>> tile_province_pairs;
-		std::vector<QPoint> provinceless_tiles;
+		province *province = nullptr;
+		int start_x = 0;
+		int end_x = 0;
 	};
 
 	using province_geodata_map_type = province_map<std::vector<std::unique_ptr<QGeoShape>>>;
@@ -229,7 +230,7 @@ public:
 
 	[[nodiscard]] QCoro::Task<application_result> apply() const;
 	[[nodiscard]] QCoro::Task<application_result> apply_provinces() const;
-	province_line_application_result apply_provinces_for_map_line(const int y, const std::span<const QRgb> &province_image_data) const;
+	std::vector<tile_province_range> apply_provinces_for_map_line(const int y, const std::span<const QRgb> &province_image_data) const;
 	void generate_additional_sites() const;
 	void generate_site(const site *site) const;
 
