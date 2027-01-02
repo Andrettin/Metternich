@@ -59,22 +59,6 @@ glass_making = {
 	}
 }
 
-liquor_distilling = {
-	name = "Liquor Distilling"
-	input_commodities = {
-		grain = 2
-	}
-	output_commodity = liquor
-	quarterly_output_value = 1
-	base_employment_size = 10000
-	employee_types = {
-		craftsmen
-		apprentices
-		journeymen
-		master_distillers
-	}
-}
-
 lumber_making = {
 	name = "Lumber Making"
 	input_commodities = {

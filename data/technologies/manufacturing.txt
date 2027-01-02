@@ -459,6 +459,7 @@ integral_distillery_process = {
 	}
 	modifier = {
 		liquor_output_modifier = 2
+		rum_output_modifier = 2 #since it also gives a bonus to liquor output
 	}
 	monthly_chance = {
 		base_value = 2

@@ -142,9 +142,10 @@ refrigeration = {
 	}
 	modifier = {
 		cattle_output_modifier = 20
-		#fruit_output_modifier = 20
+		fruit_output_modifier = 20
 		#fish_output_modifier = 20
 		liquor_output_modifier = 2
+		rum_output_modifier = 2 #since it also gives a bonus to liquor output
 		#wine_output_modifier = 2
 	}
 	monthly_chance = {

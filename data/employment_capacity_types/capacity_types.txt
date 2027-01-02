@@ -1,3 +1,7 @@
+distilling = {
+	name = "Distilling"
+}
+
 weaving = {
 	name = "Weaving"
 }

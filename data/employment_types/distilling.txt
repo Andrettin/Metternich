@@ -1,0 +1,33 @@
+liquor_distilling = {
+	name = "Liquor Distilling"
+	capacity_type = distilling
+	input_commodities = {
+		grain = 2
+	}
+	output_commodity = liquor
+	quarterly_output_value = 1
+	base_employment_size = 10000
+	employee_types = {
+		craftsmen
+		apprentices
+		journeymen
+		master_distillers
+	}
+}
+
+rum_distilling = {
+	name = "Rum Distilling"
+	capacity_type = distilling
+	input_commodities = {
+		sugar_cane = 2
+	}
+	output_commodity = rum
+	quarterly_output_value = 1
+	base_employment_size = 10000
+	employee_types = {
+		craftsmen
+		apprentices
+		journeymen
+		master_distillers
+	}
+}

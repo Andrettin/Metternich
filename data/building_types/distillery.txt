@@ -21,7 +21,7 @@ liquor_distillers_house = {
 	}
 	modifier = {
 		employment_capacity = {
-			capacity_type = liquor_distilling
+			capacity_type = distilling
 			multiplier = 1
 		}
 	}
@@ -53,7 +53,7 @@ liquor_distillery = {
 	}
 	modifier = {
 		employment_capacity = {
-			capacity_type = liquor_distilling
+			capacity_type = distilling
 			multiplier = 2
 		}
 	}
@@ -88,7 +88,7 @@ liquor_factory = {
 	}
 	modifier = {
 		employment_capacity = {
-			capacity_type = liquor_distilling
+			capacity_type = distilling
 			multiplier = 3
 		}
 	}

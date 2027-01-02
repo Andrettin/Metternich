@@ -8,6 +8,7 @@ master_distillers = {
 	estate = burghers
 	commodity_throughput_modifiers = {
 		liquor = 700
+		rum = 700
 	}
 	everyday_needs = {
 		fur_hats = 1
