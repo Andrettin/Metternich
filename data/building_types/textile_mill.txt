@@ -103,7 +103,7 @@ textile_mill = {
 	modifier = {
 		employment_capacity = {
 			capacity_type = weaving
-			multiplier = 4
+			multiplier = 3
 		}
 		scripted_modifier_effect = trade_shop
 	}

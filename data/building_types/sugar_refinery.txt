@@ -3,7 +3,7 @@ sugar_refinery = {
 	building_class = sugar_refinery
 	portrait = smithy
 	icon = refined_sugar
-	manufacturing_level = 1
+	manufacturing_level = 3
 	construction_skill = engineering
 	required_technology = sugar_refining
 	holding_types = {
@@ -27,7 +27,7 @@ sugar_refinery = {
 	modifier = {
 		employment_capacity = {
 			capacity_type = sugar_refining
-			multiplier = 4
+			multiplier = 3
 		}
 	}
 }

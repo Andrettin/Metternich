@@ -103,7 +103,7 @@ clothing_factory = {
 	modifier = {
 		employment_capacity = {
 			capacity_type = tailoring
-			multiplier = 4
+			multiplier = 3
 		}
 		scripted_modifier_effect = trade_shop
 	}

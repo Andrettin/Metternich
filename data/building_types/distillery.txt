@@ -49,7 +49,7 @@ liquor_distillery = {
 	}
 	commodity_cost_weights = {
 		lumber = 64
-		iron = 20
+		iron = 20 #Tools
 	}
 	modifier = {
 		employment_capacity = {
@@ -84,7 +84,7 @@ liquor_factory = {
 	}
 	commodity_cost_weights = {
 		lumber = 160
-		iron = 100
+		iron = 100 #Tools
 	}
 	modifier = {
 		employment_capacity = {
