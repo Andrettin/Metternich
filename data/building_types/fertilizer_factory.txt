@@ -3,7 +3,7 @@ fertilizer_factory = {
 	building_class = fertilizer_factory
 	portrait = smithy
 	icon = sulfur
-	manufacturing_level = 1
+	manufacturing_level = 3
 	construction_skill = engineering
 	holding_types = {
 		guild
@@ -19,7 +19,7 @@ fertilizer_factory = {
 	modifier = {
 		employment_capacity = {
 			capacity_type = fertilizer_making
-			capacity = 10000
+			multiplier = 3
 		}
 	}
 }

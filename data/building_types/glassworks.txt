@@ -3,7 +3,7 @@ glassworks = {
 	building_class = glassworks
 	portrait = smithy
 	icon = glass
-	manufacturing_level = 1
+	manufacturing_level = 3
 	construction_skill = engineering
 	required_technology = glassblowing
 	holding_types = {
@@ -20,7 +20,7 @@ glassworks = {
 	modifier = {
 		employment_capacity = {
 			capacity_type = glass_making
-			capacity = 10000
+			multiplier = 3
 		}
 	}
 }

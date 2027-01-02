@@ -3,7 +3,7 @@ mercury_refinery = {
 	building_class = mercury_refinery
 	portrait = smithy
 	icon = iron
-	manufacturing_level = 1
+	manufacturing_level = 3
 	construction_skill = blacksmithing #mercury refining
 	holding_types = {
 		guild
