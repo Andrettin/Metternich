@@ -9,5 +9,17 @@ master_carpenters = {
 	required_game_rule = additional_population_types
 	everyday_needs = {
 		fur_hats = 1
+		
+		#general artisan needs
+		alcohol = 0.2 #liquor
+		clothing = 0.2
+		coal = 0.04
+		furniture = 0.16
+		glass = 0.04
+		tobacco = 0.12
+	}
+	luxury_needs = {
+		#general artisan needs
+		wine = 0.4
 	}
 }
