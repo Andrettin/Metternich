@@ -18,4 +18,8 @@ apprentices = {
 		glass = 0.04
 		tobacco = 0.12
 	}
+	luxury_needs = {
+		#general artisan needs
+		wine = 0.4
+	}
 }

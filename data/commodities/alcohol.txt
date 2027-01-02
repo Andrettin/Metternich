@@ -20,3 +20,13 @@ rum = {
 	base_price = 3
 	required_technology = sugar_refining
 }
+
+wine = {
+	name = "Wine"
+	type = material
+	icon = wine
+	tiny_icon = tea_tiny
+	luxury_type = alcohol
+	industrial = true
+	base_price = 3
+}

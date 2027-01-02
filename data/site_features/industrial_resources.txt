@@ -78,3 +78,12 @@ refined_sugar = {
 		guild
 	}
 }
+
+wine = {
+	name = "Wine"
+	icon = wine
+	resource = true
+	holding_types = {
+		guild
+	}
+}

@@ -88,3 +88,18 @@ sugar_refining = {
 		journeymen
 	}
 }
+
+wine_making = {
+	name = "Wine Making"
+	input_commodities = {
+		fruit = 2
+	}
+	output_commodity = wine
+	quarterly_output_value = 1
+	base_employment_size = 10000
+	employee_types = {
+		craftsmen
+		apprentices
+		journeymen
+	}
+}

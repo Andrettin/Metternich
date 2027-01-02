@@ -15,5 +15,6 @@ aristocrats = {
 	everyday_needs = {
 		coal = 0.04
 		tobacco = 0.4
+		wine = 0.4
 	}
 }

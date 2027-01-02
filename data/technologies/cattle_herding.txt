@@ -146,7 +146,7 @@ refrigeration = {
 		#fish_output_modifier = 20
 		liquor_output_modifier = 2
 		rum_output_modifier = 2 #since it also gives a bonus to liquor output
-		#wine_output_modifier = 2
+		wine_output_modifier = 2
 	}
 	monthly_chance = {
 		base_value = 2

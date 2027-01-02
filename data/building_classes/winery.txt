@@ -1,0 +1,4 @@
+winery = {
+	name = "Winery"
+	slot_type = resource
+}

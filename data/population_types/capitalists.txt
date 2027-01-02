@@ -15,5 +15,6 @@ capitalists = {
 	everyday_needs = {
 		coal = 0.8
 		tobacco = 0.8
+		wine = 0.8
 	}
 }
