@@ -23,7 +23,7 @@ winery = {
 	}
 	modifier = {
 		employment_capacity = {
-			capacity_type = distilling
+			capacity_type = wine_making
 			multiplier = 3
 		}
 	}
