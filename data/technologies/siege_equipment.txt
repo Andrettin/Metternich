@@ -71,8 +71,12 @@ mangonel = {
 			pathway = road
 		}
 		modifier = {
+			factor = 0.95
+			has_building_class = timber_lodge
+		}
+		modifier = {
 			factor = 0.9
-			has_building_class = sawmill
+			has_building_class = lumber_mill
 		}
 		modifier = {
 			factor = 0.9
@@ -202,6 +206,10 @@ mangonel = {
 	spread_mean_time_to_happen = {
 		months = 5000
 		
+		modifier = {
+			factor = 0.95
+			has_building_class = timber_lodge
+		}
 		modifier = {
 			factor = 0.95
 			has_building_class = smithy

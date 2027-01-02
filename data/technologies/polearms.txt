@@ -38,7 +38,7 @@ pike = {
 		}
 		modifier = {
 			factor = 0.9
-			has_building_class = sawmill
+			has_building_class = timber_lodge
 		}
 		modifier = {
 			factor = 0.9
@@ -108,7 +108,7 @@ pike = {
 		}
 		modifier = {
 			factor = 0.9
-			has_building_class = sawmill
+			has_building_class = timber_lodge
 		}
 		modifier = {
 			factor = 0.9

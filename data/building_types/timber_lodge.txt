@@ -1,6 +1,6 @@
-sawmill = {
-	name = "Sawmill"
-	building_class = sawmill
+timber_lodge = {
+	name = "Timber Lodge"
+	building_class = timber_lodge
 	portrait = coal_pit
 	icon = lumber
 	resource_level = 1

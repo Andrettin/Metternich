@@ -3,7 +3,7 @@ lumber_mill = {
 	building_class = lumber_mill
 	portrait = smithy
 	icon = lumber
-	manufacturing_level = 1
+	manufacturing_level = 3
 	construction_skill = carpentry #woodworking
 	wealth_cost = 12gb
 	holding_types = {
@@ -23,7 +23,7 @@ lumber_mill = {
 	modifier = {
 		employment_capacity = {
 			capacity_type = lumber_making
-			capacity = 10000
+			multiplier = 3
 		}
 		productivity = 1
 	}
