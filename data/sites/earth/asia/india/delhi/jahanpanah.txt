@@ -1,0 +1,8 @@
+jahanpanah = {
+	name = "Jahanpanah"
+	world = earth
+	geocoordinate = { 77.246 28.521 }
+	type = holding
+	holding_type = guild
+	province = delhi
+}

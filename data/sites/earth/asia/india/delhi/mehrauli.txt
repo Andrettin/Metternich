@@ -1,0 +1,8 @@
+mehrauli = {
+	name = "Mehrauli"
+	world = earth
+	geocoordinate = { 77.1775 28.51583333 }
+	type = holding
+	holding_type = temple
+	province = delhi
+}

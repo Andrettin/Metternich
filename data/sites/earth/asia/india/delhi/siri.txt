@@ -1,0 +1,8 @@
+siri = {
+	name = "Siri"
+	world = earth
+	geocoordinate = { 77.2235 28.5524 } #Siri Fort
+	type = holding
+	holding_type = guild
+	province = delhi
+}

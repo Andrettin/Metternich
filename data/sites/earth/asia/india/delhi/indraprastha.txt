@@ -1,0 +1,8 @@
+indraprastha = {
+	name = "Indraprastha"
+	world = earth
+	geocoordinate = { 77.25222222 28.61777778 }
+	type = holding
+	holding_type = castle
+	province = delhi
+}

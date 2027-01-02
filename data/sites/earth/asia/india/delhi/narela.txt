@@ -1,0 +1,8 @@
+narela = {
+	name = "Narela"
+	world = earth
+	geocoordinate = { 77.1 28.85 }
+	type = holding
+	holding_type = guild
+	province = delhi
+}

@@ -11,6 +11,9 @@ india = {
 		tribe = "Indians"
 	}
 	core_provinces = {
-		haryana
+		ajayameru
+		delhi
+		alampur
+		mathura
 	}
 }

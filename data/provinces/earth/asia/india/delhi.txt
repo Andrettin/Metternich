@@ -1,6 +1,7 @@
-haryana = {
-	name = "Haryana"
-	color = { 143 126 67 }
+delhi = {
+	name = "Delhi"
+	color = { 1 48 210 }
+	terrain = plains
 	default_provincial_capital = delhi
 	regions = {
 		india

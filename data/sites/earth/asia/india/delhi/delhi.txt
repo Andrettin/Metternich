@@ -1,7 +1,8 @@
 delhi = {
-	name = "Delhi"
+	name = "Delhi" #also known as Dhilika
 	world = earth
 	geocoordinate = { 77.23000402720 28.66999289860 } #from Natural Earth
 	type = holding
-	province = haryana
+	holding_type = guild
+	province = delhi
 }

@@ -1,0 +1,8 @@
+lalkot = {
+	name = "Lalkot"
+	world = earth
+	geocoordinate = { 77.20252 28.5276 } #Qila Rai Pithora
+	type = holding
+	holding_type = castle
+	province = delhi
+}
