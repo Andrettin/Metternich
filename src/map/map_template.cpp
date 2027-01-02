@@ -525,10 +525,9 @@ std::vector<map_template::tile_province_range> map_template::apply_provinces_for
 		}
 
 		const bool first = (x == 0);
-		const bool last = (x == (map->get_width() - 1));
-		if ((province != previous_province && !first) || last) {
+		if (province != previous_province && !first) {
 			const int start_x = tile_province_ranges.empty() ? 0 : tile_province_ranges.back().end_x + 1;
-			tile_province_ranges.emplace_back(previous_province, start_x, last ? x : x - 1);
+			tile_province_ranges.emplace_back(previous_province, start_x, x - 1);
 		}
 
 		if (province != nullptr) {
@@ -537,6 +536,10 @@ std::vector<map_template::tile_province_range> map_template::apply_provinces_for
 
 		previous_province = province;
 	}
+
+	//close the last range
+	const int start_x = tile_province_ranges.empty() ? 0 : tile_province_ranges.back().end_x + 1;
+	tile_province_ranges.emplace_back(previous_province, start_x, map->get_width() - 1);
 
 	return tile_province_ranges;
 }
