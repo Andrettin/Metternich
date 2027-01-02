@@ -1,10 +1,10 @@
-chipadze = {
-	name = "Chipadze"
+lundi = {
+	name = "Lundi"
 	world = earth
-	geocoordinate = { 32.2291 -18.4520 }
+	geocoordinate = { 30.79163 -20.89735 } #Lundi Mission
 	type = holding
 	holding_type = castle #zimbabwe
-	province = harare #Manicaland
+	province = masvingo
 	
 	history = {
 		1220 = {

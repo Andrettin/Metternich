@@ -4,7 +4,7 @@ chumnungwa = {
 	geocoordinate = { 29.7121 -20.94162 }
 	type = holding
 	holding_type = castle #zimbabwe
-	province = harare #Midlands
+	province = gweru
 	
 	history = {
 		1220 = {

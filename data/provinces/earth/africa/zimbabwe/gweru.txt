@@ -1,0 +1,9 @@
+gweru = {
+	name = "Gweru"
+	color = { 207 183 50 }
+	terrain = plains
+	default_provincial_capital = chumnungwa #gweru
+	regions = {
+		africa
+	}
+}

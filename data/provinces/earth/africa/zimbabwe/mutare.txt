@@ -1,0 +1,9 @@
+mutare = {
+	name = "Mutare"
+	color = { 91 160 17 }
+	terrain = mountains
+	default_provincial_capital = chipadze #mutare
+	regions = {
+		africa
+	}
+}

@@ -4,7 +4,7 @@ great_zimbabwe = {
 	geocoordinate = { 30.933 -20.27 }
 	type = holding
 	holding_type = castle #zimbabwe; Source: "Civilizations Map by Map", 2026, p. 253.
-	province = harare #Masvingo
+	province = masvingo
 	
 	history = {
 		901 = {

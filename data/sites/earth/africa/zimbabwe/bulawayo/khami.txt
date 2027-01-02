@@ -4,7 +4,7 @@ khami = {
 	geocoordinate = { 28.423436111111112 -20.143291666666666 }
 	type = holding
 	holding_type = castle #zimbabwe; Source: "Civilizations Map by Map", 2026, p. 253.
-	province = harare #Bulawayo
+	province = bulawayo
 	
 	history = {
 		1450 = {

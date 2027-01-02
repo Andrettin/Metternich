@@ -4,7 +4,7 @@ danangombe = {
 	geocoordinate = { 29.3307 -19.9463 }
 	type = holding
 	holding_type = castle #zimbabwe
-	province = harare #Matabeleland South
+	province = bulawayo #Matabeleland South
 	
 	history = {
 		1220 = {

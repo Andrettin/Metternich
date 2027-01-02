@@ -1,0 +1,9 @@
+masvingo = {
+	name = "Masvingo"
+	color = { 144 33 17 }
+	terrain = mountains
+	default_provincial_capital = great_zimbabwe #masvingo
+	regions = {
+		africa
+	}
+}
