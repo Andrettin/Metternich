@@ -448,10 +448,7 @@ QCoro::Task<map_template::application_result> map_template::apply_provinces() co
 		for (const tile_province_range &range : tile_province_ranges) {
 			if (range.province != nullptr) {
 				province_map_data *province_map_data = range.province->get_map_data();
-
-				for (int x = range.start_x; x <= range.end_x; ++x) {
-					province_map_data->add_tile(QPoint(x, y));
-				}
+				province_map_data->add_tiles(range.start_x, range.end_x, y);
 			} else {
 				for (int x = range.start_x; x <= range.end_x; ++x) {
 					result.provinceless_tiles.push_back(QPoint(x, y));

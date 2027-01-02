@@ -375,6 +375,18 @@ void province_map_data::add_tile(const QPoint &tile_pos)
 	this->tile_indices.push_back(static_cast<uint32_t>(map::get()->get_pos_index(tile_pos)));
 }
 
+void province_map_data::add_tiles(const int start_x, const int end_x, const int y)
+{
+	const size_t tile_count = static_cast<size_t>(end_x - start_x + 1);
+	const uint32_t start_index = static_cast<uint32_t>(map::get()->get_pos_index(start_x, y));
+
+	const size_t old_size = this->tile_indices.size();
+	this->tile_indices.resize(old_size + tile_count);
+
+	//this will add the tile index range to the tile indices
+	std::iota(this->tile_indices.begin() + old_size, this->tile_indices.end(), start_index);
+}
+
 void province_map_data::process_site_tile(const QPoint &tile_pos)
 {
 	const site *site = map::get()->get_tile_site(tile_pos);

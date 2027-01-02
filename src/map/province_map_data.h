@@ -106,6 +106,7 @@ public:
 	}
 
 	void add_tile(const QPoint &tile_pos);
+	void add_tiles(const int start_x, const int end_x, const int y);
 	void process_site_tile(const QPoint &tile_pos);
 	void process_border_tile(const QPoint &tile_pos);
 
