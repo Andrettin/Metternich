@@ -1,9 +1,39 @@
+liquor_distillers_house = {
+	name = "Liquor Distiller's House"
+	building_class = liquor_distillers_house
+	portrait = trading_post
+	icon = wine
+	manufacturing_level = 1
+	construction_skill = brewing #distilling
+	holding_types = {
+		guild
+	}
+	builder_civilian_unit_types = {
+		ruler
+		treasurer
+		engineer
+	}
+	conditions = {
+		feature = liquor
+	}
+	commodity_cost_weights = {
+		lumber = 64
+	}
+	modifier = {
+		employment_capacity = {
+			capacity_type = liquor_distilling
+			multiplier = 1
+		}
+	}
+}
+
 liquor_distillery = {
 	name = "Liquor Distillery"
 	building_class = liquor_distillery
 	portrait = trading_post
 	icon = wine
-	manufacturing_level = 1
+	manufacturing_level = 2
+	base_building = liquor_distillers_house
 	construction_skill = brewing #distilling
 	wealth_cost = 6gb #same as brewery
 	holding_types = {
@@ -24,7 +54,42 @@ liquor_distillery = {
 	modifier = {
 		employment_capacity = {
 			capacity_type = liquor_distilling
-			capacity = 10000
+			multiplier = 2
+		}
+	}
+	domain_modifier = {
+		scripted_modifier_effect = brewery
+	}
+}
+
+liquor_factory = {
+	name = "Liquor Factory"
+	building_class = liquor_factory
+	portrait = trading_post
+	icon = wine
+	manufacturing_level = 3
+	base_building = liquor_distillery
+	construction_skill = brewing #distilling
+	required_technology = integral_distillery_process #seems reasonable, since this is an industrial liquor distilling technology
+	holding_types = {
+		guild
+	}
+	builder_civilian_unit_types = {
+		ruler
+		treasurer
+		engineer
+	}
+	conditions = {
+		feature = liquor
+	}
+	commodity_cost_weights = {
+		lumber = 160
+		iron = 100
+	}
+	modifier = {
+		employment_capacity = {
+			capacity_type = liquor_distilling
+			multiplier = 3
 		}
 	}
 	domain_modifier = {

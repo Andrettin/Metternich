@@ -1,4 +1,14 @@
+liquor_distillers_house = {
+	name = "Liquor Distiller's House"
+	slot_type = resource
+}
+
 liquor_distillery = {
 	name = "Liquor Distillery"
+	slot_type = resource
+}
+
+liquor_factory = {
+	name = "Liquor Factory"
 	slot_type = resource
 }
