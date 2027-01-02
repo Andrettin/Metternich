@@ -402,11 +402,11 @@ interest_inflation_weapon = {
 	monthly_chance = {
 		base_value = 2
 		
-		#modifier = {
-		#	additive = true
-		#	factor = 2
-		#	technology = international_monetary_exchange_rates
-		#}
+		modifier = {
+			additive = true
+			factor = 2
+			technology = international_monetary_exchange_rates
+		}
 		modifier = {
 			additive = true
 			factor = 1

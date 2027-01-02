@@ -125,11 +125,11 @@ advanced_ore_grinding_processes = {
 			factor = 2
 			technology = advanced_ore_roasting_processes
 		}
-		#modifier = {
-		#	additive = true
-		#	factor = 2
-		#	technology = organized_factories
-		#}
+		modifier = {
+			additive = true
+			factor = 2
+			technology = organized_factories
+		}
 	}
 }
 

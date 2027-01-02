@@ -463,11 +463,11 @@ integral_distillery_process = {
 	monthly_chance = {
 		base_value = 2
 		
-		#modifier = {
-		#	additive = true
-		#	factor = 2
-		#	technology = scientific_management
-		#}
+		modifier = {
+			additive = true
+			factor = 2
+			technology = scientific_management
+		}
 		#modifier = {
 		#	additive = true
 		#	factor = 2
@@ -499,10 +499,10 @@ bakelite = {
 		#	factor = 2
 		#	technology = bell_and_greys_telephones
 		#}
-		#modifier = {
-		#	additive = true
-		#	factor = 2
-		#	technology = time_saving_measures
-		#}
+		modifier = {
+			additive = true
+			factor = 2
+			technology = time_saving_measures
+		}
 	}
 }
