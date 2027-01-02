@@ -267,21 +267,18 @@ void map::do_province_post_processing(std::vector<QPoint> tiles_to_check, const 
 					}
 				});
 
-				std::vector<province *> weighted_provinces;
-				weighted_provinces.reserve(total_count);
+				if (total_count > 0) {
+					size_t random_value = random::get()->generate(total_count);
 
-				for (const auto &[province, province_count] : adjacent_province_counts) {
-					if (province == nullptr) {
-						break;
+					for (const auto &[province, province_count] : adjacent_province_counts) {
+						if (random_value < province_count) {
+							this->set_tile_province(tile_pos, province);
+							break;
+						}
+
+						random_value -= province_count;
 					}
 
-					for (int i = 0; i < province_count; ++i) {
-						weighted_provinces.push_back(province);
-					}
-				}
-
-				if (!weighted_provinces.empty()) {
-					this->set_tile_province(tile_pos, vector::get_random(weighted_provinces));
 					for (size_t i = 0; i < adjacent_without_province_count; ++i) {
 						const QPoint &adjacent_pos = adjacent_without_province[i];
 						const size_t adjacent_index = this->get_pos_index(adjacent_pos);
