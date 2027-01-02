@@ -2328,17 +2328,22 @@ QCoro::Task<void> game::create_map_images()
 
 QCoro::Task<void> game::create_diplomatic_map_image()
 {
-	std::vector<QCoro::Task<void>> tasks;
+	std::vector<QFuture<void>> futures;
 
 	if (map::get()->get_ocean_diplomatic_map_image().isNull()) {
-		QCoro::Task<void> task = map::get()->create_ocean_diplomatic_map_image();
-		tasks.push_back(std::move(task));
+		futures.push_back(QtConcurrent::run([]() {
+			QCoro::waitFor(map::get()->create_ocean_diplomatic_map_image());
+		}));
 	}
 
-	tasks.push_back(map::get()->create_empty_diplomatic_map_image());
-	tasks.push_back(map::get()->create_empty_terrain_diplomatic_map_image());
+	futures.push_back(QtConcurrent::run([]() {
+		QCoro::waitFor(map::get()->create_empty_diplomatic_map_image());
+	}));
 
-	std::vector<QFuture<void>> futures;
+	futures.push_back(QtConcurrent::run([]() {
+		QCoro::waitFor(map::get()->create_empty_terrain_diplomatic_map_image());
+	}));
+
 	for (const domain *domain : this->get_domains()) {
 		QFuture<void> future = QtConcurrent::run([domain]() {
 			domain_diplomacy *domain_diplomacy = domain->get_diplomacy();
@@ -2346,10 +2351,6 @@ QCoro::Task<void> game::create_diplomatic_map_image()
 			domain_diplomacy->create_realm_diplomatic_map_image();
 		});
 		futures.push_back(std::move(future));
-	}
-
-	for (QCoro::Task<void> &task : tasks) {
-		co_await std::move(task);
 	}
 
 	for (QFuture<void> &future : futures) {
