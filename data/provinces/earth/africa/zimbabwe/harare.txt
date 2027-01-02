@@ -9,4 +9,16 @@ harare = {
 	regions = {
 		africa
 	}
+	
+	history = {
+		1300 = {
+			owner = zimbabwe #part of the Kingdom of Zimbabwe in the c. 1300-1450 period; Source: "Civilizations Map by Map", 2026, p. 253.
+			culture = shona
+			religion = fetishist
+		}
+		
+		1450 = {
+			owner = mutapa #part of the Kingdom of Mutapa in the c. 1450-1884 period; Source: "Civilizations Map by Map", 2026, p. 253.
+		}
+	}
 }

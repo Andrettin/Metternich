@@ -6,4 +6,16 @@ bulawayo = {
 	regions = {
 		africa
 	}
+	
+	history = {
+		1220 = {
+			owner = zimbabwe #part of the Kingdom of Mapungubwe in the c. 1220-1300 period; Source: "Civilizations Map by Map", 2026, p. 253.
+			culture = shona
+			religion = fetishist
+		}
+		
+		1300 = {
+			owner = zimbabwe #part of the Kingdom of Zimbabwe in the c. 1300-1450 period; Source: "Civilizations Map by Map", 2026, p. 253.
+		}
+	}
 }

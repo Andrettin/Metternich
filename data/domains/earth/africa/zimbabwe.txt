@@ -1,0 +1,17 @@
+zimbabwe = {
+	name = "Zimbabwe"
+	type = polity
+	color = { 255 211 0 }
+	default_culture = shona
+	default_religion = fetishist
+	default_tier = kingdom
+	default_government_type = tribal_despotism
+	default_capital = great_zimbabwe
+	core_provinces = {
+		masvingo
+		bulawayo
+		gweru
+		harare
+		mutare
+	}
+}

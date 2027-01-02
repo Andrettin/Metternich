@@ -1,0 +1,14 @@
+mutapa = {
+	name = "Mutapa"
+	type = polity
+	color = { 186 164 78 }
+	default_culture = shona
+	default_religion = fetishist
+	default_tier = kingdom
+	default_government_type = tribal_despotism
+	default_capital = nhunguza
+	core_provinces = {
+		harare
+		mutare
+	}
+}
