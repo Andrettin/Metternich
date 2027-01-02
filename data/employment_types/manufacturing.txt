@@ -71,6 +71,7 @@ liquor_distilling = {
 		craftsmen
 		apprentices
 		journeymen
+		master_distillers
 	}
 }
 

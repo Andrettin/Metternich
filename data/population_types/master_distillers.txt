@@ -1,0 +1,23 @@
+master_distillers = {
+	name = "Master Distillers"
+	population_class = master_distillers
+	color = { 77 101 174 }
+	icon = expert_workers
+	small_icon = expert_workers_small
+	strata = middle
+	estate = burghers
+	commodity_throughput_modifiers = {
+		liquor = 700
+	}
+	everyday_needs = {
+		fur_hats = 1
+		
+		#general artisan needs
+		alcohol = 0.2 #liquor
+		clothing = 0.2
+		coal = 0.04
+		furniture = 0.16
+		glass = 0.04
+		tobacco = 0.12
+	}
+}

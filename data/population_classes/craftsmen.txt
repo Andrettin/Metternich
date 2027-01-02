@@ -18,6 +18,10 @@ master_carpenters = {
 	name = "Master Carpenters"
 }
 
+master_distillers = {
+	name = "Master Distillers"
+}
+
 master_furriers = {
 	name = "Master Furriers"
 }

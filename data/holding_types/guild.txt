@@ -30,6 +30,7 @@ guild = {
 		journeymen
 		master_blacksmiths
 		master_carpenters
+		master_distillers
 		master_furriers
 		master_gunsmiths
 		master_tobacconists
