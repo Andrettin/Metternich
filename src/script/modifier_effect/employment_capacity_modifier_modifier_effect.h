@@ -27,7 +27,7 @@ public:
 
 		if (key == "capacity_type") {
 			this->capacity_type = employment_capacity_type::get(value);
-		} else if (key == "modifier") {
+		} else if (key == "value") {
 			this->value = decimillesimal_int(std::stoll(value));
 		} else {
 			modifier_effect<scope_type>::process_gsml_property(property);

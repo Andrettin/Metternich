@@ -331,7 +331,7 @@ tyr = { #Source: Kevin Crossley-Holland, "The Norse Myths", 1980, pp. 34-36, 251
 	modifier = {
 		employment_capacity_modifier = {
 			capacity_type = sailing
-			modifier = 10
+			value = 10
 		}
 	}
 	character = {

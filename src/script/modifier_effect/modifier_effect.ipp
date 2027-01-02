@@ -477,7 +477,9 @@ std::unique_ptr<modifier_effect<scope_type>> modifier_effect<scope_type>::from_g
 	}
 
 	if constexpr (std::is_same_v<scope_type, const domain> || std::is_same_v<scope_type, const province> || std::is_same_v<scope_type, const site>) {
-		if (tag == "employment_capacity_modifier") {
+		if (tag == "commodity_output_modifier") {
+			modifier_effect = std::make_unique<commodity_output_modifier_effect<scope_type>>();
+		} else if (tag == "employment_capacity_modifier") {
 			modifier_effect = std::make_unique<employment_capacity_modifier_modifier_effect<scope_type>>();
 		}
 	}

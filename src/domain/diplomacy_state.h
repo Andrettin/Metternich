@@ -23,7 +23,7 @@ inline diplomacy_state get_diplomacy_state_counterpart(const diplomacy_state sta
 	}
 }
 
-inline std::string get_diplomacy_state_name(const diplomacy_state state)
+inline std::string_view get_diplomacy_state_name(const diplomacy_state state)
 {
 	switch (state) {
 		case diplomacy_state::peace:
@@ -42,7 +42,7 @@ inline std::string get_diplomacy_state_name(const diplomacy_state state)
 			break;
 	}
 
-	throw std::runtime_error(std::format("Invalid diplomacy state: \"{}\".", static_cast<int>(state)));
+	throw std::runtime_error(std::format("Invalid diplomacy state: \"{}\".", std::to_underlying(state)));
 }
 
 inline bool is_overlordship_diplomacy_state(const diplomacy_state state)
