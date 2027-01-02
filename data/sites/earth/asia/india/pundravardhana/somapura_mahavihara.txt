@@ -1,0 +1,8 @@
+somapura_mahavihara = {
+	name = "Somapura Mahavihara"
+	world = earth
+	geocoordinate = { 88.97694444 25.03111111 }
+	type = holding
+	holding_type = temple
+	province = pundravardhana #Rajshahi
+}

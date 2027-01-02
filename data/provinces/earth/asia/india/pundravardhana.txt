@@ -1,0 +1,9 @@
+pundravardhana = {
+	name = "Pundravardhana"
+	color = { 43 96 218 }
+	terrain = forest #jungle
+	default_provincial_capital = mahasthangarh
+	regions = {
+		india
+	}
+}

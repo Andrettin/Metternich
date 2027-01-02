@@ -1,0 +1,8 @@
+bhimer_jangal = {
+	name = "Bhimer Jangal"
+	world = earth
+	geocoordinate = { 89.375 24.86 }
+	type = holding
+	holding_type = guild
+	province = pundravardhana #Rajshahi
+}

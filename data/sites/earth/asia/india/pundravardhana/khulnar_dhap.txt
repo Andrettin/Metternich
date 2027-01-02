@@ -1,0 +1,8 @@
+khulnar_dhap = {
+	name = "Khulnar Dhap"
+	world = earth
+	geocoordinate = { 89.326225 24.961561 }
+	type = holding
+	holding_type = guild
+	province = pundravardhana #Rajshahi
+}

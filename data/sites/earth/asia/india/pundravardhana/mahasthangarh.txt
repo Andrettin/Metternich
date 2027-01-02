@@ -1,0 +1,8 @@
+mahasthangarh = {
+	name = "Mahasthangarh" #also known as Pundravardhana
+	world = earth
+	geocoordinate = { 89.34277778 24.96111111 }
+	type = holding
+	holding_type = castle #or guild
+	province = pundravardhana #Rajshahi
+}

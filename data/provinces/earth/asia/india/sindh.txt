@@ -5,9 +5,4 @@ sindh = {
 	regions = {
 		pakistan
 	}
-	
-	history = {
-		culture = indian
-		religion = hindu
-	}
 }

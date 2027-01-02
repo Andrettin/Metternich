@@ -1,0 +1,8 @@
+ghoraghat = {
+	name = "Ghoraghat"
+	world = earth
+	geocoordinate = { 89.28013 25.23598 }
+	type = holding
+	holding_type = castle
+	province = pundravardhana #Rangpur
+}

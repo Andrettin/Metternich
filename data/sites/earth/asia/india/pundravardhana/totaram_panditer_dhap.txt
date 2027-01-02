@@ -1,0 +1,8 @@
+totaram_panditer_dhap = {
+	name = "Totaram Panditer Dhap"
+	world = earth
+	geocoordinate = { 89.299022 24.964164 }
+	type = holding
+	holding_type = temple
+	province = pundravardhana #Rajshahi
+}
