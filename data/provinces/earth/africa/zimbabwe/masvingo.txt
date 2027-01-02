@@ -8,10 +8,14 @@ masvingo = {
 	}
 	
 	history = {
-		1220 = {
-			owner = zimbabwe #part of the Kingdom of Mapungubwe in the c. 1220-1300 period; Source: "Civilizations Map by Map", 2026, p. 253.
+		901 = {
+			owner = zimbabwe #Great Zimbabwe started being built in the 10th century; Source: "Civilizations Map by Map", 2026, p. 253.
 			culture = shona
 			religion = fetishist
+		}
+		
+		1220 = {
+			owner = zimbabwe #part of the Kingdom of Mapungubwe in the c. 1220-1300 period; Source: "Civilizations Map by Map", 2026, p. 253.
 		}
 		
 		1300 = {
