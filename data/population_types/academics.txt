@@ -19,4 +19,15 @@ academics = {
 		south_asian = rifle_infantry_medium_small
 		african = rifle_infantry_dark_small
 	}
+	everyday_needs = { #as Clergymen
+		alcohol = 0.2 #liquor
+		clothing = 0.2
+		coal = 0.04
+		furniture = 0.16
+		glass = 0.04
+		tobacco = 0.12
+	}
+	luxury_needs = { #as Clergymen
+		wine = 0.4
+	}
 }
