@@ -268,7 +268,7 @@ void map::do_province_post_processing(std::vector<QPoint> tiles_to_check, const 
 				});
 
 				if (total_count > 0) {
-					size_t random_value = random::get()->generate(total_count);
+					int random_value = random::get()->generate(static_cast<int>(total_count));
 
 					for (const auto &[province, province_count] : adjacent_province_counts) {
 						if (random_value < province_count) {
